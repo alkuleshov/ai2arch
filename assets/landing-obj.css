@@ -143,3 +143,11 @@ html body .lhero .hero-aud span{font-size:13.5px}
   html body .lhero .lh-note{display:none}
   html body .lhero .vd-v p{display:none}
 }
+
+/* всплывающая подсказка «Уровень овладения ИИ»: как на главной (светлое стекло), заголовки страницы её не раздувают */
+html body .ai-legend[data-ai-theme="dark"]{--ai-ink:#0A0F1A;--ai-muted:#2A2F3E;--ai-accent:#1466D6;--ai-accent-soft:rgba(20,102,214,.10);--ai-border:rgba(10,15,26,.10);--ai-surface:rgba(255,255,255,.80);box-shadow:0 12px 36px rgba(10,15,26,.22)}
+html body .ai-legend[data-ai-theme="dark"] .ai-legend-item.is-current .ai-legend-num{color:#fff}
+html body .ai-legend h2{font-size:14px !important;line-height:1.3 !important;font-weight:800 !important;letter-spacing:normal !important;margin:0 !important;max-width:none !important;color:var(--ai-ink) !important}
+html body .ai-legend-item h3{font-size:12.5px !important;line-height:1.3 !important;font-weight:800 !important;letter-spacing:normal !important;margin:0 !important;color:var(--ai-ink) !important}
+html body .ai-legend-item p{font-size:11.5px !important;line-height:1.4 !important;margin:1px 0 0 !important;color:var(--ai-muted) !important}
+html body .ai-legend-sub{font-size:11.5px !important;color:var(--ai-muted) !important}
