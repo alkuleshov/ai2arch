@@ -536,7 +536,6 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 <section aria-labelledby="tasks-h" id="tasks">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="tasks-h">Задачи бюро <span class="g">и&nbsp;где они решаются</span></h2>
-    <p class="small sec-note">Программа собрана под задачи, которые назвало бюро. Команда прошла базовый курс по&nbsp;нейросетям и&nbsp;работает в&nbsp;ChatGPT Plus и&nbsp;Qwen, поэтому начинаем сразу с&nbsp;работы на&nbsp;объекте.</p>
   </div></div>
   <div class="band"><div class="grid wrap"><ul class="tasks">{tasks}</ul></div></div>
 </section>
