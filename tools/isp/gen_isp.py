@@ -81,6 +81,20 @@ def session_card(i, s):
     </div>
   </article>'''
 
+def journal_block():
+    J = JOURNAL
+    head = "".join(f"<th>{t(c)}</th>" for c in J["cols"])
+    ex = "".join(f"<td>{t(c)}</td>" for c in J["example"])
+    blank = "<tr>" + "<td></td>" * len(J["cols"]) + "</tr>"
+    rules = "".join(f"<li>{t(r)}</li>" for r in J["rules"])
+    return f'''<div class="jr">
+      <h3 class="jr-h">{t(J["title"])}</h3>
+      <div class="jr-w"><table class="jr-t"><thead><tr>{head}</tr></thead><tbody><tr class="jr-ex">{ex}</tr>{blank}{blank}</tbody></table></div>
+      <p class="small jr-n">Первая строка — пример заполнения. Заводим таблицу в общей папке бюро.</p>
+      <ul class="jr-r">{rules}</ul>
+      <p class="small jr-n"><b>Зачем:</b> {t(J["use"])}</p>
+    </div>'''
+
 def pause_band():
     items = "".join(f'<li><span><b>{t(a)}</b>&nbsp;— {t(b)}</span></li>' for a, b in PAUSE["items"])
     return f'''
@@ -90,6 +104,7 @@ def pause_band():
     <h2 class="display pz-title" id="pause-h">Задание <span class="g">на паузу</span></h2>
     <p class="pz-text">{t(PAUSE["intro"])}</p>
     <ol class="results pz-list">{items}</ol>
+    {journal_block()}
   </div>
 </section>'''
 
@@ -477,7 +492,17 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .pz-title{{ grid-column:span 4; font-size:clamp(34px, 9vw, 60px); }}
 .pz-text{{ grid-column:span 4; margin:0; font-size:15px; line-height:1.4; font-weight:500; max-width:60ch; }}
 .pz-list{{ grid-column:span 4; }}
-@media (min-width:900px){{ .pz-k{{ grid-column:span 2; }} .pz-title, .pz-text, .pz-list{{ grid-column:3 / span 5; }} }}
+.jr{{ margin-top:22px; grid-column:span 4; }}
+.jr-h{{ margin:0 0 10px; font-size:18px; font-weight:800; letter-spacing:-0.03em; }}
+.jr-w{{ overflow-x:auto; }}
+.jr-t{{ width:100%; min-width:640px; border-collapse:collapse; font-size:12.5px; }}
+.jr-t th{{ text-align:left; padding:6px 8px; border-bottom:1.5px solid var(--ink); font-weight:800; white-space:nowrap; }}
+.jr-t td{{ padding:7px 8px; border-bottom:1px solid var(--line, #cfcac0); height:28px; }}
+.jr-ex td{{ color:var(--muted); }}
+.jr-n{{ margin:8px 0 0; }}
+.jr-r{{ margin:10px 0 0; padding-left:18px; font-size:14px; line-height:1.4; }}
+.jr-r li{{ margin:3px 0; }}
+@media (min-width:900px){{ .pz-k{{ grid-column:span 2; }} .pz-title, .pz-text, .pz-list, .jr{{ grid-column:3 / span 5; }} }}
 
 /* подвал */
 .foot{{ padding-block:18px 26px; row-gap:14px; }}
