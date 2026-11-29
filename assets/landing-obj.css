@@ -118,3 +118,28 @@ html body .notice{border-radius:0 !important}
 
 /* подзаголовки перед сеткой не прилипают к ней */
 html body .sub-h{margin-bottom:18px !important}
+
+/* первый экран помещается целиком в окно (как на object) */
+html body .lhero{min-height:calc(100svh - var(--lo-head));max-height:none}
+html body .lhero .lh-g{padding:22px 0 18px;gap:48px}
+html body .lhero h1{font-size:clamp(34px,min(4vw,7.4vh),60px) !important;margin-bottom:14px}
+html body .lhero .lh-kicker{margin-bottom:10px}
+html body .lhero .lh-lead{font-size:clamp(15px,min(1.35vw,2.5vh),19px);margin-bottom:8px}
+html body .lhero .lh-fn{font-size:12.5px;margin-bottom:6px}
+html body .lhero .ai-level{margin:8px 0 0 !important;padding:0 !important;min-height:0 !important}
+html body .lhero .enroll-status{margin:12px 0 0}
+html body .lhero .lh-price{margin-top:14px}
+html body .lhero .lh-price b{font-size:clamp(34px,min(3.6vw,6.5vh),52px)}
+html body .lhero .lh-cta{margin-top:16px}
+html body .lhero .btn{min-height:46px}
+html body .lhero .lh-note{margin-top:10px;font-size:13px}
+html body .lhero .vd-v b{font-size:clamp(24px,min(2.6vw,4.6vh),36px)}
+html body .lhero .vd-l li{padding:7px 0}
+html body .lhero .hero-aud a{padding-top:12px;padding-bottom:14px}
+html body .lhero .hero-aud b{font-size:16px}
+html body .lhero .hero-aud span{font-size:13.5px}
+@media (max-height:760px) and (min-width:961px){
+  html body .lhero .lh-fn{display:none}
+  html body .lhero .lh-note{display:none}
+  html body .lhero .vd-v p{display:none}
+}
