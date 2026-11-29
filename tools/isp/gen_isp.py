@@ -525,7 +525,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 
 <section class="band toc" id="toc" aria-labelledby="toc-h">
   <div class="grid toc-g">
-    <h2 class="toc-cap" id="toc-h"><b>Содержание</b><span>{n_ses} занятий · 4&nbsp;декабря&nbsp;— 24&nbsp;февраля</span></h2>
+    <h2 class="toc-cap" id="toc-h"><b>Содержание</b><span>{n_ses} занятий · 7&nbsp;декабря&nbsp;— 24&nbsp;февраля</span></h2>
     <nav class="toc-gen" aria-label="Общие разделы"><p class="toc-k">Общее</p>{toc_general()}</nav>
     {toc_block(1)}
     <a class="toc-pz" href="#pause"><b>Пауза между блоками: задание на&nbsp;живых проектах</b><span>{t(PAUSE["range"])}</span></a>
@@ -685,7 +685,6 @@ button:hover{opacity:.9}button:disabled{opacity:.6}
 </style></head><body>
 <div class="gate" role="region" aria-label="Вход">
   <span class="badge">🔒 ИСП × AI2ARCH</span>
-  <span class="txt">Пароль предоставляет Александр Кулешов</span>
   <form id="f" autocomplete="on">
     <input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" required>
     <button id="b" type="submit">Войти</button>
@@ -710,7 +709,7 @@ button:hover{opacity:.9}button:disabled{opacity:.6}
     if(hash){ setTimeout(function(){ var el=document.getElementById(hash.slice(1)); if(el) el.scrollIntoView(); }, 60); }
   }
   async function tryKey(key, silent){
-    try{ await open(key); return true; }catch(x){ if(!silent) er.textContent='Неверный логин или пароль'; return false; }
+    try{ await open(key); return true; }catch(x){ if(!silent) er.textContent='Неверный пароль'; return false; }
   }
   f.addEventListener('submit', async function(ev){
     ev.preventDefault(); er.textContent=''; bt.disabled=true; bt.textContent='Проверяем…';
