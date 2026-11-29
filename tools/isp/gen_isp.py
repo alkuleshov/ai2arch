@@ -236,7 +236,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .side{{ display:flex; flex-direction:column; }}
 .sd-top{{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1.5px solid var(--ink); }}
 .sd-brand{{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); }}
-.sd-logo{{ flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:8px; background:#0A0F1A; }}
+.sd-logo{{ flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:0; background:#0A0F1A; }}
 .sd-logo img{{ display:block; width:26px; height:26px; }}
 .sd-bt b{{ display:block; font-size:17px; font-weight:800; letter-spacing:-0.04em; line-height:1; }}
 .sd-bt small{{ display:block; margin-top:3px; font-size:11px; font-weight:600; letter-spacing:0; line-height:1.1; color:var(--muted); }}
