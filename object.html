@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Паспорт объекта · AI2ARCH</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Покупать объект или нет — ответ за неделю. Диагностика участка или здания за 15 000 ₽ и паспорт объекта с предельной ценой входа. У каждой цифры источник.">
+<title>Скрининг и паспорт объекта: входить в сделку или нет · AI2ARCH</title>
+<meta name="description" content="Скрининг участка или здания за неделю и 15 000 ₽: что разрешено, где стоп-факторы, какой сценарий окупит цену. Инвестору — вердикт по сделке, собственнику — как заработать на объекте, риэлтору — аргументы для покупателя.">
+<link rel="canonical" href="https://ai2arch.ru/object.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="AI2ARCH">
+<meta property="og:url" content="https://ai2arch.ru/object.html">
+<meta property="og:title" content="Входить в сделку или нет? Скрининг объекта за неделю">
+<meta property="og:description" content="Участок или здание: что разрешено, где стоп-факторы, какой сценарий окупит цену. 15 000 ₽, у каждой цифры источник. Для инвесторов, собственников и риэлторов.">
+<meta property="og:image" content="https://ai2arch.ru/images/og-object.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -35,13 +45,12 @@ section{background-image:linear-gradient(to right, rgba(10,15,26,.07) 0 1px, tra
 .hd nav a{font-size:14px;font-weight:800;color:var(--ink);padding:6px 8px;text-decoration:none;white-space:nowrap}
 .hd nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .hd-btn{font:800 14px var(--sans);border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:14px 20px;white-space:nowrap;text-decoration:none;margin-left:auto}
-@media (max-width:1100px){.hd nav{display:none}}
+@media (max-width:1180px){.hd nav{display:none}}
 @media (max-width:760px){.hd .wrap{padding:0 16px}.hd-back small{white-space:normal;max-width:138px;line-height:1.2}.hd-btn{font-size:12px;padding:9px 12px}}
 @media (max-width:380px){.hd-btn{padding:9px 10px}}
 
 /* первый экран */
 .hero{padding:calc(var(--head) + 52px) 0 52px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:center}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 h1{font-size:clamp(40px,6vw,68px);line-height:.96;letter-spacing:-.045em;font-weight:800;margin-bottom:20px;text-wrap:balance}
 h1 em,h2 em{font-style:normal;color:var(--faint)}
@@ -54,6 +63,56 @@ h1 em,h2 em{font-style:normal;color:var(--faint)}
 .btn.line{background:transparent;color:var(--paper);border-color:var(--paper)}.btn.line:hover{background:var(--paper);color:var(--ink)}
 .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .facts span{font-size:13px;font-weight:700;border:1px solid var(--ink);border-radius:999px;padding:5px 12px}
+
+/* первый экран — полноэкранный продающий */
+.hero{background-color:var(--midnight);color:var(--paper);min-height:min(100vh,1000px);min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--head) + 40px) 0 0;background-image:linear-gradient(to right, rgba(246,244,240,.08) 0 1px, transparent 1px)}
+.hero .hero-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center;flex:1;padding-bottom:40px}
+.hero .kicker{color:#AEB8D3}
+.hero h1{font-size:clamp(44px,min(7vw,11vh),92px);line-height:.92;color:var(--paper)}
+.hero h1 em{color:var(--powder)}
+.hero .lead{color:rgba(246,244,240,.82);font-size:clamp(17px,1.6vw,20px);max-width:560px}
+.hero-price{display:flex;align-items:center;gap:18px;margin-top:28px}
+.hero-price b{font-size:clamp(40px,4.6vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--powder);white-space:nowrap}
+.hero-price span{font-size:15px;font-weight:600;line-height:1.35;color:var(--paper)}
+.hero-price em{display:block;font-style:normal;font-weight:500;color:#AEB8D3}
+.hero .cta{margin-top:26px}
+.hero .btn.light{background:var(--paper);color:var(--ink)}
+.hero .btn.light:hover{background:var(--blush)}
+.verdict{display:block;background:#fff;color:var(--ink);border:1px solid var(--ink);text-decoration:none;box-shadow:12px 12px 0 var(--accent);transition:transform .15s,box-shadow .15s}
+.verdict:hover{transform:translate(-3px,-3px);box-shadow:15px 15px 0 var(--accent)}
+.vd-h{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--ink);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.vd-v{padding:16px 18px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.vd-v small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.vd-v b{display:block;font-size:clamp(30px,3.2vw,40px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:2px 0 6px}
+.vd-v p{font-size:14.5px;color:var(--muted);line-height:1.4}
+.vd-l{list-style:none;padding:6px 18px}
+.vd-l li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;font-size:14px;line-height:1.35;color:var(--muted);border-top:1px solid var(--line)}
+.vd-l li:first-child{border-top:0}
+.vd-l li b{color:var(--ink)}
+.vd-l i{font-style:normal;font-weight:900;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;margin-top:-1px}
+.vd-l .ok i{background:#1F7A4D}
+.vd-l .no i{background:var(--bad)}
+.vd-f{padding:12px 18px;border-top:1px solid var(--ink);font-size:14px;font-weight:800;color:var(--accent)}
+.verdict:hover .vd-f{text-decoration:underline;text-underline-offset:4px}
+.hero-aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(246,244,240,.25)}
+.hero-aud a,.hero-aud a:hover{display:block;padding:18px 22px 22px 0;color:var(--paper);text-decoration:none !important;transform:none !important;box-shadow:none !important}
+.hero-aud a b{color:var(--paper)}
+.hero-aud a + a{padding-left:22px;border-left:1px solid rgba(246,244,240,.25)}
+.hero-aud b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.hero-aud span{display:block;font-size:14.5px;color:#AEB8D3;margin-top:4px;line-height:1.35}
+.hero-aud a:hover b,.hero-aud a:focus-visible b{text-decoration:underline !important;text-underline-offset:4px}
+@media (orientation:portrait){.hero{min-height:0}}
+@media (max-height:820px) and (min-width:961px){.hero{padding-top:calc(var(--head) + 24px)}.hero .hero-g{padding-bottom:24px}.hero-price{margin-top:20px}}
+@media (max-width:960px){
+  .hero .hero-g{grid-template-columns:minmax(0,1fr);gap:40px}
+  .verdict{margin-right:12px}
+}
+@media (max-width:760px){
+  .hero-aud{grid-template-columns:minmax(0,1fr)}
+  .hero-aud a,.hero-aud a + a{padding:14px 0;border-left:0}
+  .hero-aud a + a{border-top:1px solid rgba(246,244,240,.2)}
+  .hero-price{gap:12px;flex-wrap:wrap}
+}
 
 /* карточка двух шагов */
 .offer{background:#fff;border:1px solid var(--ink)}
@@ -82,6 +141,30 @@ section.blk{padding:64px 0;border-top:1px solid var(--ink)}
 .cell-n{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:12px;font-variant-numeric:tabular-nums}
 .cell h3{font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
 .cell p{font-size:15px;color:var(--muted)}
+
+/* для кого */
+.aud{border:1px solid var(--ink);background:#fff}
+.aud + .aud{margin-top:16px}
+.aud-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:14px 22px;background:var(--ink);color:var(--paper);text-decoration:none}
+.aud.two .aud-h{background:var(--midnight)}
+.aud-h b{font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.aud-h span{font-size:14px;font-weight:700;color:#C9D2EA}
+a.aud-h,a.aud-h:hover{color:var(--paper);text-decoration:none !important;transform:none !important;box-shadow:none !important}
+a.aud-h b{color:var(--paper)}
+a.aud-h:hover b,a.aud-h:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.aud-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.aud.two .aud-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aud-c{padding:24px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.aud-c:last-child{border-right:0}
+.aud-r{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.aud-c h3{font-size:clamp(20px,2.2vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-bottom:8px}
+.aud-c p{font-size:15px;color:var(--muted)}
+.aud-c .res{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.aud-c .res::before{content:"";display:block;border-top:1px dashed var(--line);margin-bottom:12px}
+.aud-f{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px}
+.aud-f p{font-size:15px;color:var(--muted);max-width:520px}
+@media (max-width:860px){.aud-g,.aud.two .aud-g{grid-template-columns:minmax(0,1fr)}.aud-c{border-right:0}.aud-c + .aud-c{border-top:1px solid var(--line)}.aud-c .res{margin-top:0}}
+@media (max-width:640px){.aud-c{padding:20px}.aud-h{padding:12px 16px}}
 
 /* диагностика */
 .diag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--ink)}
@@ -227,7 +310,7 @@ footer{border-top:1px solid var(--ink);padding:28px 0 40px;font-size:13px;color:
   .fs:nth-child(n+4){border-top:1px solid var(--line)}
 }
 @media (max-width:960px){
-  .hero .wrap,.pay,.sample .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pay,.sample .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
   .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cell:nth-child(2n){border-right:0}
   .cell:nth-child(n+3){border-top:1px solid var(--line)}
@@ -325,34 +408,68 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 <body>
 <header class="hd"><div class="wrap">
   <a class="hd-back" href="./" aria-label="AI2ARCH — на главную"><img src="images/ai2arch-sign.png" width="38" height="38" alt=""><span><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
-  <nav aria-label="Разделы"><a href="#why">Отличия</a><a href="#diag">Диагностика</a><a href="#screening">Паспорт</a><a href="#sample">Образец</a><a href="#steps">Как проходит</a><a href="#faq">Вопросы</a></nav>
-  <a class="hd-btn" href="#pay" data-goal="pay_anchor" data-src="header">Заказать диагностику</a>
+  <nav aria-label="Разделы"><a href="#for">Для кого</a><a href="#why">Отличия</a><a href="#diag">Диагностика</a><a href="#screening">Паспорт</a><a href="#sample">Образец</a><a href="#steps">Как проходит</a><a href="#faq">Вопросы</a></nav>
+  <a class="hd-btn" href="#pay" data-goal="pay_anchor" data-src="header">Заказать скрининг</a>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <div>
-    <div class="kicker">Участок или здание · для девелоперов и&nbsp;собственников</div>
-    <h1>Покупать объект <em>или нет?</em></h1>
-    <p class="lead">Ответим до&nbsp;сделки: что на&nbsp;участке или в&nbsp;здании разрешено, где стоп-факторы, какие сценарии принесут деньги и&nbsp;до&nbsp;какой цены покупка окупается. У&nbsp;каждой цифры — источник. Первый ответ — за&nbsp;неделю и&nbsp;15&nbsp;000&nbsp;₽.</p>
+<section class="hero"><div class="wrap hero-g">
+  <div class="hero-l">
+    <div class="kicker">Скрининг участка или здания · онлайн</div>
+    <h1>Входить в&nbsp;сделку <em>или нет?</em></h1>
+    <p class="lead">Узнайте до&nbsp;задатка: что разрешено на&nbsp;объекте, где стоп-факторы и&nbsp;до&nbsp;какой цены покупка окупается. Вердикт за&nbsp;неделю, у&nbsp;каждой цифры — источник.</p>
+    <div class="hero-price"><b>15&nbsp;000&nbsp;₽</b><span>неделя: данные, созвон и&nbsp;памятка<em>у&nbsp;консультантов — от&nbsp;500&nbsp;000&nbsp;₽ и&nbsp;месяц</em></span></div>
     <div class="cta">
-      <a class="btn pri" href="#pay" data-goal="pay_anchor" data-src="hero">Заказать диагностику · 15&nbsp;000&nbsp;₽</a>
-      <a class="btn ghost" href="object-sample.html" data-goal="sample_open" data-src="hero">Смотреть образец паспорта</a>
+      <a class="btn light" href="#pay" data-goal="pay_anchor" data-src="hero">Заказать скрининг · 15&nbsp;000&nbsp;₽</a>
+      <a class="btn line" href="object-sample.html" data-goal="sample_open" data-src="hero">Смотреть образец</a>
     </div>
-    <div class="facts"><span>Источник у&nbsp;каждой цифры</span><span>Онлайн, любой город России</span><span>Карта, СБП или счёт</span></div>
   </div>
-  <div class="offer" aria-label="Два шага">
-    <div class="offer-h">Два шага</div>
-    <a class="of-row" href="#diag"><div class="of-n">1</div><div><b>Диагностика объекта</b><span><b class="q">Брать или не&nbsp;брать?</b> Стоп-факторы, 2–3 гипотезы, список документов; созвон и&nbsp;памятка за&nbsp;неделю</span></div><strong>15&nbsp;000&nbsp;₽</strong></a>
-    <a class="of-row two" href="#screening"><div class="of-n">2</div><div><b>Паспорт объекта</b><span><b class="q">По&nbsp;какой цене входить и&nbsp;что делать?</b> Ограничения, рынок, сценарии, финмодель и&nbsp;предельная цена входа; экспресс-версия за&nbsp;2–3 недели</span></div><strong>от 150&nbsp;000&nbsp;₽</strong></a>
-    <div class="offer-f"><b>15&nbsp;000&nbsp;₽ не&nbsp;сгорают:</b> если после диагностики заказываете паспорт этого объекта, они вычитаются из&nbsp;его стоимости.</div>
+  <a class="verdict" href="object-sample.html" data-goal="sample_open" data-src="hero-verdict" aria-label="Пример вердикта: открыть образец паспорта">
+    <div class="vd-h"><span>Пример вердикта</span><span>объект Б3 · 2&nbsp;394,8&nbsp;м²</span></div>
+    <div class="vd-v"><small>Вердикт</small><b>Торговаться</b><p>Продавец просит около 60&nbsp;млн&nbsp;₽. Цель окупаемости достижима при&nbsp;входе до&nbsp;56,5–62,3&nbsp;млн&nbsp;₽ без ремонта.</p></div>
+    <ul class="vd-l">
+      <li class="ok"><i aria-hidden="true">✓</i><span><b>Разрешено:</b> офисы, торговля, общепит, гостиница — до&nbsp;5&nbsp;этажей</span></li>
+      <li class="no"><i aria-hidden="true">✕</i><span><b>Стоп-фактор:</b> жилья в&nbsp;ПЗЗ нет, снос — только с&nbsp;согласием на&nbsp;66&nbsp;м² чужих помещений</span></li>
+      <li class="ok"><i aria-hidden="true">✓</i><span><b>Лучший сценарий:</b> сохранить и&nbsp;сдавать — 71&nbsp;% соответствия запросу</span></li>
+    </ul>
+    <div class="mstats"><div><b>186</b><span>объявлений рынка</span></div><div><b>4</b><span>сценария</span></div><div><b>1,44</b><span>кратность X</span></div></div>
+    <div class="vd-f">Открыть образец паспорта →</div>
+  </a>
+</div>
+<div class="wrap"><div class="hero-aud">
+  <a href="#for"><b>Инвестору</b><span>вердикт по&nbsp;сделке и&nbsp;цена, выше которой объект не&nbsp;окупится</span></a>
+  <a href="#for"><b>Собственнику</b><span>какие функции разрешены и&nbsp;принесут больше дохода</span></a>
+  <a href="#for"><b>Риэлтору</b><span>памятка к&nbsp;объявлению: аргументы для покупателя</span></a>
+</div></div>
+</section>
+
+<section class="blk" id="for"><div class="wrap">
+  <div class="sh"><div class="num">01 · Для кого</div><h2>Кому и&nbsp;что <em>это даёт</em></h2></div>
+  <div class="aud">
+    <a class="aud-h" href="#diag"><b>Диагностика · быстрый скрининг</b><span>неделя · 15&nbsp;000&nbsp;₽</span></a>
+    <div class="aud-g">
+      <div class="aud-c"><div class="aud-r">Инвестор</div><h3>Входить в&nbsp;сделку или нет?</h3><p>Пока не&nbsp;внесли задаток, узнайте, что на&nbsp;объекте разрешено, где стоп-факторы и&nbsp;есть ли сценарий, который окупит цену продавца. Неделя и&nbsp;15&nbsp;000&nbsp;₽ против ошибки на&nbsp;миллионы.</p><div class="res">Итог: входить, торговаться о&nbsp;цене или отказаться</div></div>
+      <div class="aud-c"><div class="aud-r">Собственник</div><h3>Что делать с&nbsp;объектом?</h3><p>Здание простаивает или сдаётся дёшево, участок стоит без дела. Покажем, какие функции разрешены и&nbsp;дадут больше дохода, и&nbsp;с&nbsp;какими цифрами идти к&nbsp;покупателю или партнёру.</p><div class="res">Итог: 2–3 сценария с&nbsp;цифрами рынка</div></div>
+      <div class="aud-c"><div class="aud-r">Риэлтор и&nbsp;брокер</div><h3>Как продать быстрее?</h3><p>Приложите памятку к&nbsp;объявлению или отправьте покупателю до&nbsp;показа: данные из&nbsp;реестров, разрешённое использование и&nbsp;сценарии с&nbsp;цифрами. Покупатель сразу видит, что можно сделать с&nbsp;объектом, и&nbsp;меньше сомневается в&nbsp;цене.</p><div class="res">Итог: аргумент для покупателя, а&nbsp;не&nbsp;только фото и&nbsp;метраж</div></div>
+    </div>
+  </div>
+  <div class="aud two">
+    <a class="aud-h" href="#screening"><b>Паспорт объекта</b><span>2–3 недели · от&nbsp;150&nbsp;000&nbsp;₽</span></a>
+    <div class="aud-g">
+      <div class="aud-c"><div class="aud-r">Инвестор, который входит в&nbsp;сделку</div><h3>По&nbsp;какой цене входить и&nbsp;что делать?</h3><p>Ограничения, рынок, 3–4 сценария, финмодель и&nbsp;предельная цена входа — сумма, выше которой покупка не&nbsp;окупается. С&nbsp;этим идут в&nbsp;торг с&nbsp;продавцом и&nbsp;к&nbsp;соинвесторам.</p><div class="res">Итог: цена входа и&nbsp;план по&nbsp;объекту</div></div>
+      <div class="aud-c"><div class="aud-r">Девелопер</div><h3>Внешний аналитик под&nbsp;задачу</h3><p>Когда своя команда загружена или нужен независимый взгляд: отсеять объекты из&nbsp;потока скринингом, а&nbsp;по&nbsp;лучшим получить паспорт с&nbsp;источником у&nbsp;каждой цифры.</p><div class="res">Итог: решение по&nbsp;объекту без найма аналитика</div></div>
+    </div>
+  </div>
+  <div class="aud-f">
+    <div class="btns"><a class="btn pri" href="#pay" data-goal="pay_anchor" data-src="for">Заказать скрининг · 15&nbsp;000&nbsp;₽</a><a class="btn ghost" href="object-calc.html" data-goal="calc_from_page" data-src="for">Рассчитать паспорт</a></div>
+    <p>Не&nbsp;уверены, что нужно? Начните со&nbsp;скрининга: если закажете паспорт этого объекта, 15&nbsp;000&nbsp;₽ вычтем из&nbsp;его стоимости.</p>
   </div>
 </div></section>
 
 <section class="blk" id="why"><div class="wrap">
-  <div class="sh"><div class="num">01 · Чем отличаемся</div><h2>Решение, <em>а&nbsp;не&nbsp;выписка</em></h2>
+  <div class="sh"><div class="num">02 · Чем отличаемся</div><h2>Решение, <em>а&nbsp;не&nbsp;выписка</em></h2>
     <p>Данные по&nbsp;объекту сегодня найти легко. Сложно понять, что с&nbsp;ними делать и&nbsp;сколько можно заплатить. Это и&nbsp;есть наша работа.</p></div>
   <div class="cells">
-    <div class="cell"><div class="cell-n">01</div><h3>Ответ «брать или нет»</h3><p>Не&nbsp;набор справок, а&nbsp;вывод: идти дальше, остановиться или торговаться — и&nbsp;почему.</p></div>
+    <div class="cell"><div class="cell-n">01</div><h3>Вердикт по&nbsp;сделке</h3><p>Не&nbsp;набор справок, а&nbsp;вывод: входить, торговаться о&nbsp;цене или отказаться — и&nbsp;почему.</p></div>
     <div class="cell"><div class="cell-n">02</div><h3>Предельная цена входа</h3><p>Сумма, выше которой покупка не&nbsp;окупается. Опора в&nbsp;торге с&nbsp;продавцом и&nbsp;в&nbsp;разговоре с&nbsp;инвестором.</p></div>
     <div class="cell"><div class="cell-n">03</div><h3>Источник у&nbsp;каждой цифры</h3><p>Статус: сверено по&nbsp;двум источникам, один источник, допущение или нет данных. Пробелы не&nbsp;прячем.</p></div>
     <div class="cell"><div class="cell-n">04</div><h3>Первый ответ за&nbsp;неделю</h3><p>ИИ собирает данные, практик девелопмента делает выводы. Поэтому быстро и&nbsp;в&nbsp;разы дешевле консалтинга.</p></div>
@@ -362,23 +479,14 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
     <div class="alt-r"><b>Сервисы выписок</b><span>Данные ЕГРН и&nbsp;карты — без выводов и&nbsp;экономики</span><em>сотни рублей</em></div>
     <div class="alt-r"><b>Юрист</b><span>Права и&nbsp;обременения — без сценариев и&nbsp;цены входа</span><em>отдельная услуга</em></div>
     <div class="alt-r"><b>Консультант</b><span>Градостроительный анализ, НЭИ, финмодель — с&nbsp;выводами, но&nbsp;дороже</span><em>от&nbsp;500&nbsp;000&nbsp;₽</em></div>
-    <div class="alt-r us"><b>AI2ARCH</b><span>Ответ «брать или нет» за&nbsp;неделю, паспорт с&nbsp;ценой входа за&nbsp;2–3 недели</span><em>15&nbsp;000&nbsp;₽ → от&nbsp;150&nbsp;000&nbsp;₽</em></div>
+    <div class="alt-r us"><b>AI2ARCH</b><span>Вердикт по&nbsp;сделке за&nbsp;неделю, паспорт с&nbsp;ценой входа за&nbsp;2–3 недели</span><em>15&nbsp;000&nbsp;₽ → от&nbsp;150&nbsp;000&nbsp;₽</em></div>
   </div>
 </div></section>
 
-<section class="blk" id="when"><div class="wrap">
-  <div class="sh"><div class="num">02 · Когда нужно</div><h2>Решение по&nbsp;объекту <em>до&nbsp;того, как тратить деньги</em></h2></div>
-  <div class="cells">
-    <div class="cell"><div class="cell-n">01</div><h3>Покупаете участок или здание</h3><p>Понять до&nbsp;сделки, что на&nbsp;нём разрешено, где красные флаги и&nbsp;по&nbsp;какой цене вход окупится.</p></div>
-    <div class="cell"><div class="cell-n">02</div><h3>Здание простаивает</h3><p>Или сдаётся дёшево. Какие функции дадут больше и&nbsp;сколько придётся вложить.</p></div>
-    <div class="cell"><div class="cell-n">03</div><h3>Пришёл покупатель или инвестор</h3><p>Нужны аргументы с&nbsp;цифрами и&nbsp;источниками, а&nbsp;не&nbsp;впечатления.</p></div>
-    <div class="cell"><div class="cell-n">04</div><h3>Готовите объект к&nbsp;продаже</h3><p>Паспорт с&nbsp;проверяемыми данными и&nbsp;честным списком пробелов повышает доверие покупателя.</p></div>
-  </div>
-</div></section>
 
 <section class="blk" id="diag"><div class="wrap">
-  <div class="sh"><div class="num">03 · Шаг 1</div><h2>Диагностика: <em>брать или не&nbsp;брать</em></h2>
-    <p>Первичная оценка объекта до&nbsp;сделки или вложений. За&nbsp;неделю и&nbsp;15&nbsp;000&nbsp;₽ вы понимаете, идти дальше, остановиться или торговаться. Работаем по&nbsp;открытым данным и&nbsp;тому, что у&nbsp;вас уже есть: документы не&nbsp;обязательны.</p></div>
+  <div class="sh"><div class="num">03 · Шаг 1</div><h2>Диагностика: <em>быстрый скрининг объекта</em></h2>
+    <p>Первичная оценка до&nbsp;сделки, вложений или выставления на&nbsp;продажу. За&nbsp;неделю и&nbsp;15&nbsp;000&nbsp;₽ инвестор понимает, идти дальше, остановиться или торговаться, собственник — что делать с&nbsp;объектом, риэлтор получает документ к&nbsp;объявлению. Работаем по&nbsp;открытым данным и&nbsp;тому, что у&nbsp;вас уже есть: документы не&nbsp;обязательны.</p></div>
   <div class="diag">
     <div class="diag-l">
       <h3>Что делаем</h3>
@@ -393,13 +501,13 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
     </div>
     <div class="diag-r">
       <h3>Что получаете</h3>
-      <p class="sub">Памятку по&nbsp;объекту — документ, с&nbsp;которым можно идти к&nbsp;партнёрам, продавцу или банку.</p>
+      <p class="sub">Памятку по&nbsp;объекту — документ, с&nbsp;которым можно идти к&nbsp;партнёрам, продавцу или банку, приложить к&nbsp;объявлению или отправить покупателю.</p>
       <ul class="chk">
         <li><b>Карточка объекта</b><span>что подтверждено реестрами, что известно только со&nbsp;слов, чего нет</span></li>
         <li><b>Стоп-факторы</b><span>превышения по&nbsp;ПЗЗ, особые зоны, чужие доли, устаревшие документы</span></li>
         <li><b>2–3 гипотезы использования</b><span>с&nbsp;порядком цифр по&nbsp;рынку</span></li>
         <li><b>Список документов</b><span>что запросить и&nbsp;у&nbsp;кого, чтобы уточнить оценку</span></li>
-        <li><b>Вывод</b><span>идти дальше, остановиться или торговаться; нужен ли паспорт</span></li>
+        <li><b>Вердикт</b><span>входить в&nbsp;сделку, торговаться или отказаться; нужен ли паспорт</span></li>
       </ul>
       <div class="price-line"><b>15&nbsp;000&nbsp;₽</b><span>засчитывается<br>в&nbsp;стоимость паспорта</span></div>
     </div>
@@ -408,7 +516,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 
 <section class="blk" id="screening"><div class="wrap">
   <div class="sh"><div class="num">04 · Шаг 2</div><h2>Паспорт объекта: <em>по&nbsp;какой цене входить и&nbsp;что делать</em></h2>
-    <p>Градостроительный анализ, рынок, анализ наилучшего использования (НЭИ) и&nbsp;экспресс-финмодель в&nbsp;одном документе. Главная цифра — предельная цена входа: выше неё объект не&nbsp;окупается. Экспресс-версия за&nbsp;2–3 недели, от&nbsp;150&nbsp;000&nbsp;₽ за&nbsp;объект, для пустого участка — от&nbsp;120&nbsp;000&nbsp;₽: данных меньше, затраты на&nbsp;строительство берём по&nbsp;допущениям.</p></div>
+    <p>Для инвестора, который входит в&nbsp;сделку, и&nbsp;для девелопера, которому нужен внешний аналитик. Градостроительный анализ, рынок, анализ наилучшего использования (НЭИ) и&nbsp;экспресс-финмодель в&nbsp;одном документе. Главная цифра — предельная цена входа: выше неё объект не&nbsp;окупается. Экспресс-версия за&nbsp;2–3 недели, от&nbsp;150&nbsp;000&nbsp;₽ за&nbsp;объект, для пустого участка — от&nbsp;120&nbsp;000&nbsp;₽: данных меньше, затраты на&nbsp;строительство берём по&nbsp;допущениям.</p></div>
   <div class="pass">
     <div class="pb"><div class="cell-n">01</div><h3>Объект и&nbsp;права</h3><p>Площади, назначение, кадастровая стоимость, сверка ЕГРН с&nbsp;техпаспортами и&nbsp;обмерами.</p></div>
     <div class="pb"><div class="cell-n">02</div><h3>Ограничения</h3><p>Зона и&nbsp;виды использования по&nbsp;ПЗЗ, этажность, процент застройки, потолок площади, особые зоны.</p></div>
@@ -497,7 +605,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
       <div class="f"><label for="o-email">Email * <small>(для чека, счёта и&nbsp;памятки)</small></label><input id="o-email" name="email" type="email" autocomplete="email" required placeholder="mail@example.com"></div>
       <div class="f f-inn" id="o-inn-wrap"><label for="o-inn">ИНН компании *</label><input id="o-inn" name="inn" inputmode="numeric" autocomplete="off" placeholder="10 или 12 цифр"></div>
       <div class="f"><label for="o-obj">Объект: адрес или кадастровый номер *</label><input id="o-obj" name="object" required></div>
-      <div class="f"><label for="o-task">Что хотите понять <small>(необязательно)</small></label><textarea id="o-task" name="task" placeholder="Например: стоит ли покупать и что можно сделать со зданием"></textarea></div>
+      <div class="f"><label for="o-task">Что хотите понять <small>(необязательно)</small></label><textarea id="o-task" name="task" placeholder="Например: стоит ли покупать; что делать со зданием; нужна памятка к объявлению о продаже"></textarea></div>
       <label class="agree"><input type="checkbox" id="o-agree" required> <span>Принимаю <a href="object-offer.html" target="_blank" rel="noopener">условия оферты</a> и&nbsp;согласен(на) на&nbsp;обработку персональных данных.</span></label>
       <p class="pay-note" id="o-calcnote" style="display:none"></p>
       <button class="submit" id="o-submit" type="submit">Перейти к&nbsp;оплате · 15&nbsp;000&nbsp;₽</button>
@@ -512,7 +620,9 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 <section class="blk" id="faq"><div class="wrap">
   <div class="sh"><div class="num">09 · Вопросы</div><h2>Частые <em>вопросы</em></h2></div>
   <div class="faq">
-    <details><summary>Чем это отличается от&nbsp;градпроработки, НЭИ и&nbsp;due diligence?</summary><p>Диагностика — первичная оценка перед покупкой: брать или нет. Паспорт объединяет градостроительный анализ, рыночный анализ, анализ наилучшего использования и&nbsp;экспресс-финмодель, а&nbsp;на&nbsp;выходе даёт предельную цену входа. Юридическую и&nbsp;техническую проверку (due diligence) делают юристы и&nbsp;инженеры — в&nbsp;памятке скажем, когда и&nbsp;что заказывать.</p></details>
+    <details><summary>Чем это отличается от&nbsp;градпроработки, НЭИ и&nbsp;due diligence?</summary><p>Диагностика — скрининг перед покупкой: входить в&nbsp;сделку или нет. Паспорт объединяет градостроительный анализ, рыночный анализ, анализ наилучшего использования и&nbsp;экспресс-финмодель, а&nbsp;на&nbsp;выходе даёт предельную цену входа. Юридическую и&nbsp;техническую проверку (due diligence) делают юристы и&nbsp;инженеры — в&nbsp;памятке скажем, когда и&nbsp;что заказывать.</p></details>
+    <details><summary>Можно ли приложить памятку к&nbsp;объявлению о&nbsp;продаже?</summary><p>Да, памятка ваша: прикладывайте к&nbsp;объявлению, отправляйте покупателям до&nbsp;показа. В&nbsp;ней данные из&nbsp;реестров с&nbsp;источниками, разрешённое использование и&nbsp;сценарии с&nbsp;цифрами рынка. Ограничения мы не&nbsp;прячем, и&nbsp;именно это вызывает доверие. Если у&nbsp;объекта есть стоп-факторы, лучше узнать о&nbsp;них раньше покупателя.</p></details>
+    <details><summary>У&nbsp;девелопера есть свои аналитики. Зачем ему вы?</summary><p>Когда команда загружена, а&nbsp;объектов в&nbsp;потоке много. Скрининг быстро отсеивает слабые варианты, паспорт по&nbsp;лучшим даёт независимую цену входа с&nbsp;источником у&nbsp;каждой цифры. Это дешевле, чем держать дополнительного аналитика в&nbsp;штате.</p></details>
     <details><summary>Что, если документов по&nbsp;объекту нет?</summary><p>Диагностика работает по&nbsp;открытым данным: ЕГРН и&nbsp;НСПД, правила землепользования и&nbsp;застройки, карты, объявления. Чего не&nbsp;хватает, помечаем «нет данных» и&nbsp;пишем, какой документ это закроет и&nbsp;где его получить.</p></details>
     <details><summary>Это оценка стоимости или юридическое заключение?</summary><p>Нет. Это аналитика для решения: сценарии, рыночные ориентиры и&nbsp;расчёт окупаемости. Отчёт об&nbsp;оценке по&nbsp;закону делает оценщик, проверку чистоты сделки — юрист. В&nbsp;памятке скажем, когда они понадобятся.</p></details>
     <details><summary>Насколько можно доверять цифрам?</summary><p>У&nbsp;каждой цифры есть источник и&nbsp;статус: сверено по&nbsp;двум источникам, один источник, допущение или нет данных. Цены рынка — цены предложения, не&nbsp;сделки, это так и&nbsp;подписано. Посмотрите <a href="object-sample.html">образец паспорта</a>.</p></details>

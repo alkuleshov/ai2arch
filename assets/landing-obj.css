@@ -1,0 +1,153 @@
+/* Лендинги курсов (archi.html, redev.html) в вёрстке страницы object.html.
+   Подключается последним: перекрывает прежний слой стилей. Селекторы с префиксом html body,
+   потому что в старом слое много !important. */
+
+:root{--lo-ink:#0A0F1A;--lo-paper:#F6F4F0;--lo-card:#FBFAF7;--lo-muted:#5A6070;--lo-faint:#848A9A;--lo-line:#E1DDD5;--lo-accent:#2B4FD8;--lo-midnight:#13234B;--lo-blush:#EDC3D2;--lo-powder:#BED0EE;--lo-sand:#E6D9BE;--lo-head:54px}
+
+/* ширина контента как на object: 1200 px по центру (шапка остаётся во всю ширину) */
+html body main .wrap,
+html body .lhero .wrap,
+html body footer .foot-grid{max-width:1200px !important;margin-left:auto !important;margin-right:auto !important}
+html body footer{padding-left:0 !important;padding-right:0 !important}
+html body footer .foot-grid{padding:0 24px}
+
+/* сквозная нумерация секций: «01 · Для кого…» */
+html body main{counter-reset:lo-sec}
+html body main > section.sec{counter-increment:lo-sec}
+html body main > section.sec .kicker::before{content:counter(lo-sec,decimal-leading-zero) " · "}
+
+/* ───── первый экран: полноэкранный, тёмный, с карточкой справа ───── */
+html body .lhero{position:relative;background-color:var(--lo-midnight) !important;color:var(--lo-paper) !important;min-height:calc(100vh - var(--lo-head));min-height:calc(min(100svh,1000px) - var(--lo-head));display:flex;flex-direction:column;justify-content:center;padding:0 !important;border-bottom:1px solid var(--lo-ink);overflow:hidden;
+  background-image:linear-gradient(to right,rgba(246,244,240,.08) 0 1px,transparent 1px) !important;background-size:calc(min(100%,1200px)/4) 100% !important;background-position:center top !important;background-repeat:repeat-x !important}
+@media (min-width:900px){html body .lhero{background-size:calc(min(100%,1200px)/8) 100% !important}}
+html body .lhero .hero-mark{display:none !important}
+html body .lhero .lh-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center;flex:1;padding:44px 0 40px}
+html body .lhero .lh-kicker{font-size:12px !important;font-weight:700 !important;letter-spacing:.08em !important;text-transform:uppercase;color:#AEB8D3 !important;margin-bottom:14px}
+html body .lhero h1{font-size:clamp(38px,min(4.6vw,8.5vh),68px) !important;overflow-wrap:break-word;hyphens:manual;line-height:.92 !important;letter-spacing:-.045em !important;font-weight:800 !important;color:var(--lo-paper) !important;margin-bottom:20px;max-width:none;}
+html body .lhero h1 em{display:inline;font-style:normal;color:var(--lo-powder) !important}
+html body .lhero .ast{font-size:.36em;top:.5em}
+html body .lhero .ast a{color:var(--lo-powder) !important}
+html body .lhero .lh-lead{font-size:clamp(17px,1.6vw,20px);line-height:1.45;color:rgba(246,244,240,.82) !important;max-width:580px;margin-bottom:10px}
+html body .lhero .lh-name{font-size:13px;line-height:1.45;color:#AEB8D3 !important;max-width:580px;margin-bottom:10px}
+html body .lhero .lh-fn{font-size:13px;line-height:1.45;color:#AEB8D3 !important;max-width:580px;margin:0 0 10px;padding-left:14px;border-left:2px solid var(--lo-powder)}
+html body .lhero .lh-fn span{color:var(--lo-powder) !important;font-weight:800}
+html body .lhero .lh-fn b{color:var(--lo-paper) !important}
+html body .lhero .ai-level{margin-top:14px}
+html body .lhero .enroll-status{margin:16px 0 0}
+
+html body .lhero .lh-price{display:flex;align-items:center;gap:18px;margin-top:22px}
+html body .lhero .lh-price b{font-size:clamp(40px,4.6vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--lo-powder) !important;white-space:nowrap}
+html body .lhero .lh-price span{font-size:15px;font-weight:600;line-height:1.35;color:var(--lo-paper) !important}
+html body .lhero .lh-price em{display:block;font-style:normal;font-weight:500;color:#AEB8D3 !important}
+html body .lhero .lh-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+html body .lhero .lh-note{font-size:13.5px;color:#AEB8D3 !important;margin-top:14px;max-width:520px}
+
+/* кнопки первого экрана */
+html body .lhero .btn{min-height:50px;padding:0 24px;font-size:15px !important}
+html body .lhero .btn.light{background:var(--lo-paper) !important;color:var(--lo-ink) !important;border:1.5px solid var(--lo-paper) !important}
+html body .lhero .btn.light:hover{background:var(--lo-blush) !important;border-color:var(--lo-blush) !important;color:var(--lo-ink) !important}
+html body .lhero .btn.line{background:transparent !important;color:var(--lo-paper) !important;border:1.5px solid var(--lo-paper) !important}
+html body .lhero .btn.line:hover{background:var(--lo-paper) !important;color:var(--lo-ink) !important}
+html body .lhero .btn:hover{box-shadow:4px 4px 0 var(--lo-powder) !important}
+
+/* карточка справа */
+html body .lhero .verdict{display:block;background:#fff;color:var(--lo-ink);border:1px solid var(--lo-ink);text-decoration:none !important;box-shadow:12px 12px 0 var(--lo-accent);transition:transform .15s,box-shadow .15s}
+html body .lhero a.verdict:hover{transform:translate(-3px,-3px) !important;box-shadow:15px 15px 0 var(--lo-accent) !important;background-color:#fff}
+html body .lhero .verdict *{color:inherit}
+.vd-h{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--lo-ink);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lo-muted)}
+.vd-v{padding:16px 18px 14px;background:var(--lo-card);border-bottom:1px solid var(--lo-line)}
+.vd-v small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lo-accent)}
+.vd-v b{display:block;font-size:clamp(30px,3.2vw,40px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:2px 0 6px}
+.vd-v p{font-size:14.5px;color:var(--lo-muted);line-height:1.4}
+.vd-l{list-style:none;padding:6px 18px;margin:0}
+.vd-l li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;font-size:14px;line-height:1.35;color:var(--lo-muted);border-top:1px solid var(--lo-line)}
+.vd-l li:first-child{border-top:0}
+.vd-l li b{color:var(--lo-ink)}
+.vd-l i{font-style:normal;font-weight:900;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;margin-top:-1px;background:#1F7A4D}
+.vd-f{padding:12px 18px;border-top:1px solid var(--lo-ink);font-size:14px;font-weight:800;color:var(--lo-accent)}
+html body .lhero a.verdict:hover .vd-f{text-decoration:underline;text-underline-offset:4px}
+html body .lhero .verdict .vd-h,html body .lhero .verdict .vd-v p,html body .lhero .verdict .vd-l li{color:var(--lo-muted)}
+html body .lhero .verdict .vd-v small,html body .lhero .verdict .vd-f{color:var(--lo-accent)}
+html body .lhero .verdict .vd-v b,html body .lhero .verdict .vd-l li b{color:var(--lo-ink)}
+html body .lhero .verdict .vd-l i{color:#fff}
+
+/* нижний ряд: три адресата */
+html body .lhero .hero-aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(246,244,240,.25)}
+html body .lhero .hero-aud a{display:block;padding:18px 22px 22px 0;color:var(--lo-paper) !important;text-decoration:none !important}
+html body .lhero .hero-aud a + a{padding-left:22px;border-left:1px solid rgba(246,244,240,.25)}
+html body .lhero .hero-aud b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--lo-paper) !important}
+html body .lhero .hero-aud span{display:block;font-size:14.5px;color:#AEB8D3 !important;margin-top:4px;line-height:1.35}
+html body .lhero .hero-aud a:hover b,html body .lhero .hero-aud a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+html body .lhero .hero-aud a:hover{background:none !important}
+
+@media (orientation:portrait){html body .lhero{min-height:0}}
+@media (max-height:820px) and (min-width:961px){html body .lhero .lh-g{padding:28px 0 24px}html body .lhero .lh-price{margin-top:16px}}
+@media (max-width:960px){
+  html body .lhero .lh-g{grid-template-columns:minmax(0,1fr);gap:40px}
+  html body .lhero .verdict{margin-right:12px}
+}
+@media (max-width:760px){
+  html body .lhero .hero-aud{grid-template-columns:minmax(0,1fr)}
+  html body .lhero .hero-aud a,html body .lhero .hero-aud a + a{padding:14px 0;border-left:0}
+  html body .lhero .hero-aud a + a{border-top:1px solid rgba(246,244,240,.2)}
+  html body .lhero .lh-price{gap:12px;flex-wrap:wrap}
+  html body main .wrap,html body .lhero .wrap{padding-left:16px !important;padding-right:16px !important}
+}
+
+/* ───── остальные секции: квадратные ячейки, плотная сетка, как на object ───── */
+html body .grid-cell{background:#fff;border-right:1px solid var(--lo-line);border-bottom:1px solid var(--lo-line);padding:24px 22px}
+html body .grid3,html body .grid4,html body .tracks,html body .aud-grid{border:1px solid var(--lo-ink);border-top:1px solid var(--lo-ink);gap:0 !important;background:#fff}
+html body .cell-n{font-size:13px;font-weight:800;color:var(--lo-accent);margin-bottom:12px;font-variant-numeric:tabular-nums}
+html body .sec h2{font-size:clamp(32px,4.6vw,52px) !important;line-height:1 !important;letter-spacing:-.04em !important;font-weight:800 !important;text-wrap:balance;max-width:none}
+html body .sec h2 .g,html body .sec h2 em{color:var(--lo-faint) !important;font-style:normal}
+html body .sec.dark h2 .g,html body .sec.dark h2 em{color:var(--lo-powder) !important}
+
+/* цена: как блок цены на object */
+html body .price.main{box-shadow:none !important}
+html body .price.main .btn-primary{background:var(--lo-paper) !important;color:var(--lo-ink) !important;border-color:var(--lo-paper) !important}
+html body .price.main .btn-primary:hover{background:var(--lo-blush) !important;border-color:var(--lo-blush) !important}
+
+/* модальное окно заявки: квадратное, ink-рамка */
+html body .modal-box{border-radius:0 !important;border:1px solid var(--lo-ink)}
+html body .modal-top{background:var(--lo-ink);font-weight:800}
+html body .modal input[type=text],html body .modal input[type=tel],html body .modal input[type=email],html body .modal select,html body .modal textarea{border-radius:0 !important;background:var(--lo-paper);border:1px solid var(--lo-line)}
+html body .modal input:focus,html body .modal select:focus,html body .modal textarea:focus{outline:none;border-color:var(--lo-ink)}
+html body .modal .submit{background:var(--lo-ink) !important;border-radius:0 !important;font-weight:800;min-height:54px}
+html body .modal .submit:hover{background:var(--lo-accent) !important}
+html body .notice{border-radius:0 !important}
+
+/* подзаголовки перед сеткой не прилипают к ней */
+html body .sub-h{margin-bottom:18px !important}
+
+/* первый экран помещается целиком в окно (как на object) */
+html body .lhero{min-height:calc(100svh - var(--lo-head));max-height:none}
+html body .lhero .lh-g{padding:22px 0 18px;gap:48px}
+html body .lhero h1{font-size:clamp(34px,min(4vw,7.4vh),60px) !important;margin-bottom:14px}
+html body .lhero .lh-kicker{margin-bottom:10px}
+html body .lhero .lh-lead{font-size:clamp(15px,min(1.35vw,2.5vh),19px);margin-bottom:8px}
+html body .lhero .lh-fn{font-size:12.5px;margin-bottom:6px}
+html body .lhero .ai-level{margin:8px 0 0 !important;padding:0 !important;min-height:0 !important}
+html body .lhero .enroll-status{margin:12px 0 0}
+html body .lhero .lh-price{margin-top:14px}
+html body .lhero .lh-price b{font-size:clamp(34px,min(3.6vw,6.5vh),52px)}
+html body .lhero .lh-cta{margin-top:16px}
+html body .lhero .btn{min-height:46px}
+html body .lhero .lh-note{margin-top:10px;font-size:13px}
+html body .lhero .vd-v b{font-size:clamp(24px,min(2.6vw,4.6vh),36px)}
+html body .lhero .vd-l li{padding:7px 0}
+html body .lhero .hero-aud a{padding-top:12px;padding-bottom:14px}
+html body .lhero .hero-aud b{font-size:16px}
+html body .lhero .hero-aud span{font-size:13.5px}
+@media (max-height:760px) and (min-width:961px){
+  html body .lhero .lh-fn{display:none}
+  html body .lhero .lh-note{display:none}
+  html body .lhero .vd-v p{display:none}
+}
+
+/* всплывающая подсказка «Уровень овладения ИИ»: как на главной (светлое стекло), заголовки страницы её не раздувают */
+html body .ai-legend[data-ai-theme="dark"]{--ai-ink:#0A0F1A;--ai-muted:#2A2F3E;--ai-accent:#1466D6;--ai-accent-soft:rgba(20,102,214,.10);--ai-border:rgba(10,15,26,.10);--ai-surface:rgba(255,255,255,.80);box-shadow:0 12px 36px rgba(10,15,26,.22)}
+html body .ai-legend[data-ai-theme="dark"] .ai-legend-item.is-current .ai-legend-num{color:#fff}
+html body .ai-legend h2{font-size:14px !important;line-height:1.3 !important;font-weight:800 !important;letter-spacing:normal !important;margin:0 !important;max-width:none !important;color:var(--ai-ink) !important}
+html body .ai-legend-item h3{font-size:12.5px !important;line-height:1.3 !important;font-weight:800 !important;letter-spacing:normal !important;margin:0 !important;color:var(--ai-ink) !important}
+html body .ai-legend-item p{font-size:11.5px !important;line-height:1.4 !important;margin:1px 0 0 !important;color:var(--ai-muted) !important}
+html body .ai-legend-sub{font-size:11.5px !important;color:var(--ai-muted) !important}

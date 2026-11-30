@@ -280,6 +280,20 @@ a{ color:inherit; }
   .corp-act{ grid-column:3 / span 4; }
 }
 
+/* ---------- СКРИНИНГ И ПАСПОРТ ОБЪЕКТА ---------- */
+.objb{ background-color:var(--powder); color:var(--ink);
+  background-image:
+    linear-gradient(to right, rgba(10,15,26,.08) 0 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10,15,26,.08) 0 1px, transparent 1px); }
+.objb .corp-k .small{ color:rgba(10,15,26,.7); }
+.objb .corp-title .g{ color:#4B5A85; }
+.objb .corp-text{ color:rgba(10,15,26,.82); max-width:60ch; }
+.objb .btn{ border-color:var(--midnight); background:var(--midnight); color:var(--on-dark); }
+.objb .btn:hover{ background:var(--ink); border-color:var(--ink); color:var(--on-dark); }
+.objb .corp-act{ display:flex; flex-wrap:wrap; gap:14px; }
+.objb .btn.objb-line{ background:transparent; color:var(--midnight); }
+.objb .btn.objb-line:hover{ background:var(--midnight); color:var(--on-dark); }
+
 /* ---------- РУКОВОДИТЕЛЬ ---------- */
 .lead-row{ padding-block:20px; row-gap:12px; }
 .lead-k{ grid-column:span 4; }
@@ -447,7 +461,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
         <a class="ix ix--blush" href="archi.html"><span class="ix-n">1</span><span class="ix-t">ИИ в&nbsp;архитектуре<span class="ix-s">Повышение квалификации ЮФУ</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         <a class="ix ix--cobalt" href="redev.html"><span class="ix-n">2</span><span class="ix-t">ИИ в&nbsp;редевелопменте<span class="ix-s">Повышение квалификации ЮФУ</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         <a class="ix ix--midnight" href="corp.html"><span class="ix-n">3</span><span class="ix-t">Корпоративное обучение<span class="ix-s">Для проектных бюро</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-        <a class="ix ix--powder" href="object.html"><span class="ix-n">4</span><span class="ix-t">Паспорт объекта<span class="ix-s">Для девелоперов и&nbsp;собственников</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="ix ix--powder" href="object.html"><span class="ix-n">4</span><span class="ix-t">Паспорт объекта<span class="ix-s">Инвесторам, собственникам, риэлторам</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         <a class="ix ix--sand" href="archi.html#reviews"><span class="ix-n">5</span><span class="ix-t">Отзывы и&nbsp;проекты<span class="ix-s">Работы слушателей</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
       </nav>
     </div>
@@ -542,6 +556,16 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
   </div>
 </section>
 
+<!-- СКРИНИНГ И ПАСПОРТ ОБЪЕКТА -->
+<section class="band corp objb" aria-labelledby="obj-h">
+  <div class="grid">
+    <div class="corp-k"><p class="small">Скрининг и&nbsp;паспорт объекта</p><span class="corp-mark" aria-hidden="true">Сделка</span></div>
+    <h2 id="obj-h" class="display corp-title">Входить в&nbsp;сделку <span class="g">или нет?</span></h2>
+    <p class="corp-text">Скрининг участка или здания за&nbsp;неделю и&nbsp;15&nbsp;000&nbsp;₽: что разрешено, где стоп-факторы, какой сценарий окупит цену продавца. Инвестору — вердикт по&nbsp;сделке, собственнику — как заработать на&nbsp;объекте, риэлтору — аргументы для покупателя. Паспорт с&nbsp;предельной ценой входа — для инвесторов и&nbsp;девелоперов.</p>
+    <div class="corp-act"><a class="btn" href="object.html" onclick="typeof ym==='function'&&ym(113526373,'reachGoal','object_click',{source:'index-block'})">Заказать скрининг объекта <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 L13 3 M5 3 H13 V11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="btn objb-line" href="object-sample.html" onclick="typeof ym==='function'&&ym(113526373,'reachGoal','sample_open',{src:'index'})">Образец паспорта</a></div>
+  </div>
+</section>
+
 <!-- РУКОВОДИТЕЛЬ -->
 <section class="band" aria-labelledby="lead-h">
   <div class="grid lead-row">
@@ -583,9 +607,6 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
       <li class="tool tool--on"><small>15 · Подача</small><b>Gamma</b></li>
       <li class="tool"><small>16 · Подача</small><b>Notion</b></li>
     </ul>
-  </div>
-  <div class="band tools-note">
-    <div class="grid"><p class="small">ComfyUI и&nbsp;ControlNet показываем обзорно: настраивать их самостоятельно не&nbsp;нужно. Названия и&nbsp;логотипы принадлежат их владельцам.</p></div>
   </div>
 </section>
 
