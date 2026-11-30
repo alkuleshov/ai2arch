@@ -256,25 +256,42 @@ body{background:#F6F4F0 !important;background-image:none !important;overflow-x:c
   .i-topbar{gap:6px}
 }
 @media (max-width:1099px){#iSelM{flex:1 1 0}#iSelL{flex:1.16 1 0}}
-/* вход в пособие по паролю: поле того же размера, что кнопка «К обучению ↓» */
-.i-cover .i-down{min-width:200px;text-align:center;box-sizing:border-box;margin-bottom:23px}
-.i-gate{align-self:flex-start;margin-top:26px}
-.i-gate-pill{display:flex;align-items:center;width:200px;box-sizing:border-box;border:1.5px solid var(--i-ink);border-radius:999px !important;padding:3px 4px 3px 16px;background:transparent;line-height:1}
+/* вход в пособие по паролю: поле и кнопка «К обучению ↓» — одна и та же пилюля */
+.i-cover .i-down,.i-gate-pill{width:200px;height:36px;box-sizing:border-box;border:1.5px solid var(--i-ink) !important;border-radius:999px !important}
+.i-cover .i-down{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 16px;margin-bottom:23px;line-height:1}
+.i-cover .i-down,.i-cover .i-down:hover{text-decoration:none !important;transition:background .3s,color .3s}
+@media (hover:none){.i-cover .i-down:hover{background:transparent;color:var(--i-ink)}}
+.i-arr{display:inline-block}
+.i-down.i-nudge .i-arr{animation:i-bob 1s ease-in-out 2}
+@keyframes i-bob{50%{transform:translateY(3px)}}
+.i-gate{position:relative;align-self:flex-start;margin-top:26px}
+.i-gate-pill{position:relative;overflow:hidden;display:flex;align-items:center;padding:0 5px 0 16px;background:transparent;transition:border-color .5s,box-shadow .3s}
 .i-gate-pill:focus-within{box-shadow:0 0 0 3px rgba(26,130,255,.25)}
-.i-gate input{flex:1 1 auto;min-width:0;width:100%;border:0 !important;outline:0;background:transparent !important;box-shadow:none !important;padding:5px 0 !important;color:var(--i-ink) !important;font:700 13px/1 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em;border-radius:0 !important}
+.i-gate input{position:relative;z-index:1;flex:1 1 auto;min-width:0;width:100%;height:100%;border:0 !important;outline:0;background:transparent !important;box-shadow:none !important;padding:0 !important;color:var(--i-ink) !important;font:700 13px/1 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em;border-radius:0 !important;transition:opacity .25s}
 .i-gate input::placeholder{color:var(--i-ink);opacity:.45}
-.i-gate button{flex:none;width:24px;height:24px;padding:0 !important;border:0 !important;border-radius:50% !important;background:var(--i-ink) !important;color:#F6F4F0 !important;font:700 13px/1 'Inter Tight',Arial,sans-serif;cursor:pointer}
-.i-gate button:disabled{opacity:.5;cursor:default}
+.i-gate button{position:relative;z-index:1;flex:none;width:26px;height:26px;padding:0 !important;border:0 !important;border-radius:50% !important;background:var(--i-ink) !important;color:#F6F4F0 !important;font:700 13px/1 'Inter Tight',Arial,sans-serif;cursor:pointer;transition:opacity .25s}
+.i-gate button:disabled{cursor:default}
 .i-gate-msg{margin:8px 2px 0;min-height:15px;font-size:12px;line-height:1.2;font-weight:600;color:#C0392B}
 .i-gate.shake{animation:i-shake .4s}
 @keyframes i-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-/* вход выполнен: кнопка вспыхивает и «перетекает» в обычный вид */
-.i-down.magic{position:relative;overflow:hidden;animation:i-ring 1.3s ease-out,i-fill 1.9s ease-out}
-.i-down.magic:after{content:'';position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-130%);animation:i-shine 1.1s .2s ease-out forwards}
-@keyframes i-shine{to{transform:translateX(260%)}}
-@keyframes i-ring{0%{box-shadow:0 0 0 0 rgba(26,130,255,.6)}100%{box-shadow:0 0 0 22px rgba(26,130,255,0)}}
-@keyframes i-fill{0%,60%{background:var(--i-ink);color:#F6F4F0}100%{background:transparent;color:var(--i-ink)}}
-@media (prefers-reduced-motion:reduce){.i-down.magic,.i-down.magic:after{animation:none}}
+/* вход выполнен: пилюля наливается цветом, разлетаются искры, заголовок переливается, меню оживает */
+.i-gate-pill:before{content:'';position:absolute;inset:0;z-index:0;border-radius:999px;background:linear-gradient(100deg,#13234B,#2B4FD8,#1A82FF,#6E7FE0,#2B4FD8,#13234B);background-size:300% 100%;opacity:0;transition:opacity .45s}
+.i-gate-say{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:5px;font:700 13px/1 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 6px rgba(10,15,26,.35);opacity:0;pointer-events:none;transition:opacity .45s .45s,color .7s,text-shadow .7s}
+.i-gate.opening .i-gate-pill{border-color:transparent !important;animation:i-ring 1.4s ease-out}
+.i-gate.opening .i-gate-pill:before{opacity:1;animation:i-flow 1.6s linear infinite}
+.i-gate.opening input,.i-gate.opening button{opacity:0}
+.i-gate.opening .i-gate-say{opacity:1}
+.i-gate.settle .i-gate-pill{border-color:var(--i-ink) !important}
+.i-gate.settle .i-gate-pill:before{opacity:0;transition:opacity .8s}
+.i-gate.settle .i-gate-say{color:var(--i-ink);text-shadow:none;transition:color .8s,text-shadow .8s}
+@keyframes i-flow{to{background-position:-300% 0}}
+@keyframes i-ring{0%{box-shadow:0 0 0 0 rgba(26,130,255,.55)}100%{box-shadow:0 0 0 26px rgba(26,130,255,0)}}
+.i-spark{position:absolute;z-index:3;left:var(--x);top:var(--y);font-size:var(--s);line-height:1;color:var(--c);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.2);animation:i-spark 1.3s cubic-bezier(.15,.7,.3,1) var(--d) forwards}
+@keyframes i-spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}45%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(180deg)}}
+.i-app .i-display .g.i-shine{background:linear-gradient(100deg,var(--i-gray) 30%,#2B4FD8 41%,#1A82FF 48%,#EDC3D2 56%,#BED0EE 62%,var(--i-gray) 72%);background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:i-sweep 2.1s ease-in-out .1s forwards}
+@keyframes i-sweep{to{background-position:0 0}}
+.sd-nav a[data-s]{transition:opacity .5s ease}
 body.is-locked .i-foot{display:none}
 body.is-locked .sd-nav a[data-s]{opacity:.5}
-@media (max-width:720px){.i-gate input{font-size:16px}.i-gate-pill{width:220px}.i-cover .i-down{min-width:220px}}
+@media (prefers-reduced-motion:reduce){.i-gate *,.i-gate-pill:before,.i-spark,.i-app .i-display .g.i-shine,.i-down.i-nudge .i-arr{animation:none !important;transition:none !important}}
+@media (max-width:720px){.i-gate input{font-size:16px}.i-cover .i-down,.i-gate-pill{width:220px}}
