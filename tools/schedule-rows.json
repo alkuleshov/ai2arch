@@ -412,8 +412,8 @@
    "cells": [
     "1 дек <span class=\"wd\">вт</span>",
     "18:00–19:30",
-    "<div class=\"slot\"><span aria-label=\"Лекция: присутствие по возможности\" class=\"meet-badge lecture\" title=\"Лекция: присутствие по возможности\">Лекция</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-guide.html#t32\">3.2 Live-демо — генерация</a></div></div>",
-    "<span class=\"who-p\">Петренко</span>"
+    "<div class=\"slot\"><span aria-label=\"Лекция: присутствие по возможности\" class=\"meet-badge lecture\" title=\"Лекция: присутствие по возможности\">Лекция</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-guide.html#t32\">3.2 Live-демо — Flux.1 + ControlNet</a></div></div>",
+    "<span class=\"who-k\">Кулешов</span>"
    ],
    "dcls": [
     "date-cell"
@@ -427,8 +427,8 @@
    "cells": [
     "<span class=\"sr-only\">1 дек · вт</span>",
     "19:30–21:00",
-    "<div class=\"slot\"><span aria-label=\"Лекция: присутствие по возможности\" class=\"meet-badge lecture\" title=\"Лекция: присутствие по возможности\">Лекция</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-guide.html#t32\">3.2 Live-демо — Flux.1 + ControlNet</a></div></div>",
-    "<span class=\"who-k\">Кулешов</span>"
+    "<div class=\"slot\"><span aria-label=\"Лекция: присутствие по возможности\" class=\"meet-badge lecture\" title=\"Лекция: присутствие по возможности\">Лекция</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-guide.html#t32\">3.2 Live-демо — генерация</a></div></div>",
+    "<span class=\"who-p\">Петренко</span>"
    ],
    "dcls": [
     "date-cell",

@@ -421,15 +421,15 @@ DTEND:20261124T163000Z
 END:VEVENT
 BEGIN:VEVENT
 UID:redev-2026-20261130T150000Z-20@ai2arch.ru
-DTSTAMP:20261120T061457Z
-LAST-MODIFIED:20261120T061457Z
-SEQUENCE:1
-SUMMARY:Лекция: 3.2 Live-демо — генерация
+DTSTAMP:20261130T105953Z
+LAST-MODIFIED:20261130T105953Z
+SEQUENCE:2
+SUMMARY:Лекция: 3.2 Live-демо — Flux.1 + ControlNet
 DESCRIPTION:Лекция · присутствие по возможно
  сти. Если вопросов к лектору нет\, лекци
  ю можно посмотреть в записи\, когда она 
  появится в пособии.\nМодуль: Модуль 3 · В
- изуальная упаковка\nЛектор: Петренко\nВ
+ изуальная упаковка\nЛектор: Кулешов\nВ
  ремя московское.
 LOCATION:Яндекс Телемост
 STATUS:CONFIRMED
@@ -439,15 +439,15 @@ DTEND:20261201T163000Z
 END:VEVENT
 BEGIN:VEVENT
 UID:redev-2026-20261130T163000Z-21@ai2arch.ru
-DTSTAMP:20261120T061457Z
-LAST-MODIFIED:20261120T061457Z
-SEQUENCE:1
-SUMMARY:Лекция: 3.2 Live-демо — Flux.1 + ControlNet
+DTSTAMP:20261130T105953Z
+LAST-MODIFIED:20261130T105953Z
+SEQUENCE:2
+SUMMARY:Лекция: 3.2 Live-демо — генерация
 DESCRIPTION:Лекция · присутствие по возможно
  сти. Если вопросов к лектору нет\, лекци
  ю можно посмотреть в записи\, когда она 
  появится в пособии.\nМодуль: Модуль 3 · В
- изуальная упаковка\nЛектор: Кулешов\nВр
+ изуальная упаковка\nЛектор: Петренко\nВр
  емя московское.
 LOCATION:Яндекс Телемост
 STATUS:CONFIRMED
