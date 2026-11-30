@@ -35,10 +35,10 @@
     var after=d.getElementById('afterUnlock');
     if(after){ var n=d.createElement('script'); n.text=after.textContent; n.setAttribute('data-ran','1'); d.body.appendChild(n); }
     locked=false; d.body.classList.remove('is-locked');
-    if(form) form.outerHTML='<a class="i-down" href="#toc">К обучению ↓</a>';
+    if(form){ form.outerHTML='<a class="i-down" href="#toc">К обучению ↓</a>'; var dn=d.querySelector('.i-cover .i-down'); if(fresh&&dn) dn.classList.add('magic'); }
     if(window.initScrollSpy) window.initScrollSpy();
     var h=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):(fresh?'toc':'');
-    if(h) setTimeout(function(){ window.jumpTo(h); },60);
+    if(h) setTimeout(function(){ window.jumpTo(h); },fresh?900:60);
   }
   /* до ввода пароля навигация ничего не открывает */
   function nudge(){ if(!inp) return; window.scrollTo({top:0,behavior:'smooth'}); inp.focus({preventScroll:true}); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); }
@@ -48,9 +48,9 @@
   if(saved){ var K0=b2u(saved); content(K0).then(function(h){ unlock(h,K0,false); },function(){ try{localStorage.removeItem(KEY);}catch(e){} }); }
   if(form) form.addEventListener('submit',function(e){
     e.preventDefault(); var v=inp.value; if(!v.trim()){ nudge(); return; }
-    btn.disabled=true; btn.textContent='Проверяю…'; msg.textContent='';
+    btn.disabled=true; msg.textContent='';
     fromPass(v).then(function(K){ return content(K).then(function(h){ unlock(h,K,true); }); }).catch(function(){
-      btn.disabled=false; btn.textContent='Войти →'; msg.textContent='Не подошло. Введите пароль или e-mail, с которым вы регистрировались на курс.'; inp.select(); nudge();
+      btn.disabled=false; msg.textContent='Неверный пароль'; inp.select(); nudge();
     });
   });
 })();
