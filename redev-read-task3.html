@@ -371,6 +371,8 @@ body.fs-1{--fs:16px} body.fs-2{--fs:17.5px} body.fs-3{--fs:19.5px}
   .mode-side .rail{display:none}
   .mode-side .slide-inline{display:block}
 }
+.lr-left{font-size:12px;color:#848A9A;white-space:nowrap;align-self:center}
+.lr-app .lr-back{font-weight:600;border:1.5px solid #0A0F1A;border-radius:999px;padding:6px 14px;text-decoration:none}
 </style>
 </head>
 <body class="fs-2">
@@ -381,6 +383,7 @@ body.fs-1{--fs:16px} body.fs-2{--fs:17.5px} body.fs-3{--fs:19.5px}
   <div class="sd-course"><a class="on" href="redev-guide.html">Редевелопмент</a><a href="archi-guide.html">Архитектура</a></div>
   <header class="lr-head" id="lrHead">
     <a class="lr-back" href="redev-guide.html#t25">← Тема 2.5</a>
+    <span class="lr-left" id="lrLeft" aria-live="polite"></span>
     <button id="termsBtn" type="button">Термины</button>
     <button id="tocBtn" type="button">Содержание</button>
     <button id="fontBtn" type="button" aria-label="Размер шрифта">Aa</button>
@@ -507,6 +510,11 @@ const progress=document.getElementById('lrProgress');
 function onScroll(){
   const h=document.documentElement.scrollHeight-innerHeight;
   progress.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+  const pct=h>0?Math.min(100,Math.round(scrollY/h*100)):0;
+  const totalMin=Math.max(1,Math.round((document.body.innerText||'').split(/\s+/).length/200));
+  const leftMin=Math.max(0,Math.round(totalMin*(100-pct)/100));
+  const lrLeft=document.getElementById('lrLeft');
+  if(lrLeft) lrLeft.textContent='Прочитано '+pct+'% · осталось ≈ '+leftMin+' мин';
   if(innerWidth<=1099){
     if(scrollY>120 && scrollY>lastY) head.classList.add('hide');
     else head.classList.remove('hide');

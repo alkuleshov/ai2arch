@@ -32,6 +32,8 @@ const fs = require('fs');
   await page.goto('file://' + deck);
   await page.waitForTimeout(500);
   await page.evaluate(() => document.fonts.ready);
+  // в картинках слайдов ссылки футера не кликаются — убираем их
+  await page.evaluate(() => { const f=document.getElementById('footText'); const n=f&&f.nextElementSibling; if(n&&n.querySelector('a')) n.style.visibility='hidden'; });
   const total = await page.evaluate(() => document.querySelectorAll('.slide').length);
   async function webp(png, w, h) {
     return await page.evaluate(async ({png,w,h}) => {
