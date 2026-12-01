@@ -114,31 +114,33 @@ colB = ''.join(block(g, n + cut) for n, g in enumerate(groups[cut:]))
 CSS = """
 .i-cover{min-height:0!important}
 .i-cover .i-head{display:none!important}
-.i-cover .i-title-band{padding-block:12px 8px!important;flex:none!important}
+.i-cover .i-title-band{padding-block:10px 8px!important;flex:none!important}
 .i-cover .i-h1{font-size:30px!important;line-height:1.1!important}
 .i-cover .i-h1 .g{display:inline!important}
 .i-cover .i-down,.i-cover .i-lead{display:none!important}
-.rs-bar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-block:0 10px;font-size:12.5px;color:#5A6070}
+.rs-head{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.rs-bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:12.5px;color:#5A6070}
+.i-foot{display:none!important}
 .rs-bar .cal-subscribe{display:contents}
 .rs-bar h3,.rs-bar .cal-subscribe-note{display:none}
 .rs-bar .cal-subscribe-actions{display:flex;align-items:center;gap:12px}
 .rs-bar a.i-btn{min-height:30px!important;height:30px;padding:0 14px;font-size:12.5px}
 .rs-bar .cal-copy-link{font-size:12.5px;color:#5A6070}
-.rs-leg{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.rs-leg{display:flex;gap:10px;flex-wrap:wrap}
 .rs-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
 .rs-two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start;padding-block:0 18px}
-.rs-mod{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:3px 8px;background:#0A0F1A;color:#F6F4F0;font-size:12px;font-weight:700;line-height:1.3}
+.rs-mod{display:flex;justify-content:space-between;gap:10px;margin-top:5px;padding:2px 8px;background:#0A0F1A;color:#F6F4F0;font-size:12px;font-weight:700;line-height:1.3}
 .rs-two>div>.rs-mod:first-child{margin-top:0}
 .rs-mod span{font-weight:600;opacity:.75;white-space:nowrap}
 .rs-list{list-style:none}
-.rs-r{display:grid;grid-template-columns:66px 36px minmax(0,1fr) 34px;gap:6px;padding:2px 0 2px 7px;border-bottom:1px solid #E1DDD5;font-size:12px;line-height:1.25;border-left:3px solid #BFD3FF;align-items:baseline}
+.rs-r{display:grid;grid-template-columns:66px 36px minmax(0,1fr) 34px;gap:6px;padding:1px 0 1px 7px;border-bottom:1px solid #E1DDD5;font-size:12px;line-height:1.22;border-left:3px solid #BFD3FF;align-items:baseline}
 .rs-r.m{border-left-color:#E8A0B4}.rs-r.s{border-left-color:#E2CFA4}
 .rs-d{font-weight:800;white-space:nowrap}.rs-t{color:#5A6070;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rs-n a{color:#0A0F1A;text-decoration:none}.rs-n a:hover{color:#1A82FF;text-decoration:underline}
 .rs-w{color:#848A9A;font-weight:700;text-align:right}
 .rs-note{color:#848A9A;font-weight:600;font-size:11px}
-.rs-pause{font-size:11.5px;color:#848A9A;font-weight:600;padding:3px 0 3px 11px;border-bottom:1px dashed #E1DDD5}
-.rs-end{font-size:12px;color:#848A9A;padding-block:0 18px}
+.rs-pause{font-size:11.5px;color:#848A9A;font-weight:600;padding:2px 0 2px 11px;border-bottom:1px dashed #E1DDD5}
+.rs-end{font-size:11.5px;line-height:1.3;color:#848A9A;padding-block:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){.rs-two{grid-template-columns:1fr}.rs-r{grid-template-columns:70px 40px 1fr 30px}.rs-leg{margin-left:0}}
 """
 leg = ('<span class="rs-leg"><span><i style="background:#E8A0B4"></i>Встреча</span><span><i style="background:#BFD3FF"></i>Лекция</span>'
@@ -148,10 +150,9 @@ for n, g in enumerate(groups):
     kick, _, rest = g['name'].partition(' · ')
     num = 'М0' if kick.startswith('Вводный') else ('М' + kick.split()[-1] if kick.startswith('Модуль') else '·')
     sections.append((f's-m{n}', num, (rest or g['name']) + (f' ({g["note"]})' if g['note'] else ''), g['dates']))
-main = f"""<section class="i-band i-title-band"><h1 class="i-display i-h1">Расписание<span class="g"> потока</span></h1><p class="i-lead">{D["lead"]}</p></section>
-<div class="i-band i-wrap rs-bar" id="s-cal">{cal}{leg}</div>
+main = f"""<section class="i-band i-title-band"><div class="rs-head"><h1 class="i-display i-h1">Расписание<span class="g"> потока</span></h1><div class="rs-bar" id="s-cal">{cal}{leg}</div></div><p class="i-lead">{D["lead"]}</p></section>
 <div class="i-band i-wrap rs-two"><div>{colA}</div><div>{colB}</div></div>
-<div class="i-band i-wrap rs-end">{D["lead"]} {esc(D["end"][0])}</div>"""
+<div class="i-band i-wrap rs-end">Все встречи — созвоны в чате потока в Яндекс Телемост. Время московское. Нашли неточность в датах — напишите в чат потока.</div>"""
 script = """<script>
 (function () {
   var copy = document.getElementById('calCopy');
