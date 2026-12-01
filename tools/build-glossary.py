@@ -76,22 +76,41 @@ def render_html(items):
     sections = {}
     for it in items:
         sections.setdefault(it['section'], []).append(it)
-    nav, bands = [], []
+    nav, cols = [], []
     for n, (name, group) in enumerate(sections.items(), 1):
         sid = f'g-{n}'
         nav.append((sid, str(n), name, str(len(group))))
         dl = ''.join(
-            f'<div class="i-gi g-item" id="{it["id"]}" data-q="{html.escape((it["term"] + " " + it["def"]).lower(), True)}">'
-            f'<dt>{html.escape(it["term"])}</dt><dd>{html.escape(it["def"])}</dd></div>'
+            f'<div class="gl-t g-item" id="{it["id"]}" data-q="{html.escape((it["term"] + " " + it["def"]).lower(), True)}">'
+            f'<b>{html.escape(it["term"])}</b> <span>{html.escape(it["def"])}</span></div>'
             for it in group)
-        bands.append(
-            f'<section class="i-gsec g-sec" id="{sid}"><div class="i-band i-blk i-grid"><div class="i-bh-k"><b>Раздел {n}</b><span>{len(group)} терминов</span></div>'
-            f'<h2 class="i-display i-bh-t">{html.escape(name)}</h2></div>'
-            f'<div class="i-band i-wrap"><dl class="i-gl">{dl}</dl></div></section>')
-    main = (f'<section class="i-band i-title-band"><h1 class="i-display i-h1">Словарь<span class="g">курса</span></h1>'
+        cols.append(f'<section class="gl-s g-sec" id="{sid}"><h3>{html.escape(name)} <i>{len(group)}</i></h3>{dl}</section>')
+    css = """
+.i-cover{min-height:0!important}
+.i-cover .i-title-band{padding-block:10px 12px!important}
+.i-cover .i-h1{font-size:clamp(32px,3.6vw,52px)!important;line-height:1.05!important}
+.i-cover .i-h1 .g{display:inline!important}
+.i-cover .i-lead{font-size:14.5px!important;line-height:1.45!important;margin-top:6px!important}
+.i-cover .i-head{padding-block:12px 0!important}
+.i-cover .i-down{display:none!important}
+.gl-find{padding-block:14px 8px}
+.gl-find input{width:100%;max-width:560px;height:38px;border:1.5px solid #0A0F1A;border-radius:999px;padding:0 16px;font:600 14px 'Inter Tight',sans-serif;background:#fff;outline:none}
+.gl-find input:focus{border-color:#1A82FF}
+.gl-cols{column-count:3;column-gap:28px;padding-block:6px 30px}
+.gl-s{break-inside:auto;margin-bottom:16px}
+.gl-s h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;background:#0A0F1A;color:#F6F4F0;padding:5px 10px;margin-bottom:2px;break-after:avoid}
+.gl-s h3 i{font-style:normal;opacity:.6;margin-left:4px}
+.gl-t{padding:5px 0;border-bottom:1px solid #E1DDD5;font-size:12.8px;line-height:1.38;break-inside:avoid}
+.gl-t b{font-weight:800}.gl-t span{color:#2A2F3E}
+.gl-t:target{background:#EAF1FF}
+.hide{display:none!important}
+@media (max-width:1100px){.gl-cols{column-count:2}}
+@media (max-width:700px){.gl-cols{column-count:1}}
+"""
+    main = (f'<section class="i-band i-title-band"><h1 class="i-display i-h1">Словарь<span class="g"> курса</span></h1>'
             f'<p class="i-lead">Все термины курса «ИИ в редевелопменте» в одном месте: расшифровка и простое объяснение. Всего {len(items)} терминов.</p></section>'
-            f'<section class="i-band i-wrap"><input class="i-search" id="q" type="search" placeholder="Поиск по термину или слову в определении" aria-label="Поиск по словарю"></section>'
-            + ''.join(bands))
+            f'<section class="i-band i-wrap gl-find"><input id="q" type="search" placeholder="Поиск по термину или слову в определении" aria-label="Поиск по словарю"></section>'
+            f'<div class="i-band i-wrap gl-cols">' + ''.join(cols) + '</div>')
     script = """<script>
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{const s=q.value.trim().toLowerCase();
@@ -101,7 +120,7 @@ if(location.hash&&location.hash.indexOf('#t-')===0){const t=document.querySelect
 </script>"""
     return page('glossary', 'Словарь курса «ИИ в редевелопменте» · AI2ARCH',
                 'Общий словарь терминов курса: расшифровки и простые объяснения.', 'ИИ в редевелопменте',
-                nav, main, script=script)
+                nav, main, head_extra=css, script=script)
 
 
 def main():
