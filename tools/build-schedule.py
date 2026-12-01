@@ -65,72 +65,93 @@ for n, g in enumerate(groups):
 
 cal = D['cal'].replace('section-end-btn primary', 'i-btn')
 
-# ---------- расписание: одна страница, два блока ----------
+# ---------- расписание: целиком на одном экране, две колонки ----------
+WHO = {'Кулешов': 'К', 'Петренко': 'П'}
+
+def short_who(w):
+    w = text(w)
+    return ' + '.join(WHO.get(x.strip(), x.strip()) for x in w.split('+')) if w else ''
+
 def srow(r):
     date, time, topic, who = r['cells']
     t = BeautifulSoup(topic, 'html.parser')
-    badge = t.select_one('.meet-badge'); b = badge.get_text(strip=True) if badge else ''
-    kind = ' '.join(badge.get('class', [])) if badge else ''
-    bt = 'b1' if 'meeting' in kind else ('b3' if 'self' in kind else 'b2')
-    main_ = t.select_one('.slot-main'); mh = main_.decode_contents() if main_ else topic
-    dtxt = text(date); tm = text(time)
-    when = f'<span class="rs-d">{esc(dtxt)}</span><span class="rs-t">{esc(tm)}</span>' if dtxt else f'<span class="rs-d">—</span><span class="rs-t">{esc(tm)}</span>'
-    return (f'<li class="rs-r">{when}<span class="rs-n"><span class="i-bt {bt}">{esc(b)}</span> {mh}</span><span class="rs-w">{esc(text(who))}</span></li>')
-
-def block(g):
-    out = [f'<div class="rs-mod"><b>{esc(g["name"])}</b><span>{esc(g["dates"])}</span></div>']
-    lis = []
-    for kind, v in g['items']:
-        if kind == 'pause':
-            if lis: out.append('<ul class="rs-list">' + ''.join(lis) + '</ul>'); lis = []
-            out.append(f'<p class="rs-pause">{esc(v)}</p>')
+    badge = t.select_one('.meet-badge'); kind = ' '.join(badge.get('class', [])) if badge else ''
+    k = 'm' if 'meeting' in kind else ('s' if 'self' in kind else 'l')
+    main_ = t.select_one('.slot-main')
+    a = main_.select_one('a') if main_ else None
+    title = text(main_.decode_contents() if main_ else topic)
+    href = a.get('href') if a else ''
+    tt = f'<a href="{esc(href)}" title="{esc(title)}">{esc(title)}</a>' if href else f'<span title="{esc(title)}">{esc(title)}</span>'
+    d = text(date); tm = text(time)
+    if not d:
+        d = 'до ' + tm.replace('сделать до ', '').replace('Лекции', 'Л.').replace('Встречи', 'Встр.'); tm = ''
+    else:
+        d = d.replace(' – ', '–')
+        if tm[:1].isdigit():
+            tm = tm.split('–')[0].split(' ')[0]
         else:
-            lis.append(srow(v))
-    if lis: out.append('<ul class="rs-list">' + ''.join(lis) + '</ul>')
+            note = tm.replace('сделать до ', 'до ').replace('Лекции', 'Л.')
+            tm = ''
+            if note.startswith('до '): tt = tt.replace('</a>', f' <small class="rs-note">({esc(note)})</small></a>') if href else tt.replace('</span>', f' <small class="rs-note">({esc(note)})</small></span>')
+    return f'<li class="rs-r {k}"><span class="rs-d">{esc(d)}</span><span class="rs-t">{esc(tm)}</span><span class="rs-n">{tt}</span><span class="rs-w">{esc(short_who(who))}</span></li>'
+
+def block(g, n):
+    nm = g['name'] + (f' ({g["note"]})' if g['note'] else '')
+    out = [f'<div class="rs-mod" id="s-m{n}"><b>{esc(nm)}</b><span>{esc(g["dates"])}</span></div><ul class="rs-list">']
+    for kind, v in g['items']:
+        out.append(f'<li class="rs-pause">{esc(v)}</li>' if kind == 'pause' else srow(v))
+    out.append('</ul>')
     return ''.join(out)
 
-weights = [sum(1 for k, _ in g['items'] if k == 'slot') + 1 for g in groups]
+weights = [len(g['items']) + 1.4 for g in groups]
 half, acc, cut = sum(weights) / 2, 0, 0
 for n, w in enumerate(weights):
     acc += w
-    if acc >= half: cut = n + 1; break
-colA = ''.join(block(g) for g in groups[:cut]); colB = ''.join(block(g) for g in groups[cut:])
+    if acc >= half: cut = n + 1 if acc - half < w / 2 else n; break
+colA = ''.join(block(g, n) for n, g in enumerate(groups[:cut]))
+colB = ''.join(block(g, n + cut) for n, g in enumerate(groups[cut:]))
 
 CSS = """
 .i-cover{min-height:0!important}
-.i-cover .i-title-band{padding-block:10px 12px!important}
-.i-cover .i-h1{font-size:clamp(32px,3.6vw,52px)!important;line-height:1.05!important}
-.i-cover .i-lead{font-size:14.5px!important;line-height:1.45!important;margin-top:6px!important;max-width:900px}
-.i-cover .i-head{padding-block:12px 0!important}
-.i-cover .i-down{display:none!important}
-.rs-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:14px 4px;font-size:13px;color:#5A6070}
-.rs-top .cal-subscribe{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.rs-top h3,.rs-top .cal-sub-note{display:none}
-.rs-top a.i-btn{height:32px;font-size:13px}
-.rs-two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;padding-block:8px 28px}
-.rs-mod{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding:6px 10px;background:#0A0F1A;color:#F6F4F0;font-size:13px;font-weight:700}
+.i-cover .i-head{display:none!important}
+.i-cover .i-title-band{padding-block:12px 8px!important;flex:none!important}
+.i-cover .i-h1{font-size:30px!important;line-height:1.1!important}
+.i-cover .i-h1 .g{display:inline!important}
+.i-cover .i-down,.i-cover .i-lead{display:none!important}
+.rs-bar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-block:0 10px;font-size:12.5px;color:#5A6070}
+.rs-bar .cal-subscribe{display:contents}
+.rs-bar h3,.rs-bar .cal-subscribe-note{display:none}
+.rs-bar .cal-subscribe-actions{display:flex;align-items:center;gap:12px}
+.rs-bar a.i-btn{min-height:30px!important;height:30px;padding:0 14px;font-size:12.5px}
+.rs-bar .cal-copy-link{font-size:12.5px;color:#5A6070}
+.rs-leg{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.rs-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.rs-two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start;padding-block:0 18px}
+.rs-mod{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:3px 8px;background:#0A0F1A;color:#F6F4F0;font-size:12px;font-weight:700;line-height:1.3}
 .rs-two>div>.rs-mod:first-child{margin-top:0}
 .rs-mod span{font-weight:600;opacity:.75;white-space:nowrap}
 .rs-list{list-style:none}
-.rs-r{display:grid;grid-template-columns:58px 86px 1fr auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid #E1DDD5;font-size:13px;line-height:1.32;align-items:baseline}
-.rs-d{font-weight:800}.rs-t{color:#5A6070;font-variant-numeric:tabular-nums;font-size:12.5px}.rs-w{color:#848A9A;font-weight:600;font-size:12px}
-.rs-n a{color:#0A0F1A;text-decoration:underline;text-decoration-color:#1A82FF;text-underline-offset:3px}
-.rs-n .i-bt{font-size:10px;padding:1px 6px;margin-right:3px;vertical-align:1px}
-.rs-pause{margin-top:8px;font-size:12.5px;color:#848A9A;font-weight:600;padding:5px 0;border-bottom:1px dashed #E1DDD5}
-@media (max-width:1000px){.rs-two{grid-template-columns:1fr;gap:0}.rs-r{grid-template-columns:62px 1fr}.rs-n,.rs-w{grid-column:1/-1}}
+.rs-r{display:grid;grid-template-columns:66px 36px minmax(0,1fr) 34px;gap:6px;padding:2px 0 2px 7px;border-bottom:1px solid #E1DDD5;font-size:12px;line-height:1.25;border-left:3px solid #BFD3FF;align-items:baseline}
+.rs-r.m{border-left-color:#E8A0B4}.rs-r.s{border-left-color:#E2CFA4}
+.rs-d{font-weight:800;white-space:nowrap}.rs-t{color:#5A6070;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rs-n a{color:#0A0F1A;text-decoration:none}.rs-n a:hover{color:#1A82FF;text-decoration:underline}
+.rs-w{color:#848A9A;font-weight:700;text-align:right}
+.rs-note{color:#848A9A;font-weight:600;font-size:11px}
+.rs-pause{font-size:11.5px;color:#848A9A;font-weight:600;padding:3px 0 3px 11px;border-bottom:1px dashed #E1DDD5}
+.rs-end{font-size:12px;color:#848A9A;padding-block:0 18px}
+@media (max-width:760px){.rs-two{grid-template-columns:1fr}.rs-r{grid-template-columns:70px 40px 1fr 30px}.rs-leg{margin-left:0}}
 """
-sections = [('s-sch', str(n + 1), g['name'].split(' · ')[-1] if ' · ' in g['name'] else g['name'], g['dates']) for n, g in enumerate(groups)]
-# якоря для меню: id на блоках модулей
-def anchor(block_html, n):
-    return block_html.replace('<div class="rs-mod">', f'<div class="rs-mod" id="s-m{n}">', 1)
-colA = ''.join(anchor(block(g), n) for n, g in enumerate(groups[:cut]))
-colB = ''.join(anchor(block(g), n + cut) for n, g in enumerate(groups[cut:]))
-sections = [(f's-m{n}', ('М0' if g['name'].startswith('Вводный') else 'М' + g['name'].split('·')[0].split()[-1]) if g['name'].startswith(('Вводный','Модуль')) else '·',
-             g['name'].split(' · ')[-1] if ' · ' in g['name'] else g['name'], g['dates']) for n, g in enumerate(groups)]
+leg = ('<span class="rs-leg"><span><i style="background:#E8A0B4"></i>Встреча</span><span><i style="background:#BFD3FF"></i>Лекция</span>'
+       '<span><i style="background:#E2CFA4"></i>Самостоятельно</span><span>К — Кулешов, П — Петренко</span></span>')
+sections = [('s-cal', '—', 'Календарь потока', '')]
+for n, g in enumerate(groups):
+    kick, _, rest = g['name'].partition(' · ')
+    num = 'М0' if kick.startswith('Вводный') else ('М' + kick.split()[-1] if kick.startswith('Модуль') else '·')
+    sections.append((f's-m{n}', num, (rest or g['name']) + (f' ({g["note"]})' if g['note'] else ''), g['dates']))
 main = f"""<section class="i-band i-title-band"><h1 class="i-display i-h1">Расписание<span class="g"> потока</span></h1><p class="i-lead">{D["lead"]}</p></section>
-<div class="i-band i-wrap rs-top" id="s-cal">{cal}</div>
+<div class="i-band i-wrap rs-bar" id="s-cal">{cal}{leg}</div>
 <div class="i-band i-wrap rs-two"><div>{colA}</div><div>{colB}</div></div>
-<div class="i-band i-wrap"><p class="i-small">{esc(D["end"][0])}</p></div>"""
+<div class="i-band i-wrap rs-end">{D["lead"]} {esc(D["end"][0])}</div>"""
 script = """<script>
 (function () {
   var copy = document.getElementById('calCopy');
