@@ -575,6 +575,24 @@ html:fullscreen .hint,:fullscreen .hint{color:#5A6070}
         <div class="prompt-text" id="gen-prompt-2">Architectural photography of a revitalized industrial building courtyard, red-brick facade, adaptive reuse into a creative cluster. Preserved original historic brick facade and window rhythm, sandblasted clean red brick, new black aluminum floor-to-ceiling storefront glazing on the ground floor, warm interior cafe lighting visible inside. Courtyard paved with large-format light grey granite slabs, corten steel planters with ornamental grasses, wooden outdoor seating, subtle warm architectural uplighting on brick piers, dusk atmosphere, photorealistic, 35mm architectural lens.</div>
         <p class="prompt-fill"><b>Что подставить:</b> фото-основа и материалы из сметы</p>
       </article>
+      <article class="prompt-card">
+        <div class="prompt-card-head"><div><div class="prompt-part">Часть 3 · Gemini</div><h3>Анализ фото перед правкой</h3></div></div>
+        <div class="prompt-toolbar"><button class="copy-btn" type="button" data-copy="gen-prompt-3">Копировать</button></div>
+        <div class="prompt-text" id="gen-prompt-3">Ты архитектор-реконструктор. Проанализируй загруженное фото здания. Пока ничего не редактируй и не генерируй. Опиши: тип и функцию здания; этажность, объёмы и пропорции; конструктив (колонны, шаг, перекрытия); рисунок и положение проёмов; существующие материалы и цвет; окружение; ракурс, перспективу и свет. В конце раздели выводы на два списка: — «Сохранить» (геометрия, которую нельзя менять); — «Можно менять» (отделка, материалы, среда). Отделяй факты от предположений. Не додумывай то, чего на фото не видно.</div>
+        <p class="prompt-fill"><b>Что подставить:</b> фото здания прикрепите к сообщению; список «Сохранить» понадобится в следующем промпте</p>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-card-head"><div><div class="prompt-part">Часть 4 · Gemini</div><h3>Реконструкция по смете</h3></div></div>
+        <div class="prompt-toolbar"><button class="copy-btn" type="button" data-copy="gen-prompt-4">Копировать</button></div>
+        <div class="prompt-text" id="gen-prompt-4">Измени загруженное фото как визуализацию реконструкции этого здания. Геометрию сохрани полностью: ракурс и перспективу камеры, этажность и высоты, объёмы, форму и положение всех проёмов, шаг колонн, примыкания, соседние здания и небо. Ничего не добавляй и не убирай в конструкции. Меняем только материалы и среду, строго по этому списку из сметы: — фасад: [например, светлая кирпичная кладка]; — остекление: [например, чёрный алюминиевый профиль]; — входная группа: [например, стальной козырёк]; — двор и покрытие: [например, брусчатка]; — озеленение: [например, молодые липы]. Материалы вне списка не придумывай. Свет: [дневной, мягкий]. Стиль: фотореалистичная архитектурная визуализация, без людей. Верни одно изображение того же кадра и тех же пропорций.</div>
+        <p class="prompt-fill"><b>Что подставить:</b> материалы из сметы по каждой позиции, свет</p>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-card-head"><div><div class="prompt-part">Часть 5 · Gemini</div><h3>Точечная правка</h3></div></div>
+        <div class="prompt-toolbar"><button class="copy-btn" type="button" data-copy="gen-prompt-5">Копировать</button></div>
+        <div class="prompt-text" id="gen-prompt-5">Оставь изображение без изменений, кроме [двора перед входом]. В этой области добавь [летнюю веранду с лёгкой мебелью и людьми]. Остальное — здание, ракурс, свет, фон — не трогай. Верни то же изображение с одной этой правкой.</div>
+        <p class="prompt-fill"><b>Что подставить:</b> [область правки] и [что добавить]</p>
+      </article>
     </div>
   </div>
 </section>
