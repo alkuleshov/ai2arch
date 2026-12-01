@@ -14,14 +14,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ai2arch.ru/53">
-<link rel="alternate" hreflang="ru" href="https://ai2arch.ru/53">
-<link rel="alternate" hreflang="en" href="https://ai2arch.ru/en/53">
-<link rel="alternate" hreflang="x-default" href="https://ai2arch.ru/53">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="guide/53/p01.webp">
-<link rel="stylesheet" href="assets/lang-switch.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap">
 <style>
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
@@ -238,7 +234,7 @@ section{background-image:linear-gradient(to right, rgba(10,15,26,.07) 0 1px, tra
   .head .bc-sep { color:#848A9A; font-size:14px; }
   .head .bc-cur { color:#2B4FD8; font-size:15px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; }
   .head .brand { order:0; display:flex; align-items:center; padding:0 22px 0 0; flex-shrink:0; }
-  .head .brand-text, .head .nav, .head .lang-switch, .head .head-dl { display:none !important; }
+  .head .brand-text, .head .nav, .head .head-dl { display:none !important; }
   .head .brand-sign { width:30px !important; height:30px !important; }
   @media (max-width:560px) { .head .bc-root, .head .bc-sep { display:none; } }
   /* шапка гайда 53: кнопки и пункты меню в стиле верхней панели пособий, справа знак с подписью */
@@ -246,15 +242,13 @@ section{background-image:linear-gradient(to right, rgba(10,15,26,.07) 0 1px, tra
   .head .nav { display:flex !important; align-items:stretch; }
   .head .nav a { display:flex; align-items:center; padding:0 16px; font-size:14px; font-weight:800; color:#0A0F1A !important; text-decoration:none; border-radius:0 !important; letter-spacing:-0.01em; }
   .head .nav a:hover { background:#0A0F1A; color:#F6F4F0 !important; }
-  .head .lang-switch { display:flex !important; align-items:center; gap:6px; padding:0 14px; font-size:14px; font-weight:800; color:#0A0F1A !important; }
-  .head .lang-switch a, .head .lang-switch span { color:#0A0F1A !important; text-decoration:none; }
   .head .head-dl { display:inline-flex !important; align-items:center; margin:0 !important; border:1.5px solid #0A0F1A !important; border-top:0 !important; border-bottom:0 !important; border-left:0 !important; background:transparent !important; color:#0A0F1A !important; border-radius:0 !important; padding:17px 22px !important; font-size:15px !important; font-weight:800 !important; letter-spacing:-0.02em !important; box-shadow:none !important; }
   .head .head-dl:hover { background:#0A0F1A !important; color:#F6F4F0 !important; }
   .head .brand { display:flex !important; align-items:center; gap:12px; padding:0 18px; border-left:1.5px solid #0A0F1A !important; }
   .head .brand-text { display:flex !important; flex-direction:column; align-items:flex-start; line-height:1.15; }
   .head .brand-text b { font-size:15px; font-weight:800; color:#0A0F1A; letter-spacing:-0.02em; }
   .head .brand-text small { font-size:11px; font-weight:600; color:#5A6070; letter-spacing:0; white-space:nowrap; }
-  @media (max-width:820px) { .head .nav, .head .lang-switch, .head .head-dl, .head .brand-text { display:none !important; } }
+  @media (max-width:820px) { .head .nav, .head .head-dl, .head .brand-text { display:none !important; } }
   header.head a.back-btn, header.head a.back-btn:focus, header.head a.back-btn:visited, header.head a.back-btn:active { background:transparent !important; color:#0A0F1A !important; }
   header.head a.back-btn:hover { background:transparent !important; color:#0A0F1A !important; }
   header.head a.back-btn span { color:inherit !important; }
@@ -266,7 +260,7 @@ section{background-image:linear-gradient(to right, rgba(10,15,26,.07) 0 1px, tra
   .head .back-btn { border:1.5px solid #0A0F1A !important; border-top:1.5px solid #0A0F1A !important; border-bottom:1.5px solid #0A0F1A !important; border-left:1.5px solid #0A0F1A !important; height:54px; box-sizing:border-box; }
   .head .head-in { height:54px !important; }
   /* шапка 53 не должна налезать сама на себя: на средних ширинах прячем язык, на узких меню */
-  @media (max-width:1100px) { .head .lang-switch { display:none !important; } .head .nav a { padding:0 10px !important; } }
+  @media (max-width:1100px) { .head .nav a { padding:0 10px !important; } }
   @media (max-width:900px) { .head .nav { display:none !important; } }
   .head .nav { min-width:0; overflow:hidden; }
   /* единая шапка-логотип: один отступ от края, один знак 38 px, одна подпись на всех страницах */
@@ -283,7 +277,6 @@ section{background-image:linear-gradient(to right, rgba(10,15,26,.07) 0 1px, tra
   header.head .head-in > a:first-child { padding-right:28px !important; }
   header.head .nav { gap:6px !important; }
   header.head .head-dl { margin-left:auto !important; }
-  header.head .lang-switch { margin-right:18px !important; }
   /* телефон: подпись бренда переносится на две строки, кнопка справа не выходит за экран */
   @media (max-width:760px) { header :is(.wrap,.head-in) > a:first-child small { white-space:normal !important; max-width:138px !important; line-height:1.2 !important; } header.hd .hd-btn { font-size:12px !important; padding:9px 12px !important; white-space:nowrap !important; } }
 /* AFFORDANCE-V1: кликабельные элементы видны в покое и подсвечиваются при наведении */
@@ -342,7 +335,6 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
       <a href="#inside">Что внутри</a>
       <a href="#courses">Курсы</a>
     </nav>
-    <span class="lang-switch" style="color:#fff" aria-label="Переключатель языка"><span class="on" aria-current="true">RU</span><span class="sep" aria-hidden="true">|</span><a href="en/53.html" hreflang="en" lang="en">EN</a></span>
     <a class="btn btn-primary btn-sm head-dl" href="guide/ai2arch-53-sposoba.pdf" download="AI2ARCH-53-sposoba-II-dlya-arhitektora.pdf" data-dl="header">Скачать PDF</a>
   </div>
 </header>
