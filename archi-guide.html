@@ -771,11 +771,17 @@
   .lesson-num, .ln-green, .ln-orange, .ln-purple { background:#0A0F1A !important; background-image:none !important; color:#F6F4F0 !important; }
   .lesson-eyebrow, .le-green, .le-orange, .le-purple { color:#2B4FD8 !important; font-weight:800 !important; letter-spacing:.08em !important; text-transform:uppercase !important; font-size:11px !important; }
   .lesson-title { color:#0A0F1A !important; font-weight:800 !important; letter-spacing:-0.02em !important; }
-  .meet-badge { background:#F6F4F0 !important; border:1px solid #0A0F1A !important; color:#0A0F1A !important; font-weight:700 !important; }
-  .meet-badge.lecture { background:#D3D9E6 !important; }
-  .meet-badge.self { background:#BED0EE !important; }
+  .meet-badge { background:#E1DDD5 !important; border:0 !important; color:#0A0F1A !important; font-weight:700 !important; border-radius:999px !important; padding:4px 11px !important; }
+  .meet-badge.lecture { background:#BED0EE !important; }
+  .meet-badge.self { background:#E6D9BE !important; }
   .meet-badge.meeting { background:#EDC3D2 !important; }
-  .lect-fmt { border:1px solid #0A0F1A !important; background:#F6F4F0 !important; color:#0A0F1A !important; }
+  .lect-fmt { border:0 !important; background:#E1DDD5 !important; color:#0A0F1A !important; border-radius:999px !important; padding:4px 11px !important; }
+  .lesson-block:has(.meet-badge.lecture) { border-left-color:#BED0EE !important; }
+  .lesson-block:has(.meet-badge.self) { border-left-color:#E6D9BE !important; }
+  .lesson-block:has(.meet-badge.meeting) { border-left-color:#EDC3D2 !important; }
+  .lesson-block:has(.meet-badge.lecture) .lesson-header { background:rgba(190,208,238,.28) !important; }
+  .lesson-block:has(.meet-badge.self) .lesson-header { background:rgba(230,217,190,.40) !important; }
+  .lesson-block:has(.meet-badge.meeting) .lesson-header { background:rgba(237,195,210,.32) !important; }
   .ph-box { background:#FFFFFF !important; border:1px solid #0A0F1A !important; }
   .ph-box .ph-ic { display:none !important; }
   .lr-preview, .lr-ribbon, .video-embed, .video-gate, .task-box, .card, .card-a, .card-b, .card-accent, .card-success, .card-warn, .feat, .tip, .example-box { background:#FFFFFF !important; border:1px solid #0A0F1A !important; }

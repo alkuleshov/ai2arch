@@ -136,6 +136,7 @@ body{background:#F6F4F0 !important;background-image:none !important;overflow-x:c
 .i-ses .lesson-body{display:block !important;padding:0 !important}
 .i-ses .lesson-body:before,.i-ses .lesson-block:before{display:none}
 .i-ses .sec-divider{display:none}
+.i-ses .meet-badge{display:none !important}
 /* итоги, инструменты, кейс */
 .i-wrap{padding-block:22px 28px}
 .i-wrap .lesson-block,.i-wrap section>.lesson-block{background:none !important}
@@ -235,7 +236,7 @@ body{background:#F6F4F0 !important;background-image:none !important;overflow-x:c
 .sd-track-h b{font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .sd-track-h span{font-size:10px;letter-spacing:-.02em;font-weight:600;color:var(--i-gray);white-space:nowrap}
 .sd-seg{display:flex;padding:3px;border:1.5px solid var(--i-ink);border-radius:999px !important;width:100%}
-.sd-seg button{flex:1 1 0;min-width:0;border:0 !important;border-radius:999px !important;background:transparent !important;color:var(--i-ink) !important;padding:5px 6px;font:700 12px 'Inter Tight','Helvetica Neue',Arial,sans-serif;line-height:1.1;cursor:pointer}
+.sd-seg button{flex:1 1 0;min-width:0;border:0 !important;border-radius:999px !important;background:transparent !important;color:var(--i-ink) !important;padding:6px 12px;font:700 12px 'Inter Tight','Helvetica Neue',Arial,sans-serif;line-height:1.1;cursor:pointer}
 .sd-seg button:not(.on):hover{background:rgba(10,15,26,.08) !important}
 .sd-seg button.on{background:var(--i-ink) !important;color:#F6F4F0 !important}
 .i-track-mini{margin-top:10px;max-width:320px}
@@ -243,7 +244,7 @@ body{background:#F6F4F0 !important;background-image:none !important;overflow-x:c
 @media (max-width:899px){.i-head-text{grid-column:1/-1 !important}}
 @media (min-width:1100px){.i-track-mini{display:none}}
 @media (max-width:1099px){.sd-track{display:none}}
-@media (min-width:1100px) and (max-height:900px){.sd-track{margin-top:7px}.sd-track-h{margin-bottom:3px}.sd-seg button{padding:3px 6px}}
+@media (min-width:1100px) and (max-height:900px){.sd-track{margin-top:7px}.sd-track-h{margin-bottom:3px}.sd-seg button{padding:4px 10px}}
 @media (min-width:1100px) and (max-height:780px){.sd-track-h span{display:none}.sd-track{margin-top:5px}}
 
 /* телефон: кнопка «на главную» в верхней панели */
@@ -253,7 +254,7 @@ body{background:#F6F4F0 !important;background-image:none !important;overflow-x:c
 
 /* верхние списки на телефоне: подписи помещаются целиком */
 @media (max-width:1099px){
-  .i-sel{padding:0 24px 0 11px;font-size:12px;text-overflow:ellipsis}
+  .i-sel{padding:0 28px 0 16px;font-size:12px;text-overflow:ellipsis}
   .i-topbar{gap:6px}
 }
 @media (max-width:1099px){#iSelM{flex:1 1 0}#iSelL{flex:1.16 1 0}}
