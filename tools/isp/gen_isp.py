@@ -40,6 +40,10 @@ def sched_rows():
             f'<td class="c-n"><a href="#s{i:02d}">{t(s["title"])}<span class="g"> — {t(s["sub"])}</span></a></td>'
             f'<td class="c-l"><span class="lv {s["lvc"]}">{s["lvl"]}</span></td>'
             f'<td class="c-w">{t(s["lead"])}<small>{t(s["who"])}</small></td></tr>')
+        if s.get("pre"):
+            out.append('<tr class="r-res r-pre"><td colspan="6"><b>Подготовка к Старту по пособию:</b> '
+                       '<a href="#prep">«Рабочие места»</a> и <a href="#rules">«Правила данных»</a> · '
+                       'ссылка на пособие: <a href="https://ai2arch.ru/corp/isp">ai2arch.ru/corp/isp</a></td></tr>')
         if s["block"] == 1 and i == max(j for j, x in enumerate(SESSIONS, 1) if x["block"] == 1):
             out.append('<tr class="r-res"><td colspan="6"><b>17–18 декабря</b> · резерв на переносы</td></tr>')
     return "\n".join(out)
@@ -382,6 +386,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .r-blk em{{ font-style:normal; font-size:13px; font-weight:600; white-space:nowrap; display:inline-block; }}
 .r-pause td{{ padding:12px 0; font-size:13.5px; border-top:1px dashed var(--gray); border-bottom:1px dashed var(--gray); }}
 .r-res td{{ padding:10px 0; font-size:13.5px; color:var(--muted); }}
+.r-pre td{{ color:var(--ink); }} .r-pre a{{ font-weight:700; }}
 @media (max-width:899px){{
   .sch, .sch tbody, .sch tr, .sch td{{ display:block; width:100%; }}
   .sch thead{{ display:none; }}
