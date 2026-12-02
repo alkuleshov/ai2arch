@@ -30,12 +30,12 @@ def sched_rows():
             if cur == 1:
                 out.append(f'<tr class="r-pause"><td colspan="6"><b>{t(PAUSE["range"])}</b> · пауза: применение на живых проектах, <a href="#pause">задание между блоками</a></td></tr>')
             cur = s["block"]; b = BLOCKS[cur]
-            out.append(f'<tr class="r-blk {b["cls"]}"><td colspan="6"><span>Блок {cur} · {t(b["when"])}</span><b>{t(b["name"])}</b><em>{t(b["range"])} · {b["hours"]}&nbsp;ч очно</em></td></tr>')
+            out.append(f'<tr class="r-blk {b["cls"]}"><td colspan="6"><span>Блок {cur} · {t(b["when"])}</span><b>{t(b["name"])}</b><em>{t(b["range"])} · {b["hours"]}&nbsp;ч очно{" · даты ориентировочные" if cur==2 else ""}</em></td></tr>')
             if cur == 1:
                 pass
         out.append(
             f'<tr><td class="c-d"><b>{t(s["date"])}</b></td>'
-            f'<td class="c-t"><span class="tm">{s["time"]}</span><small>предварительно</small></td>'
+            f'<td class="c-t"><span class="tm">{s["time"]}</span></td>'
             f'<td class="c-f"><span class="fm{" fm-on" if s["fmt"]=="Онлайн" else ""}">{s["fmt"]}</span></td>'
             f'<td class="c-n"><a href="#s{i:02d}">{t(s["title"])}<span class="g"> — {t(s["sub"])}</span></a></td>'
             f'<td class="c-l"><span class="lv {s["lvc"]}">{s["lvl"]}</span></td>'
@@ -74,7 +74,7 @@ def session_card(i, s):
     <div class="grid ses-g">
       <div class="ses-n"><span class="nn">{i:02d}</span><span class="bt {b["cls"]}">Блок {s["block"]}</span></div>
       <div class="ses-main">
-        <p class="skick"><b>{t(s["date"])}</b> · {s["time"]} · <span class="pre">время предварительное</span></p>
+        <p class="skick"><b>{t(s["date"])}</b> · {s["time"]}{" · <span class=\"pre\">дата ориентировочная</span>" if s["block"]==2 else ""}</p>
         <h3 class="display ses-title">{t(s["title"])} <span class="g">{t(s["sub"])}</span></h3>
         <dl class="facts">
           <div><dt>Формат</dt><dd>{s["fmt"]}{" в бюро" if s["fmt"]=="Очно" else ", Яндекс Телемост"} · {t(s["dur"])}</dd></div>
@@ -209,7 +209,7 @@ def toc_block(bn):
         rows.append(f'<a class="ts" href="#s{i:02d}"><span class="ts-n">{i:02d}</span><span class="ts-d">{wd}<b>{d}</b></span>'
                     f'<span class="ts-t">{t(s["title"])}{part(s)}<small>{s["time"]} · {fmt} · {t(lshort(s["lead"]))}</small></span></a>')
     return (f'<div class="toc-b toc-b{bn}"><a class="tb-h" href="#block{bn}"><span>Блок {bn} · {t(b["when"])}</span>'
-            f'<b>{t(b["name"])}</b><em>{t(b["range"])} · {b["hours"]}&nbsp;ч очно</em></a>{"".join(rows)}</div>')
+            f'<b>{t(b["name"])}</b><em>{t(b["range"])} · {b["hours"]}&nbsp;ч очно{" · даты ориентировочные" if bn==2 else ""}</em></a>{"".join(rows)}</div>')
 
 def toc_general():
     return "".join(f'<a class="tc" href="#{k}"><span class="tc-n">{n}</span><span class="tc-t">{t(a)}<small>{t(d)}</small></span></a>' for k, n, a, d in GENERAL)
@@ -471,14 +471,21 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 @media (min-width:900px){{ .levels{{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }} .lvd{{ grid-template-columns:1fr; gap:8px; }} }}
 
 /* расписание */
-.cal{{ margin:0 0 22px; padding:14px 0 16px; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--grid); }}
-.cal-h{{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; }}
-.cal-h h3{{ margin:0; font-size:20px; font-weight:800; letter-spacing:-0.03em; }}
-.cal-act{{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }}
-.cal-btn{{ display:inline-flex; align-items:center; height:34px; padding:0 16px; border-radius:999px; background:var(--ink); border:1.5px solid var(--ink); color:#F6F4F0; font-size:13px; font-weight:700; text-decoration:none; }}
+.cal{{ margin:0 0 26px; padding:20px 22px 20px; border:1.5px solid var(--ink); border-radius:14px; background:#fff; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:18px 36px; align-items:start; }}
+.cal-k{{ margin:0 0 6px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }}
+.cal h3{{ margin:0 0 8px; font-size:22px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }}
+.cal-lead{{ margin:0 0 14px; max-width:420px; }}
+.cal-btn{{ display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:var(--ink); border:1.5px solid var(--ink); color:#F6F4F0; font-size:14px; font-weight:700; text-decoration:none; }}
 .cal-btn:hover{{ background:#1E2636; }}
-.cal-copy{{ font-size:13px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }}
-.cal-how{{ margin:10px 0 0; max-width:760px; }}
+.cal-r{{ min-width:0; }}
+.cal-r h4{{ margin:0 0 8px; font-size:13px; font-weight:800; letter-spacing:-0.01em; }}
+.cal-url{{ display:flex; align-items:stretch; gap:8px; margin:0 0 12px; }}
+.cal-url input{{ flex:1; min-width:0; height:38px; padding:0 14px; border:1.5px solid var(--grid); border-radius:999px; background:#F6F4F0; font:600 13px/1 inherit; color:var(--ink); }}
+.cal-copy{{ flex:none; height:38px; padding:0 16px; border:1.5px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); font:700 13px/1 inherit; cursor:pointer; }}
+.cal-copy:hover{{ background:var(--ink); color:#F6F4F0; }}
+.cal-how{{ margin:0; padding-left:18px; }}
+.cal-how li{{ margin:0 0 3px; }}
+@media (max-width:760px){{ .cal{{ grid-template-columns:1fr; padding:16px; }} .cal-url{{ flex-wrap:wrap; }} }}
 .sch{{ width:100%; border-collapse:collapse; font-size:14px; }}
 .sch th{{ text-align:left; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 10px 8px 0; border-bottom:1.5px solid var(--ink); }}
 .sch td{{ padding:12px 10px 12px 0; border-bottom:1px solid var(--grid); vertical-align:top; }}
@@ -697,7 +704,7 @@ html.fx .head .grid{{ position:relative; }}
   <div class="grid">
     <h1 class="display brand">ИСП × AI2ARCH <span class="g">Методическое пособие для&nbsp;сотрудников</span></h1>
     <p class="small head-text">Корпоративное обучение ИИ для&nbsp;проектного бюро ИСП: расписание и&nbsp;описание каждого занятия под&nbsp;задачи бюро.</p>
-    <p class="small head-text head-text--2"><b>Даты и&nbsp;время предварительные на&nbsp;{t(AS_OF)}&nbsp;г.</b> Время московское. Час занятия&nbsp;— астрономический, 60&nbsp;минут.</p>
+    <p class="small head-text head-text--2"><b>Время московское.</b> Час занятия&nbsp;— астрономический, 60&nbsp;минут. Блок&nbsp;2, февраль 2027 года&nbsp;— даты ориентировочные.</p>
   </div>
 </header>
 
@@ -722,15 +729,25 @@ html.fx .head .grid{{ position:relative; }}
 <section aria-labelledby="schedule-h" id="schedule">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="schedule-h">Расписание <span class="g">двух блоков</span></h2>
-    <p class="small sec-note"><b>Даты и&nbsp;время предварительные на&nbsp;{t(AS_OF)}&nbsp;г.</b> Время московское, час&nbsp;— 60&nbsp;минут. Название занятия ведёт к&nbsp;его описанию.</p>
+    <p class="small sec-note"><b>Время московское,</b> час&nbsp;— астрономический, 60&nbsp;минут. Блок&nbsp;2, февраль 2027 года&nbsp;— даты ориентировочные. Название занятия ведёт к&nbsp;его описанию.</p>
   </div></div>
   <div class="band"><div class="grid wrap">
     <div class="cal" id="cal">
-      <div class="cal-h">
-        <h3>Календарь занятий</h3>
-        <div class="cal-act"><a class="cal-btn" href="webcal://{ICS_URL}">Подписаться на календарь</a><a class="cal-copy" id="calCopy" href="https://{ICS_URL}">Скопировать адрес</a></div>
+      <div class="cal-l">
+        <p class="cal-k">Календарь занятий</p>
+        <h3>Добавьте расписание в&nbsp;свой календарь</h3>
+        <p class="small cal-lead">7&nbsp;занятий первого блока (7–16&nbsp;декабря) с&nbsp;московским временем, ведущими и&nbsp;ссылкой на&nbsp;описание. Февральские занятия добавятся в&nbsp;этот же календарь позже, подписываться заново не&nbsp;нужно. Если даты сдвинутся, календарь обновится сам.</p>
+        <a class="cal-btn" href="webcal://{ICS_URL}">Подписаться на календарь</a>
       </div>
-      <p class="small cal-how"><b>Как это работает.</b> Нажмите «Подписаться на календарь»: 7&nbsp;занятий первого блока (7–16&nbsp;декабря) появятся в вашем календаре (Apple, Google, Outlook) с московским временем, ведущими и ссылкой на описание в пособии. Занятия февральского блока добавятся в этот же календарь позже, подписываться заново не нужно. Если даты сдвинутся, календарь обновится сам, обычно в течение нескольких часов. Не открылось? Нажмите «Скопировать адрес» и в календаре выберите «Добавить календарь по ссылке (URL)».</p>
+      <div class="cal-r">
+        <h4>Не открылось? Добавьте по&nbsp;адресу</h4>
+        <div class="cal-url"><input id="calUrl" type="text" readonly value="https://{ICS_URL}" aria-label="Адрес календаря"><button type="button" class="cal-copy" id="calCopy">Скопировать</button></div>
+        <ol class="small cal-how">
+          <li>Скопируйте адрес.</li>
+          <li>В&nbsp;календаре (Apple, Google, Outlook) выберите «Добавить календарь по&nbsp;ссылке (URL)».</li>
+          <li>Вставьте адрес и&nbsp;подтвердите.</li>
+        </ol>
+      </div>
     </div>
     <table class="sch">
       <thead><tr><th>Дата</th><th>Время</th><th>Формат</th><th>Занятие</th><th>Глубина</th><th>Ведёт · участники</th></tr></thead>
@@ -825,10 +842,11 @@ html.fx .head .grid{{ position:relative; }}
   setTimeout(function(){{ root.classList.remove('fx'); [].forEach.call(document.querySelectorAll('.fx-spark'), function(s){{ s.remove(); }}); }}, 3200);
 }})();
 (function(){{
-  var c=document.getElementById('calCopy'); if(!c) return;
-  c.addEventListener('click', function(e){{
-    if(!navigator.clipboard) return; e.preventDefault();
-    navigator.clipboard.writeText(c.href).then(function(){{ c.textContent='Адрес скопирован'; setTimeout(function(){{ c.textContent='Скопировать адрес'; }}, 2500); }}).catch(function(){{ window.location.href=c.href; }});
+  var c=document.getElementById('calCopy'), u=document.getElementById('calUrl'); if(!c||!u) return;
+  u.addEventListener('focus', function(){{ u.select(); }});
+  c.addEventListener('click', function(){{
+    function ok(){{ c.textContent='Скопировано'; setTimeout(function(){{ c.textContent='Скопировать'; }}, 2500); }}
+    if(navigator.clipboard){{ navigator.clipboard.writeText(u.value).then(ok).catch(function(){{ u.select(); }}); }} else {{ u.select(); try{{ document.execCommand('copy'); ok(); }}catch(e){{}} }}
   }});
 }})();
 /* Марка растягивается ровно на ширину полосы */
