@@ -203,10 +203,10 @@ def build_ics():
         _, day, mname = s["date"].split()
         mon, y = _MON[mname]
         a, b = [x.strip() for x in s["time"].replace("–", "-").split("-")]
-        desc = (f'{s["sub"][:1].upper()}{s["sub"][1:]}.\nВедёт: {s["lead"]}.\nФормат: {s["fmt"].lower()}, в бюро ИСП (Мечникова 114). Время московское.\n'
+        desc = (f'{s["sub"][:1].upper()}{s["sub"][1:]}.\nВедёт: {s["lead"]}.\nФормат: {s["fmt"].lower()}, в офисе ИСП. Время московское.\n'
                 f'Подробности в пособии: https://ai2arch.ru/corp/isp#s{i:02d}')
         L += ["BEGIN:VEVENT", f"UID:isp-2026-s{i:02d}@ai2arch.ru", f"DTSTAMP:{stamp}", f"LAST-MODIFIED:{stamp}", "SEQUENCE:0",
-              f'SUMMARY:ИСП × AI2ARCH · {_esc(s["title"])}', f"DESCRIPTION:{_esc(desc)}", "LOCATION:Бюро ИСП\\, Мечникова 114\\, Ростов-на-Дону",
+              f'SUMMARY:ИСП × AI2ARCH · {_esc(s["title"])}', f"DESCRIPTION:{_esc(desc)}", "LOCATION:Офис ИСП",
               "STATUS:CONFIRMED", "TRANSP:OPAQUE",
               f"DTSTART:{_utc(int(day), mon, y, a)}", f"DTEND:{_utc(int(day), mon, y, b)}", "END:VEVENT"]
     L.append("END:VCALENDAR")
