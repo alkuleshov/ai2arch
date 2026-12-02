@@ -340,6 +340,10 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
   .ts-d b{{ font-size:13px; }}
   .toc-pz{{ padding:clamp(5px, .9vh, 9px) 0; }}
   .toc-pz b{{ font-size:15px; }}
+  /* первый экран ровно в высоту окна: следующий раздел начинается ниже, снизу ничего не торчит */
+  .first{{ min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; border-bottom:1.5px solid var(--ink); }}
+  .first .toc{{ flex:1 1 auto; }}
+  .first .toc-g{{ padding-bottom:clamp(8px, 1.6vh, 16px); }}
 }}
 .word{{ position:relative; z-index:0; margin:-.1em 0 0; padding:0; font-weight:800; letter-spacing:-0.075em; line-height:.76; font-size:22vw; white-space:nowrap; width:max-content; }}
 .word-wrap{{ overflow:hidden; padding-bottom:1.2vw; }}
@@ -560,6 +564,7 @@ html.fx .head .grid{{ position:relative; }}
 </aside>
 <main class="main" id="top">
 
+<div class="first">
 <header class="band head">
   <div class="grid">
     <h1 class="display brand">ИСП × AI2ARCH <span class="g">Методическое пособие для&nbsp;сотрудников</span></h1>
@@ -577,6 +582,7 @@ html.fx .head .grid{{ position:relative; }}
     {toc_block(2)}
   </div>
 </section>
+</div>
 
 <section aria-labelledby="tasks-h" id="tasks">
   <div class="band sec-head"><div class="grid">
@@ -789,8 +795,9 @@ body.leave .prev{opacity:0}
   function show(html, fx){
     var hash=location.hash;
     try{ if(fx) sessionStorage.setItem('isp_fx','1'); }catch(x){}
+    if(hash==='#toc' || hash==='#top'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(x){} }
     d.open(); d.write(html); d.close();
-    if(hash){ setTimeout(function(){ var el=d.getElementById(hash.slice(1)); if(el) el.scrollIntoView(); }, fx?900:60); }
+    if(hash && hash!=='#toc' && hash!=='#top'){ setTimeout(function(){ var el=d.getElementById(hash.slice(1)); if(el) el.scrollIntoView(); }, fx?900:60); } else { window.scrollTo(0,0); setTimeout(function(){ window.scrollTo(0,0); }, 60); }
   }
   /* искры из центра пилюли */
   function burst(n, delay){
