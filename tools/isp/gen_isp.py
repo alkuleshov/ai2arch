@@ -97,6 +97,10 @@ def session_card(i, s):
 
 def journal_block():
     J = JOURNAL
+    # Ссылку на Google Таблицу не храним в открытом репозитории: подставляется при сборке из ISP_JOURNAL_URL
+    url = os.environ.get("ISP_JOURNAL_URL", "").strip()
+    jlink = (" Журнал ведём в Google Таблице бюро: у каждого участника своя вкладка, итог считается сам."
+             + (f' <a href="{html.escape(url)}" target="_blank" rel="noopener"><b>Открыть журнал →</b></a>' if url else ""))
     head = "".join(f"<th>{t(c)}</th>" for c in J["cols"])
     ex = "".join('<tr class="jr-ex">' + "".join(f"<td>{t(c)}</td>" for c in row) + "</tr>" for row in J["examples"])
     blank = "<tr>" + "<td></td>" * len(J["cols"]) + "</tr>"
@@ -104,7 +108,7 @@ def journal_block():
     return f'''<div class="jr">
       <h3 class="jr-h">{t(J["title"])}</h3>
       <div class="jr-w"><table class="jr-t"><thead><tr>{head}</tr></thead><tbody>{ex}{blank}</tbody></table></div>
-      <p class="small jr-n">Серые строки — примеры: две удачные задачи и одна неудачная, её тоже записываем. Заводим таблицу в общей папке бюро.</p>
+      <p class="small jr-n">Серые строки — примеры: две удачные задачи и одна неудачная, её тоже записываем.{jlink}</p>
       <ul class="jr-r">{rules}</ul>
       <p class="small jr-n"><b>Зачем:</b> {t(J["use"])}</p>
     </div>'''
