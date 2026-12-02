@@ -40,6 +40,10 @@ def sched_rows():
             f'<td class="c-n"><a href="#s{i:02d}">{t(s["title"])}<span class="g"> — {t(s["sub"])}</span></a></td>'
             f'<td class="c-l"><span class="lv {s["lvc"]}">{s["lvl"]}</span></td>'
             f'<td class="c-w">{t(s["lead"])}<small>{t(s["who"])}</small></td></tr>')
+        if s.get("pre"):
+            out.append('<tr class="r-res r-pre"><td colspan="6"><b>Подготовка к Старту по пособию:</b> '
+                       '<a href="#prep">«Рабочие места»</a> и <a href="#rules">«Правила данных»</a> · '
+                       'ссылка на пособие: <a href="https://ai2arch.ru/corp/isp">ai2arch.ru/corp/isp</a></td></tr>')
         if s["block"] == 1 and i == max(j for j, x in enumerate(SESSIONS, 1) if x["block"] == 1):
             out.append('<tr class="r-res"><td colspan="6"><b>17–18 декабря</b> · резерв на переносы</td></tr>')
     return "\n".join(out)
@@ -81,6 +85,20 @@ def session_card(i, s):
     </div>
   </article>'''
 
+def journal_block():
+    J = JOURNAL
+    head = "".join(f"<th>{t(c)}</th>" for c in J["cols"])
+    ex = "".join(f"<td>{t(c)}</td>" for c in J["example"])
+    blank = "<tr>" + "<td></td>" * len(J["cols"]) + "</tr>"
+    rules = "".join(f"<li>{t(r)}</li>" for r in J["rules"])
+    return f'''<div class="jr">
+      <h3 class="jr-h">{t(J["title"])}</h3>
+      <div class="jr-w"><table class="jr-t"><thead><tr>{head}</tr></thead><tbody><tr class="jr-ex">{ex}</tr>{blank}{blank}</tbody></table></div>
+      <p class="small jr-n">Первая строка — пример заполнения. Заводим таблицу в общей папке бюро.</p>
+      <ul class="jr-r">{rules}</ul>
+      <p class="small jr-n"><b>Зачем:</b> {t(J["use"])}</p>
+    </div>'''
+
 def pause_band():
     items = "".join(f'<li><span><b>{t(a)}</b>&nbsp;— {t(b)}</span></li>' for a, b in PAUSE["items"])
     return f'''
@@ -90,6 +108,7 @@ def pause_band():
     <h2 class="display pz-title" id="pause-h">Задание <span class="g">на паузу</span></h2>
     <p class="pz-text">{t(PAUSE["intro"])}</p>
     <ol class="results pz-list">{items}</ol>
+    {journal_block()}
   </div>
 </section>'''
 
@@ -367,6 +386,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .r-blk em{{ font-style:normal; font-size:13px; font-weight:600; white-space:nowrap; display:inline-block; }}
 .r-pause td{{ padding:12px 0; font-size:13.5px; border-top:1px dashed var(--gray); border-bottom:1px dashed var(--gray); }}
 .r-res td{{ padding:10px 0; font-size:13.5px; color:var(--muted); }}
+.r-pre td{{ color:var(--ink); }} .r-pre a{{ font-weight:700; }}
 @media (max-width:899px){{
   .sch, .sch tbody, .sch tr, .sch td{{ display:block; width:100%; }}
   .sch thead{{ display:none; }}
@@ -477,7 +497,17 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .pz-title{{ grid-column:span 4; font-size:clamp(34px, 9vw, 60px); }}
 .pz-text{{ grid-column:span 4; margin:0; font-size:15px; line-height:1.4; font-weight:500; max-width:60ch; }}
 .pz-list{{ grid-column:span 4; }}
-@media (min-width:900px){{ .pz-k{{ grid-column:span 2; }} .pz-title, .pz-text, .pz-list{{ grid-column:3 / span 5; }} }}
+.jr{{ margin-top:22px; grid-column:span 4; }}
+.jr-h{{ margin:0 0 10px; font-size:18px; font-weight:800; letter-spacing:-0.03em; }}
+.jr-w{{ overflow-x:auto; }}
+.jr-t{{ width:100%; min-width:640px; border-collapse:collapse; font-size:12.5px; }}
+.jr-t th{{ text-align:left; padding:6px 8px; border-bottom:1.5px solid var(--ink); font-weight:800; white-space:nowrap; }}
+.jr-t td{{ padding:7px 8px; border-bottom:1px solid var(--line, #cfcac0); height:28px; }}
+.jr-ex td{{ color:var(--muted); }}
+.jr-n{{ margin:8px 0 0; }}
+.jr-r{{ margin:10px 0 0; padding-left:18px; font-size:14px; line-height:1.4; }}
+.jr-r li{{ margin:3px 0; }}
+@media (min-width:900px){{ .pz-k{{ grid-column:span 2; }} .pz-title, .pz-text, .pz-list, .jr{{ grid-column:3 / span 5; }} }}
 
 /* подвал */
 .foot{{ padding-block:18px 26px; row-gap:14px; }}
@@ -536,7 +566,6 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 <section aria-labelledby="tasks-h" id="tasks">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="tasks-h">Задачи бюро <span class="g">и&nbsp;где они решаются</span></h2>
-    <p class="small sec-note">Программа собрана под задачи, которые назвало бюро. Команда прошла базовый курс по&nbsp;нейросетям и&nbsp;работает в&nbsp;ChatGPT Plus и&nbsp;Qwen, поэтому начинаем сразу с&nbsp;работы на&nbsp;объекте.</p>
   </div></div>
   <div class="band"><div class="grid wrap"><ul class="tasks">{tasks}</ul></div></div>
 </section>
@@ -587,7 +616,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 
 <section aria-labelledby="b1-h" id="block1">
   <div class="band blk-head b1"><div class="grid">
-    <p class="small bh-k"><b>Блок 1 · {t(BLOCKS[1]["when"])}</b><br>{t(BLOCKS[1]["range"])} · {BLOCKS[1]["hours"]}&nbsp;ч очно и&nbsp;0,5&nbsp;ч онлайн</p>
+    <p class="small bh-k"><b>Блок 1 · {t(BLOCKS[1]["when"])}</b><br>{t(BLOCKS[1]["range"])} · {BLOCKS[1]["hours"]}&nbsp;ч очно</p>
     <h2 class="display bh-t" id="b1-h">{t(BLOCKS[1]["name"])}</h2>
   </div></div>
   {cards1}
