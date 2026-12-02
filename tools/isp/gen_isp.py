@@ -194,6 +194,8 @@ def build():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap">
+<script>/* сразу после ввода пароля пособие проявляется с анимацией (флаг ставит страница входа) */
+try{{ if(sessionStorage.getItem('isp_fx')){{ sessionStorage.removeItem('isp_fx'); if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('fx'); }} }}catch(e){{}}</script>
 <style>
 /* Пособие ИСП: стиль главной ai2arch.ru — швейцарская сетка, видимые линии, двухцветные заголовки, цветные строки-индексы.
    Страница открывается только по прямой ссылке: noindex, ссылок с сайта нет. Генерируется скриптом gen_isp.py. */
@@ -518,6 +520,19 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .btn:hover{{ background:var(--ink-hover); }}
 @media (min-width:900px){{ .foot-a{{ grid-column:span 1; }} .foot-b{{ grid-column:span 1; }} .foot-c{{ grid-column:4 / span 4; }} }}
 
+/* вход выполнен: страница проявляется, заголовок переливается, меню оживает по пунктам, искры у заголовка */
+html.fx .main{{ animation:fx-in .9s ease both; }}
+html.fx .head .brand, html.fx .head .head-text, html.fx .toc-g{{ animation:fx-up .8s cubic-bezier(.2,.7,.2,1) both; }}
+html.fx .head .head-text{{ animation-delay:.2s; }} html.fx .toc-g{{ animation-delay:.35s; }}
+html.fx .sd-nav a{{ animation:fx-nav .5s ease-out both; animation-delay:calc(var(--i, 0) * 30ms + .15s); }}
+html.fx .head .brand .g{{ background:linear-gradient(100deg,var(--gray) 30%,#2B4FD8 41%,#1A82FF 48%,#EDC3D2 56%,#BED0EE 62%,var(--gray) 72%); background-size:320% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; animation:fx-sweep 2.2s ease-in-out .3s forwards; }}
+html.fx .head .grid{{ position:relative; }}
+.fx-spark{{ position:absolute; z-index:3; left:var(--x); top:var(--y); font-size:var(--s); line-height:1; color:var(--c); pointer-events:none; opacity:0; transform:translate(-50%,-50%) scale(.2); animation:fx-spark 1.4s cubic-bezier(.15,.7,.3,1) var(--d) forwards; }}
+@keyframes fx-in{{ from{{ opacity:0; }} to{{ opacity:1; }} }}
+@keyframes fx-up{{ from{{ opacity:0; transform:translateY(16px); }} to{{ opacity:1; transform:none; }} }}
+@keyframes fx-nav{{ from{{ opacity:0; transform:translateX(-12px); }} to{{ opacity:1; transform:none; }} }}
+@keyframes fx-sweep{{ to{{ background-position:0 0; }} }}
+@keyframes fx-spark{{ 0%{{ opacity:1; transform:translate(-50%,-50%) scale(.2); }} 45%{{ opacity:1; }} 100%{{ opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(180deg); }} }}
 @media (prefers-reduced-motion: reduce){{ *{{ transition:none !important; }} html{{ scroll-behavior:auto; }} }}
 @media print{{
   .band{{ background-image:none !important; }}
@@ -649,6 +664,23 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 <div class="scrim" aria-hidden="true"></div>
 
 <script>
+/* Проявление после ввода пароля: номера пунктов меню для задержки и искры у заголовка */
+(function(){{
+  var root=document.documentElement; if(!root.classList.contains('fx')) return;
+  [].forEach.call(document.querySelectorAll('.sd-nav a'), function(a,i){{ a.style.setProperty('--i', i); }});
+  var g=document.querySelector('.head .brand .g'), box=document.querySelector('.head .grid');
+  if(g&&box){{
+    var C=['#2B4FD8','#1A82FF','#EDC3D2','#BED0EE','#13234B'], G=['✦','✧','✦','•'];
+    var br=box.getBoundingClientRect(), gr=g.getBoundingClientRect();
+    for(var i=0;i<26;i++){{
+      var a=Math.random()*Math.PI*2, r=60+Math.random()*170, s=document.createElement('span');
+      s.className='fx-spark'; s.textContent=G[i%G.length];
+      s.style.cssText='--x:'+(gr.left-br.left+Math.random()*gr.width)+'px;--y:'+(gr.top-br.top+Math.random()*gr.height)+'px;--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r*.6-20)+'px;--s:'+(10+Math.random()*16)+'px;--c:'+C[i%C.length]+';--d:'+(.25+Math.random()*.6)+'s';
+      box.appendChild(s);
+    }}
+  }}
+  setTimeout(function(){{ root.classList.remove('fx'); [].forEach.call(document.querySelectorAll('.fx-spark'), function(s){{ s.remove(); }}); }}, 3200);
+}})();
 /* Марка растягивается ровно на ширину полосы */
 (function(){{
   var w=document.querySelector('.word'); if(!w) return;
@@ -689,73 +721,117 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 
 SHELL = """<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F9DADA">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F6F4F0">
 <title>ИСП × AI2ARCH — методическое пособие</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap">
 <style>
-*{box-sizing:border-box}html,body{margin:0;background:#F6F4F0;color:#0A0F1A;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.gate{position:sticky;top:0;z-index:10;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:12px 16px;background:#F9DADA;border-bottom:1px solid #E8A3A3;border-left:4px solid #C0392B}
-.badge{display:inline-flex;align-items:center;gap:6px;background:#C0392B;color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:6px;white-space:nowrap}
-.txt{flex:1 1 180px;font-size:13px;line-height:1.25;color:#8A3232;font-weight:600}
-form{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
-input{width:150px;height:38px;padding:0 12px;border:1px solid #E8A3A3;border-radius:7px;background:#fff;font:600 14px 'Inter Tight',Arial,sans-serif;color:#0A0F1A}
-input::placeholder{color:#B87A7A;font-weight:500}
-input:focus-visible{outline:2px solid #C0392B;outline-offset:1px}
-button{height:38px;padding:0 18px;border:0;border-radius:7px;background:#C0392B;color:#fff;font:700 13.5px 'Inter Tight',Arial,sans-serif;cursor:pointer;white-space:nowrap}
-button:hover{opacity:.9}button:disabled{opacity:.6}
-.err{flex-basis:100%;min-height:0;margin:0;font-size:12.5px;font-weight:700;color:#8A3232}
-.err:empty{display:none}
-.prev{position:relative;height:calc(100vh - 62px);overflow:hidden;pointer-events:none;user-select:none}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#F6F4F0;color:#0A0F1A;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.prev{position:fixed;inset:0;overflow:hidden;pointer-events:none;user-select:none;transition:opacity .7s ease}
 .prev img{display:block;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top}
-.prev::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(246,244,240,0) 55%,#F6F4F0 100%)}
+.prev::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(246,244,240,.25),rgba(246,244,240,.75))}
 .prev .m{display:none}
-@media (max-width:700px){.prev .d{display:none}.prev .m{display:block}input{flex:1 1 40%;width:auto;min-width:0}form{flex:1 1 100%}button{flex:1 1 100%}.txt{flex-basis:100%;font-size:12.5px}.gate{padding:10px 14px}}
+.gate{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.card{position:relative;width:min(440px,100%);padding:26px 30px 12px;background:#F6F4F0;border:1.5px solid #0A0F1A;box-shadow:0 34px 80px -24px rgba(10,15,26,.35);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.k{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#848A9A}
+.k img{width:26px;height:26px;display:block}
+h1{margin:0;font-size:34px;line-height:.98;font-weight:800;letter-spacing:-.045em}
+h1 .g{display:block;color:#848A9A}
+h1 .g.shine{background:linear-gradient(100deg,#848A9A 30%,#2B4FD8 41%,#1A82FF 48%,#EDC3D2 56%,#BED0EE 62%,#848A9A 72%);background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sweep 2s ease-in-out .1s forwards}
+@keyframes sweep{to{background-position:0 0}}
+form{position:relative;margin-top:24px}
+.pill{position:relative;overflow:hidden;display:flex;align-items:center;height:44px;padding:0 6px 0 18px;border:1.5px solid #0A0F1A;border-radius:999px;transition:border-color .5s,box-shadow .3s}
+.pill:focus-within{box-shadow:0 0 0 3px rgba(26,130,255,.25)}
+.pill:before{content:'';position:absolute;inset:0;z-index:0;border-radius:999px;background:linear-gradient(100deg,#13234B,#2B4FD8,#1A82FF,#6E7FE0,#2B4FD8,#13234B);background-size:300% 100%;opacity:0;transition:opacity .45s}
+input{position:relative;z-index:1;flex:1 1 auto;min-width:0;height:100%;border:0;outline:0;background:transparent;padding:0;color:#0A0F1A;font:700 15px/1 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em;transition:opacity .25s}
+input::placeholder{color:#0A0F1A;opacity:.45}
+button{position:relative;z-index:1;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#0A0F1A;color:#F6F4F0;font:700 15px/1 'Inter Tight',Arial,sans-serif;cursor:pointer;transition:opacity .25s,transform .2s}
+button:hover{transform:translateX(2px)}button:disabled{cursor:default;transform:none}
+.say{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;font:700 14px/1 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 6px rgba(10,15,26,.35);opacity:0;pointer-events:none;transition:opacity .45s .35s}
+.err{margin:9px 4px 0;min-height:15px;font-size:12.5px;line-height:1.2;font-weight:700;color:#C0392B}
+form.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+form.opening .pill{border-color:transparent;animation:ring 1.4s ease-out}
+form.opening .pill:before{opacity:1;animation:flow 1.6s linear infinite}
+form.opening input,form.opening button{opacity:0}
+form.opening .say{opacity:1}
+@keyframes flow{to{background-position:-300% 0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(26,130,255,.55)}100%{box-shadow:0 0 0 28px rgba(26,130,255,0)}}
+.spark{position:absolute;z-index:3;left:var(--x);top:var(--y);font-size:var(--s);line-height:1;color:var(--c);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.2);animation:spark 1.3s cubic-bezier(.15,.7,.3,1) var(--d) forwards}
+@keyframes spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}45%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(180deg)}}
+body.leave .card{opacity:0;transform:translateY(-10px) scale(1.03)}
+body.leave .prev{opacity:0}
+@media (max-width:700px){.prev .d{display:none}.prev .m{display:block}.card{padding:22px 20px 14px}h1{font-size:28px}input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style></head><body>
-<div class="gate" role="region" aria-label="Вход">
-  <span class="badge">🔒 ИСП × AI2ARCH</span>
-  <form id="f" autocomplete="on">
-    <input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" required>
-    <button id="b" type="submit">Войти</button>
-  </form>
-  <p class="err" id="e" role="alert"></p>
-</div>
 <div class="prev" aria-hidden="true"><img class="d" alt="" src="__PREV_D__"><img class="m" alt="" src="__PREV_M__"></div>
+<main class="gate">
+  <div class="card">
+    <p class="k"><img src="/images/ai2arch-sign.png" alt="">Корпоративное обучение</p>
+    <h1>ИСП × AI2ARCH <span class="g" id="g">Методическое пособие</span></h1>
+    <form id="f" autocomplete="on">
+      <div class="pill"><input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" enterkeyhint="go" required><button id="b" type="submit" aria-label="Войти">→</button></div>
+      <p class="err" id="e" role="alert"></p>
+    </form>
+  </div>
+</main>
 <script>
 (function(){
   var D = __PAYLOAD__;
-  var f=document.getElementById('f'), er=document.getElementById('e'), bt=document.getElementById('b');
+  var d=document, f=d.getElementById('f'), er=d.getElementById('e'), bt=d.getElementById('b'), inp=d.getElementById('p');
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function b64(s){ var r=atob(s), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
   async function keyFrom(pass){
-    var enc=new TextEncoder();
-    var base=await crypto.subtle.importKey('raw', enc.encode(pass.trim()), 'PBKDF2', false, ['deriveKey']);
+    var base=await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.trim()), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(D.s), iterations:D.i, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
   }
-  async function open(key){
-    var buf=await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(D.n)}, key, b64(D.c));
-    var html=new TextDecoder().decode(buf), hash=location.hash;
-    document.open(); document.write(html); document.close();
-    if(hash){ setTimeout(function(){ var el=document.getElementById(hash.slice(1)); if(el) el.scrollIntoView(); }, 60); }
+  async function decrypt(key){ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(D.n)}, key, b64(D.c))); }
+  function show(html, fx){
+    var hash=location.hash;
+    try{ if(fx) sessionStorage.setItem('isp_fx','1'); }catch(x){}
+    d.open(); d.write(html); d.close();
+    if(hash){ setTimeout(function(){ var el=d.getElementById(hash.slice(1)); if(el) el.scrollIntoView(); }, fx?900:60); }
   }
-  async function tryKey(key, silent){
-    try{ await open(key); return true; }catch(x){ if(!silent) er.textContent='Неверный пароль'; return false; }
+  /* искры из центра пилюли */
+  function burst(n, delay){
+    var C=['#2B4FD8','#1A82FF','#EDC3D2','#BED0EE','#13234B'], G=['✦','✧','✦','•'];
+    var pill=f.querySelector('.pill'), fr=f.getBoundingClientRect(), pr=pill.getBoundingClientRect();
+    var cx=pr.left-fr.left+pr.width/2, cy=pr.top-fr.top+pr.height/2;
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2, r=80+Math.random()*160, s=d.createElement('span');
+      s.className='spark'; s.textContent=G[i%G.length];
+      s.style.cssText='--x:'+(cx+(Math.random()-.5)*pr.width*.8)+'px;--y:'+cy+'px;--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r*.7-30)+'px;--s:'+(10+Math.random()*14)+'px;--c:'+C[i%C.length]+';--d:'+(delay+Math.random()*.25)+'s';
+      f.appendChild(s);
+    }
   }
+  /* пароль верный: пилюля наливается цветом, разлетаются искры, заголовок переливается, плашка уходит и проявляется пособие */
+  function magic(html){
+    inp.disabled=true; bt.disabled=true; er.textContent='';
+    if(calm){ show(html, false); return; }
+    var say=d.createElement('span'); say.className='say'; say.textContent='Открываем пособие'; f.querySelector('.pill').appendChild(say);
+    f.classList.add('opening');
+    burst(22,0); burst(16,.45); burst(10,.95);
+    d.getElementById('g').classList.add('shine');
+    setTimeout(function(){ d.body.classList.add('leave'); }, 1650);
+    setTimeout(function(){ show(html, true); }, 2250);
+  }
+  function nope(){ er.textContent='Неверный пароль'; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); inp.select(); }
   f.addEventListener('submit', async function(ev){
-    ev.preventDefault(); er.textContent=''; bt.disabled=true; bt.textContent='Проверяем…';
-    try{
-      if(!(window.crypto&&crypto.subtle)){ er.textContent='Откройте страницу по защищённой ссылке https://'; return; }
-      var key=await keyFrom(document.getElementById('p').value);
-      var raw=await crypto.subtle.exportKey('raw', key);
-      var ok=await tryKey(key, false);
-      if(ok){ try{ sessionStorage.setItem('isp_k', btoa(String.fromCharCode.apply(null,new Uint8Array(raw)))); }catch(x){} }
-    } finally { bt.disabled=false; bt.textContent='Войти'; }
+    ev.preventDefault(); er.textContent='';
+    if(!(window.crypto&&crypto.subtle)){ er.textContent='Откройте страницу по защищённой ссылке https://'; return; }
+    bt.disabled=true;
+    var key, html;
+    try{ key=await keyFrom(inp.value); html=await decrypt(key); }
+    catch(x){ bt.disabled=false; nope(); return; }
+    try{ var raw=await crypto.subtle.exportKey('raw', key); sessionStorage.setItem('isp_k', btoa(String.fromCharCode.apply(null,new Uint8Array(raw)))); }catch(x){}
+    magic(html);
   });
-  /* повторное открытие в той же вкладке: ключ хранится до закрытия вкладки */
+  /* повторное открытие в той же вкладке: ключ хранится до закрытия вкладки, без анимации */
   window.addEventListener('load', function(){
     try{
       var saved=sessionStorage.getItem('isp_k');
       if(saved && window.crypto && crypto.subtle){
-        crypto.subtle.importKey('raw', b64(saved), {name:'AES-GCM'}, false, ['decrypt']).then(function(k){ return tryKey(k, true); }).then(function(ok){ if(!ok) sessionStorage.removeItem('isp_k'); });
+        crypto.subtle.importKey('raw', b64(saved), {name:'AES-GCM'}, false, ['decrypt']).then(decrypt).then(function(h){ show(h, false); }, function(){ sessionStorage.removeItem('isp_k'); });
       }
     }catch(x){}
   });
