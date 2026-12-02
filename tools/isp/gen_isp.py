@@ -166,6 +166,52 @@ def toc_block(bn):
 def toc_general():
     return "".join(f'<a class="tc" href="#{k}"><span class="tc-n">{n}</span><span class="tc-t">{t(a)}<small>{t(d)}</small></span></a>' for k, n, a, d in GENERAL)
 
+
+# ---------- подписной календарь (ics) ----------
+ICS_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "corp", "isp-calendar.ics")
+ICS_URL = "ai2arch.ru/corp/isp-calendar.ics"
+_MON = {"декабря": (12, 2026), "февраля": (2, 2027)}
+
+def _fold(line):
+    """Складывает строки ics по 75 байт, не разрывая символы UTF-8."""
+    b = line.encode("utf-8"); out = []; first = True
+    while b:
+        lim = 75 if first else 74
+        cut = lim
+        while cut < len(b) and (b[cut] & 0xC0) == 0x80: cut -= 1
+        if len(b) <= lim: cut = len(b)
+        out.append(("" if first else " ") + b[:cut].decode("utf-8")); b = b[cut:]; first = False
+    return "\r\n".join(out)
+
+def _esc(x):
+    return x.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+def _utc(day, mon, y, hhmm):
+    import datetime
+    h, m = map(int, hhmm.split(":"))
+    d = datetime.datetime(y, mon, day, h, m) - datetime.timedelta(hours=3)  # Москва = UTC+3, без перехода
+    return d.strftime("%Y%m%dT%H%M%SZ")
+
+def build_ics():
+    import datetime
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AI2ARCH//ISP Schedule//RU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+         "X-WR-CALNAME:ИСП × AI2ARCH · занятия", "X-WR-TIMEZONE:Europe/Moscow",
+         "REFRESH-INTERVAL;VALUE=DURATION:PT6H", "X-PUBLISHED-TTL:PT6H"]
+    for i, s in enumerate(SESSIONS, 1):
+        if s["block"] != 1: continue  # февральские занятия добавим в календарь позже, в 2027 году
+        _, day, mname = s["date"].split()
+        mon, y = _MON[mname]
+        a, b = [x.strip() for x in s["time"].replace("–", "-").split("-")]
+        desc = (f'{s["sub"][:1].upper()}{s["sub"][1:]}.\nВедёт: {s["lead"]}.\nФормат: {s["fmt"].lower()}, в бюро ИСП. Время московское.\n'
+                f'Подробности в пособии: https://ai2arch.ru/corp/isp#s{i:02d}')
+        L += ["BEGIN:VEVENT", f"UID:isp-2026-s{i:02d}@ai2arch.ru", f"DTSTAMP:{stamp}", f"LAST-MODIFIED:{stamp}", "SEQUENCE:0",
+              f'SUMMARY:ИСП × AI2ARCH · {_esc(s["title"])}', f"DESCRIPTION:{_esc(desc)}", "LOCATION:Бюро ИСП",
+              "STATUS:CONFIRMED", "TRANSP:OPAQUE",
+              f"DTSTART:{_utc(int(day), mon, y, a)}", f"DTEND:{_utc(int(day), mon, y, b)}", "END:VEVENT"]
+    L.append("END:VCALENDAR")
+    return "\r\n".join(_fold(x) for x in L) + "\r\n"
+
 def build():
     n_ses = len(SESSIONS)
     tasks = "".join(f'<li><span class="tk">{t(a)}</span><span class="tz">{t(b)}</span><span class="td">{t(c)}</span></li>' for a, b, c in TASKS)
@@ -377,6 +423,14 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 @media (min-width:900px){{ .levels{{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }} .lvd{{ grid-template-columns:1fr; gap:8px; }} }}
 
 /* расписание */
+.cal{{ margin:0 0 22px; padding:14px 0 16px; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--grid); }}
+.cal-h{{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; }}
+.cal-h h3{{ margin:0; font-size:20px; font-weight:800; letter-spacing:-0.03em; }}
+.cal-act{{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }}
+.cal-btn{{ display:inline-flex; align-items:center; height:34px; padding:0 16px; border-radius:999px; background:var(--ink); border:1.5px solid var(--ink); color:#F6F4F0; font-size:13px; font-weight:700; text-decoration:none; }}
+.cal-btn:hover{{ background:#1E2636; }}
+.cal-copy{{ font-size:13px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }}
+.cal-how{{ margin:10px 0 0; max-width:760px; }}
 .sch{{ width:100%; border-collapse:collapse; font-size:14px; }}
 .sch th{{ text-align:left; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 10px 8px 0; border-bottom:1.5px solid var(--ink); }}
 .sch td{{ padding:12px 10px 12px 0; border-bottom:1px solid var(--grid); vertical-align:top; }}
@@ -597,6 +651,13 @@ html.fx .head .grid{{ position:relative; }}
     <p class="small sec-note"><b>Даты и&nbsp;время предварительные на&nbsp;{t(AS_OF)}&nbsp;г.</b> Время московское, час&nbsp;— 60&nbsp;минут. Название занятия ведёт к&nbsp;его описанию.</p>
   </div></div>
   <div class="band"><div class="grid wrap">
+    <div class="cal" id="cal">
+      <div class="cal-h">
+        <h3>Календарь занятий</h3>
+        <div class="cal-act"><a class="cal-btn" href="webcal://{ICS_URL}">Подписаться на календарь</a><a class="cal-copy" id="calCopy" href="https://{ICS_URL}">Скопировать адрес</a></div>
+      </div>
+      <p class="small cal-how"><b>Как это работает.</b> Нажмите «Подписаться на календарь»: 7&nbsp;занятий первого блока (7–16&nbsp;декабря) появятся в вашем календаре (Apple, Google, Outlook) с московским временем, ведущими и ссылкой на описание в пособии. Занятия февральского блока добавятся в этот же календарь позже, подписываться заново не нужно. Если даты сдвинутся, календарь обновится сам, обычно в течение нескольких часов. Не открылось? Нажмите «Скопировать адрес» и в календаре выберите «Добавить календарь по ссылке (URL)».</p>
+    </div>
     <table class="sch">
       <thead><tr><th>Дата</th><th>Время</th><th>Формат</th><th>Занятие</th><th>Глубина</th><th>Ведёт · участники</th></tr></thead>
       <tbody>
@@ -686,6 +747,13 @@ html.fx .head .grid{{ position:relative; }}
     }}
   }}
   setTimeout(function(){{ root.classList.remove('fx'); [].forEach.call(document.querySelectorAll('.fx-spark'), function(s){{ s.remove(); }}); }}, 3200);
+}})();
+(function(){{
+  var c=document.getElementById('calCopy'); if(!c) return;
+  c.addEventListener('click', function(e){{
+    if(!navigator.clipboard) return; e.preventDefault();
+    navigator.clipboard.writeText(c.href).then(function(){{ c.textContent='Адрес скопирован'; setTimeout(function(){{ c.textContent='Скопировать адрес'; }}, 2500); }}).catch(function(){{ window.location.href=c.href; }});
+  }});
 }})();
 /* Марка растягивается ровно на ширину полосы */
 (function(){{
@@ -890,4 +958,5 @@ if __name__ == "__main__":
     else:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         open(OUT, "w", encoding="utf-8").write(encrypt(plain, pw))
+        open(ICS_OUT, "w", encoding="utf-8", newline="").write(build_ics())
         print("ok (encrypted)", OUT, os.path.getsize(OUT))

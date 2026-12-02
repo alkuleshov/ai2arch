@@ -1,0 +1,126 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AI2ARCH//ISP Schedule//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ИСП × AI2ARCH · занятия
+X-WR-TIMEZONE:Europe/Moscow
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:isp-2026-s01@ai2arch.ru
+DTSTAMP:20261202T110033Z
+LAST-MODIFIED:20261202T110033Z
+SEQUENCE:0
+SUMMARY:ИСП × AI2ARCH · Старт
+DESCRIPTION:Рабочие места и правила данных.\nВе
+ дёт: Александр Кулешов.\nФормат: очно\, в б
+ юро ИСП. Время московское.\nПодробности в
+  пособии: https://ai2arch.ru/corp/isp#s01
+LOCATION:Бюро ИСП
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+DTSTART:20261207T070000Z
+DTEND:20261207T073000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:isp-2026-s02@ai2arch.ru
+DTSTAMP:20261202T110033Z
+LAST-MODIFIED:20261202T110033Z
+SEQUENCE:0
+SUMMARY:ИСП × AI2ARCH · Концепции и ИИ-ТЗ
+DESCRIPTION:Часть 1: задание и функциональная п
+ рограмма.\nВедёт: Александр Кулешов.\nФор
+ мат: очно\, в бюро ИСП. Время московское.\n
+ Подробности в пособии: https://ai2arch.ru/corp/isp#s02
+LOCATION:Бюро ИСП
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+DTSTART:20261207T073000Z
+DTEND:20261207T090000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:isp-2026-s03@ai2arch.ru
+DTSTAMP:20261202T110033Z
+LAST-MODIFIED:20261202T110033Z
+SEQUENCE:0
+SUMMARY:ИСП × AI2ARCH · Концепции и ИИ-ТЗ
+DESCRIPTION:Часть 2: образы концепции.\nВедёт: Е
+ катерина Петренко\, Александр Кулешов.\nФ
+ ормат: очно\, в бюро ИСП. Время московское
+ .\nПодробности в пособии: https://ai2arch.ru/corp/isp#s
+ 03
+LOCATION:Бюро ИСП
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+DTSTART:20261209T070000Z
+DTEND:20261209T083000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:isp-2026-s04@ai2arch.ru
+DTSTAMP:20261202T110033Z
+LAST-MODIFIED:20261202T110033Z
+SEQUENCE:0
+SUMMARY:ИСП × AI2ARCH · Визуализации
+DESCRIPTION:D5 Render\, нейросети\, Photoshop.\nВедёт: Ека
+ терина Петренко\, Александр Кулешов.\nФор
+ мат: очно\, в бюро ИСП. Время московское.\n
+ Подробности в пособии: https://ai2arch.ru/corp/isp#s04
+LOCATION:Бюро ИСП
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+DTSTART:20261210T070000Z
+DTEND:20261210T100000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:isp-2026-s05@ai2arch.ru
+DTSTAMP:20261202T110033Z
+LAST-MODIFIED:20261202T110033Z
+SEQUENCE:0
+SUMMARY:ИСП × AI2ARCH · Презентации и подача
+DESCRIPTION:Сборка подачи из материалов объек
+ та.\nВедёт: Екатерина Петренко\, Александ
+ р Кулешов.\nФормат: очно\, в бюро ИСП. Врем
+ я московское.\nПодробности в пособии: https:
+ //ai2arch.ru/corp/isp#s05
+LOCATION:Бюро ИСП
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+DTSTART:20261214T070000Z
+DTEND:20261214T083000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:isp-2026-s06@ai2arch.ru
+DTSTAMP:20261202T110033Z
+LAST-MODIFIED:20261202T110033Z
+SEQUENCE:0
+SUMMARY:ИСП × AI2ARCH · Тексты и документы
+DESCRIPTION:Записки\, ответы\, задания смежника
+ м.\nВедёт: Екатерина Петренко\, Александр 
+ Кулешов.\nФормат: очно\, в бюро ИСП. Время 
+ московское.\nПодробности в пособии: https://a
+ i2arch.ru/corp/isp#s06
+LOCATION:Бюро ИСП
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+DTSTART:20261214T083000Z
+DTEND:20261214T100000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:isp-2026-s07@ai2arch.ru
+DTSTAMP:20261202T110033Z
+LAST-MODIFIED:20261202T110033Z
+SEQUENCE:0
+SUMMARY:ИСП × AI2ARCH · Нормы и проверка докумен
+ тации
+DESCRIPTION:Своя база норм бюро в ИИ.\nВедёт: Ал
+ ександр Кулешов.\nФормат: очно\, в бюро ИС
+ П. Время московское.\nПодробности в пособ
+ ии: https://ai2arch.ru/corp/isp#s07
+LOCATION:Бюро ИСП
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+DTSTART:20261216T070000Z
+DTEND:20261216T100000Z
+END:VEVENT
+END:VCALENDAR
