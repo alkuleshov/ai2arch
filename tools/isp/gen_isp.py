@@ -60,6 +60,15 @@ def session_card(i, s):
     res = "".join(f'<li>{t(x)}</li>' for x in s["result"])
     note = f'<p class="note">{t(s["note"])}</p>' if s.get("note") else ''
     after = f'<div class="box"><h4>После занятия</h4><p>{t(s["after"])}</p></div>' if s.get("after") else ''
+    mat = ""
+    if i in MATERIALS:
+        M = MATERIALS[i]
+        g = "".join(f'<li>{t(a)}</li>' for a, _, _, _ in M["guide"])
+        f = "".join(f'<li>{t(x)}</li>' for x in M["folder"])
+        mat = (f'<div class="box mbox"><h4>Остаётся у бюро</h4>'
+               f'<p class="mk">В пособии</p><ul class="sq">{g}</ul>'
+               f'<p class="mk">В папке бюро</p><ul class="sq">{f}</ul>'
+               f'<a class="mlink" href="#m{i:02d}">Материалы занятия →</a></div>')
     return f'''
   <article class="band ses" id="s{i:02d}">
     <div class="grid ses-g">
@@ -80,6 +89,7 @@ def session_card(i, s):
       <aside class="ses-side">
         <div class="box"><h4>Подготовить до занятия</h4><ul class="sq">{prep}</ul></div>
         <div class="box"><h4>Результат</h4><ol class="results">{res}</ol></div>
+        {mat}
         {after}
       </aside>
     </div>
@@ -87,14 +97,18 @@ def session_card(i, s):
 
 def journal_block():
     J = JOURNAL
+    # Ссылку на Google Таблицу не храним в открытом репозитории: подставляется при сборке из ISP_JOURNAL_URL
+    url = os.environ.get("ISP_JOURNAL_URL", "").strip()
+    jlink = (" Журнал ведём в Google Таблице бюро: у каждого участника своя вкладка, итог считается сам."
+             + (f' <a href="{html.escape(url)}" target="_blank" rel="noopener"><b>Открыть журнал →</b></a>' if url else ""))
     head = "".join(f"<th>{t(c)}</th>" for c in J["cols"])
-    ex = "".join(f"<td>{t(c)}</td>" for c in J["example"])
+    ex = "".join('<tr class="jr-ex">' + "".join(f"<td>{t(c)}</td>" for c in row) + "</tr>" for row in J["examples"])
     blank = "<tr>" + "<td></td>" * len(J["cols"]) + "</tr>"
     rules = "".join(f"<li>{t(r)}</li>" for r in J["rules"])
     return f'''<div class="jr">
       <h3 class="jr-h">{t(J["title"])}</h3>
-      <div class="jr-w"><table class="jr-t"><thead><tr>{head}</tr></thead><tbody><tr class="jr-ex">{ex}</tr>{blank}{blank}</tbody></table></div>
-      <p class="small jr-n">Первая строка — пример заполнения. Заводим таблицу в общей папке бюро.</p>
+      <div class="jr-w"><table class="jr-t"><thead><tr>{head}</tr></thead><tbody>{ex}{blank}</tbody></table></div>
+      <p class="small jr-n">Серые строки — примеры: две удачные задачи и одна неудачная, её тоже записываем.{jlink}</p>
       <ul class="jr-r">{rules}</ul>
       <p class="small jr-n"><b>Зачем:</b> {t(J["use"])}</p>
     </div>'''
@@ -110,6 +124,39 @@ def pause_band():
     <ol class="results pz-list">{items}</ol>
     {journal_block()}
   </div>
+</section>'''
+
+
+def materials_section():
+    rows = []
+    for i, M in MATERIALS.items():
+        se = SESSIONS[i-1]
+        wd, d = dshort(se["date"])
+        g = []
+        for a, desc, when, anchor in M["guide"]:
+            if when == "есть":
+                st = f'<a class="mw mw-ok" href="#{anchor}">уже в пособии →</a>'
+            elif anchor:
+                st = f'<a class="mw" href="#{anchor}">после занятия {t(when)} →</a>'
+            else:
+                st = f'<span class="mw">после занятия {t(when)}</span>'
+            g.append(f'<li><b>{t(a)}</b><span>{t(desc)}</span>{st}</li>')
+        f = "".join(f'<li>{t(x)}</li>' for x in M["folder"])
+        rows.append(f'''<div class="mt" id="m{i:02d}">
+      <a class="mt-s" href="#s{i:02d}"><span class="mt-n">{i:02d}</span><span class="mt-d">{wd} {d}</span><b>{t(se["title"])}{part(se)}</b></a>
+      <div class="mt-g"><p class="mk">В пособии</p><ul class="mt-l">{"".join(g)}</ul></div>
+      <div class="mt-f"><p class="mk">В папке бюро</p><ul class="sq">{f}</ul></div>
+    </div>''')
+    return f'''
+<section aria-labelledby="materials-h" id="materials">
+  <div class="band sec-head"><div class="grid">
+    <h2 class="display sec-title" id="materials-h">Материалы бюро <span class="g">после каждого занятия</span></h2>
+    <p class="small sec-note">{t(MATERIALS_INTRO)}</p>
+  </div></div>
+  <div class="band"><div class="grid wrap mts">
+    <div class="mt mt-h"><span>Занятие</span><span>В пособии: промпты, шаблоны, чек-листы</span><span>В папке бюро: результаты по объекту</span></div>
+    {"".join(rows)}
+  </div></div>
 </section>'''
 
 MON = {"декабря": "дек", "февраля": "фев", "января": "янв", "ноября": "ноя"}
@@ -134,6 +181,7 @@ GENERAL = [
     ("how", "03", "Как устроено", "Формат, глубина, кто ведёт"),
     ("prep", "04", "Рабочие места", "Что установить и к какой дате"),
     ("rules", "05", "Правила данных", "Что можно загружать в ИИ"),
+    ("materials", "06", "Материалы бюро", "Что остаётся после каждого занятия"),
 ]
 
 def side_nav():
@@ -308,7 +356,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .sd-bt b{{ display:block; font-size:17px; font-weight:800; letter-spacing:-0.04em; line-height:1; }}
 .sd-bt small{{ display:block; margin-top:3px; font-size:11px; font-weight:600; letter-spacing:0; line-height:1.1; color:var(--muted); }}
 .sd-close{{ flex:none; width:32px; height:32px; border:1.5px solid var(--ink); border-radius:50%; background:none; font:700 17px/1 var(--sans); color:var(--ink); cursor:pointer; }}
-.sd-nav{{ --rh:clamp(21px, calc((100vh - 190px) / 25), 31px); margin-top:8px; display:flex; flex-direction:column; }}
+.sd-nav{{ --rh:clamp(21px, calc((100vh - 190px) / 26), 31px); margin-top:8px; display:flex; flex-direction:column; }}
 .sd-nav a{{ display:grid; grid-template-columns:46px minmax(0,1fr) auto; gap:4px; align-items:center; height:var(--rh); margin:0 -8px; padding:0 8px; border-radius:5px; text-decoration:none; font-size:clamp(12px, calc(var(--rh) * .47), 14px); font-weight:600; letter-spacing:-0.01em; color:var(--ink); white-space:nowrap; overflow:hidden; }}
 .sd-nav a > span{{ font-size:clamp(10.5px, calc(var(--rh) * .4), 12px); font-weight:600; color:var(--gray); font-variant-numeric:tabular-nums; }}
 .sd-nav a:hover{{ background:rgba(10,15,26,.06); }}
@@ -543,6 +591,32 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 @media (max-width:520px){{ .flow li{{ grid-template-columns:1fr auto; }} .flow .ft{{ grid-column:1; }} .flow .who{{ grid-column:2; grid-row:1; }} .flow .fw{{ grid-column:1/-1; }} }}
 .box{{ padding:14px; background:rgba(246,244,240,.85); border:1.5px solid var(--ink); }}
 .box p{{ margin:0; font-size:14px; line-height:1.32; font-weight:500; }}
+.mbox .mk{{ margin:10px 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); }}
+.mbox h4 + .mk{{ margin-top:0; }}
+.mlink{{ display:inline-block; margin-top:12px; font-size:13px; font-weight:700; color:var(--ink); text-underline-offset:3px; }}
+/* материалы бюро */
+.mts{{ display:flex; flex-direction:column; }}
+.mt{{ display:grid; grid-template-columns:1fr; gap:10px; padding:16px 0; border-bottom:1px solid var(--grid); }}
+.mt-h{{ display:none; }}
+.mt .mk{{ margin:0 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); }}
+.mt-s{{ display:flex; flex-direction:column; gap:3px; text-decoration:none; }}
+.mt-n{{ font-size:28px; font-weight:800; letter-spacing:-0.06em; line-height:.9; }}
+.mt-d{{ font-size:12.5px; font-weight:600; color:var(--muted); }}
+.mt-s b{{ font-size:17px; font-weight:800; letter-spacing:-0.025em; line-height:1.1; }}
+.mt-s:hover b{{ text-decoration:underline; text-underline-offset:3px; }}
+.mt-l{{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }}
+.mt-l li{{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; align-items:baseline; }}
+.mt-l b{{ font-size:15px; font-weight:800; letter-spacing:-0.02em; }}
+.mt-l span:not(.mw){{ grid-column:1; font-size:13px; line-height:1.3; font-weight:500; color:var(--muted); }}
+.mw{{ grid-column:2; grid-row:1; font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; }}
+a.mw{{ color:var(--ink); text-underline-offset:3px; }}
+.mw-ok{{ background:var(--powder); padding:2px 8px 3px; border-radius:999px; text-decoration:none; }}
+@media (min-width:900px){{
+  .mt{{ grid-template-columns:2fr 5fr 3fr; gap:24px; }}
+  .mt-h{{ display:grid; padding:0 0 8px; border-bottom:1.5px solid var(--ink); font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); }}
+  .mt .mk{{ display:none; }}
+}}
+@media (max-width:520px){{ .mt-l li{{ grid-template-columns:1fr; }} .mw{{ grid-column:1; grid-row:auto; margin-top:2px; }} }}
 .blk-head{{ padding-block:22px 20px; }}
 .blk-head .bh-k{{ grid-column:span 4; }}
 .blk-head .bh-t{{ grid-column:span 4; font-size:clamp(36px, 10vw, 72px); }}
@@ -695,6 +769,8 @@ html.fx .head .grid{{ position:relative; }}
     <ol class="results dk-list">{rules}</ol>
   </div>
 </section>
+
+{materials_section()}
 
 <section aria-labelledby="b1-h" id="block1">
   <div class="band blk-head b1"><div class="grid">
