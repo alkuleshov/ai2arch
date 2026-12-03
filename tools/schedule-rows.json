@@ -469,7 +469,7 @@
   },
   {
    "k": "module",
-   "html": "<span class=\"mod-title\">Модуль 4 · Синтез и защита</span><span class=\"mod-dates\">2–6 декабря</span>"
+   "html": "<span class=\"mod-title\">Модуль 4 · Синтез и защита</span><span class=\"mod-dates\">2–7 декабря</span>"
   },
   {
    "k": "slot",
@@ -527,7 +527,7 @@
    "cells": [
     "<span class=\"sr-only\">3 дек · чт</span>",
     "19:30–21:00",
-    "<div class=\"slot\"><span aria-label=\"Лекция: присутствие по возможности\" class=\"meet-badge lecture\" title=\"Лекция: присутствие по возможности\">Лекция</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-m4-norms-econ.html\">4.3 Нормы и экономика</a></div></div>",
+    "<div class=\"slot\"><span aria-label=\"Лекция: присутствие по возможности\" class=\"meet-badge lecture\" title=\"Лекция: присутствие по возможности\">Лекция</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-m4-norms-econ.html\">4.3 Нормы и экономика</a> + <a class=\"topic-link\" href=\"redev-m4-draft.html\">4.4 Черновик итогового документа</a></div></div>",
     "<span class=\"who-k\">Кулешов</span>"
    ],
    "dcls": [
@@ -542,42 +542,10 @@
     "day-start"
    ],
    "cells": [
-    "5 дек <span class=\"wd\">сб</span>",
-    "18:00–19:30",
-    "<div class=\"slot\"><span aria-label=\"Лекция: присутствие по возможности\" class=\"meet-badge lecture\" title=\"Лекция: присутствие по возможности\">Лекция</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-m4-draft.html\">4.4 Черновик итогового документа</a></div></div>",
-    "<span class=\"who-p\">Петренко</span> + <span class=\"who-k\">Кулешов</span>"
-   ],
-   "dcls": [
-    "date-cell"
-   ]
-  },
-  {
-   "k": "slot",
-   "cls": [
-    "slot-row"
-   ],
-   "cells": [
-    "<span class=\"sr-only\">5 дек · сб</span>",
-    "19:30–20:30",
-    "<div class=\"slot\"><span aria-label=\"Лекция: присутствие по возможности\" class=\"meet-badge lecture\" title=\"Лекция: присутствие по возможности\">Лекция</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-m4-pitch.html\">4.5 Видеопитч</a> <span class=\"task-chip\">Задание №5 обязательно</span></div></div>",
-    "<span class=\"who-p\">Петренко</span> + <span class=\"who-k\">Кулешов</span>"
-   ],
-   "dcls": [
-    "date-cell",
-    "date-empty"
-   ]
-  },
-  {
-   "k": "slot",
-   "cls": [
-    "slot-row",
-    "day-start"
-   ],
-   "cells": [
-    "6 дек <span class=\"wd\">вс</span>",
-    "по расписанию дня",
-    "<div class=\"slot\"><span aria-label=\"Встреча: присутствие обязательно\" class=\"meet-badge meeting\" title=\"Встреча: присутствие обязательно\">Встреча</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-m4-demoday.html\">Demo Day — питч и разбор результатов экспертизы</a></div></div>",
-    "<span class=\"who-k\">Кулешов</span>"
+    "7 дек <span class=\"wd\">пн</span>",
+    "18:30",
+    "<div class=\"slot\"><span aria-label=\"Встреча: присутствие обязательно\" class=\"meet-badge meeting\" title=\"Встреча: присутствие обязательно\">Встреча</span><div class=\"slot-main\"><a class=\"topic-link\" href=\"redev-m4-pitch.html\">4.5 Видеопитч</a> + <a class=\"topic-link\" href=\"redev-m4-demoday.html\">Demo Day</a> — питч, партнёрское ревью, разбор результатов <span class=\"task-chip\">Задание №5 обязательно</span></div></div>",
+    "<span class=\"who-k\">Кулешов</span> + <span class=\"who-p\">Петренко</span>"
    ],
    "dcls": [
     "date-cell"
