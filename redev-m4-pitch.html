@@ -333,6 +333,9 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
   }
 
   .prompts-link{height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .back-link{height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1.5px solid var(--azure);border-radius:999px;background:#fff;color:var(--azure);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;margin-right:6px}
+  .back-link:hover{background:var(--azure);color:#fff}
+  @media(max-width:720px){.back-link{width:40px;padding:0;margin-right:0;font-size:16px}.back-link .bl-t{display:none}}
   .prompts-link:hover{border-color:var(--azure);color:var(--azure)}
   .prompts-link:focus-visible{outline:2px solid var(--azure);outline-offset:3px}
   .prompts-section{background:var(--soft);border-top:1px solid var(--line);padding:52px 24px 64px;color:var(--navy);scroll-margin-top:16px}
@@ -457,6 +460,7 @@ html:fullscreen .hint,:fullscreen .hint{color:#5A6070}
   </div>
  </div>
  <div class="controls">
+   <a class="back-link" href="redev-guide.html#m4" title="Вернуться в пособие">←<span class="bl-t"> К пособию</span></a>
    <button id="prev" aria-label="Назад" title="Назад">‹</button>
    <div class="nav-progress" id="navProgress" aria-label="Прогресс по частям презентации"></div>
    <div class="counter" id="counter"></div>
