@@ -40,6 +40,10 @@ def sched_rows():
             f'<td class="c-n"><a href="#s{i:02d}">{t(s["title"])}<span class="g"> — {t(s["sub"])}</span></a></td>'
             f'<td class="c-l"><span class="lv {s["lvc"]}">{s["lvl"]}</span></td>'
             f'<td class="c-w">{t(s["lead"])}<small>{t(s["who"])}</small></td></tr>')
+        if s.get("pre"):
+            out.append('<tr class="r-res r-pre"><td colspan="6"><b>Подготовка к Старту по пособию:</b> '
+                       '<a href="#prep">«Рабочие места»</a> и <a href="#rules">«Правила данных»</a> · '
+                       'ссылка на пособие: <a href="https://ai2arch.ru/corp/isp">ai2arch.ru/corp/isp</a></td></tr>')
         if s["block"] == 1 and i == max(j for j, x in enumerate(SESSIONS, 1) if x["block"] == 1):
             out.append('<tr class="r-res"><td colspan="6"><b>17–18 декабря</b> · резерв на переносы</td></tr>')
     return "\n".join(out)
@@ -81,6 +85,20 @@ def session_card(i, s):
     </div>
   </article>'''
 
+def journal_block():
+    J = JOURNAL
+    head = "".join(f"<th>{t(c)}</th>" for c in J["cols"])
+    ex = "".join(f"<td>{t(c)}</td>" for c in J["example"])
+    blank = "<tr>" + "<td></td>" * len(J["cols"]) + "</tr>"
+    rules = "".join(f"<li>{t(r)}</li>" for r in J["rules"])
+    return f'''<div class="jr">
+      <h3 class="jr-h">{t(J["title"])}</h3>
+      <div class="jr-w"><table class="jr-t"><thead><tr>{head}</tr></thead><tbody><tr class="jr-ex">{ex}</tr>{blank}{blank}</tbody></table></div>
+      <p class="small jr-n">Первая строка — пример заполнения. Заводим таблицу в общей папке бюро.</p>
+      <ul class="jr-r">{rules}</ul>
+      <p class="small jr-n"><b>Зачем:</b> {t(J["use"])}</p>
+    </div>'''
+
 def pause_band():
     items = "".join(f'<li><span><b>{t(a)}</b>&nbsp;— {t(b)}</span></li>' for a, b in PAUSE["items"])
     return f'''
@@ -90,6 +108,7 @@ def pause_band():
     <h2 class="display pz-title" id="pause-h">Задание <span class="g">на паузу</span></h2>
     <p class="pz-text">{t(PAUSE["intro"])}</p>
     <ol class="results pz-list">{items}</ol>
+    {journal_block()}
   </div>
 </section>'''
 
@@ -147,6 +166,52 @@ def toc_block(bn):
 def toc_general():
     return "".join(f'<a class="tc" href="#{k}"><span class="tc-n">{n}</span><span class="tc-t">{t(a)}<small>{t(d)}</small></span></a>' for k, n, a, d in GENERAL)
 
+
+# ---------- подписной календарь (ics) ----------
+ICS_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "corp", "isp-calendar.ics")
+ICS_URL = "ai2arch.ru/corp/isp-calendar.ics"
+_MON = {"декабря": (12, 2026), "февраля": (2, 2027)}
+
+def _fold(line):
+    """Складывает строки ics по 75 байт, не разрывая символы UTF-8."""
+    b = line.encode("utf-8"); out = []; first = True
+    while b:
+        lim = 75 if first else 74
+        cut = lim
+        while cut < len(b) and (b[cut] & 0xC0) == 0x80: cut -= 1
+        if len(b) <= lim: cut = len(b)
+        out.append(("" if first else " ") + b[:cut].decode("utf-8")); b = b[cut:]; first = False
+    return "\r\n".join(out)
+
+def _esc(x):
+    return x.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+def _utc(day, mon, y, hhmm):
+    import datetime
+    h, m = map(int, hhmm.split(":"))
+    d = datetime.datetime(y, mon, day, h, m) - datetime.timedelta(hours=3)  # Москва = UTC+3, без перехода
+    return d.strftime("%Y%m%dT%H%M%SZ")
+
+def build_ics():
+    import datetime
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AI2ARCH//ISP Schedule//RU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+         "X-WR-CALNAME:ИСП × AI2ARCH · занятия", "X-WR-TIMEZONE:Europe/Moscow",
+         "REFRESH-INTERVAL;VALUE=DURATION:PT6H", "X-PUBLISHED-TTL:PT6H"]
+    for i, s in enumerate(SESSIONS, 1):
+        if s["block"] != 1: continue  # февральские занятия добавим в календарь позже, в 2027 году
+        _, day, mname = s["date"].split()
+        mon, y = _MON[mname]
+        a, b = [x.strip() for x in s["time"].replace("–", "-").split("-")]
+        desc = (f'{s["sub"][:1].upper()}{s["sub"][1:]}.\nВедёт: {s["lead"]}.\nФормат: {s["fmt"].lower()}, в офисе ИСП. Время московское.\n'
+                f'Подробности в пособии: https://ai2arch.ru/corp/isp#s{i:02d}')
+        L += ["BEGIN:VEVENT", f"UID:isp-2026-s{i:02d}@ai2arch.ru", f"DTSTAMP:{stamp}", f"LAST-MODIFIED:{stamp}", "SEQUENCE:0",
+              f'SUMMARY:ИСП × AI2ARCH · {_esc(s["title"])}', f"DESCRIPTION:{_esc(desc)}", "LOCATION:Офис ИСП",
+              "STATUS:CONFIRMED", "TRANSP:OPAQUE",
+              f"DTSTART:{_utc(int(day), mon, y, a)}", f"DTEND:{_utc(int(day), mon, y, b)}", "END:VEVENT"]
+    L.append("END:VCALENDAR")
+    return "\r\n".join(_fold(x) for x in L) + "\r\n"
+
 def build():
     n_ses = len(SESSIONS)
     tasks = "".join(f'<li><span class="tk">{t(a)}</span><span class="tz">{t(b)}</span><span class="td">{t(c)}</span></li>' for a, b, c in TASKS)
@@ -175,6 +240,8 @@ def build():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap">
+<script>/* сразу после ввода пароля пособие проявляется с анимацией (флаг ставит страница входа) */
+try{{ if(sessionStorage.getItem('isp_fx')){{ sessionStorage.removeItem('isp_fx'); if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('fx'); }} }}catch(e){{}}</script>
 <style>
 /* Пособие ИСП: стиль главной ai2arch.ru — швейцарская сетка, видимые линии, двухцветные заголовки, цветные строки-индексы.
    Страница открывается только по прямой ссылке: noindex, ссылок с сайта нет. Генерируется скриптом gen_isp.py. */
@@ -319,6 +386,10 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
   .ts-d b{{ font-size:13px; }}
   .toc-pz{{ padding:clamp(5px, .9vh, 9px) 0; }}
   .toc-pz b{{ font-size:15px; }}
+  /* первый экран ровно в высоту окна: следующий раздел начинается ниже, снизу ничего не торчит */
+  .first{{ min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; border-bottom:1.5px solid var(--ink); }}
+  .first .toc{{ flex:1 1 auto; }}
+  .first .toc-g{{ padding-bottom:clamp(8px, 1.6vh, 16px); }}
 }}
 .word{{ position:relative; z-index:0; margin:-.1em 0 0; padding:0; font-weight:800; letter-spacing:-0.075em; line-height:.76; font-size:22vw; white-space:nowrap; width:max-content; }}
 .word-wrap{{ overflow:hidden; padding-bottom:1.2vw; }}
@@ -352,6 +423,14 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 @media (min-width:900px){{ .levels{{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }} .lvd{{ grid-template-columns:1fr; gap:8px; }} }}
 
 /* расписание */
+.cal{{ margin:0 0 22px; padding:14px 0 16px; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--grid); }}
+.cal-h{{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; }}
+.cal-h h3{{ margin:0; font-size:20px; font-weight:800; letter-spacing:-0.03em; }}
+.cal-act{{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }}
+.cal-btn{{ display:inline-flex; align-items:center; height:34px; padding:0 16px; border-radius:999px; background:var(--ink); border:1.5px solid var(--ink); color:#F6F4F0; font-size:13px; font-weight:700; text-decoration:none; }}
+.cal-btn:hover{{ background:#1E2636; }}
+.cal-copy{{ font-size:13px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }}
+.cal-how{{ margin:10px 0 0; max-width:760px; }}
 .sch{{ width:100%; border-collapse:collapse; font-size:14px; }}
 .sch th{{ text-align:left; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 10px 8px 0; border-bottom:1.5px solid var(--ink); }}
 .sch td{{ padding:12px 10px 12px 0; border-bottom:1px solid var(--grid); vertical-align:top; }}
@@ -367,6 +446,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .r-blk em{{ font-style:normal; font-size:13px; font-weight:600; white-space:nowrap; display:inline-block; }}
 .r-pause td{{ padding:12px 0; font-size:13.5px; border-top:1px dashed var(--gray); border-bottom:1px dashed var(--gray); }}
 .r-res td{{ padding:10px 0; font-size:13.5px; color:var(--muted); }}
+.r-pre td{{ color:var(--ink); }} .r-pre a{{ font-weight:700; }}
 @media (max-width:899px){{
   .sch, .sch tbody, .sch tr, .sch td{{ display:block; width:100%; }}
   .sch thead{{ display:none; }}
@@ -477,7 +557,17 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .pz-title{{ grid-column:span 4; font-size:clamp(34px, 9vw, 60px); }}
 .pz-text{{ grid-column:span 4; margin:0; font-size:15px; line-height:1.4; font-weight:500; max-width:60ch; }}
 .pz-list{{ grid-column:span 4; }}
-@media (min-width:900px){{ .pz-k{{ grid-column:span 2; }} .pz-title, .pz-text, .pz-list{{ grid-column:3 / span 5; }} }}
+.jr{{ margin-top:22px; grid-column:span 4; }}
+.jr-h{{ margin:0 0 10px; font-size:18px; font-weight:800; letter-spacing:-0.03em; }}
+.jr-w{{ overflow-x:auto; }}
+.jr-t{{ width:100%; min-width:640px; border-collapse:collapse; font-size:12.5px; }}
+.jr-t th{{ text-align:left; padding:6px 8px; border-bottom:1.5px solid var(--ink); font-weight:800; white-space:nowrap; }}
+.jr-t td{{ padding:7px 8px; border-bottom:1px solid var(--line, #cfcac0); height:28px; }}
+.jr-ex td{{ color:var(--muted); }}
+.jr-n{{ margin:8px 0 0; }}
+.jr-r{{ margin:10px 0 0; padding-left:18px; font-size:14px; line-height:1.4; }}
+.jr-r li{{ margin:3px 0; }}
+@media (min-width:900px){{ .pz-k{{ grid-column:span 2; }} .pz-title, .pz-text, .pz-list, .jr{{ grid-column:3 / span 5; }} }}
 
 /* подвал */
 .foot{{ padding-block:18px 26px; row-gap:14px; }}
@@ -488,6 +578,19 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .btn:hover{{ background:var(--ink-hover); }}
 @media (min-width:900px){{ .foot-a{{ grid-column:span 1; }} .foot-b{{ grid-column:span 1; }} .foot-c{{ grid-column:4 / span 4; }} }}
 
+/* вход выполнен: страница проявляется, заголовок переливается, меню оживает по пунктам, искры у заголовка */
+html.fx .main{{ animation:fx-in .9s ease both; }}
+html.fx .head .brand, html.fx .head .head-text, html.fx .toc-g{{ animation:fx-up .8s cubic-bezier(.2,.7,.2,1) both; }}
+html.fx .head .head-text{{ animation-delay:.2s; }} html.fx .toc-g{{ animation-delay:.35s; }}
+html.fx .sd-nav a{{ animation:fx-nav .5s ease-out both; animation-delay:calc(var(--i, 0) * 30ms + .15s); }}
+html.fx .head .brand .g{{ background:linear-gradient(100deg,var(--gray) 30%,#2B4FD8 41%,#1A82FF 48%,#EDC3D2 56%,#BED0EE 62%,var(--gray) 72%); background-size:320% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; animation:fx-sweep 2.2s ease-in-out .3s forwards; }}
+html.fx .head .grid{{ position:relative; }}
+.fx-spark{{ position:absolute; z-index:3; left:var(--x); top:var(--y); font-size:var(--s); line-height:1; color:var(--c); pointer-events:none; opacity:0; transform:translate(-50%,-50%) scale(.2); animation:fx-spark 1.4s cubic-bezier(.15,.7,.3,1) var(--d) forwards; }}
+@keyframes fx-in{{ from{{ opacity:0; }} to{{ opacity:1; }} }}
+@keyframes fx-up{{ from{{ opacity:0; transform:translateY(16px); }} to{{ opacity:1; transform:none; }} }}
+@keyframes fx-nav{{ from{{ opacity:0; transform:translateX(-12px); }} to{{ opacity:1; transform:none; }} }}
+@keyframes fx-sweep{{ to{{ background-position:0 0; }} }}
+@keyframes fx-spark{{ 0%{{ opacity:1; transform:translate(-50%,-50%) scale(.2); }} 45%{{ opacity:1; }} 100%{{ opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(180deg); }} }}
 @media (prefers-reduced-motion: reduce){{ *{{ transition:none !important; }} html{{ scroll-behavior:auto; }} }}
 @media print{{
   .band{{ background-image:none !important; }}
@@ -515,6 +618,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 </aside>
 <main class="main" id="top">
 
+<div class="first">
 <header class="band head">
   <div class="grid">
     <h1 class="display brand">ИСП × AI2ARCH <span class="g">Методическое пособие для&nbsp;сотрудников</span></h1>
@@ -532,11 +636,11 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
     {toc_block(2)}
   </div>
 </section>
+</div>
 
 <section aria-labelledby="tasks-h" id="tasks">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="tasks-h">Задачи бюро <span class="g">и&nbsp;где они решаются</span></h2>
-    <p class="small sec-note">Программа собрана под задачи, которые назвало бюро. Команда прошла базовый курс по&nbsp;нейросетям и&nbsp;работает в&nbsp;ChatGPT Plus и&nbsp;Qwen, поэтому начинаем сразу с&nbsp;работы на&nbsp;объекте.</p>
   </div></div>
   <div class="band"><div class="grid wrap"><ul class="tasks">{tasks}</ul></div></div>
 </section>
@@ -547,6 +651,13 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
     <p class="small sec-note"><b>Даты и&nbsp;время предварительные на&nbsp;{t(AS_OF)}&nbsp;г.</b> Время московское, час&nbsp;— 60&nbsp;минут. Название занятия ведёт к&nbsp;его описанию.</p>
   </div></div>
   <div class="band"><div class="grid wrap">
+    <div class="cal" id="cal">
+      <div class="cal-h">
+        <h3>Календарь занятий</h3>
+        <div class="cal-act"><a class="cal-btn" href="webcal://{ICS_URL}">Подписаться на календарь</a><a class="cal-copy" id="calCopy" href="https://{ICS_URL}">Скопировать адрес</a></div>
+      </div>
+      <p class="small cal-how"><b>Как это работает.</b> Нажмите «Подписаться на календарь»: 7&nbsp;занятий первого блока (7–16&nbsp;декабря) появятся в вашем календаре (Apple, Google, Outlook) с московским временем, ведущими и ссылкой на описание в пособии. Занятия февральского блока добавятся в этот же календарь позже, подписываться заново не нужно. Если даты сдвинутся, календарь обновится сам, обычно в течение нескольких часов. Не открылось? Нажмите «Скопировать адрес» и в календаре выберите «Добавить календарь по ссылке (URL)».</p>
+    </div>
     <table class="sch">
       <thead><tr><th>Дата</th><th>Время</th><th>Формат</th><th>Занятие</th><th>Глубина</th><th>Ведёт · участники</th></tr></thead>
       <tbody>
@@ -587,7 +698,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 
 <section aria-labelledby="b1-h" id="block1">
   <div class="band blk-head b1"><div class="grid">
-    <p class="small bh-k"><b>Блок 1 · {t(BLOCKS[1]["when"])}</b><br>{t(BLOCKS[1]["range"])} · {BLOCKS[1]["hours"]}&nbsp;ч очно и&nbsp;0,5&nbsp;ч онлайн</p>
+    <p class="small bh-k"><b>Блок 1 · {t(BLOCKS[1]["when"])}</b><br>{t(BLOCKS[1]["range"])} · {BLOCKS[1]["hours"]}&nbsp;ч очно</p>
     <h2 class="display bh-t" id="b1-h">{t(BLOCKS[1]["name"])}</h2>
   </div></div>
   {cards1}
@@ -620,6 +731,30 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 <div class="scrim" aria-hidden="true"></div>
 
 <script>
+/* Проявление после ввода пароля: номера пунктов меню для задержки и искры у заголовка */
+(function(){{
+  var root=document.documentElement; if(!root.classList.contains('fx')) return;
+  [].forEach.call(document.querySelectorAll('.sd-nav a'), function(a,i){{ a.style.setProperty('--i', i); }});
+  var g=document.querySelector('.head .brand .g'), box=document.querySelector('.head .grid');
+  if(g&&box){{
+    var C=['#2B4FD8','#1A82FF','#EDC3D2','#BED0EE','#13234B'], G=['✦','✧','✦','•'];
+    var br=box.getBoundingClientRect(), gr=g.getBoundingClientRect();
+    for(var i=0;i<26;i++){{
+      var a=Math.random()*Math.PI*2, r=60+Math.random()*170, s=document.createElement('span');
+      s.className='fx-spark'; s.textContent=G[i%G.length];
+      s.style.cssText='--x:'+(gr.left-br.left+Math.random()*gr.width)+'px;--y:'+(gr.top-br.top+Math.random()*gr.height)+'px;--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r*.6-20)+'px;--s:'+(10+Math.random()*16)+'px;--c:'+C[i%C.length]+';--d:'+(.25+Math.random()*.6)+'s';
+      box.appendChild(s);
+    }}
+  }}
+  setTimeout(function(){{ root.classList.remove('fx'); [].forEach.call(document.querySelectorAll('.fx-spark'), function(s){{ s.remove(); }}); }}, 3200);
+}})();
+(function(){{
+  var c=document.getElementById('calCopy'); if(!c) return;
+  c.addEventListener('click', function(e){{
+    if(!navigator.clipboard) return; e.preventDefault();
+    navigator.clipboard.writeText(c.href).then(function(){{ c.textContent='Адрес скопирован'; setTimeout(function(){{ c.textContent='Скопировать адрес'; }}, 2500); }}).catch(function(){{ window.location.href=c.href; }});
+  }});
+}})();
 /* Марка растягивается ровно на ширину полосы */
 (function(){{
   var w=document.querySelector('.word'); if(!w) return;
@@ -660,73 +795,118 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 
 SHELL = """<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F9DADA">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F6F4F0">
 <title>ИСП × AI2ARCH — методическое пособие</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap">
 <style>
-*{box-sizing:border-box}html,body{margin:0;background:#F6F4F0;color:#0A0F1A;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.gate{position:sticky;top:0;z-index:10;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:12px 16px;background:#F9DADA;border-bottom:1px solid #E8A3A3;border-left:4px solid #C0392B}
-.badge{display:inline-flex;align-items:center;gap:6px;background:#C0392B;color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:6px;white-space:nowrap}
-.txt{flex:1 1 180px;font-size:13px;line-height:1.25;color:#8A3232;font-weight:600}
-form{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
-input{width:150px;height:38px;padding:0 12px;border:1px solid #E8A3A3;border-radius:7px;background:#fff;font:600 14px 'Inter Tight',Arial,sans-serif;color:#0A0F1A}
-input::placeholder{color:#B87A7A;font-weight:500}
-input:focus-visible{outline:2px solid #C0392B;outline-offset:1px}
-button{height:38px;padding:0 18px;border:0;border-radius:7px;background:#C0392B;color:#fff;font:700 13.5px 'Inter Tight',Arial,sans-serif;cursor:pointer;white-space:nowrap}
-button:hover{opacity:.9}button:disabled{opacity:.6}
-.err{flex-basis:100%;min-height:0;margin:0;font-size:12.5px;font-weight:700;color:#8A3232}
-.err:empty{display:none}
-.prev{position:relative;height:calc(100vh - 62px);overflow:hidden;pointer-events:none;user-select:none}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#F6F4F0;color:#0A0F1A;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.prev{position:fixed;inset:0;overflow:hidden;pointer-events:none;user-select:none;transition:opacity .7s ease}
 .prev img{display:block;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top}
-.prev::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(246,244,240,0) 55%,#F6F4F0 100%)}
+.prev::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(246,244,240,.25),rgba(246,244,240,.75))}
 .prev .m{display:none}
-@media (max-width:700px){.prev .d{display:none}.prev .m{display:block}input{flex:1 1 40%;width:auto;min-width:0}form{flex:1 1 100%}button{flex:1 1 100%}.txt{flex-basis:100%;font-size:12.5px}.gate{padding:10px 14px}}
+.gate{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.card{position:relative;width:min(440px,100%);padding:26px 30px 12px;background:#F6F4F0;border:1.5px solid #0A0F1A;box-shadow:0 34px 80px -24px rgba(10,15,26,.35);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.k{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#848A9A}
+.k img{width:26px;height:26px;display:block}
+h1{margin:0;font-size:34px;line-height:.98;font-weight:800;letter-spacing:-.045em}
+h1 .g{display:block;color:#848A9A}
+h1 .g.shine{background:linear-gradient(100deg,#848A9A 30%,#2B4FD8 41%,#1A82FF 48%,#EDC3D2 56%,#BED0EE 62%,#848A9A 72%);background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sweep 2s ease-in-out .1s forwards}
+@keyframes sweep{to{background-position:0 0}}
+form{position:relative;margin-top:24px}
+.pill{position:relative;overflow:hidden;display:flex;align-items:center;height:44px;padding:0 6px 0 18px;border:1.5px solid #0A0F1A;border-radius:999px;transition:border-color .5s,box-shadow .3s}
+.pill:focus-within{box-shadow:0 0 0 3px rgba(26,130,255,.25)}
+.pill:before{content:'';position:absolute;inset:0;z-index:0;border-radius:999px;background:linear-gradient(100deg,#13234B,#2B4FD8,#1A82FF,#6E7FE0,#2B4FD8,#13234B);background-size:300% 100%;opacity:0;transition:opacity .45s}
+input{position:relative;z-index:1;flex:1 1 auto;min-width:0;height:100%;border:0;outline:0;background:transparent;padding:0;color:#0A0F1A;font:700 15px/1 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em;transition:opacity .25s}
+input::placeholder{color:#0A0F1A;opacity:.45}
+button{position:relative;z-index:1;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#0A0F1A;color:#F6F4F0;font:700 15px/1 'Inter Tight',Arial,sans-serif;cursor:pointer;transition:opacity .25s,transform .2s}
+button:hover{transform:translateX(2px)}button:disabled{cursor:default;transform:none}
+.say{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;font:700 14px/1 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 6px rgba(10,15,26,.35);opacity:0;pointer-events:none;transition:opacity .45s .35s}
+.err{margin:9px 4px 0;min-height:15px;font-size:12.5px;line-height:1.2;font-weight:700;color:#C0392B}
+form.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+form.opening .pill{border-color:transparent;animation:ring 1.4s ease-out}
+form.opening .pill:before{opacity:1;animation:flow 1.6s linear infinite}
+form.opening input,form.opening button{opacity:0}
+form.opening .say{opacity:1}
+@keyframes flow{to{background-position:-300% 0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(26,130,255,.55)}100%{box-shadow:0 0 0 28px rgba(26,130,255,0)}}
+.spark{position:absolute;z-index:3;left:var(--x);top:var(--y);font-size:var(--s);line-height:1;color:var(--c);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.2);animation:spark 1.3s cubic-bezier(.15,.7,.3,1) var(--d) forwards}
+@keyframes spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}45%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(180deg)}}
+body.leave .card{opacity:0;transform:translateY(-10px) scale(1.03)}
+body.leave .prev{opacity:0}
+@media (max-width:700px){.prev .d{display:none}.prev .m{display:block}.card{padding:22px 20px 14px}h1{font-size:28px}input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style></head><body>
-<div class="gate" role="region" aria-label="Вход">
-  <span class="badge">🔒 ИСП × AI2ARCH</span>
-  <form id="f" autocomplete="on">
-    <input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" required>
-    <button id="b" type="submit">Войти</button>
-  </form>
-  <p class="err" id="e" role="alert"></p>
-</div>
 <div class="prev" aria-hidden="true"><img class="d" alt="" src="__PREV_D__"><img class="m" alt="" src="__PREV_M__"></div>
+<main class="gate">
+  <div class="card">
+    <p class="k"><img src="/images/ai2arch-sign.png" alt="">Корпоративное обучение</p>
+    <h1>ИСП × AI2ARCH <span class="g" id="g">Методическое пособие</span></h1>
+    <form id="f" autocomplete="on">
+      <div class="pill"><input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" enterkeyhint="go" required><button id="b" type="submit" aria-label="Войти">→</button></div>
+      <p class="err" id="e" role="alert"></p>
+    </form>
+  </div>
+</main>
 <script>
 (function(){
   var D = __PAYLOAD__;
-  var f=document.getElementById('f'), er=document.getElementById('e'), bt=document.getElementById('b');
+  var d=document, f=d.getElementById('f'), er=d.getElementById('e'), bt=d.getElementById('b'), inp=d.getElementById('p');
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function b64(s){ var r=atob(s), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
   async function keyFrom(pass){
-    var enc=new TextEncoder();
-    var base=await crypto.subtle.importKey('raw', enc.encode(pass.trim()), 'PBKDF2', false, ['deriveKey']);
+    var base=await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.trim()), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(D.s), iterations:D.i, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
   }
-  async function open(key){
-    var buf=await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(D.n)}, key, b64(D.c));
-    var html=new TextDecoder().decode(buf), hash=location.hash;
-    document.open(); document.write(html); document.close();
-    if(hash){ setTimeout(function(){ var el=document.getElementById(hash.slice(1)); if(el) el.scrollIntoView(); }, 60); }
+  async function decrypt(key){ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(D.n)}, key, b64(D.c))); }
+  function show(html, fx){
+    var hash=location.hash;
+    try{ if(fx) sessionStorage.setItem('isp_fx','1'); }catch(x){}
+    if(hash==='#toc' || hash==='#top'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(x){} }
+    d.open(); d.write(html); d.close();
+    if(hash && hash!=='#toc' && hash!=='#top'){ setTimeout(function(){ var el=d.getElementById(hash.slice(1)); if(el) el.scrollIntoView(); }, fx?900:60); } else { window.scrollTo(0,0); setTimeout(function(){ window.scrollTo(0,0); }, 60); }
   }
-  async function tryKey(key, silent){
-    try{ await open(key); return true; }catch(x){ if(!silent) er.textContent='Неверный пароль'; return false; }
+  /* искры из центра пилюли */
+  function burst(n, delay){
+    var C=['#2B4FD8','#1A82FF','#EDC3D2','#BED0EE','#13234B'], G=['✦','✧','✦','•'];
+    var pill=f.querySelector('.pill'), fr=f.getBoundingClientRect(), pr=pill.getBoundingClientRect();
+    var cx=pr.left-fr.left+pr.width/2, cy=pr.top-fr.top+pr.height/2;
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2, r=80+Math.random()*160, s=d.createElement('span');
+      s.className='spark'; s.textContent=G[i%G.length];
+      s.style.cssText='--x:'+(cx+(Math.random()-.5)*pr.width*.8)+'px;--y:'+cy+'px;--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r*.7-30)+'px;--s:'+(10+Math.random()*14)+'px;--c:'+C[i%C.length]+';--d:'+(delay+Math.random()*.25)+'s';
+      f.appendChild(s);
+    }
   }
+  /* пароль верный: пилюля наливается цветом, разлетаются искры, заголовок переливается, плашка уходит и проявляется пособие */
+  function magic(html){
+    inp.disabled=true; bt.disabled=true; er.textContent='';
+    if(calm){ show(html, false); return; }
+    var say=d.createElement('span'); say.className='say'; say.textContent='Открываем пособие'; f.querySelector('.pill').appendChild(say);
+    f.classList.add('opening');
+    burst(22,0); burst(16,.45); burst(10,.95);
+    d.getElementById('g').classList.add('shine');
+    setTimeout(function(){ d.body.classList.add('leave'); }, 1650);
+    setTimeout(function(){ show(html, true); }, 2250);
+  }
+  function nope(){ er.textContent='Неверный пароль'; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); inp.select(); }
   f.addEventListener('submit', async function(ev){
-    ev.preventDefault(); er.textContent=''; bt.disabled=true; bt.textContent='Проверяем…';
-    try{
-      if(!(window.crypto&&crypto.subtle)){ er.textContent='Откройте страницу по защищённой ссылке https://'; return; }
-      var key=await keyFrom(document.getElementById('p').value);
-      var raw=await crypto.subtle.exportKey('raw', key);
-      var ok=await tryKey(key, false);
-      if(ok){ try{ sessionStorage.setItem('isp_k', btoa(String.fromCharCode.apply(null,new Uint8Array(raw)))); }catch(x){} }
-    } finally { bt.disabled=false; bt.textContent='Войти'; }
+    ev.preventDefault(); er.textContent='';
+    if(!(window.crypto&&crypto.subtle)){ er.textContent='Откройте страницу по защищённой ссылке https://'; return; }
+    bt.disabled=true;
+    var key, html;
+    try{ key=await keyFrom(inp.value); html=await decrypt(key); }
+    catch(x){ bt.disabled=false; nope(); return; }
+    try{ var raw=await crypto.subtle.exportKey('raw', key); sessionStorage.setItem('isp_k', btoa(String.fromCharCode.apply(null,new Uint8Array(raw)))); }catch(x){}
+    magic(html);
   });
-  /* повторное открытие в той же вкладке: ключ хранится до закрытия вкладки */
+  /* повторное открытие в той же вкладке: ключ хранится до закрытия вкладки, без анимации */
   window.addEventListener('load', function(){
     try{
       var saved=sessionStorage.getItem('isp_k');
       if(saved && window.crypto && crypto.subtle){
-        crypto.subtle.importKey('raw', b64(saved), {name:'AES-GCM'}, false, ['decrypt']).then(function(k){ return tryKey(k, true); }).then(function(ok){ if(!ok) sessionStorage.removeItem('isp_k'); });
+        crypto.subtle.importKey('raw', b64(saved), {name:'AES-GCM'}, false, ['decrypt']).then(decrypt).then(function(h){ show(h, false); }, function(){ sessionStorage.removeItem('isp_k'); });
       }
     }catch(x){}
   });
@@ -778,4 +958,5 @@ if __name__ == "__main__":
     else:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         open(OUT, "w", encoding="utf-8").write(encrypt(plain, pw))
+        open(ICS_OUT, "w", encoding="utf-8", newline="").write(build_ics())
         print("ok (encrypted)", OUT, os.path.getsize(OUT))
