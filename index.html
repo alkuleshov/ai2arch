@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6F4F0">
 <title>AI2ARCH — лаборатория проектного интеллекта</title>
-<meta name="description" content="Лаборатория проектного интеллекта AI2ARCH: исследуем, обучаем и внедряем ИИ в архитектуре и девелопменте. Скрининг объекта для инвесторов и собственников от 15 000 ₽, курсы повышения квалификации ЮФУ от 5 000 ₽, обучение проектных бюро.">
+<meta name="description" content="Лаборатория проектного интеллекта AI2ARCH: исследуем, обучаем и внедряем ИИ в архитектуре и девелопменте. Скрининг участка или здания перед покупкой за 15 000 ₽, курсы повышения квалификации ЮФУ от 5 000 ₽, обучение проектных бюро.">
 <link rel="canonical" href="https://ai2arch.ru/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://ai2arch.ru/">
 <meta property="og:title" content="AI2ARCH — лаборатория проектного интеллекта">
-<meta property="og:description" content="Скрининг объекта: вердикт «входить в сделку или нет» за 15 000 ₽. Курсы ЮФУ по ИИ от 5 000 ₽, обучение проектных бюро, исследования и методики.">
+<meta property="og:description" content="Присмотрели участок или здание? Проверим до задатка за 15 000 ₽: что там можно строить и не переплачиваете ли вы. Курсы ЮФУ по ИИ от 5 000 ₽, обучение проектных бюро.">
 <meta property="og:image" content="https://ai2arch.ru/images/og-ai2arch.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,18 +27,18 @@
 /* Главная: лаборатория (исследуем · обучаем · внедряем) + все платные услуги + запись на курс на самой странице */
 :root{
   color-scheme:light;
-  --paper:#F6F4F0; --grid:#E1DDD5; --cell:#F1E1E7; --panel:#E7E3DB; --card:#FBFAF7;
+  --paper:#F6F4F0; --grid:#E1DDD5; --gridbg:#E9E5DD; --cell:#F1E1E7; --panel:#E7E3DB; --card:#FBFAF7;
   --ink:#0A0F1A; --ink-hover:#1E2636; --gray:#848A9A; --muted:#5A6070;
   --azure:#1A82FF; --blush:#EDC3D2; --cobalt:#2B4FD8; --midnight:#13234B; --powder:#BED0EE; --sand:#E6D9BE;
   --on-dark:#F6F4F0; --on-dark-2:#EDC3D2; --ok:#1F7A4D; --bad:#B3261E;
   --sans:'Inter Tight','Helvetica Neue',Arial,system-ui,sans-serif;
-  --cols:4; --row:88px;
+  --cols:4; --gcols:2; --row:176px;
   --pad:max(16px, env(safe-area-inset-left,0px)); --pad-r:max(16px, env(safe-area-inset-right,0px));
   --top:52px;
 }
-@media (min-width:900px){ :root{ --cols:8; --row:120px; --pad:max(32px, env(safe-area-inset-left,0px)); --pad-r:max(32px, env(safe-area-inset-right,0px)); --top:60px; } }
+@media (min-width:900px){ :root{ --cols:8; --gcols:4; --row:240px; --pad:max(32px, env(safe-area-inset-left,0px)); --pad-r:max(32px, env(safe-area-inset-right,0px)); --top:60px; } }
 *{ box-sizing:border-box; }
-html{ background:var(--paper); scroll-behavior:smooth; scroll-padding-top:calc(var(--top) + 8px); }
+html{ background:var(--paper); scroll-behavior:smooth; scroll-padding-top:var(--top); }
 body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.35; -webkit-font-smoothing:antialiased; overflow-x:clip; }
 a{ color:inherit; }
 :focus-visible{ outline:2px solid var(--azure); outline-offset:3px; }
@@ -46,8 +46,8 @@ h1,h2,h3,p{ margin:0; }
 
 .band{
   position:relative; padding-left:var(--pad); padding-right:var(--pad-r);
-  background-image:linear-gradient(to right, var(--grid) 0 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px);
-  background-size:calc((100% - var(--pad) - var(--pad-r)) / var(--cols)) 100%, 100% var(--row);
+  background-image:linear-gradient(to right, var(--gridbg) 0 1px, transparent 1px), linear-gradient(to bottom, var(--gridbg) 0 1px, transparent 1px);
+  background-size:calc((100% - var(--pad) - var(--pad-r)) / var(--gcols)) 100%, 100% var(--row);
   background-position:var(--pad) 0, 0 0;
   border-bottom:1px solid var(--grid);
 }
@@ -71,15 +71,20 @@ h1,h2,h3,p{ margin:0; }
 .logo{ display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; letter-spacing:-0.04em; font-size:19px; }
 .logo img{ width:30px; height:30px; display:block; }
 .logo small{ font-size:12px; font-weight:600; letter-spacing:-0.01em; color:var(--muted); display:none; }
-.top nav{ display:none; margin-left:auto; gap:22px; }
+.top nav{ display:none; margin-left:auto; gap:22px; align-items:center; }
+.top nav .dd-m a:hover{ text-decoration:none; }
 .top nav a{ font-size:14px; font-weight:700; text-decoration:none; letter-spacing:-0.01em; }
 .top nav a:hover{ text-decoration:underline; text-underline-offset:4px; }
 .top-cta{ margin-left:auto; min-height:38px; padding:0 14px; font-size:13.5px; gap:8px; }
 .top-cta i{ width:8px; height:8px; border-radius:50%; background:#3BD07A; box-shadow:0 0 0 3px rgba(59,208,122,.25); }
+@media (max-width:380px){ .badge{ width:auto; max-width:100%; font-size:12px; white-space:normal; } }
+@media (max-width:420px){ .logo{ font-size:17px; gap:7px; } .logo img{ width:26px; height:26px; } .top{ gap:10px; } .top-cta{ margin-left:10px; padding:0 11px; font-size:13px; gap:6px; } }
 @media (min-width:1100px){ .logo small{ display:block; } .top nav{ display:flex; } .top-cta{ margin-left:8px; } }
 
 /* ---------- ПЕРВЫЙ ЭКРАН ---------- */
-.hero{ padding-block:18px 22px; }
+.hero{ padding-block:18px 22px; min-height:calc(100vh - var(--top)); min-height:calc(100svh - var(--top)); display:flex; flex-direction:column; justify-content:center; position:relative; }
+.hero>.wrap{ width:100%; }
+.scroll-cue{ display:none; }
 .hero-g{ display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
 .brand{ font-size:clamp(30px, 8.4vw, 76px); }
 .brand .g{ display:block; }
@@ -87,17 +92,20 @@ h1,h2,h3,p{ margin:0; }
 .hero-lead b{ color:var(--cobalt); }
 .triad{ display:none; }
 .d-only{ display:none; }
-@media (min-width:900px){ .d-only{ display:inline; } }
+@media (min-width:900px){ .d-only{ display:inline; } .m-only{ display:none; } }
+br.d-only{ display:none; } @media (min-width:900px){ br.d-only{ display:inline; } }
 @media (max-width:899px){
   .brand{ font-size:clamp(26px, 7.2vw, 34px); }
   .brand .g{ display:inline; }
   .hero{ padding-block:14px 18px; }
   .hero-g{ gap:12px; }
-  .tile::after{ top:10px; right:10px; bottom:auto; width:26px; height:26px; }
-  .tile h3{ padding-right:30px; }
 }
 @media (min-width:900px){
-  .hero{ padding-block:40px 44px; }
+  .hero{ padding-block:40px 72px; }
+  .scroll-cue{ display:flex; align-items:center; gap:8px; position:absolute; left:var(--pad); bottom:22px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); text-decoration:none; }
+  .scroll-cue svg{ width:14px; height:14px; animation:cue 1.8s ease-in-out infinite; }
+  @keyframes cue{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(4px) } }
+  @media (prefers-reduced-motion:reduce){ .scroll-cue svg{ animation:none } }
   .hero-g{ grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:48px; align-items:center; }
   .hero-l{ display:flex; flex-direction:column; gap:22px; }
   .triad{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1.5px solid var(--ink); }
@@ -112,20 +120,29 @@ h1,h2,h3,p{ margin:0; }
 /* Панель-витрина (фирменный элемент) */
 .panel{ background:var(--ink); border-radius:22px; padding:6px; width:100%; max-width:760px; margin-inline:auto; }
 .panel-in{ background:var(--panel); border-radius:17px; padding:6px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+.panel-bar a{ color:var(--cobalt); text-decoration:none; }
+.panel-bar a:hover{ text-decoration:underline; }
 .panel-bar{ grid-column:1/-1; display:flex; justify-content:space-between; gap:10px; padding:2px 8px; font-size:10.5px; font-weight:700; }
-.tile{ position:relative; border-radius:12px; padding:10px; min-height:122px; display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; overflow:hidden; }
-.tile .k{ display:block; font-size:10.5px; font-weight:700; opacity:.78; margin-bottom:3px; }
-.tile h3{ font-size:16px; line-height:1; font-weight:800; letter-spacing:-0.03em; }
-.tile-foot{ display:flex; align-items:flex-end; justify-content:space-between; gap:6px; position:relative; z-index:1; }
-.tile .big{ font-size:44px; line-height:.82; font-weight:800; letter-spacing:-0.06em; }
-.tile .unit{ font-size:11px; font-weight:700; line-height:1.15; text-align:right; }
+.tile{ position:relative; border-radius:12px; padding:10px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; text-decoration:none; overflow:hidden; color:var(--ink); }
+a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
+.tile .k{ display:block; font-size:10.5px; font-weight:700; opacity:.8; margin-bottom:3px; padding-right:30px; }
+.tile h3{ font-size:16px; line-height:1; font-weight:800; letter-spacing:-0.03em; padding-right:30px; }
+.tile-d{ margin-top:5px; font-size:12px; line-height:1.2; font-weight:600; }
+.tile-foot{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:2px 8px; }
+.tile .price{ font-size:24px; line-height:.9; font-weight:800; letter-spacing:-0.045em; white-space:nowrap; }
+.tile .unit{ font-size:10.5px; font-weight:700; line-height:1.15; opacity:.8; }
 .tile--powder{ background:var(--powder); }
 .tile--cobalt{ background:var(--cobalt); color:var(--on-dark); }
-.tile::after{ content:''; position:absolute; right:10px; bottom:42px; width:36px; height:36px; }
+.tile::after{ content:''; position:absolute; top:10px; right:10px; width:24px; height:24px; pointer-events:none; }
 .tile--powder::after{ border:2px dashed var(--ink); background:linear-gradient(var(--ink),var(--ink)) left 18% top 18%/56% 30% no-repeat, linear-gradient(var(--ink),var(--ink)) left 18% bottom 18%/26% 44% no-repeat; }
 .tile--cobalt::after{ border:2px solid var(--on-dark); background:repeating-linear-gradient(45deg, var(--on-dark) 0 1.5px, transparent 1.5px 6px); }
 .tile .live{ display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; background:var(--on-dark); color:var(--cobalt); border-radius:99px; padding:2px 7px; margin-top:6px; width:max-content; }
 .tile .live i{ width:6px; height:6px; border-radius:50%; background:#3BD07A; }
+.tile-courses{ display:grid; }
+.tile-courses a{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 8px; padding:6px 0 0; margin-top:6px; border-top:1px solid rgba(246,244,240,.35); text-decoration:none; color:inherit; }
+.tile-courses span{ font-size:13px; line-height:1.1; font-weight:800; letter-spacing:-0.02em; }
+.tile-courses b{ font-size:12px; font-weight:700; white-space:nowrap; opacity:.9; }
+.tile-courses a:hover span{ text-decoration:underline; text-underline-offset:3px; }
 .index{ grid-column:1/-1; display:flex; flex-direction:column; gap:3px; }
 .ix{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:9px; padding:6px 10px; border-radius:9px; text-decoration:none; color:var(--ink); transition:filter .15s; }
 .ix:hover{ filter:brightness(.95); }
@@ -140,11 +157,17 @@ h1,h2,h3,p{ margin:0; }
   .panel{ border-radius:26px; padding:8px; }
   .panel-in{ border-radius:19px; padding:8px; gap:6px; }
   .panel-bar{ font-size:11px; }
-  .tile{ min-height:200px; padding:14px; }
-  .tile h3{ font-size:21px; }
-  .tile .big{ font-size:76px; }
-  .tile .unit{ font-size:12px; }
-  .tile::after{ width:58px; height:58px; bottom:84px; right:14px; }
+  .tile{ min-height:210px; padding:16px; gap:14px; }
+  .tile .k{ font-size:11.5px; padding-right:64px; }
+  .tile h3{ font-size:24px; padding-right:64px; }
+  .tile-d{ margin-top:8px; font-size:14px; max-width:24ch; }
+  .tile .price{ font-size:44px; }
+  .tile .unit{ font-size:12px; text-align:right; }
+  .tile::after{ width:48px; height:48px; top:16px; right:16px; }
+  .tile .live{ font-size:11.5px; margin-top:8px; }
+  .tile-courses a{ padding-top:9px; margin-top:9px; }
+  .tile-courses span{ font-size:17px; }
+  .tile-courses b{ font-size:14px; }
   .ix{ padding:9px 12px; gap:10px; }
   .ix-t{ font-size:19px; }
   .ix-s{ font-size:11px; margin-top:3px; }
@@ -163,7 +186,7 @@ h1,h2,h3,p{ margin:0; }
 .sec-h{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-bottom:24px; }
 .sec-h h2{ font-size:clamp(34px, 8.6vw, 64px); }
 .sec-h p.small{ max-width:52ch; font-size:14px; }
-@media (min-width:900px){ .sec{ padding-block:56px 64px; } .sec-h{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:end; gap:40px; margin-bottom:34px; } }
+@media (min-width:900px){ .sec{ padding-block:40px 64px; } .sec-h{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:end; gap:40px; margin-bottom:28px; } }
 
 /* ---------- КТО ВЫ ---------- */
 .who{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
@@ -184,7 +207,8 @@ h1,h2,h3,p{ margin:0; }
 .scr{ background-color:var(--powder); background-image:linear-gradient(to right, rgba(10,15,26,.08) 0 1px, transparent 1px), linear-gradient(to bottom, rgba(10,15,26,.08) 0 1px, transparent 1px); border-bottom:0; }
 .scr-g{ display:grid; grid-template-columns:minmax(0,1fr); gap:28px; }
 .scr .kick{ color:var(--midnight); }
-.scr h2{ font-size:clamp(40px, 10vw, 84px); margin:12px 0 14px; }
+.scr h2{ font-size:clamp(32px, 8vw, 58px); margin:12px 0 14px; }
+.scr h2 .g{ display:block; }
 .scr h2 .g{ color:#4B5A85; }
 .scr-lead{ font-size:clamp(16px,1.6vw,19px); line-height:1.35; font-weight:500; max-width:52ch; }
 .scr-lead b{ font-weight:800; }
@@ -228,6 +252,8 @@ h1,h2,h3,p{ margin:0; }
 .course{ display:flex; flex-direction:column; gap:14px; padding:18px; border-radius:16px; }
 .course.c1{ background:var(--blush); } .course.c2{ background:var(--cobalt); color:var(--on-dark); }
 .c-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.c-top > div:first-child{ min-width:0; }
+@media (max-width:380px){ .c-top h3{ font-size:27px; } .c-hrs b{ font-size:48px; } }
 .c-top small{ font-size:12px; font-weight:700; opacity:.8; }
 .c-top h3{ font-size:clamp(30px,4vw,44px); font-weight:800; letter-spacing:-0.045em; line-height:.95; margin-top:4px; }
 .c-hrs{ text-align:right; flex:none; }
@@ -344,6 +370,32 @@ footer.band{ padding-block:22px 30px; }
 .foot{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; font-size:13px; color:var(--muted); }
 .foot b{ color:var(--ink); }
 @media (min-width:900px){ .foot{ grid-template-columns:1fr 2fr 1fr; } }
+
+/* Кнопка «наверх»: появляется после прокрутки */
+.to-top{ position:fixed; right:max(16px, env(safe-area-inset-right,0px)); bottom:max(16px, env(safe-area-inset-bottom,0px)); width:44px; height:44px; border-radius:50%; border:0; background:var(--ink); color:var(--paper); display:grid; place-items:center; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .2s, transform .2s, visibility .2s; z-index:40; box-shadow:0 4px 14px rgba(10,15,26,.25); }
+.to-top.on{ opacity:1; visibility:visible; transform:none; }
+.to-top svg{ width:18px; height:18px; }
+.to-top:hover{ background:var(--ink-hover); }
+.scr-r{ display:flex; flex-direction:column; gap:22px; }
+.asks{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.asks small{ flex-basis:100%; font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+.asks span{ font-size:13.5px; font-weight:700; line-height:1.25; padding:6px 10px; border-radius:10px; background:var(--card); border:1px solid rgba(10,15,26,.12); }
+
+/* Меню «Курсы» с выпадающим списком */
+.dd{ position:relative; }
+.dd > a{ display:inline-flex; align-items:center; gap:5px; }
+.dd > a svg{ width:10px; height:10px; transition:transform .15s; }
+.dd-m{ position:absolute; top:100%; left:-16px; padding-top:14px; min-width:280px; opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .15s, transform .15s, visibility .15s; }
+.dd-m::before{ content:''; position:absolute; inset:14px 0 0; background:var(--card); border:1px solid var(--ink); border-radius:12px; box-shadow:0 10px 30px rgba(10,15,26,.14); z-index:-1; }
+.dd:hover .dd-m, .dd:focus-within .dd-m{ opacity:1; visibility:visible; transform:none; }
+.dd:hover > a svg, .dd:focus-within > a svg{ transform:rotate(180deg); }
+.top nav .dd-m a{ display:flex; flex-direction:column; gap:2px; padding:9px 16px; text-decoration:none; }
+.dd-m a:first-child{ margin-top:6px; } .dd-m a:last-child{ margin-bottom:6px; }
+.dd-m a:hover{ background:var(--cell); }
+.dd-m a:hover b{ text-decoration:underline; text-underline-offset:3px; }
+.dd-m b{ font-size:14px; font-weight:800; letter-spacing:-0.01em; }
+.dd-m span{ font-size:12px; font-weight:600; color:var(--muted); }
+.dd-m small{ display:block; margin:6px 16px 0; padding-top:10px; border-top:1px solid var(--grid); font-size:10.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -373,7 +425,16 @@ footer.band{ padding-block:22px 30px; }
   <a class="logo" href="#top"><img src="images/ai2arch-sign.png" alt="" width="30" height="30">AI2ARCH<small>Лаборатория проектного интеллекта</small></a>
   <nav aria-label="Разделы">
     <a href="#screening">Скрининг объекта</a>
-    <a href="#courses">Курсы ЮФУ</a>
+    <div class="dd">
+      <a href="#courses" aria-haspopup="true">Курсы <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <div class="dd-m">
+        <a href="#course-1"><b>ИИ в&nbsp;архитектуре</b><span>Ступень 1 · 5&nbsp;000&nbsp;₽</span></a>
+        <a href="#course-2"><b>ИИ в&nbsp;редевелопменте</b><span>Ступень 2 · 18&nbsp;900&nbsp;₽</span></a>
+        <small>Уже учитесь</small>
+        <a href="archi-guide.html?from=index"><b>Пособие ступени 1</b><span>Занятия, промпты, задания</span></a>
+        <a href="redev-guide.html?from=index"><b>Пособие ступени 2</b><span>Лекции, лонгриды, шаблоны</span></a>
+      </div>
+    </div>
     <a href="#bureau">Для бюро</a>
     <a href="#research">Исследования</a>
   </nav>
@@ -391,49 +452,51 @@ footer.band{ padding-block:22px 30px; }
       <div class="triad">
         <a href="#research"><b>Исследуем</b><span>Методики анализа объектов и&nbsp;территорий, открытые гайды</span><em>Гайд «53 способа» →</em></a>
         <a href="#courses"><b>Обучаем</b><span>Курсы повышения квалификации ЮФУ и&nbsp;практикумы для бюро</span><em>Набор открыт →</em></a>
-        <a href="#screening"><b>Внедряем</b><span>Проверяем объекты для инвесторов, собственников и&nbsp;риэлторов</span><em>Скрининг за&nbsp;15&nbsp;000&nbsp;₽ →</em></a>
+        <a href="#screening"><b>Внедряем</b><span>Проверяем участки и&nbsp;здания перед покупкой: для тех, кто вкладывается впервые</span><em>Скрининг за&nbsp;15&nbsp;000&nbsp;₽ →</em></a>
       </div>
     </div>
     <div class="panel">
       <div class="panel-in">
-        <div class="panel-bar"><span>AI2ARCH</span><span>Ростов-на-Дону · онлайн</span></div>
+        <div class="panel-bar"><a href="#students">Уже учитесь? Пособия&nbsp;→</a><span>Ростов-на-Дону · онлайн</span></div>
         <a class="tile tile--powder" href="#screening">
-          <div><span class="k">Внедряем</span><h3>Скрининг объекта</h3></div>
-          <div class="tile-foot"><span class="big">15</span><span class="unit">тыс.&nbsp;₽<br>неделя</span></div>
+          <div class="tile-top"><span class="k"><span class="d-only">Внедряем · первая покупка</span><span class="m-only">Первая покупка</span></span><h3>Скрининг участка или здания</h3><p class="tile-d"><span class="d-only">До&nbsp;задатка узнаете, что там можно строить и&nbsp;не&nbsp;переплачиваете&nbsp;ли вы</span><span class="m-only">До&nbsp;задатка: что можно строить и&nbsp;сколько платить</span></p></div>
+          <div class="tile-foot"><span class="price">15&nbsp;000&nbsp;₽</span><span class="unit">за&nbsp;объект<br class="d-only"><span class="m-only"> · </span>срок — неделя</span></div>
         </a>
-        <a class="tile tile--cobalt" href="#courses">
-          <div><span class="k">Обучаем</span><h3>Курсы ЮФУ</h3><span class="live"><i></i>набор открыт</span></div>
-          <div class="tile-foot"><span class="big">2</span><span class="unit">курса<br>от&nbsp;5&nbsp;000&nbsp;₽</span></div>
-        </a>
-        <nav class="index" aria-label="Все услуги лаборатории">
-          <a class="ix ix--powder" href="#screening"><span class="ix-n">1</span><span class="ix-t">Входить в&nbsp;сделку или нет?<span class="ix-s">Скрининг: инвесторам, собственникам, риэлторам</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--blush" href="#course-1"><span class="ix-n">2</span><span class="ix-t">ИИ в&nbsp;архитектуре<span class="ix-s">Ступень 1 · ЮФУ · 5&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--cobalt" href="#course-2"><span class="ix-n">3</span><span class="ix-t">ИИ в&nbsp;редевелопменте<span class="ix-s">Ступень 2 · ЮФУ · 18&nbsp;900&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--midnight" href="#bureau"><span class="ix-n">4</span><span class="ix-t">Обучение ИИ для бюро<span class="ix-s">Практикум на&nbsp;проектах вашей команды</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--sand" href="#research"><span class="ix-n">5</span><span class="ix-t">Гайд «53 способа ИИ в&nbsp;архитектуре»<span class="ix-s">Исследования · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <div class="tile tile--cobalt">
+          <div class="tile-top"><span class="k"><span class="d-only">Обучаем · удостоверение ЮФУ</span><span class="m-only">Удостоверение ЮФУ</span></span><h3>Курсы по&nbsp;ИИ</h3><span class="live"><i></i>набор открыт</span></div>
+          <div class="tile-courses">
+            <a href="#course-1"><span>ИИ в&nbsp;архитектуре</span><b>5&nbsp;000&nbsp;₽</b></a>
+            <a href="#course-2"><span>ИИ в&nbsp;редевелопменте</span><b>18&nbsp;900&nbsp;₽</b></a>
+          </div>
+        </div>
+        <nav class="index" aria-label="Другие услуги лаборатории">
+          <a class="ix ix--blush" href="object-calc.html"><span class="ix-n">1</span><span class="ix-t">Паспорт объекта<span class="ix-s"><span class="d-only">Девелоперам: сценарии, финмодель, цена входа · </span><span class="m-only">Девелоперам · </span>от&nbsp;150&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--midnight" href="#bureau"><span class="ix-n">2</span><span class="ix-t">Обучение ИИ для бюро<span class="ix-s">Практикум на&nbsp;проектах вашей команды</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--sand" href="#research"><span class="ix-n">3</span><span class="ix-t">Гайд «53 способа ИИ в&nbsp;архитектуре»<span class="ix-s">Исследования · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         </nav>
       </div>
     </div>
     <div class="triad-m">
       <a href="#research"><b>Исследуем</b><span>Методики анализа объектов и&nbsp;территорий, открытые гайды</span></a>
       <a href="#courses"><b>Обучаем</b><span>Курсы ЮФУ и&nbsp;практикумы для проектных бюро</span></a>
-      <a href="#screening"><b>Внедряем</b><span>Проверяем объекты для инвесторов, собственников и&nbsp;риэлторов</span></a>
+      <a href="#screening"><b>Внедряем</b><span>Проверяем участки и&nbsp;здания перед покупкой</span></a>
     </div>
   </div>
+  <a class="scroll-cue" href="#who">Дальше <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
 </section>
 
 <!-- КТО ВЫ -->
-<section class="band sec" aria-labelledby="who-h">
+<section class="band sec" id="who" aria-labelledby="who-h">
   <div class="wrap">
     <div class="sec-h">
       <h2 id="who-h" class="display">Кто вы? <span class="g">Покажем, с&nbsp;чего начать</span></h2>
       <p class="small">Одна лаборатория — разные задачи. Выберите свою роль: ведём сразу к&nbsp;нужной услуге на&nbsp;этой странице.</p>
     </div>
     <div class="who">
-      <a class="hot" href="#screening"><div class="r">Инвестор <span class="t-pw">главное</span></div><h3>Хотите вложиться в&nbsp;участок или здание?</h3><p>Не&nbsp;нужно быть девелопером. Пришлите адрес — через неделю скажем, входить в&nbsp;сделку, торговаться или отказаться.</p><div class="go">Скрининг · 15&nbsp;000&nbsp;₽ →</div></a>
-      <a href="#screening"><div class="r">Собственник <span class="t-pw">скрининг</span></div><h3>Объект простаивает или сдаётся дёшево?</h3><p>Покажем, какие функции разрешены и&nbsp;какой сценарий принесёт больше дохода — с&nbsp;цифрами рынка.</p><div class="go">2–3 сценария за&nbsp;неделю →</div></a>
-      <a href="#screening"><div class="r">Риэлтор и&nbsp;брокер <span class="t-pw">скрининг</span></div><h3>Нужны аргументы для покупателя?</h3><p>Памятка к&nbsp;объявлению: данные реестров, разрешённое использование и&nbsp;сценарии. Покупатель меньше сомневается в&nbsp;цене.</p><div class="go">Памятка к&nbsp;объявлению →</div></a>
-      <a href="#course-2"><div class="r">Девелопер и&nbsp;аналитик <span class="t-co">курс + паспорт</span></div><h3>Считаете объекты сами?</h3><p>Научим собирать инвестиционный паспорт с&nbsp;ИИ за&nbsp;дни, а&nbsp;не&nbsp;недели. Или сделаем паспорт за&nbsp;вас.</p><div class="go">«ИИ в&nbsp;редевелопменте» →</div></a>
+      <a class="hot" href="#screening"><div class="r">Покупаете впервые <span class="t-pw">главное</span></div><h3>Присмотрели участок или здание?</h3><p>Разбираться в&nbsp;градостроительстве не&nbsp;нужно. Пришлите адрес — через неделю скажем простыми словами: покупать, торговаться или искать другой.</p><div class="go">Скрининг · 15&nbsp;000&nbsp;₽ →</div></a>
+      <a href="#screening"><div class="r">Собственник <span class="t-pw">скрининг</span></div><h3>Есть объект, но&nbsp;непонятно, что с&nbsp;ним делать?</h3><p>Участок пустует, здание простаивает или сдаётся дёшево. Покажем, что на&nbsp;нём разрешено и&nbsp;что выгоднее: сдать, продать или перестроить.</p><div class="go">2–3 сценария за&nbsp;неделю →</div></a>
+      <a href="#screening"><div class="r">Риэлтор и&nbsp;брокер <span class="t-pw">для клиента</span></div><h3>Клиент сомневается в&nbsp;объекте?</h3><p>Закажите скрининг для покупателя или продавца. Независимая проверка с&nbsp;источниками снимает вопросы о&nbsp;том, что можно построить и&nbsp;сколько это стоит.</p><div class="go">Скрининг для клиента →</div></a>
+      <a href="object-calc.html"><div class="r">Девелопер и&nbsp;опытный инвестор <span class="t-co">паспорт + курс</span></div><h3>Нужна полная оценка объекта?</h3><p>Паспорт объекта: рынок, 3–4 сценария, финмодель и&nbsp;предельная цена входа за&nbsp;2–3 недели. Или научим собирать такой паспорт самим.</p><div class="go">Паспорт · от&nbsp;150&nbsp;000&nbsp;₽ →</div></a>
       <a href="#bureau"><div class="r">Архитектурное бюро <span class="t-mn">для команды</span></div><h3>Хотите внедрить ИИ в&nbsp;работу команды?</h3><p>Практикум на&nbsp;ваших живых проектах: анализ участка, концепции, визуализации, Revit, тексты.</p><div class="go">Собрать программу →</div></a>
       <a href="#course-1"><div class="r">Архитектор и&nbsp;студент <span class="t-bl">старт</span></div><h3>Не&nbsp;знаете, с&nbsp;чего начать с&nbsp;ИИ?</h3><p>Курс ЮФУ за&nbsp;2,5&nbsp;недели: цифровая модель территории, ИИ-анализ и&nbsp;презентация. Опыт не&nbsp;нужен.</p><div class="go">«ИИ в&nbsp;архитектуре» · 5&nbsp;000&nbsp;₽ →</div></a>
     </div>
@@ -444,13 +507,13 @@ footer.band{ padding-block:22px 30px; }
 <section class="band sec scr" id="screening" aria-labelledby="scr-h">
   <div class="wrap scr-g">
     <div>
-      <div class="kick">Внедряем · скрининг участка или здания</div>
-      <h2 id="scr-h" class="display">Входить в&nbsp;сделку <span class="g">или нет?</span></h2>
-      <p class="scr-lead">Для тех, кто думает вложиться, даже если это первая сделка. <b>Узнайте до&nbsp;задатка</b>, что разрешено на&nbsp;объекте, где стоп-факторы и&nbsp;до&nbsp;какой цены покупка окупается. У&nbsp;каждой цифры — источник.</p>
+      <div class="kick">Внедряем · скрининг для тех, кто покупает впервые</div>
+      <h2 id="scr-h" class="display">Присмотрели участок или здание? <span class="g">Проверим до&nbsp;задатка</span></h2>
+      <p class="scr-lead">Для тех, кто вкладывается в&nbsp;недвижимость впервые, и&nbsp;для собственников, которые не&nbsp;знают, что делать с&nbsp;объектом. Разбираться в&nbsp;правилах застройки не&nbsp;нужно: <b>скажем простыми словами</b>, что там можно строить, что помешает и&nbsp;сколько разумно платить. У&nbsp;каждой цифры — источник.</p>
       <ol class="steps">
         <li><div><b>Адрес или кадастровый номер</b><span>Документы не&nbsp;обязательны</span></div></li>
-        <li><div><b>Неделя работы</b><span>Реестры, правила застройки, рынок</span></div></li>
-        <li><div><b>Созвон и&nbsp;памятка</b><span>Вердикт, сценарии, список документов</span></div></li>
+        <li><div><b>Неделя работы</b><span>Реестры, правила застройки, цены рядом</span></div></li>
+        <li><div><b>Созвон и&nbsp;памятка</b><span>Покупать, торговаться или искать другой; что запросить у&nbsp;продавца</span></div></li>
       </ol>
       <div class="price"><b>15&nbsp;000&nbsp;₽</b><span>за&nbsp;объект, срок — неделя<em>у&nbsp;консультантов — от&nbsp;500&nbsp;000&nbsp;₽ и&nbsp;месяц</em></span></div>
       <div class="btns">
@@ -458,19 +521,22 @@ footer.band{ padding-block:22px 30px; }
         <a class="btn btn--line" href="object-sample.html">Смотреть образец</a>
       </div>
     </div>
-    <a class="verdict" href="object-sample.html" aria-label="Пример вердикта: открыть образец паспорта">
-      <div class="vd-h"><span>Пример вердикта</span><span>объект Б3 · 2&nbsp;394,8&nbsp;м²</span></div>
-      <div class="vd-v"><small>Вердикт</small><b>Торговаться</b><p>Продавец просит около 60&nbsp;млн&nbsp;₽. Цель окупаемости достижима при&nbsp;входе до&nbsp;56,5–62,3&nbsp;млн&nbsp;₽ без ремонта.</p></div>
-      <ul class="vd-l">
-        <li class="ok"><i aria-hidden="true">✓</i><span><b>Разрешено:</b> офисы, торговля, общепит, гостиница — до&nbsp;5&nbsp;этажей</span></li>
-        <li class="no"><i aria-hidden="true">✕</i><span><b>Стоп-фактор:</b> жилья в&nbsp;ПЗЗ нет, снос — только с&nbsp;согласием на&nbsp;66&nbsp;м² чужих помещений</span></li>
-        <li class="ok"><i aria-hidden="true">✓</i><span><b>Лучший сценарий:</b> сохранить и&nbsp;сдавать — 71&nbsp;% соответствия запросу</span></li>
-      </ul>
-      <div class="vd-f">Открыть образец паспорта →</div>
-    </a>
+    <div class="scr-r">
+      <div class="asks"><small>С&nbsp;чем приходят</small><span>«Можно&nbsp;ли поставить здесь гостевой дом?»</span><span>«Продавец просит 12&nbsp;млн — это нормально?»</span><span>«Что делать со&nbsp;зданием, которое досталось по&nbsp;наследству?»</span></div>
+  <a class="verdict" href="object-sample.html" aria-label="Пример вердикта: открыть образец паспорта">
+        <div class="vd-h"><span>Пример вердикта</span><span>объект Б3 · 2&nbsp;394,8&nbsp;м²</span></div>
+        <div class="vd-v"><small>Вердикт</small><b>Торговаться</b><p>Продавец просит около 60&nbsp;млн&nbsp;₽. Цель окупаемости достижима при&nbsp;входе до&nbsp;56,5–62,3&nbsp;млн&nbsp;₽ без ремонта.</p></div>
+        <ul class="vd-l">
+          <li class="ok"><i aria-hidden="true">✓</i><span><b>Разрешено:</b> офисы, торговля, общепит, гостиница — до&nbsp;5&nbsp;этажей</span></li>
+          <li class="no"><i aria-hidden="true">✕</i><span><b>Стоп-фактор:</b> жилья в&nbsp;ПЗЗ нет, снос — только с&nbsp;согласием на&nbsp;66&nbsp;м² чужих помещений</span></li>
+          <li class="ok"><i aria-hidden="true">✓</i><span><b>Лучший сценарий:</b> сохранить и&nbsp;сдавать — 71&nbsp;% соответствия запросу</span></li>
+        </ul>
+        <div class="vd-f">Открыть образец паспорта →</div>
+      </a>
+    </div>
   </div>
   <div class="wrap">
-    <a class="deep" href="object-calc.html"><div><b>Решили входить? Паспорт объекта</b><br><span>Рынок, 3–4 сценария, финмодель и&nbsp;предельная цена входа · 2–3 недели · для инвесторов и&nbsp;девелоперов</span></div><em>от&nbsp;150&nbsp;000&nbsp;₽ · рассчитать →</em></a>
+    <a class="deep" href="object-calc.html"><div><b>Девелоперам и&nbsp;опытным инвесторам — паспорт объекта</b><br><span>Рынок, 3–4 сценария, финмодель и&nbsp;предельная цена входа · 2–3 недели</span></div><em>от&nbsp;150&nbsp;000&nbsp;₽ · рассчитать →</em></a>
   </div>
 </section>
 
@@ -480,9 +546,9 @@ footer.band{ padding-block:22px 30px; }
     <div class="sec-h">
       <div style="display:flex;flex-direction:column;gap:14px">
         <span class="badge"><i aria-hidden="true"></i>Набор открыт · старт после набора группы</span>
-        <h2 id="courses-h" class="display">Обучаем: <span class="g">курсы повышения квалификации ЮФУ</span></h2>
+        <h2 id="courses-h" class="display">Курсы <span class="g">по&nbsp;ИИ</span></h2>
       </div>
-      <p class="small">Онлайн, на&nbsp;реальных объектах. Удостоверение выдаёт Южный федеральный университет, Академия архитектуры и&nbsp;искусств. Записаться можно прямо здесь.</p>
+      <p class="small">Повышение квалификации онлайн, на&nbsp;реальных объектах. Удостоверение выдаёт Южный федеральный университет (Академия архитектуры и&nbsp;искусств). Записаться можно прямо здесь.</p>
     </div>
     <div class="courses">
       <article class="course c1" id="course-1">
@@ -511,7 +577,7 @@ footer.band{ padding-block:22px 30px; }
       </article>
     </div>
 
-    <div class="stud" aria-label="Слушателям">
+    <div class="stud" id="students" aria-label="Слушателям">
       <a href="archi-guide.html?from=index"><small>Слушателям · ступень 1</small><b>Пособие «ИИ в&nbsp;архитектуре»</b><span>Занятия, промпты и&nbsp;задания</span></a>
       <a href="redev-guide.html?from=index"><small>Слушателям · ступень 2</small><b>Пособие «ИИ в&nbsp;редевелопменте»</b><span>Лекции, лонгриды и&nbsp;шаблоны</span></a>
       <a href="archi.html#reviews"><small>Результаты</small><b>Отзывы и&nbsp;проекты слушателей</b><span>Работы прошлых потоков</span></a>
@@ -678,6 +744,10 @@ footer.band{ padding-block:22px 30px; }
       .then(function () { finish(true); }).catch(function () { finish(false); });
   });
 })();
+</script>
+<button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<script>
+(function(){var b=document.getElementById("toTop");if(!b)return;function f(){b.classList.toggle("on",scrollY>innerHeight*1.2)}addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});})();
 </script>
 </body>
 </html>
