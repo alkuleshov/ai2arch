@@ -77,8 +77,10 @@ h1,h2,h3,p{ margin:0; }
 .top nav a:hover{ text-decoration:underline; text-underline-offset:4px; }
 .top-cta{ margin-left:auto; min-height:38px; padding:0 14px; font-size:13.5px; gap:8px; }
 .top-cta i{ width:8px; height:8px; border-radius:50%; background:#3BD07A; box-shadow:0 0 0 3px rgba(59,208,122,.25); }
+.xs-only{ display:none; }
+@media (max-width:350px){ .xs-hide{ display:none; } .xs-only{ display:inline; } }
 @media (max-width:380px){ .badge{ width:auto; max-width:100%; font-size:12px; white-space:normal; } }
-@media (max-width:420px){ .logo{ font-size:17px; gap:7px; } .logo img{ width:26px; height:26px; } .top{ gap:10px; } .top-cta{ margin-left:10px; padding:0 11px; font-size:13px; gap:6px; } }
+@media (max-width:420px){ .logo{ font-size:17px; gap:7px; } .logo img{ width:26px; height:26px; } .top{ gap:10px; } .top-cta{ margin-left:auto; padding:0 11px; font-size:13px; gap:6px; } }
 @media (min-width:1100px){ .logo small{ display:block; } .top nav{ display:flex; } .top-cta{ margin-left:8px; } }
 
 /* ---------- ПЕРВЫЙ ЭКРАН ---------- */
@@ -95,7 +97,7 @@ h1,h2,h3,p{ margin:0; }
 @media (min-width:900px){ .d-only{ display:inline; } .m-only{ display:none; } }
 br.d-only{ display:none; } @media (min-width:900px){ br.d-only{ display:inline; } }
 @media (max-width:899px){
-  .brand{ font-size:clamp(26px, 7.2vw, 34px); }
+  .brand{ font-size:clamp(23px, 6.1vw, 32px); }
   .brand .g{ display:inline; }
   .hero{ padding-block:14px 18px; }
   .hero-g{ gap:12px; }
@@ -415,6 +417,10 @@ footer.band{ padding-block:22px 30px; }
 </head>
 <body>
 <script>
+// Ссылка вида ai2arch.ru/#screening: пока страница грузится, прокрутка без анимации, затем встаём точно на раздел
+(function(){var h=location.hash.slice(1);if(!h)return;var r=document.documentElement;r.style.scrollBehavior='auto';function go(){var t=document.getElementById(decodeURIComponent(h));if(t)t.scrollIntoView();}addEventListener('load',function(){setTimeout(go,60);var f=(document.fonts&&document.fonts.ready)||Promise.resolve();f.then(function(){setTimeout(function(){go();r.style.scrollBehavior='';},150);});});})();
+</script>
+<script>
 // Старые ссылки вида ai2arch.ru/#qgis вели на пособие: переносим на его новый адрес
 (function(){var m={sprint:1,qgis:1,ai:1,gen:1,pres:1,neural:1,genviz:1,synth:1};var h=location.hash.slice(1);if(m[h]){location.replace('archi-guide.html?from=index#'+h);}})();
 </script>
@@ -438,7 +444,7 @@ footer.band{ padding-block:22px 30px; }
     <a href="#bureau">Для бюро</a>
     <a href="#research">Исследования</a>
   </nav>
-  <a class="btn btn--solid top-cta" href="#enroll"><i aria-hidden="true"></i><span class="d-only">Набор открыт ·&nbsp;</span>записаться</a>
+  <a class="btn btn--solid top-cta" href="#enroll" title="Набор открыт: запись на курсы повышения квалификации ЮФУ"><i aria-hidden="true"></i><span class="d-only">Записаться на&nbsp;курс ЮФУ</span><span class="m-only"><span class="xs-hide">Запись на&nbsp;курс ЮФУ</span><span class="xs-only">Курс ЮФУ</span></span></a>
 </header>
 
 <main id="top">
@@ -447,7 +453,7 @@ footer.band{ padding-block:22px 30px; }
 <section class="band hero" aria-labelledby="h1">
   <div class="wrap hero-g">
     <div class="hero-l">
-      <h1 id="h1" class="display brand">AI2ARCH <span class="g">Лаборатория проектного интеллекта</span></h1>
+      <h1 id="h1" class="display brand">AI2ARCH <span class="g">ИИ для архитектуры и&nbsp;недвижимости</span></h1>
       <p class="hero-lead"><b>Исследуем, обучаем и&nbsp;внедряем</b> ИИ в&nbsp;архитектуре и&nbsp;девелопменте<span class="d-only">: от&nbsp;данных участка до&nbsp;решения, которое выдерживает разговор с&nbsp;инвестором</span>.</p>
       <div class="triad">
         <a href="#research"><b>Исследуем</b><span>Методики анализа объектов и&nbsp;территорий, открытые гайды</span><em>Гайд «53 способа» →</em></a>
