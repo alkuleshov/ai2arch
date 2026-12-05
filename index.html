@@ -410,6 +410,18 @@ footer.band{ padding-block:22px 30px; }
   .panel-in{ flex:1 1 auto; grid-template-rows:auto 1fr auto; }
   .triad-sec{ padding-block:8px 0; }
 }
+
+/* Телефон: в разделе скрининга сначала суть, цена и кнопка (всё в один экран после перехода по ссылке), затем шаги и пример */
+@media (max-width:899px){
+  .scr{ padding-block:18px 48px; }
+  .scr-g > div:first-child{ display:flex; flex-direction:column; }
+  .scr h2{ margin:8px 0 10px; }
+  .scr-lead{ margin:0; }
+  .scr .price{ order:3; margin:14px 0 12px; }
+  .scr .btns{ order:4; }
+  .scr .steps{ order:5; margin-top:22px; }
+  .scr .price span em{ display:none; }
+}
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -530,9 +542,9 @@ footer.band{ padding-block:22px 30px; }
 <section class="band sec scr" id="screening" aria-labelledby="scr-h">
   <div class="wrap scr-g">
     <div>
-      <div class="kick">Внедряем · скрининг для тех, кто покупает впервые</div>
+      <div class="kick"><span class="d-only">Внедряем · скрининг для тех, кто покупает впервые</span><span class="m-only">Внедряем · скрининг</span></div>
       <h2 id="scr-h" class="display">Присмотрели участок или здание? <span class="g">Проверим до&nbsp;задатка</span></h2>
-      <p class="scr-lead">Для тех, кто вкладывается в&nbsp;недвижимость впервые, и&nbsp;для собственников, которые не&nbsp;знают, что делать с&nbsp;объектом. Разбираться в&nbsp;правилах застройки не&nbsp;нужно: <b>скажем простыми словами</b>, что там можно строить, что помешает и&nbsp;сколько разумно платить. У&nbsp;каждой цифры — источник.</p>
+      <p class="scr-lead"><span class="d-only">Для тех, кто вкладывается в&nbsp;недвижимость впервые, и&nbsp;для собственников, которые не&nbsp;знают, что делать с&nbsp;объектом. Разбираться в&nbsp;правилах застройки не&nbsp;нужно: <b>скажем простыми словами</b>, что там можно строить, что помешает и&nbsp;сколько разумно платить. У&nbsp;каждой цифры — источник.</span><span class="m-only">Для тех, кто покупает впервые, и&nbsp;для собственников. <b>Скажем простыми словами</b>, что там можно строить и&nbsp;сколько платить. У&nbsp;каждой цифры — источник.</span></p>
       <ol class="steps">
         <li><div><b>Адрес или кадастровый номер</b><span>Документы не&nbsp;обязательны</span></div></li>
         <li><div><b>Неделя работы</b><span>Реестры, правила застройки, цены рядом</span></div></li>
