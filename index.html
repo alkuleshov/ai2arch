@@ -34,11 +34,12 @@
   --sans:'Inter Tight','Helvetica Neue',Arial,system-ui,sans-serif;
   --cols:4; --gcols:2; --row:176px;
   --pad:max(16px, env(safe-area-inset-left,0px)); --pad-r:max(16px, env(safe-area-inset-right,0px));
-  --top:52px;
+  --top:52px; --safe-t:env(safe-area-inset-top,0px); --topx:calc(var(--top) + var(--safe-t));
 }
 @media (min-width:900px){ :root{ --cols:8; --gcols:4; --row:240px; --pad:max(32px, env(safe-area-inset-left,0px)); --pad-r:max(32px, env(safe-area-inset-right,0px)); --top:60px; } }
 *{ box-sizing:border-box; }
-html{ background:var(--paper); scroll-behavior:smooth; scroll-padding-top:var(--top); }
+html{ background:var(--paper); scroll-behavior:smooth; scroll-padding-top:var(--topx); }
+body{ padding-top:var(--topx); }
 body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.35; -webkit-font-smoothing:antialiased; overflow-x:clip; }
 a{ color:inherit; }
 :focus-visible{ outline:2px solid var(--azure); outline-offset:3px; }
@@ -67,7 +68,7 @@ h1,h2,h3,p{ margin:0; }
 @media (hover:hover){ .btn:hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink); } }
 
 /* ---------- ВЕРХНЯЯ ПАНЕЛЬ ---------- */
-.top{ position:sticky; top:0; z-index:50; height:var(--top); display:flex; align-items:center; gap:18px; padding:0 var(--pad-r) 0 var(--pad); background:rgba(246,244,240,.94); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--grid); }
+.top{ position:fixed; top:0; left:0; right:0; z-index:50; height:var(--topx); padding-top:var(--safe-t); box-sizing:border-box; display:flex; align-items:center; gap:18px; padding-left:var(--pad); padding-right:var(--pad-r); background:var(--paper); border-bottom:1px solid var(--grid); }
 .logo{ display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; letter-spacing:-0.04em; font-size:19px; }
 .logo img{ width:30px; height:30px; display:block; }
 .logo small{ font-size:12px; font-weight:600; letter-spacing:-0.01em; color:var(--muted); display:none; }
@@ -84,7 +85,7 @@ h1,h2,h3,p{ margin:0; }
 @media (min-width:1100px){ .logo small{ display:block; } .top nav{ display:flex; } .top-cta{ margin-left:8px; } }
 
 /* ---------- ПЕРВЫЙ ЭКРАН ---------- */
-.hero{ padding-block:18px 22px; min-height:calc(100vh - var(--top)); min-height:calc(100svh - var(--top)); display:flex; flex-direction:column; justify-content:center; position:relative; }
+.hero{ padding-block:18px 22px; min-height:calc(100vh - var(--topx)); min-height:calc(100svh - var(--topx)); display:flex; flex-direction:column; justify-content:center; position:relative; }
 .hero>.wrap{ width:100%; }
 .scroll-cue{ display:none; }
 .hero-g{ display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
@@ -399,6 +400,16 @@ footer.band{ padding-block:22px 30px; }
 .dd-m b{ font-size:14px; font-weight:800; letter-spacing:-0.01em; }
 .dd-m span{ font-size:12px; font-weight:600; color:var(--muted); }
 .dd-m small{ display:block; margin:6px 16px 0; padding-top:10px; border-top:1px solid var(--grid); font-size:10.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+
+/* Телефон: первый экран — ровно один экран (заголовок + панель на всю высоту), остальное ниже */
+@media (max-width:899px){
+  .hero{ justify-content:flex-start; padding-bottom:calc(14px + env(safe-area-inset-bottom,0px)); }
+  .hero > .wrap, .hero-g{ flex:1; display:flex; flex-direction:column; }
+  .hero-l{ flex:0 0 auto; }
+  .panel{ flex:1 1 auto; display:flex; flex-direction:column; margin-top:12px; }
+  .panel-in{ flex:1 1 auto; grid-template-rows:auto 1fr auto; }
+  .triad-sec{ padding-block:8px 0; }
+}
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -483,13 +494,18 @@ footer.band{ padding-block:22px 30px; }
         </nav>
       </div>
     </div>
+  </div>
+  <a class="scroll-cue" href="#who">Дальше <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</section>
+
+<section class="band triad-sec" aria-label="Что делает лаборатория">
+  <div class="wrap">
     <div class="triad-m">
       <a href="#research"><b>Исследуем</b><span>Методики анализа объектов и&nbsp;территорий, открытые гайды</span></a>
       <a href="#courses"><b>Обучаем</b><span>Курсы ЮФУ и&nbsp;практикумы для проектных бюро</span></a>
       <a href="#screening"><b>Внедряем</b><span>Проверяем участки и&nbsp;здания перед покупкой</span></a>
     </div>
   </div>
-  <a class="scroll-cue" href="#who">Дальше <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
 </section>
 
 <!-- КТО ВЫ -->
