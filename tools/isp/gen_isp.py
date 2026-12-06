@@ -30,12 +30,12 @@ def sched_rows():
             if cur == 1:
                 out.append(f'<tr class="r-pause"><td colspan="6"><b>{t(PAUSE["range"])}</b> · пауза: применение на живых проектах, <a href="#pause">задание между блоками</a></td></tr>')
             cur = s["block"]; b = BLOCKS[cur]
-            out.append(f'<tr class="r-blk {b["cls"]}"><td colspan="6"><span>Блок {cur} · {t(b["when"])}</span><b>{t(b["name"])}</b><em>{t(b["range"])} · {b["hours"]}&nbsp;ч очно</em></td></tr>')
+            out.append(f'<tr class="r-blk {b["cls"]}"><td colspan="6"><span>Блок {cur} · {t(b["when"])}</span><b>{t(b["name"])}</b><em>{t(b["range"])} · {b["hours"]}&nbsp;ч очно{" · даты ориентировочные" if cur==2 else ""}</em></td></tr>')
             if cur == 1:
                 pass
         out.append(
             f'<tr><td class="c-d"><b>{t(s["date"])}</b></td>'
-            f'<td class="c-t"><span class="tm">{s["time"]}</span><small>предварительно</small></td>'
+            f'<td class="c-t"><span class="tm">{s["time"]}</span></td>'
             f'<td class="c-f"><span class="fm{" fm-on" if s["fmt"]=="Онлайн" else ""}">{s["fmt"]}</span></td>'
             f'<td class="c-n"><a href="#s{i:02d}">{t(s["title"])}<span class="g"> — {t(s["sub"])}</span></a></td>'
             f'<td class="c-l"><span class="lv {s["lvc"]}">{s["lvl"]}</span></td>'
@@ -60,15 +60,24 @@ def session_card(i, s):
     res = "".join(f'<li>{t(x)}</li>' for x in s["result"])
     note = f'<p class="note">{t(s["note"])}</p>' if s.get("note") else ''
     after = f'<div class="box"><h4>После занятия</h4><p>{t(s["after"])}</p></div>' if s.get("after") else ''
+    mat = ""
+    if i in MATERIALS:
+        M = MATERIALS[i]
+        g = "".join(f'<li>{t(a)}</li>' for a, _, _, _ in M["guide"])
+        f = "".join(f'<li>{t(x)}</li>' for x in M["folder"])
+        mat = (f'<div class="box mbox"><h4>Остаётся у бюро</h4>'
+               f'<p class="mk">В пособии</p><ul class="sq">{g}</ul>'
+               f'<p class="mk">В папке бюро</p><ul class="sq">{f}</ul>'
+               f'<a class="mlink" href="#m{i:02d}">Материалы занятия →</a></div>')
     return f'''
   <article class="band ses" id="s{i:02d}">
     <div class="grid ses-g">
       <div class="ses-n"><span class="nn">{i:02d}</span><span class="bt {b["cls"]}">Блок {s["block"]}</span></div>
       <div class="ses-main">
-        <p class="skick"><b>{t(s["date"])}</b> · {s["time"]} · <span class="pre">время предварительное</span></p>
+        <p class="skick"><b>{t(s["date"])}</b> · {s["time"]}{" · <span class=\"pre\">дата ориентировочная</span>" if s["block"]==2 else ""}</p>
         <h3 class="display ses-title">{t(s["title"])} <span class="g">{t(s["sub"])}</span></h3>
         <dl class="facts">
-          <div><dt>Формат</dt><dd>{s["fmt"]}{" в бюро" if s["fmt"]=="Очно" else ", Яндекс Телемост"} · {t(s["dur"])}</dd></div>
+          <div><dt>Формат</dt><dd>{s["fmt"]}{" в бюро" if s["fmt"]=="Очно" else ""} · {t(s["dur"])}</dd></div>
           <div><dt>Глубина</dt><dd><span class="lv {s["lvc"]}">{s["lvl"]}</span></dd></div>
           <div><dt>Ведёт</dt><dd>{t(s["lead"])}</dd></div>
           <div><dt>Участники</dt><dd>{t(s["who"])}</dd></div>
@@ -80,21 +89,116 @@ def session_card(i, s):
       <aside class="ses-side">
         <div class="box"><h4>Подготовить до занятия</h4><ul class="sq">{prep}</ul></div>
         <div class="box"><h4>Результат</h4><ol class="results">{res}</ol></div>
+        {mat}
         {after}
       </aside>
     </div>
+    {practice_block(i)}
   </article>'''
+
+# ---------- приватная часть: название проекта, паспорт объекта, файлы занятий ----------
+# Лежит в tools/isp/private/ (в репозиторий не попадает) и попадает только в зашифрованную страницу.
+PRIV_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "private")
+def load_private():
+    p = os.path.join(PRIV_DIR, "object.json")
+    if os.path.exists(p):
+        import json
+        return json.load(open(p, encoding="utf-8"))
+    print("ВНИМАНИЕ: нет tools/isp/private/object.json — паспорт объекта и файлы занятий в пособие не попадут", file=sys.stderr)
+    return {}
+PRIV = load_private()
+PROJECT = PRIV.get("project", PROJECT_DEFAULT)
+
+def tp(s):
+    return t(s.replace("{PROJECT}", PROJECT))
+
+MIME = {".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".pdf": "application/pdf"}
+
+def files_block(i, note):
+    items = PRIV.get("files", {}).get(str(i), [])
+    if not items:
+        return ""
+    import base64
+    out = []
+    for f in items:
+        path = os.path.join(PRIV_DIR, "files", f["file"])
+        if not os.path.exists(path):
+            print("ВНИМАНИЕ: нет файла", path, file=sys.stderr)
+            continue
+        raw = open(path, "rb").read()
+        ext = os.path.splitext(f["file"])[1].lower()
+        href = "data:" + MIME.get(ext, "application/octet-stream") + ";base64," + base64.b64encode(raw).decode()
+        kb = max(1, round(len(raw) / 1024))
+        out.append('<li><a class="fl" href="' + href + '" download="' + html.escape(f["file"]) + '"><b>' + t(f["label"])
+                   + '</b><span>' + ext[1:].upper() + ' · ' + str(kb) + '&nbsp;КБ · скачать</span></a><small>'
+                   + t(f.get("note", "")) + '</small></li>')
+    return ('<div class="px-sec"><h4>Файлы занятия</h4><ul class="fls">' + "".join(out) + '</ul>'
+            '<p class="px-note">' + tp(note) + '</p></div>')
+
+def passport_block():
+    rows = PRIV.get("passport", [])
+    if not rows:
+        return ""
+    tr = "".join('<tr><th>' + t(a) + '</th><td>' + t(b) + '</td></tr>' for a, b in rows)
+    return '<div class="px-sec"><h4>Объект практики</h4><table class="pass">' + tr + '</table></div>'
+
+def copy_box(text):
+    return ('<div class="cp"><pre>' + html.escape(text.replace("{PROJECT}", PROJECT), quote=False) + '</pre>'
+            '<button type="button" class="cp-b">Скопировать</button></div>')
+
+def step_li(n, st, cls=""):
+    tm = '<span class="st-tm">' + t(st["time"]) + '</span>' if st.get("time") else ""
+    txt = '<p>' + tp(st["text"]) + '</p>' if st.get("text") else ""
+    pr = copy_box(st["prompt"]) if st.get("prompt") else ""
+    ck = '<p class="st-c"><b>Проверка.</b> ' + tp(st["check"]) + '</p>' if st.get("check") else ""
+    return ('<li class="st' + cls + '"><span class="st-n">' + str(n) + '</span><div class="st-b">'
+            '<p class="st-t"><b>' + tp(st["t"]) + '</b>' + tm + '</p>' + txt + pr + ck + '</div></li>')
+
+def practice_block(i):
+    P = PRACTICE.get(i)
+    if not P:
+        return ""
+    parts = ['<h3 class="px-h">' + t(P["title"]) + '</h3>', '<p class="px-lead">' + tp(P["lead"]) + '</p>']
+    if i == 2:
+        parts.append(passport_block())
+        parts.append(files_block(i, P.get("files_note", "")))
+    if P.get("instruction_note"):
+        parts.append('<div class="px-sec"><h4>Инструкция проекта ChatGPT</h4>' + copy_box(PROJECT_INSTRUCTION)
+                     + '<p class="px-note">' + tp(P["instruction_note"]) + '</p></div>')
+    if P.get("station"):
+        S = P["station"]
+        li = "".join('<li>' + tp(x) + '</li>' for x in S["items"])
+        parts.append('<div class="px-sec px-st"><h4>' + t(S["title"]) + '</h4><p class="px-note">' + t(S["text"])
+                     + '</p><ol class="st-list">' + li + '</ol></div>')
+    if P.get("demo"):
+        parts.append('<ol class="steps">' + step_li("▶", P["demo"], " st-demo") + '</ol>')
+    # на занятии 2 первый шаг — подготовительный, он под номером 0
+    first = 0 if i == 2 else 1
+    steps = "".join(step_li(k, st) for k, st in enumerate(P["steps"], first))
+    parts.append('<ol class="steps">' + steps + '</ol>')
+    if P.get("station"):
+        parts.append(parts.pop(next(k for k, x in enumerate(parts) if 'px-st' in x)))
+    if P.get("fix"):
+        parts.append('<p class="px-fix">' + t(P["fix"]) + '</p>')
+    body = "".join(x for x in parts if x)
+    return ('\n    <div class="grid px" id="p%02d">\n      <div class="px-k"><span class="mk">Пошагово</span></div>\n'
+            '      <div class="px-m">%s</div>\n    </div>' % (i, body))
 
 def journal_block():
     J = JOURNAL
+    # Ссылку на Google Таблицу не храним в открытом репозитории: подставляется при сборке из ISP_JOURNAL_URL
+    url = os.environ.get("ISP_JOURNAL_URL", "").strip()
+    jlink = (" Журнал ведём в Google Таблице бюро: у каждого участника своя вкладка, итог считается сам."
+             + (f' <a href="{html.escape(url)}" target="_blank" rel="noopener"><b>Открыть журнал →</b></a>' if url else ""))
     head = "".join(f"<th>{t(c)}</th>" for c in J["cols"])
-    ex = "".join(f"<td>{t(c)}</td>" for c in J["example"])
+    ex = "".join('<tr class="jr-ex">' + "".join(f"<td>{t(c)}</td>" for c in row) + "</tr>" for row in J["examples"])
     blank = "<tr>" + "<td></td>" * len(J["cols"]) + "</tr>"
     rules = "".join(f"<li>{t(r)}</li>" for r in J["rules"])
     return f'''<div class="jr">
       <h3 class="jr-h">{t(J["title"])}</h3>
-      <div class="jr-w"><table class="jr-t"><thead><tr>{head}</tr></thead><tbody><tr class="jr-ex">{ex}</tr>{blank}{blank}</tbody></table></div>
-      <p class="small jr-n">Первая строка — пример заполнения. Заводим таблицу в общей папке бюро.</p>
+      <div class="jr-w"><table class="jr-t"><thead><tr>{head}</tr></thead><tbody>{ex}{blank}</tbody></table></div>
+      <p class="small jr-n">Серые строки — примеры: две удачные задачи и одна неудачная, её тоже записываем.{jlink}</p>
       <ul class="jr-r">{rules}</ul>
       <p class="small jr-n"><b>Зачем:</b> {t(J["use"])}</p>
     </div>'''
@@ -110,6 +214,39 @@ def pause_band():
     <ol class="results pz-list">{items}</ol>
     {journal_block()}
   </div>
+</section>'''
+
+
+def materials_section():
+    rows = []
+    for i, M in MATERIALS.items():
+        se = SESSIONS[i-1]
+        wd, d = dshort(se["date"])
+        g = []
+        for a, desc, when, anchor in M["guide"]:
+            if when == "есть":
+                st = f'<a class="mw mw-ok" href="#{anchor}">уже в пособии →</a>'
+            elif anchor:
+                st = f'<a class="mw" href="#{anchor}">после занятия {t(when)} →</a>'
+            else:
+                st = f'<span class="mw">после занятия {t(when)}</span>'
+            g.append(f'<li><b>{t(a)}</b><span>{t(desc)}</span>{st}</li>')
+        f = "".join(f'<li>{t(x)}</li>' for x in M["folder"])
+        rows.append(f'''<div class="mt" id="m{i:02d}">
+      <a class="mt-s" href="#s{i:02d}"><span class="mt-n">{i:02d}</span><span class="mt-d">{wd} {d}</span><b>{t(se["title"])}{part(se)}</b></a>
+      <div class="mt-g"><p class="mk">В пособии</p><ul class="mt-l">{"".join(g)}</ul></div>
+      <div class="mt-f"><p class="mk">В папке бюро</p><ul class="sq">{f}</ul></div>
+    </div>''')
+    return f'''
+<section aria-labelledby="materials-h" id="materials">
+  <div class="band sec-head"><div class="grid">
+    <h2 class="display sec-title" id="materials-h">Материалы бюро <span class="g">после каждого занятия</span></h2>
+    <p class="small sec-note">{t(MATERIALS_INTRO)}</p>
+  </div></div>
+  <div class="band"><div class="grid wrap mts">
+    <div class="mt mt-h"><span>Занятие</span><span>В пособии: промпты, шаблоны, чек-листы</span><span>В папке бюро: результаты по объекту</span></div>
+    {"".join(rows)}
+  </div></div>
 </section>'''
 
 MON = {"декабря": "дек", "февраля": "фев", "января": "янв", "ноября": "ноя"}
@@ -134,6 +271,7 @@ GENERAL = [
     ("how", "03", "Как устроено", "Формат, глубина, кто ведёт"),
     ("prep", "04", "Рабочие места", "Что установить и к какой дате"),
     ("rules", "05", "Правила данных", "Что можно загружать в ИИ"),
+    ("materials", "06", "Материалы бюро", "Что остаётся после каждого занятия"),
 ]
 
 def side_nav():
@@ -161,7 +299,7 @@ def toc_block(bn):
         rows.append(f'<a class="ts" href="#s{i:02d}"><span class="ts-n">{i:02d}</span><span class="ts-d">{wd}<b>{d}</b></span>'
                     f'<span class="ts-t">{t(s["title"])}{part(s)}<small>{s["time"]} · {fmt} · {t(lshort(s["lead"]))}</small></span></a>')
     return (f'<div class="toc-b toc-b{bn}"><a class="tb-h" href="#block{bn}"><span>Блок {bn} · {t(b["when"])}</span>'
-            f'<b>{t(b["name"])}</b><em>{t(b["range"])} · {b["hours"]}&nbsp;ч очно</em></a>{"".join(rows)}</div>')
+            f'<b>{t(b["name"])}</b><em>{t(b["range"])} · {b["hours"]}&nbsp;ч очно{" · даты ориентировочные" if bn==2 else ""}</em></a>{"".join(rows)}</div>')
 
 def toc_general():
     return "".join(f'<a class="tc" href="#{k}"><span class="tc-n">{n}</span><span class="tc-t">{t(a)}<small>{t(d)}</small></span></a>' for k, n, a, d in GENERAL)
@@ -308,7 +446,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .sd-bt b{{ display:block; font-size:17px; font-weight:800; letter-spacing:-0.04em; line-height:1; }}
 .sd-bt small{{ display:block; margin-top:3px; font-size:11px; font-weight:600; letter-spacing:0; line-height:1.1; color:var(--muted); }}
 .sd-close{{ flex:none; width:32px; height:32px; border:1.5px solid var(--ink); border-radius:50%; background:none; font:700 17px/1 var(--sans); color:var(--ink); cursor:pointer; }}
-.sd-nav{{ --rh:clamp(21px, calc((100vh - 190px) / 25), 31px); margin-top:8px; display:flex; flex-direction:column; }}
+.sd-nav{{ --rh:clamp(21px, calc((100vh - 190px) / 26), 31px); margin-top:8px; display:flex; flex-direction:column; }}
 .sd-nav a{{ display:grid; grid-template-columns:46px minmax(0,1fr) auto; gap:4px; align-items:center; height:var(--rh); margin:0 -8px; padding:0 8px; border-radius:5px; text-decoration:none; font-size:clamp(12px, calc(var(--rh) * .47), 14px); font-weight:600; letter-spacing:-0.01em; color:var(--ink); white-space:nowrap; overflow:hidden; }}
 .sd-nav a > span{{ font-size:clamp(10.5px, calc(var(--rh) * .4), 12px); font-weight:600; color:var(--gray); font-variant-numeric:tabular-nums; }}
 .sd-nav a:hover{{ background:rgba(10,15,26,.06); }}
@@ -423,14 +561,21 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 @media (min-width:900px){{ .levels{{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }} .lvd{{ grid-template-columns:1fr; gap:8px; }} }}
 
 /* расписание */
-.cal{{ margin:0 0 22px; padding:14px 0 16px; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--grid); }}
-.cal-h{{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; }}
-.cal-h h3{{ margin:0; font-size:20px; font-weight:800; letter-spacing:-0.03em; }}
-.cal-act{{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }}
-.cal-btn{{ display:inline-flex; align-items:center; height:34px; padding:0 16px; border-radius:999px; background:var(--ink); border:1.5px solid var(--ink); color:#F6F4F0; font-size:13px; font-weight:700; text-decoration:none; }}
+.cal{{ margin:0 0 26px; padding:20px 22px 20px; border:1.5px solid var(--ink); border-radius:14px; background:#fff; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:18px 36px; align-items:start; }}
+.cal-k{{ margin:0 0 6px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }}
+.cal h3{{ margin:0 0 8px; font-size:22px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }}
+.cal-lead{{ margin:0 0 14px; max-width:420px; }}
+.cal-btn{{ display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:var(--ink); border:1.5px solid var(--ink); color:#F6F4F0; font-size:14px; font-weight:700; text-decoration:none; }}
 .cal-btn:hover{{ background:#1E2636; }}
-.cal-copy{{ font-size:13px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }}
-.cal-how{{ margin:10px 0 0; max-width:760px; }}
+.cal-r{{ min-width:0; }}
+.cal-r h4{{ margin:0 0 8px; font-size:13px; font-weight:800; letter-spacing:-0.01em; }}
+.cal-url{{ display:flex; align-items:stretch; gap:8px; margin:0 0 12px; }}
+.cal-url input{{ flex:1; min-width:0; height:38px; padding:0 14px; border:1.5px solid var(--grid); border-radius:999px; background:#F6F4F0; font:600 13px/1 inherit; color:var(--ink); }}
+.cal-copy{{ flex:none; height:38px; padding:0 16px; border:1.5px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); font:700 13px/1 inherit; cursor:pointer; }}
+.cal-copy:hover{{ background:var(--ink); color:#F6F4F0; }}
+.cal-how{{ margin:0; padding-left:18px; }}
+.cal-how li{{ margin:0 0 3px; }}
+@media (max-width:760px){{ .cal{{ grid-template-columns:1fr; padding:16px; }} .cal-url{{ flex-wrap:wrap; }} }}
 .sch{{ width:100%; border-collapse:collapse; font-size:14px; }}
 .sch th{{ text-align:left; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 10px 8px 0; border-bottom:1.5px solid var(--ink); }}
 .sch td{{ padding:12px 10px 12px 0; border-bottom:1px solid var(--grid); vertical-align:top; }}
@@ -543,6 +688,73 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 @media (max-width:520px){{ .flow li{{ grid-template-columns:1fr auto; }} .flow .ft{{ grid-column:1; }} .flow .who{{ grid-column:2; grid-row:1; }} .flow .fw{{ grid-column:1/-1; }} }}
 .box{{ padding:14px; background:rgba(246,244,240,.85); border:1.5px solid var(--ink); }}
 .box p{{ margin:0; font-size:14px; line-height:1.32; font-weight:500; }}
+.mbox .mk{{ margin:10px 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); }}
+.mbox h4 + .mk{{ margin-top:0; }}
+.mlink{{ display:inline-block; margin-top:12px; font-size:13px; font-weight:700; color:var(--ink); text-underline-offset:3px; }}
+/* материалы бюро */
+.mts{{ display:flex; flex-direction:column; }}
+.mt{{ display:grid; grid-template-columns:1fr; gap:10px; padding:16px 0; border-bottom:1px solid var(--grid); }}
+.mt-h{{ display:none; }}
+.mt .mk{{ margin:0 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); }}
+.mt-s{{ display:flex; flex-direction:column; gap:3px; text-decoration:none; }}
+.mt-n{{ font-size:28px; font-weight:800; letter-spacing:-0.06em; line-height:.9; }}
+.mt-d{{ font-size:12.5px; font-weight:600; color:var(--muted); }}
+.mt-s b{{ font-size:17px; font-weight:800; letter-spacing:-0.025em; line-height:1.1; }}
+.mt-s:hover b{{ text-decoration:underline; text-underline-offset:3px; }}
+.mt-l{{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }}
+.mt-l li{{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; align-items:baseline; }}
+.mt-l b{{ font-size:15px; font-weight:800; letter-spacing:-0.02em; }}
+.mt-l span:not(.mw){{ grid-column:1; font-size:13px; line-height:1.3; font-weight:500; color:var(--muted); }}
+.mw{{ grid-column:2; grid-row:1; font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; }}
+a.mw{{ color:var(--ink); text-underline-offset:3px; }}
+.mw-ok{{ background:var(--powder); padding:2px 8px 3px; border-radius:999px; text-decoration:none; }}
+@media (min-width:900px){{
+  .mt{{ grid-template-columns:2fr 5fr 3fr; gap:24px; }}
+  .mt-h{{ display:grid; padding:0 0 8px; border-bottom:1.5px solid var(--ink); font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); }}
+  .mt .mk{{ display:none; }}
+}}
+@media (max-width:520px){{ .mt-l li{{ grid-template-columns:1fr; }} .mw{{ grid-column:1; grid-row:auto; margin-top:2px; }} }}
+/* пошагово на занятии */
+.px{{ padding-block:4px 34px; border-top:1px dashed var(--grid); }}
+.px-k{{ grid-column:span 4; padding-top:18px; }}
+.px-k .mk{{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); }}
+.px-m{{ grid-column:span 4; display:flex; flex-direction:column; gap:16px; padding-top:10px; }}
+@media (min-width:900px){{ .px-k{{ grid-column:span 1; }} .px-m{{ grid-column:2 / span 6; padding-top:18px; }} }}
+.px-h{{ margin:0; font-size:24px; font-weight:800; letter-spacing:-0.035em; line-height:1.05; }}
+.px-lead{{ margin:0; font-size:15px; line-height:1.42; font-weight:500; max-width:68ch; }}
+.px-sec h4{{ margin-bottom:8px; }}
+.px-note{{ margin:8px 0 0; font-size:13px; line-height:1.35; font-weight:500; color:var(--muted); max-width:70ch; }}
+.st-list{{ margin:6px 0 0; padding-left:20px; display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.4; font-weight:500; }}
+.px-st{{ padding:12px 14px; border:1px dashed var(--gray); }}
+.px-fix{{ margin:0; padding:12px 14px; background:var(--cell); font-size:14px; line-height:1.4; font-weight:600; }}
+.pass{{ width:100%; border-collapse:collapse; font-size:14px; }}
+.pass th, .pass td{{ text-align:left; vertical-align:top; padding:7px 0; border-bottom:1px solid var(--grid); line-height:1.3; }}
+.pass th{{ width:34%; padding-right:12px; font-weight:800; }}
+.pass td{{ font-weight:500; }}
+.fls{{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:10px; }}
+@media (min-width:700px){{ .fls{{ grid-template-columns:repeat(2, minmax(0,1fr)); }} }}
+.fls li{{ display:flex; flex-direction:column; gap:4px; }}
+.fl{{ display:flex; flex-direction:column; gap:3px; padding:10px 12px; border:1.5px solid var(--ink); text-decoration:none; color:var(--ink); background:#fff; }}
+.fl:hover{{ background:var(--powder); }}
+.fl b{{ font-size:14.5px; font-weight:800; letter-spacing:-0.015em; }}
+.fl span{{ font-size:12px; font-weight:700; color:var(--muted); }}
+.fls small{{ font-size:12px; line-height:1.3; color:var(--muted); font-weight:500; }}
+.steps{{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; border-top:1.5px solid var(--ink); }}
+.st{{ display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid var(--grid); }}
+.st-n{{ display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:13px; font-weight:800; }}
+.st-demo .st-n{{ background:var(--cobalt); font-size:11px; }}
+.st-b{{ display:flex; flex-direction:column; gap:8px; min-width:0; }}
+.st-b p{{ margin:0; font-size:14.5px; line-height:1.4; font-weight:500; max-width:70ch; }}
+.st-t{{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }}
+.st-t b{{ font-size:17px; font-weight:800; letter-spacing:-0.025em; }}
+.st-tm{{ font-size:11.5px; font-weight:700; padding:2px 8px 3px; border-radius:999px; background:var(--blush); white-space:nowrap; }}
+.st-c{{ color:var(--muted); }}
+.st-c b{{ color:var(--ink); }}
+.cp{{ position:relative; border:1.5px solid var(--ink); background:#fff; }}
+.cp pre{{ margin:0; padding:12px 14px 48px; white-space:pre-wrap; word-break:break-word; font:500 14px/1.45 "Inter Tight", system-ui, sans-serif; }}
+.cp-b{{ position:absolute; right:8px; bottom:8px; appearance:none; border:0; border-radius:999px; padding:8px 14px 9px; background:var(--ink); color:var(--paper); font:700 12.5px/1 "Inter Tight", system-ui, sans-serif; cursor:pointer; }}
+.cp-b.ok{{ background:var(--cobalt); }}
+@media print{{ .cp-b{{ display:none; }} .cp pre{{ padding-bottom:12px; }} .fl span{{ display:none; }} }}
 .blk-head{{ padding-block:22px 20px; }}
 .blk-head .bh-k{{ grid-column:span 4; }}
 .blk-head .bh-t{{ grid-column:span 4; font-size:clamp(36px, 10vw, 72px); }}
@@ -623,7 +835,7 @@ html.fx .head .grid{{ position:relative; }}
   <div class="grid">
     <h1 class="display brand">ИСП × AI2ARCH <span class="g">Методическое пособие для&nbsp;сотрудников</span></h1>
     <p class="small head-text">Корпоративное обучение ИИ для&nbsp;проектного бюро ИСП: расписание и&nbsp;описание каждого занятия под&nbsp;задачи бюро.</p>
-    <p class="small head-text head-text--2"><b>Даты и&nbsp;время предварительные на&nbsp;{t(AS_OF)}&nbsp;г.</b> Время московское. Час занятия&nbsp;— астрономический, 60&nbsp;минут.</p>
+    <p class="small head-text head-text--2"><b>Время московское.</b> Час занятия&nbsp;— астрономический, 60&nbsp;минут. Блок&nbsp;2, февраль 2027 года&nbsp;— даты ориентировочные.</p>
   </div>
 </header>
 
@@ -648,15 +860,25 @@ html.fx .head .grid{{ position:relative; }}
 <section aria-labelledby="schedule-h" id="schedule">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="schedule-h">Расписание <span class="g">двух блоков</span></h2>
-    <p class="small sec-note"><b>Даты и&nbsp;время предварительные на&nbsp;{t(AS_OF)}&nbsp;г.</b> Время московское, час&nbsp;— 60&nbsp;минут. Название занятия ведёт к&nbsp;его описанию.</p>
+    <p class="small sec-note"><b>Время московское,</b> час&nbsp;— астрономический, 60&nbsp;минут. Блок&nbsp;2, февраль 2027 года&nbsp;— даты ориентировочные. Название занятия ведёт к&nbsp;его описанию.</p>
   </div></div>
   <div class="band"><div class="grid wrap">
     <div class="cal" id="cal">
-      <div class="cal-h">
-        <h3>Календарь занятий</h3>
-        <div class="cal-act"><a class="cal-btn" href="webcal://{ICS_URL}">Подписаться на календарь</a><a class="cal-copy" id="calCopy" href="https://{ICS_URL}">Скопировать адрес</a></div>
+      <div class="cal-l">
+        <p class="cal-k">Календарь занятий</p>
+        <h3>Добавьте расписание в&nbsp;свой календарь</h3>
+        <p class="small cal-lead">7&nbsp;занятий первого блока (7–16&nbsp;декабря) с&nbsp;московским временем, ведущими и&nbsp;ссылкой на&nbsp;описание. Февральские занятия добавятся в&nbsp;этот же календарь позже, подписываться заново не&nbsp;нужно. Если даты сдвинутся, календарь обновится сам.</p>
+        <a class="cal-btn" href="webcal://{ICS_URL}">Подписаться на календарь</a>
       </div>
-      <p class="small cal-how"><b>Как это работает.</b> Нажмите «Подписаться на календарь»: 7&nbsp;занятий первого блока (7–16&nbsp;декабря) появятся в вашем календаре (Apple, Google, Outlook) с московским временем, ведущими и ссылкой на описание в пособии. Занятия февральского блока добавятся в этот же календарь позже, подписываться заново не нужно. Если даты сдвинутся, календарь обновится сам, обычно в течение нескольких часов. Не открылось? Нажмите «Скопировать адрес» и в календаре выберите «Добавить календарь по ссылке (URL)».</p>
+      <div class="cal-r">
+        <h4>Не открылось? Добавьте по&nbsp;адресу</h4>
+        <div class="cal-url"><input id="calUrl" type="text" readonly value="https://{ICS_URL}" aria-label="Адрес календаря"><button type="button" class="cal-copy" id="calCopy">Скопировать</button></div>
+        <ol class="small cal-how">
+          <li>Скопируйте адрес.</li>
+          <li>В&nbsp;календаре (Apple, Google, Outlook) выберите «Добавить календарь по&nbsp;ссылке (URL)».</li>
+          <li>Вставьте адрес и&nbsp;подтвердите.</li>
+        </ol>
+      </div>
     </div>
     <table class="sch">
       <thead><tr><th>Дата</th><th>Время</th><th>Формат</th><th>Занятие</th><th>Глубина</th><th>Ведёт · участники</th></tr></thead>
@@ -695,6 +917,8 @@ html.fx .head .grid{{ position:relative; }}
     <ol class="results dk-list">{rules}</ol>
   </div>
 </section>
+
+{materials_section()}
 
 <section aria-labelledby="b1-h" id="block1">
   <div class="band blk-head b1"><div class="grid">
@@ -749,10 +973,22 @@ html.fx .head .grid{{ position:relative; }}
   setTimeout(function(){{ root.classList.remove('fx'); [].forEach.call(document.querySelectorAll('.fx-spark'), function(s){{ s.remove(); }}); }}, 3200);
 }})();
 (function(){{
-  var c=document.getElementById('calCopy'); if(!c) return;
-  c.addEventListener('click', function(e){{
-    if(!navigator.clipboard) return; e.preventDefault();
-    navigator.clipboard.writeText(c.href).then(function(){{ c.textContent='Адрес скопирован'; setTimeout(function(){{ c.textContent='Скопировать адрес'; }}, 2500); }}).catch(function(){{ window.location.href=c.href; }});
+  var c=document.getElementById('calCopy'), u=document.getElementById('calUrl'); if(!c||!u) return;
+  u.addEventListener('focus', function(){{ u.select(); }});
+  c.addEventListener('click', function(){{
+    function ok(){{ c.textContent='Скопировано'; setTimeout(function(){{ c.textContent='Скопировать'; }}, 2500); }}
+    if(navigator.clipboard){{ navigator.clipboard.writeText(u.value).then(ok).catch(function(){{ u.select(); }}); }} else {{ u.select(); try{{ document.execCommand('copy'); ok(); }}catch(e){{}} }}
+  }});
+}})();
+/* Кнопки «Скопировать» у запросов */
+(function(){{
+  [].forEach.call(document.querySelectorAll('.cp-b'), function(b){{
+    b.addEventListener('click', function(){{
+      var pre=b.parentNode.querySelector('pre'), txt=pre.textContent;
+      function ok(){{ b.textContent='Скопировано'; b.classList.add('ok'); setTimeout(function(){{ b.textContent='Скопировать'; b.classList.remove('ok'); }}, 2500); }}
+      function sel(){{ var r=document.createRange(); r.selectNodeContents(pre); var w=window.getSelection(); w.removeAllRanges(); w.addRange(r); try{{ if(document.execCommand('copy')) ok(); }}catch(e){{}} }}
+      if(navigator.clipboard && window.isSecureContext){{ navigator.clipboard.writeText(txt).then(ok, sel); }} else {{ sel(); }}
+    }});
   }});
 }})();
 /* Марка растягивается ровно на ширину полосы */
