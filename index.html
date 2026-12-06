@@ -63,6 +63,7 @@ h1,h2,h3,p{ margin:0; }
 .btn svg{ width:15px; height:15px; flex:none; }
 .btn--solid{ background:var(--ink); color:var(--paper); }
 .btn--solid:hover{ background:var(--ink-hover); }
+.top-cta:hover{ background:var(--cobalt); color:var(--on-dark); }
 .btn--line:hover{ background:rgba(43,79,216,.08); }
 .btns{ display:flex; flex-wrap:wrap; gap:14px; }
 @media (hover:hover){ .btn:hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink); } }
@@ -150,6 +151,8 @@ a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
 .index{ grid-column:1/-1; display:flex; flex-direction:column; gap:3px; }
 .ix{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:9px; padding:6px 10px; border-radius:9px; text-decoration:none; color:var(--ink); transition:filter .15s; }
 .ix:hover{ filter:brightness(.95); }
+.ix--midnight:hover, .ix--cobalt:hover{ filter:brightness(1.45) saturate(1.1); }
+.ix-go{ transition:transform .15s; } .ix:hover .ix-go{ transform:translate(2px,-2px); }
 .ix-n{ display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:11px; font-weight:800; }
 .ix-t{ font-size:16px; line-height:1; font-weight:800; letter-spacing:-0.035em; }
 .ix-s{ display:block; margin-top:2px; font-size:10.5px; font-weight:600; letter-spacing:0; opacity:.8; line-height:1.2; }
@@ -226,6 +229,7 @@ a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
 .price span{ font-size:14px; font-weight:600; line-height:1.35; }
 .price span em{ display:block; font-style:normal; font-weight:500; color:rgba(10,15,26,.66); }
 .scr .btn--solid{ background:var(--midnight); border-color:var(--midnight); }
+.scr .btn--solid:hover{ background:var(--cobalt); border-color:var(--cobalt); }
 .scr .btn--line{ border-color:var(--midnight); color:var(--midnight); }
 .deep{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 20px; margin-top:28px; padding:16px 18px; background:rgba(246,244,240,.6); border:1px solid rgba(10,15,26,.2); text-decoration:none; }
 .deep b{ font-size:17px; font-weight:800; letter-spacing:-0.02em; }
