@@ -166,12 +166,19 @@ def practice_block(i):
     if P.get("instruction_note"):
         parts.append('<div class="px-sec"><h4>Инструкция проекта ChatGPT</h4>' + copy_box(PROJECT_INSTRUCTION)
                      + '<p class="px-note">' + tp(P["instruction_note"]) + '</p></div>')
+    if P.get("station"):
+        S = P["station"]
+        li = "".join('<li>' + tp(x) + '</li>' for x in S["items"])
+        parts.append('<div class="px-sec px-st"><h4>' + t(S["title"]) + '</h4><p class="px-note">' + t(S["text"])
+                     + '</p><ol class="st-list">' + li + '</ol></div>')
     if P.get("demo"):
         parts.append('<ol class="steps">' + step_li("▶", P["demo"], " st-demo") + '</ol>')
     # на занятии 2 первый шаг — подготовительный, он под номером 0
     first = 0 if i == 2 else 1
     steps = "".join(step_li(k, st) for k, st in enumerate(P["steps"], first))
     parts.append('<ol class="steps">' + steps + '</ol>')
+    if P.get("station"):
+        parts.append(parts.pop(next(k for k, x in enumerate(parts) if 'px-st' in x)))
     if P.get("fix"):
         parts.append('<p class="px-fix">' + t(P["fix"]) + '</p>')
     body = "".join(x for x in parts if x)
@@ -717,6 +724,8 @@ a.mw{{ color:var(--ink); text-underline-offset:3px; }}
 .px-lead{{ margin:0; font-size:15px; line-height:1.42; font-weight:500; max-width:68ch; }}
 .px-sec h4{{ margin-bottom:8px; }}
 .px-note{{ margin:8px 0 0; font-size:13px; line-height:1.35; font-weight:500; color:var(--muted); max-width:70ch; }}
+.st-list{{ margin:6px 0 0; padding-left:20px; display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.4; font-weight:500; }}
+.px-st{{ padding:12px 14px; border:1px dashed var(--gray); }}
 .px-fix{{ margin:0; padding:12px 14px; background:var(--cell); font-size:14px; line-height:1.4; font-weight:600; }}
 .pass{{ width:100%; border-collapse:collapse; font-size:14px; }}
 .pass th, .pass td{{ text-align:left; vertical-align:top; padding:7px 0; border-bottom:1px solid var(--grid); line-height:1.3; }}
