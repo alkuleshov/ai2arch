@@ -72,7 +72,7 @@ h1,h2,h3,p{ margin:0; }
 .top{ position:fixed; top:0; left:0; right:0; z-index:50; height:var(--topx); padding-top:var(--safe-t); box-sizing:border-box; display:flex; align-items:center; gap:18px; padding-left:var(--pad); padding-right:var(--pad-r); background:var(--paper); border-bottom:1px solid var(--grid); }
 .logo{ display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; letter-spacing:-0.04em; font-size:19px; }
 .logo img{ width:30px; height:30px; display:block; }
-.logo small{ font-size:12px; font-weight:600; letter-spacing:-0.01em; color:var(--muted); display:none; }
+.logo .bt small{ color:var(--muted); display:none; }
 .top nav{ display:none; margin-left:auto; gap:22px; align-items:center; }
 .top nav .dd-m a:hover{ text-decoration:none; }
 .top nav a{ font-size:14px; font-weight:700; text-decoration:none; letter-spacing:-0.01em; }
@@ -82,8 +82,8 @@ h1,h2,h3,p{ margin:0; }
 .xs-only{ display:none; }
 @media (max-width:350px){ .xs-hide{ display:none; } .xs-only{ display:inline; } }
 @media (max-width:380px){ .badge{ width:auto; max-width:100%; font-size:12px; white-space:normal; } }
-@media (max-width:420px){ .logo{ font-size:17px; gap:7px; } .logo img{ width:26px; height:26px; } .top{ gap:10px; } .top-cta{ margin-left:auto; padding:0 11px; font-size:13px; gap:6px; } }
-@media (min-width:1100px){ .logo small{ display:block; } .top nav{ display:flex; } .top-cta{ margin-left:8px; } }
+@media (max-width:420px){ .logo{ font-size:17px; gap:7px; } .top{ gap:10px; } .top-cta{ margin-left:auto; padding:0 11px; font-size:13px; gap:6px; } }
+@media (min-width:1100px){ .logo .bt small{ display:block; } .top nav{ display:flex; } .top-cta{ margin-left:8px; } }
 
 /* ---------- ПЕРВЫЙ ЭКРАН ---------- */
 .hero{ padding-block:18px 22px; min-height:calc(100vh - var(--topx)); min-height:calc(100svh - var(--topx)); display:flex; flex-direction:column; justify-content:center; position:relative; }
@@ -407,7 +407,7 @@ footer.band{ padding-block:22px 30px; }
 .dd:hover .dd-m, .dd:focus-within .dd-m{ opacity:1; visibility:visible; transform:none; }
 .dd:hover > a svg, .dd:focus-within > a svg{ transform:rotate(180deg); }
 .top nav .dd-m a{ display:flex; flex-direction:column; gap:2px; padding:9px 10px; margin:0 6px; border-radius:8px; text-decoration:none; }
-.dd-m a:first-child{ margin-top:6px; } .dd-m a:last-child{ margin-bottom:6px; }
+.top nav .dd-m a:first-child{ margin-top:8px; } .top nav .dd-m a:last-child{ margin-bottom:8px; }
 .dd-m a:hover{ background:var(--cell); }
 .dd-m a:hover b{ text-decoration:underline; text-underline-offset:3px; }
 .dd-m b{ font-size:14px; font-weight:800; letter-spacing:-0.01em; }
@@ -451,6 +451,7 @@ footer.band{ padding-block:22px 30px; }
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/113526373" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
 <script>
@@ -465,7 +466,7 @@ footer.band{ padding-block:22px 30px; }
 
 
 <header class="top">
-  <a class="logo" href="#top"><img src="images/ai2arch-sign.png" alt="" width="30" height="30">AI2ARCH<small>Лаборатория проектного интеллекта</small></a>
+  <a class="logo" href="#top"><img src="images/ai2arch-sign.png" alt="" width="30" height="30"><span class="bt"><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
   <nav aria-label="Разделы">
     <a href="#screening">Скрининг объекта</a>
     <a href="#bureau">Для бюро</a>

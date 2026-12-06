@@ -1,0 +1,14 @@
+/* Единый знак в шапках: чёрный квадрат 36×36, как в боковой панели пособий и расписания */
+header .brand-sign,
+header .hd-back img,
+header a.brand > img,
+header .logo > img{
+  box-sizing:content-box !important; flex:none; display:block;
+  width:26px !important; height:26px !important; padding:5px;
+  background:#0A0F1A; border-radius:0 !important;
+}
+header .hd-back, header a.brand, header .logo{ gap:10px; }
+header .hd-back b, header .brand-text b, header .logo .bt b{ font-size:17px; font-weight:800; letter-spacing:-.04em; line-height:1; }
+header .hd-back small, header .brand-text small, header .logo .bt small{ margin-top:3px; font-size:11px; font-weight:600; letter-spacing:0; line-height:1.1; }
+header .hd-back small, header .brand-text small{ display:block; }
+header :is(.wrap,.head-in) > a:first-child img{ width:26px !important; height:26px !important; min-width:26px !important; flex:0 0 auto !important; padding:5px; box-sizing:content-box !important; background:#0A0F1A; }
