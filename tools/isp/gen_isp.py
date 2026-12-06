@@ -77,7 +77,7 @@ def session_card(i, s):
         <p class="skick"><b>{t(s["date"])}</b> · {s["time"]}{" · <span class=\"pre\">дата ориентировочная</span>" if s["block"]==2 else ""}</p>
         <h3 class="display ses-title">{t(s["title"])} <span class="g">{t(s["sub"])}</span></h3>
         <dl class="facts">
-          <div><dt>Формат</dt><dd>{s["fmt"]}{" в бюро" if s["fmt"]=="Очно" else ", Яндекс Телемост"} · {t(s["dur"])}</dd></div>
+          <div><dt>Формат</dt><dd>{s["fmt"]}{" в бюро" if s["fmt"]=="Очно" else ""} · {t(s["dur"])}</dd></div>
           <div><dt>Глубина</dt><dd><span class="lv {s["lvc"]}">{s["lvl"]}</span></dd></div>
           <div><dt>Ведёт</dt><dd>{t(s["lead"])}</dd></div>
           <div><dt>Участники</dt><dd>{t(s["who"])}</dd></div>
