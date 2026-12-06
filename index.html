@@ -312,6 +312,14 @@ a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
 .pick label:has(input:checked){ border-color:transparent; }
 .pick label.p1:has(input:checked){ background:var(--blush); color:var(--ink); }
 .pick label.p2:has(input:checked){ background:var(--cobalt); color:var(--on-dark); }
+.pick-h{ margin:0 0 8px; font-size:12.5px; font-weight:700; color:rgba(246,244,240,.8); }
+.pick-h{ margin:0 0 8px; font-size:12.5px; font-weight:700; color:rgba(246,244,240,.8); }
+.pick label::after{ content:''; position:absolute; top:10px; right:10px; width:20px; height:20px; border-radius:50%; border:1.5px solid rgba(246,244,240,.45); box-sizing:border-box; }
+.pick label.p1:has(input:checked)::after{ border-color:var(--ink); background:var(--ink) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='white' stroke-width='2.2'/></svg>") center/100% no-repeat; }
+.pick label.p2:has(input:checked)::after{ border-color:#fff; background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%232B4FD8' stroke-width='2.2'/></svg>") center/100% no-repeat; }
+.pick label small{ padding-right:26px; }
+.pick-now{ margin:0 0 14px; font-size:14px; font-weight:700; color:rgba(246,244,240,.9); }
+.pick-now b{ color:var(--blush); }
 .pick label:has(input:focus-visible){ outline:2px solid var(--azure); outline-offset:2px; }
 .fgrid{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
 .fgrid label{ display:flex; flex-direction:column; gap:5px; font-size:12.5px; font-weight:700; color:rgba(246,244,240,.8); }
@@ -632,10 +640,12 @@ footer.band{ padding-block:22px 30px; }
       </div>
       <div>
         <form id="enrollForm" novalidate>
-          <div class="pick" role="radiogroup" aria-label="Курс">
+          <p class="pick-h" id="pick-h">Выберите курс *</p>
+          <div class="pick" role="radiogroup" aria-labelledby="pick-h">
             <label class="p1"><input type="radio" name="course" value="1" checked><small>Ступень 1 · 22 ак. часа</small><b>ИИ в&nbsp;архитектуре</b><span>5&nbsp;000&nbsp;₽</span></label>
             <label class="p2"><input type="radio" name="course" value="2"><small>Ступень 2 · 72 ак. часа</small><b>ИИ в&nbsp;редевелопменте</b><span>18&nbsp;900&nbsp;₽</span></label>
           </div>
+          <p class="pick-now" id="pick-now" aria-live="polite"></p>
           <div class="fgrid">
             <label>Имя и&nbsp;фамилия *<input required id="e-name" autocomplete="name" placeholder="Анна Иванова"></label>
             <label>Email *<input required type="email" id="e-email" autocomplete="email" placeholder="mail@example.com"></label>
@@ -744,6 +754,9 @@ footer.band{ padding-block:22px 30px; }
     st.innerHTML = '<option value="">Выберите</option>' + STATUS[c].map(function (s) { return '<option>' + s + '</option>'; }).join('');
     if (STATUS[c].indexOf(v) > -1) st.value = v;
     trackL.hidden = c !== '2'; track.required = c === '2';
+    var nm = c === '1' ? 'ИИ в архитектуре · 5 000 ₽' : 'ИИ в редевелопменте · 18 900 ₽';
+    document.getElementById('pick-now').innerHTML = 'Вы записываетесь на курс: <b>' + nm + '</b>';
+    document.getElementById('e-submit').textContent = 'Записаться на курс «' + (c === '1' ? 'ИИ в архитектуре' : 'ИИ в редевелопменте') + '»';
   }
   form.addEventListener('change', function (e) { if (e.target.name === 'course') sync(); });
   sync();
