@@ -93,7 +93,90 @@ def session_card(i, s):
         {after}
       </aside>
     </div>
+    {practice_block(i)}
   </article>'''
+
+# ---------- приватная часть: название проекта, паспорт объекта, файлы занятий ----------
+# Лежит в tools/isp/private/ (в репозиторий не попадает) и попадает только в зашифрованную страницу.
+PRIV_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "private")
+def load_private():
+    p = os.path.join(PRIV_DIR, "object.json")
+    if os.path.exists(p):
+        import json
+        return json.load(open(p, encoding="utf-8"))
+    print("ВНИМАНИЕ: нет tools/isp/private/object.json — паспорт объекта и файлы занятий в пособие не попадут", file=sys.stderr)
+    return {}
+PRIV = load_private()
+PROJECT = PRIV.get("project", PROJECT_DEFAULT)
+
+def tp(s):
+    return t(s.replace("{PROJECT}", PROJECT))
+
+MIME = {".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".pdf": "application/pdf"}
+
+def files_block(i, note):
+    items = PRIV.get("files", {}).get(str(i), [])
+    if not items:
+        return ""
+    import base64
+    out = []
+    for f in items:
+        path = os.path.join(PRIV_DIR, "files", f["file"])
+        if not os.path.exists(path):
+            print("ВНИМАНИЕ: нет файла", path, file=sys.stderr)
+            continue
+        raw = open(path, "rb").read()
+        ext = os.path.splitext(f["file"])[1].lower()
+        href = "data:" + MIME.get(ext, "application/octet-stream") + ";base64," + base64.b64encode(raw).decode()
+        kb = max(1, round(len(raw) / 1024))
+        out.append('<li><a class="fl" href="' + href + '" download="' + html.escape(f["file"]) + '"><b>' + t(f["label"])
+                   + '</b><span>' + ext[1:].upper() + ' · ' + str(kb) + '&nbsp;КБ · скачать</span></a><small>'
+                   + t(f.get("note", "")) + '</small></li>')
+    return ('<div class="px-sec"><h4>Файлы занятия</h4><ul class="fls">' + "".join(out) + '</ul>'
+            '<p class="px-note">' + tp(note) + '</p></div>')
+
+def passport_block():
+    rows = PRIV.get("passport", [])
+    if not rows:
+        return ""
+    tr = "".join('<tr><th>' + t(a) + '</th><td>' + t(b) + '</td></tr>' for a, b in rows)
+    return '<div class="px-sec"><h4>Объект практики</h4><table class="pass">' + tr + '</table></div>'
+
+def copy_box(text):
+    return ('<div class="cp"><pre>' + html.escape(text.replace("{PROJECT}", PROJECT), quote=False) + '</pre>'
+            '<button type="button" class="cp-b">Скопировать</button></div>')
+
+def step_li(n, st, cls=""):
+    tm = '<span class="st-tm">' + t(st["time"]) + '</span>' if st.get("time") else ""
+    txt = '<p>' + tp(st["text"]) + '</p>' if st.get("text") else ""
+    pr = copy_box(st["prompt"]) if st.get("prompt") else ""
+    ck = '<p class="st-c"><b>Проверка.</b> ' + tp(st["check"]) + '</p>' if st.get("check") else ""
+    return ('<li class="st' + cls + '"><span class="st-n">' + str(n) + '</span><div class="st-b">'
+            '<p class="st-t"><b>' + tp(st["t"]) + '</b>' + tm + '</p>' + txt + pr + ck + '</div></li>')
+
+def practice_block(i):
+    P = PRACTICE.get(i)
+    if not P:
+        return ""
+    parts = ['<h3 class="px-h">' + t(P["title"]) + '</h3>', '<p class="px-lead">' + tp(P["lead"]) + '</p>']
+    if i == 2:
+        parts.append(passport_block())
+        parts.append(files_block(i, P.get("files_note", "")))
+    if P.get("instruction_note"):
+        parts.append('<div class="px-sec"><h4>Инструкция проекта ChatGPT</h4>' + copy_box(PROJECT_INSTRUCTION)
+                     + '<p class="px-note">' + tp(P["instruction_note"]) + '</p></div>')
+    if P.get("demo"):
+        parts.append('<ol class="steps">' + step_li("▶", P["demo"], " st-demo") + '</ol>')
+    # на занятии 2 первый шаг — подготовительный, он под номером 0
+    first = 0 if i == 2 else 1
+    steps = "".join(step_li(k, st) for k, st in enumerate(P["steps"], first))
+    parts.append('<ol class="steps">' + steps + '</ol>')
+    if P.get("fix"):
+        parts.append('<p class="px-fix">' + t(P["fix"]) + '</p>')
+    body = "".join(x for x in parts if x)
+    return ('\n    <div class="grid px" id="p%02d">\n      <div class="px-k"><span class="mk">Пошагово</span></div>\n'
+            '      <div class="px-m">%s</div>\n    </div>' % (i, body))
 
 def journal_block():
     J = JOURNAL
@@ -624,6 +707,45 @@ a.mw{{ color:var(--ink); text-underline-offset:3px; }}
   .mt .mk{{ display:none; }}
 }}
 @media (max-width:520px){{ .mt-l li{{ grid-template-columns:1fr; }} .mw{{ grid-column:1; grid-row:auto; margin-top:2px; }} }}
+/* пошагово на занятии */
+.px{{ padding-block:4px 34px; border-top:1px dashed var(--grid); }}
+.px-k{{ grid-column:span 4; padding-top:18px; }}
+.px-k .mk{{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); }}
+.px-m{{ grid-column:span 4; display:flex; flex-direction:column; gap:16px; padding-top:10px; }}
+@media (min-width:900px){{ .px-k{{ grid-column:span 1; }} .px-m{{ grid-column:2 / span 6; padding-top:18px; }} }}
+.px-h{{ margin:0; font-size:24px; font-weight:800; letter-spacing:-0.035em; line-height:1.05; }}
+.px-lead{{ margin:0; font-size:15px; line-height:1.42; font-weight:500; max-width:68ch; }}
+.px-sec h4{{ margin-bottom:8px; }}
+.px-note{{ margin:8px 0 0; font-size:13px; line-height:1.35; font-weight:500; color:var(--muted); max-width:70ch; }}
+.px-fix{{ margin:0; padding:12px 14px; background:var(--cell); font-size:14px; line-height:1.4; font-weight:600; }}
+.pass{{ width:100%; border-collapse:collapse; font-size:14px; }}
+.pass th, .pass td{{ text-align:left; vertical-align:top; padding:7px 0; border-bottom:1px solid var(--grid); line-height:1.3; }}
+.pass th{{ width:34%; padding-right:12px; font-weight:800; }}
+.pass td{{ font-weight:500; }}
+.fls{{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:10px; }}
+@media (min-width:700px){{ .fls{{ grid-template-columns:repeat(2, minmax(0,1fr)); }} }}
+.fls li{{ display:flex; flex-direction:column; gap:4px; }}
+.fl{{ display:flex; flex-direction:column; gap:3px; padding:10px 12px; border:1.5px solid var(--ink); text-decoration:none; color:var(--ink); background:#fff; }}
+.fl:hover{{ background:var(--powder); }}
+.fl b{{ font-size:14.5px; font-weight:800; letter-spacing:-0.015em; }}
+.fl span{{ font-size:12px; font-weight:700; color:var(--muted); }}
+.fls small{{ font-size:12px; line-height:1.3; color:var(--muted); font-weight:500; }}
+.steps{{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; border-top:1.5px solid var(--ink); }}
+.st{{ display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid var(--grid); }}
+.st-n{{ display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:13px; font-weight:800; }}
+.st-demo .st-n{{ background:var(--cobalt); font-size:11px; }}
+.st-b{{ display:flex; flex-direction:column; gap:8px; min-width:0; }}
+.st-b p{{ margin:0; font-size:14.5px; line-height:1.4; font-weight:500; max-width:70ch; }}
+.st-t{{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }}
+.st-t b{{ font-size:17px; font-weight:800; letter-spacing:-0.025em; }}
+.st-tm{{ font-size:11.5px; font-weight:700; padding:2px 8px 3px; border-radius:999px; background:var(--blush); white-space:nowrap; }}
+.st-c{{ color:var(--muted); }}
+.st-c b{{ color:var(--ink); }}
+.cp{{ position:relative; border:1.5px solid var(--ink); background:#fff; }}
+.cp pre{{ margin:0; padding:12px 14px 48px; white-space:pre-wrap; word-break:break-word; font:500 14px/1.45 "Inter Tight", system-ui, sans-serif; }}
+.cp-b{{ position:absolute; right:8px; bottom:8px; appearance:none; border:0; border-radius:999px; padding:8px 14px 9px; background:var(--ink); color:var(--paper); font:700 12.5px/1 "Inter Tight", system-ui, sans-serif; cursor:pointer; }}
+.cp-b.ok{{ background:var(--cobalt); }}
+@media print{{ .cp-b{{ display:none; }} .cp pre{{ padding-bottom:12px; }} .fl span{{ display:none; }} }}
 .blk-head{{ padding-block:22px 20px; }}
 .blk-head .bh-k{{ grid-column:span 4; }}
 .blk-head .bh-t{{ grid-column:span 4; font-size:clamp(36px, 10vw, 72px); }}
@@ -847,6 +969,17 @@ html.fx .head .grid{{ position:relative; }}
   c.addEventListener('click', function(){{
     function ok(){{ c.textContent='Скопировано'; setTimeout(function(){{ c.textContent='Скопировать'; }}, 2500); }}
     if(navigator.clipboard){{ navigator.clipboard.writeText(u.value).then(ok).catch(function(){{ u.select(); }}); }} else {{ u.select(); try{{ document.execCommand('copy'); ok(); }}catch(e){{}} }}
+  }});
+}})();
+/* Кнопки «Скопировать» у запросов */
+(function(){{
+  [].forEach.call(document.querySelectorAll('.cp-b'), function(b){{
+    b.addEventListener('click', function(){{
+      var pre=b.parentNode.querySelector('pre'), txt=pre.textContent;
+      function ok(){{ b.textContent='Скопировано'; b.classList.add('ok'); setTimeout(function(){{ b.textContent='Скопировать'; b.classList.remove('ok'); }}, 2500); }}
+      function sel(){{ var r=document.createRange(); r.selectNodeContents(pre); var w=window.getSelection(); w.removeAllRanges(); w.addRange(r); try{{ if(document.execCommand('copy')) ok(); }}catch(e){{}} }}
+      if(navigator.clipboard && window.isSecureContext){{ navigator.clipboard.writeText(txt).then(ok, sel); }} else {{ sel(); }}
+    }});
   }});
 }})();
 /* Марка растягивается ровно на ширину полосы */
