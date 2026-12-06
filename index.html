@@ -406,7 +406,7 @@ footer.band{ padding-block:22px 30px; }
 .dd-m::before{ content:''; position:absolute; inset:14px 0 0; background:var(--card); border:1px solid var(--ink); border-radius:12px; box-shadow:0 10px 30px rgba(10,15,26,.14); z-index:-1; }
 .dd:hover .dd-m, .dd:focus-within .dd-m{ opacity:1; visibility:visible; transform:none; }
 .dd:hover > a svg, .dd:focus-within > a svg{ transform:rotate(180deg); }
-.top nav .dd-m a{ display:flex; flex-direction:column; gap:2px; padding:9px 16px; text-decoration:none; }
+.top nav .dd-m a{ display:flex; flex-direction:column; gap:2px; padding:9px 10px; margin:0 6px; border-radius:8px; text-decoration:none; }
 .dd-m a:first-child{ margin-top:6px; } .dd-m a:last-child{ margin-bottom:6px; }
 .dd-m a:hover{ background:var(--cell); }
 .dd-m a:hover b{ text-decoration:underline; text-underline-offset:3px; }
@@ -468,6 +468,8 @@ footer.band{ padding-block:22px 30px; }
   <a class="logo" href="#top"><img src="images/ai2arch-sign.png" alt="" width="30" height="30">AI2ARCH<small>Лаборатория проектного интеллекта</small></a>
   <nav aria-label="Разделы">
     <a href="#screening">Скрининг объекта</a>
+    <a href="#bureau">Для бюро</a>
+    <a href="#research">Исследования</a>
     <div class="dd">
       <a href="#courses" aria-haspopup="true">Курсы <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       <div class="dd-m">
@@ -478,8 +480,6 @@ footer.band{ padding-block:22px 30px; }
         <a href="redev-guide.html?from=index"><b>Пособие ступени 2</b><span>Лекции, лонгриды, шаблоны</span></a>
       </div>
     </div>
-    <a href="#bureau">Для бюро</a>
-    <a href="#research">Исследования</a>
   </nav>
   <a class="btn btn--solid top-cta" href="#enroll" title="Набор открыт: запись на курсы повышения квалификации ЮФУ"><i aria-hidden="true"></i><span class="d-only">Записаться на&nbsp;курс ЮФУ</span><span class="m-only"><span class="xs-hide">Запись на&nbsp;курс ЮФУ</span><span class="xs-only">Курс ЮФУ</span></span></a>
 </header>
