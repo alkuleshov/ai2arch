@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Калькулятор ТЭП для бюро → corp/tep.html (под паролем бюро ISP_PASS).
+Одностраничный, без внешних запросов, данные только в браузере пользователя. Пример объекта — учебный."""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_isp as G
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "..", "corp", "tep.html")
+CSS = re.search(r"<style>(.*?)</style>", G.build(), re.S).group(1)
+
+EXTRA = r"""
+body{padding-bottom:40px}
+.t-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:8px var(--pad-r) 8px var(--pad);background:rgba(246,244,240,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.t-bar::-webkit-scrollbar{display:none}
+.t-bar b{flex:none;font-weight:800;letter-spacing:-.035em;font-size:15px;margin-right:6px}
+.t-bar button,.t-btn{flex:none;height:38px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 13px/1 var(--sans);cursor:pointer}
+.t-bar .pri,.t-btn.pri{background:var(--ink);color:var(--paper)}
+.t-wrap{max-width:1000px;padding-block:20px}
+.t-wrap h1{margin:0 0 6px;font-size:clamp(30px,6vw,50px)}
+.t-sec{margin:26px 0 0}
+.t-sec h2{margin:0 0 10px;font-size:clamp(22px,3.6vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.t-hint{font-size:13px;line-height:1.4;color:var(--muted);max-width:76ch;margin:0 0 10px}
+.t-name{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:6px}
+.t-in{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--ink);border-radius:0;background:#FFF7C9;color:var(--ink);font:600 17px/1 var(--sans);font-variant-numeric:tabular-nums;text-align:right}
+.t-in.l{text-align:left}
+.t-in:focus{outline:3px solid var(--cobalt);outline-offset:0;background:#FFF1A0}
+.t-in::placeholder{color:#b9a95b;font-weight:500}
+select.t-in{text-align:left}
+.t-hd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 76px;gap:8px;padding:6px 0;border-bottom:1.5px solid var(--ink);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.t-hd span:nth-child(n+2){text-align:right}
+.t-r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 76px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--grid)}
+.t-r label{font-size:14.5px;font-weight:700;line-height:1.15}
+.t-r label small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.t-d{text-align:right;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.t-d.up{color:#B3261E}.t-d.dn{color:#B3261E}.t-d.ok{color:var(--gray);font-weight:600}
+.t-c{height:46px;display:flex;align-items:center;justify-content:flex-end;padding:0 4px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;border:1.5px solid var(--grid)}
+.t-c.bad{background:var(--blush)}
+.t-c.na{color:var(--gray);font-weight:500}
+.t-two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.t-two .f label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.t-out{margin:0;padding:0;list-style:none;counter-reset:q}
+.t-out li{counter-increment:q;position:relative;padding:12px 12px 12px 44px;margin-bottom:8px;border:1.5px solid var(--ink);background:#fff;font-size:15px;line-height:1.4}
+.t-out li::before{content:counter(q);position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:12px;font-weight:800}
+.t-out li.w{background:var(--blush)}
+.t-out li.n{background:var(--sand)}
+.t-out .none{border-style:dashed;color:var(--muted)}
+.t-arch{border:1.5px solid var(--ink);padding:10px 12px;margin-top:10px;background:#fff}
+.t-arch .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid)}
+.t-arch .it:last-child{border-bottom:0}
+.t-arch .it b{font-size:15px}.t-arch .it small{display:block;color:var(--muted);font-size:12px}
+.t-arch .it button{height:34px;padding:0 12px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;font:700 12px/1 var(--sans);cursor:pointer;margin-left:4px}
+.t-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.t-leg i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+@media(max-width:640px){
+ .t-hd{display:none}
+ .t-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;row-gap:4px}
+ .t-r > label{grid-column:1/-1}
+ .t-two{grid-template-columns:1fr}
+ .t-name{grid-template-columns:1fr}
+}
+@media print{.t-bar,.no-print{display:none!important}.t-in{background:#fff;border-color:#999}body{padding:0}}
+"""
+
+BODY = r"""
+<div class="t-bar"><b>Калькулятор ТЭП</b><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bArch">Архив</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bPrint">Печать</button></div>
+<main class="t-wrap band">
+<h1 class="display">Калькулятор <span class="g">ТЭП</span></h1>
+<p class="t-hint">Введите показатели из ТЗ и из ТЭП. Всё считается сразу: коэффициенты, баланс, расхождения и список вопросов заказчику. Данные остаются в вашем браузере, на сервер ничего не уходит. Чтобы не потерять, нажмите «Сохранить» (архив в этом браузере) или скачайте файл JSON.</p>
+<div class="t-leg"><span><i style="background:#FFF7C9"></i>поле для ввода</span><span><i style="background:#fff"></i>считается само</span><span><i style="background:var(--blush)"></i>на что смотреть</span></div>
+
+<section class="t-sec" id="arch" style="display:none"><h2>Архив <span style="color:var(--gray)">расчётов</span></h2><div class="t-arch" id="archList"></div>
+<p style="margin-top:10px"><button type="button" class="t-btn" id="bImp">Загрузить файл JSON</button> <input type="file" id="fImp" accept=".json,application/json" style="display:none"></p></section>
+
+<section class="t-sec"><h2>Объект</h2>
+<div class="t-name"><div class="f"><label class="t-hint" for="oName" style="margin:0 0 4px">Название</label><input class="t-in l" id="oName" placeholder="Например, жилой дом, ул. Ленина"></div>
+<div class="f"><label class="t-hint" for="oStage" style="margin:0 0 4px">Стадия / заметка</label><input class="t-in l" id="oStage" placeholder="Стадия П, ТЭП не окончательный"></div></div></section>
+
+<section class="t-sec"><h2>Показатели <span style="color:var(--gray)">ТЗ и ТЭП</span></h2>
+<p class="t-hint">Если показателя в ТЗ нет, оставьте поле пустым: сравнение по нему пропустится. Дроби можно писать через запятую.</p>
+<div class="t-hd"><span>Показатель</span><span>По ТЗ</span><span>По ТЭП</span><span>Δ</span></div>
+<div id="rows"></div></section>
+
+<section class="t-sec"><h2>Нормы <span style="color:var(--gray)">и допуски</span></h2>
+<div class="t-two">
+<div class="f"><label for="kNorm">Норма К эффективности из ТЗ</label><input class="t-in" id="kNorm" inputmode="decimal" placeholder="0,8"></div>
+<div class="f"><label for="kMode">Формулировка</label><select class="t-in" id="kMode"><option value="max">не более</option><option value="min">не менее</option></select></div>
+<div class="f"><label for="resNorm">Обеспеченность, м²/чел</label><input class="t-in" id="resNorm" inputmode="decimal" placeholder="33"></div>
+<div class="f"><label for="tol">Допуск расхождения, %</label><input class="t-in" id="tol" inputmode="decimal" placeholder="5"></div>
+<div class="f"><label for="mop1">МОП секция 1, м²</label><input class="t-in" id="mop1" inputmode="decimal"></div>
+<div class="f"><label for="mop2">МОП секция 2, м²</label><input class="t-in" id="mop2" inputmode="decimal"></div>
+</div></section>
+
+<section class="t-sec"><h2>Производные <span style="color:var(--gray)">показатели</span></h2>
+<div class="t-hd"><span>Показатель</span><span>По ТЗ</span><span>По ТЭП</span><span>Δ</span></div>
+<div id="drows"></div></section>
+
+<section class="t-sec"><h2>Что проверить <span style="color:var(--gray)">и вопросы заказчику</span></h2>
+<p class="t-hint">Список собирается из ваших цифр. Находка — это вопрос заказчику, а не ошибка бюро: ТЭП может быть не окончательным. Каждый пункт сверяйте с документом.</p>
+<ol class="t-out" id="out"></ol>
+<p style="margin-top:10px" class="no-print"><button type="button" class="t-btn pri" id="bCopy">Скопировать список</button></p></section>
+</main>
+"""
+
+JS = r"""
+(function(){
+var F=[
+ ['plot','Площадь участка','м²',2],['foot','Площадь застройки','м²',2],['total','Общая площадь здания','м²',2],
+ ['flats','Квартиры: приведённая площадь','м²',2,'с понижающими коэффициентами'],['flats1','Квартиры: площадь с коэффициентом 1','м²',2,'если считали отдельно'],
+ ['office','Встроенные помещения (офисы)','м²',2],['mop','Места общего пользования (МОП)','м²',2],
+ ['floors','Этажность','эт.',0],['height','Высота здания','м',2],['sect','Секций','шт',0],
+ ['cnt','Квартир всего','шт',0],['c_s','из них студии','шт',0],['c_1','из них однокомнатные','шт',0],['c_2','из них двухкомнатные и евро','шт',0],['c_3','из них трёхкомнатные и более','шт',0],
+ ['park','Машино-места','шт',0],['fireh','Пожарно-техническая высота','м',2]
+];
+var D=[
+ ['dens','Плотность застройки (общая площадь / участок)','',2],['fp','Процент застройки','%',1],
+ ['kEff','Коэффициент эффективности (квартиры + офисы) / общая','',3],['kEff1','То же при площади квартир с коэффициентом 1','',3],
+ ['mopS','Доля МОП в общей площади','%',1],['avg','Средняя площадь квартиры','м²',1],['res','Расчётное число жителей','чел.',0],['bal','Прочие площади (общая − квартиры − офисы − МОП)','м²',2]
+];
+var KEY='isp_tep_archive_v1';
+function $(i){return document.getElementById(i);}
+function num(s){if(s==null)return NaN;s=String(s).replace(/\s| /g,'').replace(',','.');if(s==='')return NaN;var v=parseFloat(s);return isFinite(v)?v:NaN;}
+function fmt(v,d){if(!isFinite(v))return '—';return v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});}
+var rows=$('rows');
+F.forEach(function(f){
+  var r=document.createElement('div');r.className='t-r';
+  r.innerHTML='<label for="tz_'+f[0]+'">'+f[1]+', '+f[2]+(f[4]?'<small>'+f[4]+'</small>':'')+'</label>'+
+   '<input class="t-in" id="tz_'+f[0]+'" inputmode="decimal" autocomplete="off" aria-label="'+f[1]+' по ТЗ">'+
+   '<input class="t-in" id="tp_'+f[0]+'" inputmode="decimal" autocomplete="off" aria-label="'+f[1]+' по ТЭП">'+
+   '<div class="t-d" id="d_'+f[0]+'"></div>';
+  rows.appendChild(r);
+});
+var drows=$('drows');
+D.forEach(function(d){
+  var r=document.createElement('div');r.className='t-r';
+  r.innerHTML='<label>'+d[1]+(d[2]?', '+d[2]:'')+'</label><div class="t-c" id="z_'+d[0]+'"></div><div class="t-c" id="p_'+d[0]+'"></div><div class="t-d" id="dd_'+d[0]+'"></div>';
+  drows.appendChild(r);
+});
+var IDS=[];F.forEach(function(f){IDS.push('tz_'+f[0],'tp_'+f[0]);});IDS.push('kNorm','kMode','resNorm','tol','mop1','mop2','oName','oStage');
+function get(col,k){return num($((col==='z'?'tz_':'tp_')+k).value);}
+function derive(col){
+  var g=function(k){return get(col,k);},o={};
+  o.dens=g('total')/g('plot');o.fp=g('foot')/g('plot')*100;
+  var off=isFinite(g('office'))?g('office'):0;
+  o.kEff=(g('flats')+off)/g('total');o.kEff1=(g('flats1')+off)/g('total');
+  o.mopS=g('mop')/g('total')*100;o.avg=g('flats')/g('cnt');
+  var rn=num($('resNorm').value);var base=isFinite(g('flats1'))?g('flats1'):g('flats');
+  o.res=base/rn;
+  o.bal=g('total')-g('flats')-off-(isFinite(g('mop'))?g('mop'):0);
+  if(!isFinite(g('mop'))||!isFinite(g('flats'))||!isFinite(g('total')))o.bal=NaN;
+  return o;
+}
+function pct(a,b){return (isFinite(a)&&isFinite(b)&&a!==0)?(b-a)/a*100:NaN;}
+function render(){
+  var tol=isFinite(num($('tol').value))?num($('tol').value):5;
+  F.forEach(function(f){
+    var a=get('z',f[0]),b=get('p',f[0]),d=$('d_'+f[0]),p=pct(a,b);
+    if(isFinite(p)){d.textContent=(p>0?'+':'')+fmt(p,1)+' %';d.className='t-d'+(Math.abs(p)>tol?' up':' ok');}else{d.textContent='';d.className='t-d';}
+  });
+  var Z=derive('z'),P=derive('p'),kn=num($('kNorm').value),mode=$('kMode').value;
+  D.forEach(function(d){
+    var z=Z[d[0]],p=P[d[0]],ez=$('z_'+d[0]),ep=$('p_'+d[0]),dd=$('dd_'+d[0]);
+    ez.textContent=isFinite(z)?fmt(z,d[3]):'—';ep.textContent=isFinite(p)?fmt(p,d[3]):'—';
+    ez.className='t-c'+(isFinite(z)?'':' na');ep.className='t-c'+(isFinite(p)?'':' na');
+    var q=pct(z,p);dd.textContent=isFinite(q)?((q>0?'+':'')+fmt(q,1)+' %'):'';dd.className='t-d '+(isFinite(q)&&Math.abs(q)>tol?'up':'ok');
+    if(d[0]==='bal'){dd.textContent='';}
+    if(d[0]==='kEff'&&isFinite(kn)&&isFinite(p)){var viol=(mode==='max'&&p>kn)||(mode==='min'&&p<kn);var hint=(mode==='max'&&p<kn)||(mode==='min'&&p>kn);ep.className='t-c'+((viol||hint)?' bad':'');}
+  });
+  findings(Z,P,tol,kn,mode);
+}
+var LAST=[];
+function findings(Z,P,tol,kn,mode){
+  var L=[];
+  F.forEach(function(f){
+    var a=get('z',f[0]),b=get('p',f[0]),p=pct(a,b);
+    if(isFinite(p)&&Math.abs(p)>tol){
+      var t=['«'+f[1]+'»: по ТЗ '+fmt(a,f[3])+' '+f[2]+', по ТЭП '+fmt(b,f[3])+' '+f[2]+' ('+(p>0?'+':'')+fmt(p,1)+' %). Чем объясняется расхождение?','w'];
+      L.push(t);
+    }
+  });
+  var cz=get('z','cnt'),cp=get('p','cnt'),sec=get('p','sect');
+  if(isFinite(cz)&&isFinite(cp)&&isFinite(sec)&&sec>1&&cp>0){var r=cz/cp;if(Math.abs(r-sec)/sec<0.1)L.push(['Квартир по ТЗ '+fmt(cz,0)+', по ТЭП '+fmt(cp,0)+': отношение близко к числу секций ('+fmt(sec,0)+'). Возможно, ТЭП дан на одну секцию, а не на дом. Уточнить, на что дан показатель.','w']);}
+  var kp=P.kEff;
+  if(isFinite(kn)&&isFinite(kp)){
+    var ok=(mode==='max')?kp<=kn:kp>=kn;
+    var word=mode==='max'?'не более':'не менее';
+    if(!ok)L.push(['Коэффициент эффективности по ТЭП '+fmt(kp,3)+' не соответствует норме ТЗ «'+word+' '+fmt(kn,2)+'». Что делаем: корректируем ТЭП или согласуем изменение нормы с заказчиком?','w']);
+    else if((mode==='max'&&kp<kn)||(mode==='min'&&kp>kn))L.push(['Коэффициент эффективности по ТЭП '+fmt(kp,3)+' формально укладывается в «'+word+' '+fmt(kn,2)+'», но заметно от нормы. Проверить формулировку: возможно, по смыслу задания должно быть наоборот («'+(mode==='max'?'не менее':'не более')+'»).','n']);
+  }
+  if(isFinite(Z.kEff)&&isFinite(P.kEff)&&Math.abs(pct(Z.kEff,P.kEff))>tol)L.push(['Коэффициент эффективности: по цифрам ТЗ '+fmt(Z.kEff,3)+', по ТЭП '+fmt(P.kEff,3)+'. Расхождение следует из изменения площадей.','n']);
+  if(isFinite(P.kEff1)&&isFinite(P.kEff)&&Math.abs(P.kEff1-P.kEff)>0.005)L.push(['Коэффициент эффективности зависит от способа учёта квартир: '+fmt(P.kEff,3)+' с понижающими коэффициентами и '+fmt(P.kEff1,3)+' с коэффициентом 1. Уточнить, как считать по ТЗ.','n']);
+  var m1=num($('mop1').value),m2=num($('mop2').value);
+  if(isFinite(m1)&&isFinite(m2)&&m1>0&&Math.abs(m2-m1)/m1>tol/100)L.push(['МОП по секциям различается: секция 1 — '+fmt(m1,2)+' м², секция 2 — '+fmt(m2,2)+' м² (разница '+fmt(Math.abs(m2-m1),2)+' м²). Объяснить различие.','w']);
+  [['park','Машино-места'],['fireh','Пожарно-техническая высота']].forEach(function(x){
+    var b=get('p',x[0]),a=get('z',x[0]);
+    if(!isFinite(b)&&(isFinite(a)||$('tp_total').value!==''))L.push(['«'+x[1]+'» в ТЭП не заполнено. Что принять для расчёта и кто подтверждает?','n']);
+  });
+  LAST=L;
+  var out=$('out');out.innerHTML='';
+  if(!L.length){var li=document.createElement('li');li.className='none';li.textContent='Пока замечаний нет. Заполните показатели по ТЗ и ТЭП, и список появится сам.';out.appendChild(li);}
+  L.forEach(function(x){var li=document.createElement('li');li.className=x[1];li.textContent=x[0];out.appendChild(li);});
+}
+function snapshot(){var o={};IDS.forEach(function(i){o[i]=$(i).value;});return o;}
+function apply(o){IDS.forEach(function(i){$(i).value=(o&&o[i]!=null)?o[i]:(i==='kMode'?'max':'');});render();}
+var EX={oName:'Учебный пример: жилой дом со встроенными офисами, Луганск',oStage:'Стадия П, ТЭП не окончательный',kNorm:'0,8',kMode:'max',resNorm:'33',tol:'5',mop1:'1787,00',mop2:'2096,37',
+ tz_total:'19700',tp_total:'22470,18',tz_flats:'',tp_flats:'15195,41',tp_flats1:'15887,93',tp_office:'366,96',tp_mop:'3883,37',tp_plot:'3750',tp_foot:'1393,23',tp_floors:'19',tz_floors:'19',tp_height:'61,35',tp_sect:'2',tz_sect:'2',tz_cnt:'432',tp_cnt:'216',tz_c_s:'144',tz_c_1:'72',tz_c_2:'216'};
+IDS.forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});
+function store(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
+function put(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true;}catch(e){return false;}}
+function archive(){
+  var a=store(),box=$('archList');box.innerHTML='';
+  if(!a.length){box.innerHTML='<p class="t-hint" style="margin:0">Сохранённых расчётов пока нет.</p>';return;}
+  a.forEach(function(it,i){
+    var d=document.createElement('div');d.className='it';
+    d.innerHTML='<div><b></b><small></small></div><div><button type="button" data-a="open">Открыть</button><button type="button" data-a="json">JSON</button><button type="button" data-a="del">Удалить</button></div>';
+    d.querySelector('b').textContent=it.name||'Без названия';d.querySelector('small').textContent=it.date;
+    d.querySelector('[data-a=open]').onclick=function(){apply(it.data);window.scrollTo(0,0);};
+    d.querySelector('[data-a=json]').onclick=function(){dl(it);};
+    d.querySelector('[data-a=del]').onclick=function(){if(confirm('Удалить расчёт?')){a.splice(i,1);put(a);archive();}};
+    box.appendChild(d);
+  });
+}
+function dl(it){var b=new Blob([JSON.stringify(it,null,1)],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=(it.name||'tep').replace(/[^\wА-Яа-яЁё.-]+/g,'_')+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},500);}
+$('bSave').onclick=function(){
+  var it={name:$('oName').value||'Без названия',date:new Date().toLocaleString('ru-RU'),data:snapshot()};
+  var a=store();a.unshift(it);var ok=put(a);archive();$('arch').style.display='block';
+  this.textContent=ok?'Сохранено':'Скачайте JSON';var b=this;setTimeout(function(){b.textContent='Сохранить';},1800);
+  if(!ok)dl(it);
+};
+$('bArch').onclick=function(){var s=$('arch');s.style.display=s.style.display==='none'?'block':'none';archive();if(s.style.display==='block')s.scrollIntoView({behavior:'smooth',block:'start'});};
+$('bEx').onclick=function(){apply(EX);};
+$('bNew').onclick=function(){if(confirm('Очистить все поля?'))apply({});};
+$('bPrint').onclick=function(){window.print();};
+$('bImp').onclick=function(){$('fImp').click();};
+$('fImp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);apply(o.data||o);}catch(e){alert('Не удалось прочитать файл');}};r.readAsText(f);this.value='';};
+$('bCopy').onclick=function(){
+  var t=($('oName').value||'Объект')+': вопросы по ТЗ и ТЭП\n\n'+LAST.map(function(x,i){return (i+1)+'. '+x[0];}).join('\n');var b=this;
+  function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать список';},1800);}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok);else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}ta.remove();}
+};
+render();
+})();
+"""
+
+def build():
+    return ('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="robots" content="noindex, nofollow, noarchive"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">'
+            '<title>Калькулятор ТЭП · ИСП</title><link rel="icon" type="image/x-icon" href="/favicon.ico">'
+            '<style>' + CSS + EXTRA + '</style></head><body>' + BODY + '<script>' + JS + '</script></body></html>\n')
+
+if __name__ == "__main__":
+    G.SHELL = (G.SHELL.replace("ИСП × AI2ARCH — методическое пособие", "Калькулятор ТЭП · ИСП")
+                      .replace("Методическое пособие", "Калькулятор ТЭП"))
+    plain = build()
+    pw = os.environ.get("ISP_PASS")
+    if "--plain" in sys.argv or not pw:
+        open("/tmp/tep_plain.html", "w", encoding="utf-8").write(plain); print("plain -> /tmp/tep_plain.html")
+    else:
+        open(OUT, "w", encoding="utf-8").write(G.encrypt(plain, pw)); print("ok (encrypted)", OUT, os.path.getsize(OUT))
