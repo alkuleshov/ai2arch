@@ -224,7 +224,7 @@ def make_slots(secs, intro, timing_md):
     slots.append(("После занятия", "12:00", "12:20", "Разбор с Натальей", aft + "\n\nДальше: бланки, правки, письмо вечером — в разделе «После 12:00» внизу."))
     return slots
 
-def slot_html(i, n, sl):
+def slot_html(i, n, sl, rel=None, arch=False):
     grp, a, b, title, md = sl
     hint = ""; say = ""
     m = re.search(r"<<SAY>>(.*?)<</SAY>>", md, re.S)
@@ -243,9 +243,29 @@ def slot_html(i, n, sl):
         hint = '<div class="hint">' + conv(m.group(1)) + '</div>'
         md = md.replace(m.group(0), "")
     nav = ''
-    return ('<div class="slot" id="sl%d" data-s="%d" data-e="%d"><button type="button" class="slot-h" aria-expanded="false">'
-            '<span class="tm">%s–%s</span><span class="tt">%s</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button>'
-            '<div class="slot-b">%s%s%s%s%s</div></div>') % (i, hm(a), hm(b), a, b, html.escape(title), say, conv(md), tez, hint, nav)
+    if rel:
+        rs, re_ = rel
+        lab = ("%s…%s мин" % (rs, re_)).replace("-", "−")
+        attrs = 'data-s="-1" data-e="-1" data-rs="%d" data-re="%d"' % (rs, re_)
+    else:
+        lab = "%s–%s" % (a, b)
+        attrs = 'data-s="%d" data-e="%d"' % ((-1, -1) if arch else (hm(a), hm(b)))
+    return ('<div class="slot%s" id="sl%d" %s><button type="button" class="slot-h" aria-expanded="false">'
+            '<span class="tm">%s</span><span class="tt">%s</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button>'
+            '<div class="slot-b">%s%s%s%s%s</div></div>') % (" arch" if arch else "", i, attrs, lab, html.escape(title), say, conv(md), tez, hint, nav)
+
+def load_wed():
+    pth = os.path.join(HERE, "private", "wed.md")
+    out = []  # (group, rs, re, title, md)
+    raw = open(pth, encoding="utf-8").read()
+    for part in re.split(r"^## ", raw, flags=re.M)[1:]:
+        grp, rest = part.split("\n", 1)
+        for sp in re.split(r"^### ", rest, flags=re.M)[1:]:
+            title, body = sp.split("\n", 1)
+            m = re.match(r"(-?\d+)\s*[–-]\s*(-?\d+)\s*·\s*(.*)", title.strip())
+            if not m: print("НЕ РАЗОБРАН слот:", title, file=sys.stderr); continue
+            out.append((grp.strip(), int(m.group(1)), int(m.group(2)), m.group(3).strip(), body.strip()))
+    return out
 
 def build():
     raw = open(SRC, encoding="utf-8").read()
@@ -254,23 +274,33 @@ def build():
     secs = {p.split("\n", 1)[0].strip(): p.split("\n", 1)[1] for p in parts[1:]}
     slots = make_slots(secs, intro, secs.get("Тайминг", ""))
     slots.sort(key=lambda x: (hm(x[1]), 0))
+    wed = load_wed()
     body = []
     body.append('<section class="band sp-sec" id="tep"><div class="sp-in">'
                 '<h2>ТЭП <span style="color:var(--gray)">объекта</span></h2>' + tep_block("tepbox") + '</div></section>')
     prog, last = [], None
-    for i, sl in enumerate(slots):
+    for i, (g, rs, re_, title, md) in enumerate(wed):
+        if g != last:
+            prog.append('<p class="grp">%s</p>' % html.escape(g)); last = g
+        prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
+    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятие 2 <span style="color:var(--gray)">среда, 9 декабря</span></h2>'
+                '<p class="small" style="margin-bottom:6px">Ведёт шаги Екатерина, Александр на подстраховке. Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Каждый участник работает на своей машине, ТВ показывает одну машину с ChatGPT и Codex.</p>'
+                '<div class="prog">' + "".join(prog) + '</div></div></section>')
+    arch, last = [], None
+    base = len(wed)
+    for j, sl in enumerate(slots):
         g = sl[0].split(" · ")[0]
         if g != last:
-            prog.append('<p class="grp">%s</p>' % html.escape(sl[0])); last = g
-        prog.append(slot_html(i, len(slots), sl))
-    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Программа дня <span style="color:var(--gray)">нажми на время</span></h2>'
-                '<p class="small" style="margin-bottom:6px">Время московское. Текущий отрезок подсвечивается сам. Внутри: что говорить, что делать, что проверить и подсказки на случай, если слов не хватает.</p>'
-                '<div class="prog">' + "".join(prog) + '</div></div></section>')
+            arch.append('<p class="grp">%s</p>' % html.escape(sl[0])); last = g
+        arch.append(slot_html(base + j, len(slots), sl, arch=True))
+    body.append('<section class="band sp-sec" id="arch"><div class="sp-in"><h2>Архив <span style="color:var(--gray)">занятие 1, понедельник</span></h2>'
+                '<p class="small" style="margin-bottom:6px">Программа и материалы первого занятия. Подсветки по часам нет.</p>'
+                '<div class="prog">' + "".join(arch) + '</div></div></section>')
     for title, sid, _ in SECT:
         if title not in secs:
             print("НЕТ раздела:", title, file=sys.stderr); continue
-        body.append('<section class="band sp-sec" id="%s"><div class="sp-in"><h2>%s</h2>%s</div></section>' % (sid, html.escape(title), conv(secs[title])))
-    nav = "".join('<a href="#%s">%s</a>' % (sid, lab) for _, sid, lab in SECT)
+        body.append('<section class="band sp-sec" id="%s"><div class="sp-in"><h2>%s <span style="color:var(--gray)">архив</span></h2>%s</div></section>' % (sid, html.escape(title), conv(secs[title])))
+    nav = '<a href="#arch">Архив</a>' + "".join('<a href="#%s">%s</a>' % (sid, lab) for _, sid, lab in SECT)
     return f'''<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">
@@ -279,7 +309,7 @@ def build():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap">
 <style>{CSS}
 {EXTRA}</style></head><body>
-<div class="sp-bar" id="top"><span class="brand-s">ИСП · ведущий</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><a href="#prog">Программа</a>{nav}<span class="now" id="now"></span></div>
+<div class="sp-bar" id="top"><span class="brand-s">ИСП · ведущий</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><button type="button" class="jump" id="start">Старт занятия</button><a href="#prog">Среда</a>{nav}<span class="now" id="now"></span></div>
 <header class="band sp-head"><h1 class="display">Ведущий <span class="g">ИСП</span></h1>
 <p class="small" style="margin-top:10px">Только для ведущего. Группам не показывать: внутри эталон находок. Кнопка «ТЭП» открывает цифры объекта и находки поверх любого раздела, кнопка «Сейчас» ведёт к текущему отрезку.</p></header>
 {"".join(body)}
@@ -319,12 +349,27 @@ def build():
   bn.querySelector('.nx').onclick=function(){{ var i=idx(); if(i<slots.length-1) openSlot(slots[i+1],true); }};
   bn.querySelector('.pv').onclick=function(){{ var i=idx(); if(i>0) openSlot(slots[i-1],true); }};
   document.getElementById('fz').onclick=function(){{ fzi=(fzi+1)%fzs.length; document.documentElement.style.setProperty('--fz',fzs[fzi]); this.textContent=['А+','А++','А'][fzi]; }};
-  var curEl=null;
+  var curEl=null, t0=null;
+  try{{ var sv=sessionStorage.getItem('isp_t0'); if(sv) t0=+sv; }}catch(e){{}}
+  var stB=document.getElementById('start');
+  stB.onclick=function(){{
+    if(t0===null){{ t0=Date.now(); try{{sessionStorage.setItem('isp_t0',t0);}}catch(e){{}} }}
+    else if(confirm('Сбросить таймер занятия?')){{ t0=null; try{{sessionStorage.removeItem('isp_t0');}}catch(e){{}} }}
+    tick();
+  }};
   function tick(){{
     var d=new Date(), p=new Intl.DateTimeFormat('ru-RU',{{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hour12:false}}).format(d);
     document.getElementById('now').textContent=p+' МСК';
     var m=p.match(/(\\d{{1,2}}):(\\d{{2}})/), cur=(+m[1])*60+(+m[2]), pick=null;
-    slots.forEach(function(el){{ var s=+el.dataset.s, e=+el.dataset.e; el.classList.toggle('past', e<=cur); if(cur>=s&&cur<e) pick=el; }});
+    var el_m=(t0===null)?null:(Date.now()-t0)/60000;
+    stB.textContent=(t0===null)?'Старт занятия':('Идёт '+Math.floor(el_m)+' мин');
+    slots.forEach(function(el){{
+      if(el.dataset.rs!==undefined){{
+        var rs=+el.dataset.rs, re=+el.dataset.re;
+        el.classList.toggle('past', el_m!==null&&re<=el_m);
+        if(el_m!==null&&el_m>=rs&&el_m<re) pick=el;
+      }}
+    }});
     slots.forEach(function(el){{ el.classList.toggle('now', el===pick); }});
     curEl=pick;
     var j=document.getElementById('jump');
