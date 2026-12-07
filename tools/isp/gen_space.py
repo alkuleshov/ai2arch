@@ -248,7 +248,7 @@ def slot_html(i, n, sl, rel=None, arch=False):
         lab = ("%s…%s мин" % (rs, re_)).replace("-", "−")
         attrs = 'data-s="-1" data-e="-1" data-rs="%d" data-re="%d"' % (rs, re_)
     else:
-        lab = "%s–%s" % (a, b)
+        lab = a if not b else "%s–%s" % (a, b)
         attrs = 'data-s="%d" data-e="%d"' % ((-1, -1) if arch else (hm(a), hm(b)))
     return ('<div class="slot%s" id="sl%d" %s><button type="button" class="slot-h" aria-expanded="false">'
             '<span class="tm">%s</span><span class="tt">%s</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button>'
@@ -263,7 +263,8 @@ def load_wed():
         for sp in re.split(r"^### ", rest, flags=re.M)[1:]:
             title, body = sp.split("\n", 1)
             m = re.match(r"(-?\d+)\s*[–-]\s*(-?\d+)\s*·\s*(.*)", title.strip())
-            if not m: print("НЕ РАЗОБРАН слот:", title, file=sys.stderr); continue
+            if not m:
+                out.append((grp.strip(), None, None, title.strip(), body.strip())); continue
             out.append((grp.strip(), int(m.group(1)), int(m.group(2)), m.group(3).strip(), body.strip()))
     return out
 
@@ -282,8 +283,11 @@ def build():
     for i, (g, rs, re_, title, md) in enumerate(wed):
         if g != last:
             prog.append('<p class="grp">%s</p>' % html.escape(g)); last = g
-        prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
-    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятие 2 <span style="color:var(--gray)">среда, 9 декабря</span></h2>'
+        if rs is None:
+            prog.append(slot_html(i, len(wed), (g, "перенос", "", title, md), arch=True))
+        else:
+            prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
+    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятие 3 <span style="color:var(--gray)">среда, 9 декабря, 10:00–11:30</span></h2>'
                 '<p class="small" style="margin-bottom:6px">Ведёт шаги Екатерина, Александр на подстраховке. Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Каждый участник работает на своей машине, ТВ показывает одну машину с ChatGPT и Codex.</p>'
                 '<div class="prog">' + "".join(prog) + '</div></div></section>')
     arch, last = [], None
@@ -293,8 +297,8 @@ def build():
         if g != last:
             arch.append('<p class="grp">%s</p>' % html.escape(sl[0])); last = g
         arch.append(slot_html(base + j, len(slots), sl, arch=True))
-    body.append('<section class="band sp-sec" id="arch"><div class="sp-in"><h2>Архив <span style="color:var(--gray)">занятие 1, понедельник</span></h2>'
-                '<p class="small" style="margin-bottom:6px">Программа и материалы первого занятия. Подсветки по часам нет.</p>'
+    body.append('<section class="band sp-sec" id="arch"><div class="sp-in"><h2>Архив <span style="color:var(--gray)">занятия 1–2, понедельник</span></h2>'
+                '<p class="small" style="margin-bottom:6px">Программа и материалы первого дня (занятия 1 и 2). Подсветки по часам нет.</p>'
                 '<div class="prog">' + "".join(arch) + '</div></div></section>')
     for title, sid, _ in SECT:
         if title not in secs:
