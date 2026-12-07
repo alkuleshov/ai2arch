@@ -218,7 +218,7 @@ def build():
     slots.sort(key=lambda x: (hm(x[1]), 0))
     body = []
     body.append('<section class="band sp-sec" id="tep"><div class="sp-in">'
-                '<h2>ТЭП объекта <span style="color:var(--gray)">на сегодня</span></h2>' + tep_block("tepbox") + '</div></section>')
+                '<h2>ТЭП <span style="color:var(--gray)">объекта</span></h2>' + tep_block("tepbox") + '</div></section>')
     prog, last = [], None
     for i, sl in enumerate(slots):
         g = sl[0].split(" · ")[0]
@@ -236,13 +236,13 @@ def build():
     return f'''<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">
-<title>ИСП · 7 декабря · ведущий</title>
+<title>ИСП · ведущий</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap">
 <style>{CSS}
 {EXTRA}</style></head><body>
-<div class="sp-bar" id="top"><span class="brand-s">ИСП · 7.12</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><a href="#prog">Программа</a>{nav}<span class="now" id="now"></span></div>
-<header class="band sp-head"><h1 class="display">Сценарий ведущего <span class="g">7&nbsp;декабря</span></h1>
+<div class="sp-bar" id="top"><span class="brand-s">ИСП · ведущий</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><a href="#prog">Программа</a>{nav}<span class="now" id="now"></span></div>
+<header class="band sp-head"><h1 class="display">Ведущий <span class="g">ИСП</span></h1>
 <p class="small" style="margin-top:10px">Только для ведущего. Группам не показывать: внутри эталон находок. Кнопка «ТЭП» открывает цифры объекта и находки поверх любого раздела, кнопка «Сейчас» ведёт к текущему отрезку.</p></header>
 {"".join(body)}
 <footer class="band" style="padding-block:18px"><p class="small">AI2ARCH · ИСП · страница ведущего. Пособие бюро: <a href="https://ai2arch.ru/corp/isp">ai2arch.ru/corp/isp</a></p></footer>
@@ -294,8 +294,8 @@ def build():
 '''
 
 if __name__ == "__main__":
-    G.SHELL = (G.SHELL.replace("ИСП × AI2ARCH — методическое пособие", "ИСП · 7 декабря · ведущий")
-                      .replace("Методическое пособие", "Ведущий · 7 декабря")
+    G.SHELL = (G.SHELL.replace("ИСП × AI2ARCH — методическое пособие", "ИСП · ведущий")
+                      .replace("Методическое пособие", "Ведущий ИСП")
                       .replace("Корпоративное обучение", "Только для ведущего"))
     plain = build()
     pw = os.environ.get("ISP_SPACE_PASS")
