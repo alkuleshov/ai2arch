@@ -66,14 +66,14 @@ BODY = r"""
 <div class="t-bar"><b>Калькулятор ТЭП</b><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bArch">Архив</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bPrint">Печать</button></div>
 <main class="t-wrap band">
 <h1 class="display">Калькулятор <span class="g">ТЭП</span></h1>
-<p class="t-hint">Введите показатели из ТЗ и из ТЭП. Всё считается сразу: коэффициенты, баланс, расхождения и список вопросов заказчику. Данные остаются в вашем браузере, на сервер ничего не уходит. Чтобы не потерять, нажмите «Сохранить» (архив в этом браузере) или скачайте файл JSON.</p>
+<p class="t-hint"><b>Сейчас открыт пример: ТЗ и ТЭП объекта ИСП (Луганск).</b> Кнопка «Новый» очищает поля для своего объекта, «Пример» возвращает этот. Введите показатели из ТЗ и из ТЭП. Всё считается сразу: коэффициенты, баланс, расхождения и список вопросов заказчику. Данные остаются в вашем браузере, на сервер ничего не уходит. Чтобы не потерять, нажмите «Сохранить» (архив в этом браузере) или скачайте файл JSON.</p>
 <div class="t-leg"><span><i style="background:#FFF7C9"></i>поле для ввода</span><span><i style="background:#fff"></i>считается само</span><span><i style="background:var(--blush)"></i>на что смотреть</span></div>
 
 <section class="t-sec" id="arch" style="display:none"><h2>Архив <span style="color:var(--gray)">расчётов</span></h2><div class="t-arch" id="archList"></div>
 <p style="margin-top:10px"><button type="button" class="t-btn" id="bImp">Загрузить файл JSON</button> <input type="file" id="fImp" accept=".json,application/json" style="display:none"></p></section>
 
 <section class="t-sec"><h2>Объект</h2>
-<div class="t-name"><div class="f"><label class="t-hint" for="oName" style="margin:0 0 4px">Название</label><input class="t-in l" id="oName" placeholder="Например, жилой дом, ул. Ленина"></div>
+<div class="t-name"><div class="f"><label class="t-hint" for="oName" style="margin:0 0 4px">Название</label><input class="t-in l" id="oName" placeholder="Например, жилой дом, Луганск"></div>
 <div class="f"><label class="t-hint" for="oStage" style="margin:0 0 4px">Стадия / заметка</label><input class="t-in l" id="oStage" placeholder="Стадия П, ТЭП не окончательный"></div></div></section>
 
 <section class="t-sec"><h2>Показатели <span style="color:var(--gray)">ТЗ и ТЭП</span></h2>
@@ -185,7 +185,7 @@ function findings(Z,P,tol,kn,mode){
     var ok=(mode==='max')?kp<=kn:kp>=kn;
     var word=mode==='max'?'не более':'не менее';
     if(!ok)L.push(['Коэффициент эффективности по ТЭП '+fmt(kp,3)+' не соответствует норме ТЗ «'+word+' '+fmt(kn,2)+'». Что делаем: корректируем ТЭП или согласуем изменение нормы с заказчиком?','w']);
-    else if((mode==='max'&&kp<kn)||(mode==='min'&&kp>kn))L.push(['Коэффициент эффективности по ТЭП '+fmt(kp,3)+' формально укладывается в «'+word+' '+fmt(kn,2)+'», но заметно от нормы. Проверить формулировку: возможно, по смыслу задания должно быть наоборот («'+(mode==='max'?'не менее':'не более')+'»).','n']);
+    else if((mode==='max'&&kp<kn)||(mode==='min'&&kp>kn))L.push(['Коэффициент эффективности по ТЭП '+fmt(kp,3)+' формально укладывается в «'+word+' '+fmt(kn,2)+'», но заметно '+(mode==='max'?'ниже':'выше')+' нормы. Проверить формулировку: возможно, по смыслу задания должно быть наоборот («'+(mode==='max'?'не менее':'не более')+'»).','n']);
   }
   if(isFinite(Z.kEff)&&isFinite(P.kEff)&&Math.abs(pct(Z.kEff,P.kEff))>tol)L.push(['Коэффициент эффективности: по цифрам ТЗ '+fmt(Z.kEff,3)+', по ТЭП '+fmt(P.kEff,3)+'. Расхождение следует из изменения площадей.','n']);
   if(isFinite(P.kEff1)&&isFinite(P.kEff)&&Math.abs(P.kEff1-P.kEff)>0.005)L.push(['Коэффициент эффективности зависит от способа учёта квартир: '+fmt(P.kEff,3)+' с понижающими коэффициентами и '+fmt(P.kEff1,3)+' с коэффициентом 1. Уточнить, как считать по ТЗ.','n']);
@@ -202,7 +202,7 @@ function findings(Z,P,tol,kn,mode){
 }
 function snapshot(){var o={};IDS.forEach(function(i){o[i]=$(i).value;});return o;}
 function apply(o){IDS.forEach(function(i){$(i).value=(o&&o[i]!=null)?o[i]:(i==='kMode'?'max':'');});render();}
-var EX={oName:'Учебный пример: жилой дом со встроенными офисами, Луганск',oStage:'Стадия П, ТЭП не окончательный',kNorm:'0,8',kMode:'max',resNorm:'33',tol:'5',mop1:'1787,00',mop2:'2096,37',
+var EX={oName:'Пример ИСП: жилой дом со встроенными офисами, Луганск',oStage:'Стадия П, ТЭП не окончательный',kNorm:'0,8',kMode:'max',resNorm:'33',tol:'5',mop1:'1787,00',mop2:'2096,37',
  tz_total:'19700',tp_total:'22470,18',tz_flats:'',tp_flats:'15195,41',tp_flats1:'15887,93',tp_office:'366,96',tp_mop:'3883,37',tp_plot:'3750',tp_foot:'1393,23',tp_floors:'19',tz_floors:'19',tp_height:'61,35',tp_sect:'2',tz_sect:'2',tz_cnt:'432',tp_cnt:'216',tz_c_s:'144',tz_c_1:'72',tz_c_2:'216'};
 IDS.forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});
 function store(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
@@ -238,7 +238,8 @@ $('bCopy').onclick=function(){
   function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать список';},1800);}
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok);else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}ta.remove();}
 };
-render();
+apply(EX);
+if(!store().length)put([{name:EX.oName,date:'пример: ТЗ и ТЭП объекта ИСП',data:EX}]);
 })();
 """
 
