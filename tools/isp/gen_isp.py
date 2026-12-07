@@ -249,6 +249,20 @@ def materials_section():
   </div></div>
 </section>'''
 
+def tools_section():
+    cards = []
+    for T in TOOLS:
+        items = "".join(f'<li>{t(x)}</li>' for x in T["items"])
+        cards.append(f'''<div class="tl" id="{T["id"]}"><h3>{t(T["title"])}</h3><p class="small">{t(T["lead"])}</p><ul class="sq">{items}</ul></div>''')
+    return f'''
+<section aria-labelledby="tools-h" id="tools">
+  <div class="band sec-head"><div class="grid">
+    <h2 class="display sec-title" id="tools-h">Инструменты бюро <span class="g">методы между занятиями</span></h2>
+    <p class="small sec-note">{t(TOOLS_INTRO)} <a href="https://ai2arch.ru/corp/tep">Калькулятор ТЭП: ai2arch.ru/corp/tep</a>.</p>
+  </div></div>
+  <div class="band"><div class="grid wrap tls">{"".join(cards)}</div></div>
+</section>'''
+
 MON = {"декабря": "дек", "февраля": "фев", "января": "янв", "ноября": "ноя"}
 def dshort(d):
     """'Пт 4 декабря' -> ('Пт', '4 дек')"""
@@ -272,6 +286,7 @@ GENERAL = [
     ("prep", "04", "Рабочие места", "Что установить и к какой дате"),
     ("rules", "05", "Правила данных", "Что можно загружать в ИИ"),
     ("materials", "06", "Материалы бюро", "Что остаётся после каждого занятия"),
+    ("tools", "07", "Инструменты бюро", "Калькулятор ТЭП, Revit, поиск по СП, мебелировка"),
 ]
 
 def side_nav():
@@ -648,6 +663,10 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .results{{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; counter-reset:r; }}
 .results li{{ display:grid; grid-template-columns:22px minmax(0,1fr); gap:8px; align-items:start; font-size:14px; font-weight:600; line-height:1.25; letter-spacing:-0.01em; }}
 .results li::before{{ counter-increment:r; content:counter(r); display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:11px; font-weight:800; }}
+.tls{{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:22px 28px; }}
+.tl{{ border-top:1.5px solid var(--ink); padding-top:12px; }}
+.tl h3{{ margin:0 0 6px; font-size:19px; letter-spacing:-0.02em; }}
+.tl .small{{ margin-bottom:10px; max-width:60ch; }}
 .sq{{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }}
 .sq li{{ display:grid; grid-template-columns:14px minmax(0,1fr); gap:8px; font-size:14px; line-height:1.28; font-weight:500; }}
 .sq li::before{{ content:''; width:10px; height:10px; border:1.5px solid var(--ink); margin-top:3px; }}
@@ -919,6 +938,7 @@ html.fx .head .grid{{ position:relative; }}
 </section>
 
 {materials_section()}
+{tools_section()}
 
 <section aria-labelledby="b1-h" id="block1">
   <div class="band blk-head b1"><div class="grid">
