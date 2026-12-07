@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Быстрый подбор функции объекта · AI2ARCH</title>
+<meta name="description" content="Площадь, этажность, потолки, состояние, транспортная доступность и зона по ПЗЗ — и три функции, которые подходят зданию лучше всего. Предварительная оценка за минуту.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0F1A;--paper:#F6F4F0;--card:#FBFAF7;--muted:#5A6070;--faint:#848A9A;--line:#E1DDD5;--gridbg:#E9E5DD;--cobalt:#2B4FD8;--midnight:#13234B;--blush:#EDC3D2;--powder:#BED0EE;--sand:#E6D9BE;--err:#B3261E;--head:60px;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-padding-top:calc(var(--head) + 16px)}
+body{margin:0;padding-top:calc(var(--head) + env(safe-area-inset-top,0px));background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;overflow-x:clip;
+  background-image:linear-gradient(to right,rgba(10,15,26,.06) 0 1px,transparent 1px);background-size:calc(min(100%,1200px)/4) 100%;background-position:center top;background-repeat:repeat-x}
+a{color:var(--cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* шапка */
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;height:calc(var(--head) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.hd .wrap{height:100%;display:flex;align-items:center;gap:18px;max-width:none;padding:0 24px}
+.hd-back{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex-shrink:0;line-height:1.15}
+.hd-back span{display:flex;flex-direction:column}
+.hd-back b{white-space:nowrap}
+.hd-back small{color:var(--muted);white-space:nowrap}
+.hd nav{display:flex;gap:4px;flex:1;justify-content:center;min-width:0}
+.hd nav a{font-size:14px;font-weight:800;color:var(--ink);padding:6px 8px;text-decoration:none;white-space:nowrap}
+.hd nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.hd-btn{font:800 14px var(--sans);border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:12px 18px;white-space:nowrap;text-decoration:none;margin-left:auto}
+.hd-btn:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:1100px){.hd nav{display:none}}
+@media (max-width:760px){.hd .wrap{padding:0 16px}.hd-back small{white-space:normal;max-width:138px;line-height:1.2}.hd-btn{font-size:12px;padding:9px 12px}}
+
+/* страница */
+.calc{max-width:760px;margin:0 auto;padding:44px 24px 72px}
+.kick{margin:0 0 14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0 0 12px;font-size:clamp(34px,6vw,60px);line-height:.95;font-weight:900;letter-spacing:-.045em}
+h1 .g{color:var(--faint)}
+.subtitle{margin:0 0 28px;max-width:560px;font-size:17px;line-height:1.4;color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:24px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column}
+.field label{margin-bottom:7px;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.unit{font-weight:500;color:var(--muted)}
+.field input,.field select{width:100%;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s}
+.field input:hover,.field select:hover{border-color:var(--ink)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(43,79,216,.18)}
+.field input.is-invalid,.field select.is-invalid{border-color:var(--err);background:#FBEDEB}
+.error-msg{min-height:18px;margin-top:5px;font-size:13px;font-weight:600;color:var(--err)}
+.actions{margin-top:20px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 28px;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--paper);background:var(--ink);border:1.5px solid var(--ink);border-radius:999px;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-primary:hover{background:var(--midnight)}
+@media (hover:hover){.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}}
+@media (min-width:640px){.btn-primary{width:auto;min-width:220px}}
+
+.results-section{margin-top:32px;scroll-margin-top:calc(var(--head) + 16px)}
+.results-section[hidden]{display:none}
+.results-title{margin:0 0 16px;font-size:26px;line-height:1.05;font-weight:900;letter-spacing:-.035em}
+.warning-box{margin-bottom:16px;padding:14px 16px;background:var(--blush);border:1.5px solid var(--ink);border-radius:14px;font-size:15px;font-weight:800}
+.result-list{display:flex;flex-direction:column;gap:14px}
+.result-card{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:18px 20px}
+.result-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.result-name{margin:0;font-size:20px;font-weight:900;letter-spacing:-.03em}
+.result-score{font-size:16px;font-weight:800;white-space:nowrap}
+.bar-track{width:100%;height:10px;margin-bottom:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--cobalt);border-radius:999px;transition:width .25s ease}
+.result-reason{margin:0 0 10px;font-size:15px}
+.result-check{margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.result-check strong{color:var(--ink)}
+.disclaimer{margin:16px 0 0;padding:12px 14px;font-size:13.5px;color:var(--muted);background:var(--card);border:1.5px solid var(--line);border-radius:12px}
+.next{margin-top:24px;padding:22px;background:var(--midnight);color:var(--paper);border-radius:20px}
+.next h3{margin:0 0 6px;font-size:22px;line-height:1.1;font-weight:900;letter-spacing:-.035em}
+.next p{margin:0 0 16px;font-size:15px;color:rgba(246,244,240,.82)}
+.next a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blush);color:var(--ink);font-weight:800;text-decoration:none}
+.next a:hover{background:#fff}
+@media (max-width:520px){.calc{padding:28px 16px 56px}.card{padding:18px}}
+</style>
+<link rel="stylesheet" href="/brand.css">
+<script>
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113526373','ym');
+  ym(113526373,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+</script>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="hd-back" href="/" aria-label="AI2ARCH — на главную"><img src="/images/ai2arch-sign.png" width="38" height="38" alt=""><span><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
+  <nav aria-label="Разделы"><a href="/#screening">Скрининг объекта</a><a href="/object.html">Паспорт объекта</a><a href="/#courses">Курсы</a></nav>
+  <a class="hd-btn" href="/#screening">Заказать скрининг</a>
+</div></header>
+
+<main class="calc">
+  <p class="kick">Быстрый расчёт · бесплатно</p>
+  <h1>Подбор функции <span class="g">объекта</span></h1>
+  <p class="subtitle">Предварительная оценка потенциала здания по базовым параметрам: какие три функции подходят ему лучше всего.</p>
+
+  <section class="card" aria-label="Параметры объекта">
+    <form id="calcForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="area">Площадь <span class="unit">(м²)</span></label>
+          <input id="area" name="area" type="number" min="50" max="100000" step="any" value="1200" inputmode="decimal" required>
+          <div class="error-msg" id="areaError" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="floors">Этажность <span class="unit">(этажей)</span></label>
+          <input id="floors" name="floors" type="number" min="1" max="40" step="1" value="3" inputmode="numeric" required>
+          <div class="error-msg" id="floorsError" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="ceiling">Высота потолков <span class="unit">(м)</span></label>
+          <input id="ceiling" name="ceiling" type="number" min="2" max="12" step="0.1" value="3.0" inputmode="decimal" required>
+          <div class="error-msg" id="ceilingError" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="condition">Состояние <span class="unit">(оценка)</span></label>
+          <select id="condition" name="condition">
+            <option value="good">Хорошее</option>
+            <option value="medium" selected>Среднее</option>
+            <option value="emergency">Аварийное</option>
+          </select>
+          <div class="error-msg" id="conditionError" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="walk">Пешая доступность центра или метро <span class="unit">(мин)</span></label>
+          <input id="walk" name="walk" type="number" min="1" max="120" step="1" value="10" inputmode="numeric" required>
+          <div class="error-msg" id="walkError" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="zone">Зона по ПЗЗ <span class="unit">(назначение)</span></label>
+          <select id="zone" name="zone">
+            <option value="residential">Жилая</option>
+            <option value="mixed" selected>Смешанная</option>
+            <option value="public">Общественная</option>
+          </select>
+          <div class="error-msg" id="zoneError" role="alert"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn-primary">Посчитать</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="resultsSection" class="results-section" aria-live="polite" hidden>
+    <h2 class="results-title">Топ-3 подходящие функции</h2>
+    <div id="warningContainer"></div>
+    <div id="resultsContainer" class="result-list"></div>
+    <p class="disclaimer">Ориентир, а не заключение. Нужны ПЗЗ, обследование и технические условия</p>
+    <div class="next">
+      <h3>Нужен разбор вашего объекта?</h3>
+      <p>Скрининг участка или здания: данные реестров, ограничения, сценарии и ориентир цены входа.</p>
+      <a href="/#screening">Заказать скрининг</a>
+    </div>
+  </section>
+</main>
+
+<script>
+    (function () {
+      const form = document.getElementById('calcForm');
+      const resultsSection = document.getElementById('resultsSection');
+      const warningContainer = document.getElementById('warningContainer');
+      const resultsContainer = document.getElementById('resultsContainer');
+
+      const fields = {
+        area: {
+          el: document.getElementById('area'),
+          err: document.getElementById('areaError'),
+          min: 50,
+          max: 100000,
+          integer: false,
+          label: 'Площадь'
+        },
+        floors: {
+          el: document.getElementById('floors'),
+          err: document.getElementById('floorsError'),
+          min: 1,
+          max: 40,
+          integer: true,
+          label: 'Этажность'
+        },
+        ceiling: {
+          el: document.getElementById('ceiling'),
+          err: document.getElementById('ceilingError'),
+          min: 2,
+          max: 12,
+          integer: false,
+          label: 'Высота потолков'
+        },
+        condition: {
+          el: document.getElementById('condition'),
+          err: document.getElementById('conditionError'),
+          allowed: ['good', 'medium', 'emergency']
+        },
+        walk: {
+          el: document.getElementById('walk'),
+          err: document.getElementById('walkError'),
+          min: 1,
+          max: 120,
+          integer: true,
+          label: 'Пешая доступность'
+        },
+        zone: {
+          el: document.getElementById('zone'),
+          err: document.getElementById('zoneError'),
+          allowed: ['residential', 'mixed', 'public']
+        }
+      };
+
+      function clearError(field) {
+        field.el.classList.remove('is-invalid');
+        field.err.textContent = '';
+      }
+
+      function setError(field, message) {
+        field.el.classList.add('is-invalid');
+        field.err.textContent = message;
+      }
+
+      Object.values(fields).forEach(function (field) {
+        field.el.addEventListener('input', function () {
+          clearError(field);
+        });
+        field.el.addEventListener('change', function () {
+          clearError(field);
+        });
+      });
+
+      function validateNumber(field) {
+        const raw = field.el.value.trim().replace(',', '.');
+        if (raw === '') {
+          setError(field, 'Заполните поле.');
+          return null;
+        }
+        const value = Number(raw);
+        if (!Number.isFinite(value)) {
+          setError(field, 'Введите корректное число.');
+          return null;
+        }
+        if (field.integer && !Number.isInteger(value)) {
+          setError(field, 'Введите целое число.');
+          return null;
+        }
+        if (value < field.min || value > field.max) {
+          setError(field, 'Укажите значение от ' + field.min + ' до ' + field.max + '.');
+          return null;
+        }
+        clearError(field);
+        return value;
+      }
+
+      function validateSelect(field) {
+        const value = field.el.value;
+        if (!field.allowed.includes(value)) {
+          setError(field, 'Выберите значение из списка.');
+          return null;
+        }
+        clearError(field);
+        return value;
+      }
+
+      function buildReason(triggers) {
+        if (triggers.length === 0) {
+          return 'Базовые критерии этой функции по заданным параметрам не выполнились.';
+        }
+        if (triggers.length === 1) {
+          return 'Подходит благодаря ' + triggers[0] + '.';
+        }
+        const last = triggers[triggers.length - 1];
+        const head = triggers.slice(0, -1).join(', ');
+        return 'Подходит благодаря ' + head + ' и ' + last + '.';
+      }
+
+      function calculate(data) {
+        const functions = [];
+
+        // 1. Жильё (максимум 8)
+        (function () {
+          let points = 0;
+          const triggers = [];
+          if (data.zone === 'residential') {
+            points += 3;
+            triggers.push('жилой зоне по ПЗЗ');
+          }
+          if (data.area >= 300 && data.area <= 5000) {
+            points += 2;
+            triggers.push('подходящей площади (300–5000 м²)');
+          }
+          if (data.floors >= 3 && data.floors <= 9) {
+            points += 2;
+            triggers.push('этажности в пределах 3–9 этажей');
+          }
+          if (data.condition === 'good' || data.condition === 'medium') {
+            points += 1;
+            triggers.push(data.condition === 'good' ? 'хорошему состоянию объекта' : 'среднему состоянию объекта');
+          }
+          functions.push({
+            order: 0,
+            name: 'Жильё',
+            score: Math.round((points / 8) * 10),
+            reason: buildReason(triggers),
+            check: 'Инсоляция и нормы по плотности'
+          });
+        })();
+
+        // 2. Офис или коворкинг (максимум 7)
+        (function () {
+          let points = 0;
+          const triggers = [];
+          if (data.ceiling >= 3) {
+            points += 2;
+            triggers.push('высоте потолков от 3 м');
+          }
+          if (data.walk <= 10) {
+            points += 3;
+            triggers.push('пешей доступности до 10 мин');
+          }
+          if (data.zone === 'mixed' || data.zone === 'public') {
+            points += 2;
+            triggers.push(data.zone === 'mixed' ? 'смешанной зоне по ПЗЗ' : 'общественной зоне по ПЗЗ');
+          }
+          functions.push({
+            order: 1,
+            name: 'Офис или коворкинг',
+            score: Math.round((points / 7) * 10),
+            reason: buildReason(triggers),
+            check: 'Инженерные сети и парковка'
+          });
+        })();
+
+        // 3. Культура или общепит (максимум 8)
+        (function () {
+          let points = 0;
+          const triggers = [];
+          if (data.ceiling >= 4) {
+            points += 3;
+            triggers.push('высоким потолкам от 4 м');
+          }
+          if (data.walk <= 15) {
+            points += 2;
+            triggers.push('пешей доступности до 15 мин');
+          }
+          if (data.zone === 'public') {
+            points += 3;
+            triggers.push('общественной зоне по ПЗЗ');
+          }
+          functions.push({
+            order: 2,
+            name: 'Культура или общепит',
+            score: Math.round((points / 8) * 10),
+            reason: buildReason(triggers),
+            check: 'Шум, вентиляция и эвакуация'
+          });
+        })();
+
+        // 4. Гостиница (максимум 6)
+        (function () {
+          let points = 0;
+          const triggers = [];
+          if (data.area >= 1500) {
+            points += 2;
+            triggers.push('крупной площади от 1500 м²');
+          }
+          if (data.walk <= 10) {
+            points += 2;
+            triggers.push('пешей доступности до 10 мин');
+          }
+          if (data.zone === 'mixed') {
+            points += 2;
+            triggers.push('смешанной зоне по ПЗЗ');
+          }
+          functions.push({
+            order: 3,
+            name: 'Гостиница',
+            score: Math.round((points / 6) * 10),
+            reason: buildReason(triggers),
+            check: 'Класс пожарной опасности и санузлы'
+          });
+        })();
+
+        functions.sort(function (a, b) {
+          if (b.score !== a.score) {
+            return b.score - a.score;
+          }
+          return a.order - b.order;
+        });
+
+        return functions.slice(0, 3);
+      }
+
+      function renderResults(topThree, isEmergency) {
+        warningContainer.innerHTML = '';
+        resultsContainer.innerHTML = '';
+
+        if (isEmergency) {
+          const warn = document.createElement('div');
+          warn.className = 'warning-box';
+          warn.textContent = 'Состояние аварийное: сначала обследование конструкций';
+          warningContainer.appendChild(warn);
+        }
+
+        topThree.forEach(function (item) {
+          const card = document.createElement('article');
+          card.className = 'result-card';
+
+          const header = document.createElement('div');
+          header.className = 'result-header';
+
+          const title = document.createElement('h3');
+          title.className = 'result-name';
+          title.textContent = item.name;
+
+          const score = document.createElement('span');
+          score.className = 'result-score';
+          score.textContent = item.score + ' из 10';
+
+          header.appendChild(title);
+          header.appendChild(score);
+
+          const track = document.createElement('div');
+          track.className = 'bar-track';
+          track.setAttribute('role', 'progressbar');
+          track.setAttribute('aria-valuenow', String(item.score));
+          track.setAttribute('aria-valuemin', '0');
+          track.setAttribute('aria-valuemax', '10');
+          track.setAttribute('aria-label', item.name + ': ' + item.score + ' из 10');
+
+          const fill = document.createElement('div');
+          fill.className = 'bar-fill';
+          fill.style.width = (item.score * 10) + '%';
+          track.appendChild(fill);
+
+          const reason = document.createElement('p');
+          reason.className = 'result-reason';
+          reason.textContent = item.reason;
+
+          const check = document.createElement('p');
+          check.className = 'result-check';
+          const checkLabel = document.createElement('strong');
+          checkLabel.textContent = 'Что проверить: ';
+          check.appendChild(checkLabel);
+          check.appendChild(document.createTextNode(item.check));
+
+          card.appendChild(header);
+          card.appendChild(track);
+          card.appendChild(reason);
+          card.appendChild(check);
+
+          resultsContainer.appendChild(card);
+        });
+
+        resultsSection.hidden = false;
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const area = validateNumber(fields.area);
+        const floors = validateNumber(fields.floors);
+        const ceiling = validateNumber(fields.ceiling);
+        const condition = validateSelect(fields.condition);
+        const walk = validateNumber(fields.walk);
+        const zone = validateSelect(fields.zone);
+
+        if (
+          area === null ||
+          floors === null ||
+          ceiling === null ||
+          condition === null ||
+          walk === null ||
+          zone === null
+        ) {
+          resultsSection.hidden = true;
+          const firstInvalid = form.querySelector('.is-invalid');
+          if (firstInvalid) {
+            firstInvalid.focus();
+          }
+          return;
+        }
+
+        const topThree = calculate({
+          area: area,
+          floors: floors,
+          ceiling: ceiling,
+          condition: condition,
+          walk: walk,
+          zone: zone
+        });
+
+        renderResults(topThree, condition === 'emergency');
+        try { if (typeof ym === 'function') ym(113526373, 'reachGoal', 'calc_run'); } catch (e) {}
+      });
+    })();
+  
+</script>
+</body>
+</html>
