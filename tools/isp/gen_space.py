@@ -59,10 +59,10 @@ EXTRA = """
 .ov-p td{padding:7px 9px;border-bottom:1px solid var(--grid);vertical-align:top}
 html [id].sp-sec{scroll-margin-top:50px}
 .prog{display:flex;flex-direction:column;border-top:1.5px solid var(--ink)}
-.grp{margin:18px 0 0;padding:6px 0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.grp{margin:26px 0 8px;padding:6px 0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
 .slot{border-bottom:1.5px solid var(--ink);scroll-margin-top:58px}
-.slot-h{display:grid;grid-template-columns:104px minmax(0,1fr) auto 22px;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 4px;border:0;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.slot-h .tm{font-size:17px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.slot-h{border-radius:0;display:grid;grid-template-columns:104px minmax(0,1fr) auto 22px;align-items:center;gap:10px;width:100%;min-height:68px;padding:12px 4px;border:0;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.slot-h .tm{font-size:17px;color:var(--cobalt);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
 .slot-h .tt{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .slot-h .tg{display:none;padding:4px 10px 5px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em}
 .slot-h .ch{width:22px;height:22px;display:grid;place-items:center;font-size:18px;font-weight:800;transition:transform .15s}
@@ -70,15 +70,32 @@ html [id].sp-sec{scroll-margin-top:50px}
 .slot.now .slot-h{background:var(--blush);margin:0 -10px;padding-left:14px;padding-right:10px}
 .slot.now .tg{display:inline-block}
 .slot.past .slot-h .tm,.slot.past .slot-h .tt{color:var(--gray)}
+.slot.on .slot-h{border-bottom:1.5px solid var(--grid)}
+.slot.on{background:#fbfaf7}
 .slot-b{display:none;padding:2px 4px 20px 4px}
 .slot.on .slot-b{display:block}
 .slot-b > p:first-child{margin-top:4px}
-.slot-b p,.slot-b li{font-size:17px;line-height:1.45}
-.slot-b blockquote p{font-size:18px;line-height:1.5}
+.slot-b p,.slot-b li{font-size:calc(17px*var(--fz,1));line-height:1.5}
+.slot-b blockquote p{font-size:calc(18px*var(--fz,1));line-height:1.55}
+.slot-b blockquote{border-left-width:6px}
 .slot-b .tbl-w table{min-width:0}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;align-items:center;gap:10px;padding:10px var(--pad-r) calc(10px + env(safe-area-inset-bottom,0px)) var(--pad);background:rgba(246,244,240,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1.5px solid var(--ink)}
+.bnav.on{display:flex}
+.bnav button{height:52px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:800 16px/1 var(--sans);cursor:pointer}
+.bnav .pv,.bnav .nx{flex:1}
+.bnav .nx{background:var(--ink);color:var(--paper)}
+.bnav .ct{flex:none;min-width:62px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.bnav .fz{flex:none;width:52px;padding:0}
+body{padding-bottom:96px}
 .slot-nav{display:flex;gap:10px;margin-top:18px}
 .slot-nav button{flex:1;height:52px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:800 15px/1 var(--sans);cursor:pointer}
 .slot-nav .nx{background:var(--ink);color:var(--paper)}
+.say{margin:8px 0 16px;padding:16px 20px 12px;background:#fff;border:1.5px solid var(--ink);border-left:6px solid var(--cobalt)}
+.say-k{margin:0 0 8px!important;font-size:12px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.say-k span{margin-left:8px;color:var(--gray);letter-spacing:0;text-transform:none}
+.slot-b .say p{font-size:calc(19px*var(--fz,1));line-height:1.62;max-width:62ch;margin:0 0 .85em}
+.tez{margin:10px 0;border:1.5px solid var(--grid);padding:0 14px}
+.tez summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;font-size:15px}
 .hint{margin:14px 0 0;border:1.5px dashed var(--gray);padding:2px 14px 10px}
 .hint h4{margin:12px 0 4px}
 .sp-bar .jump{background:var(--cobalt);border-color:var(--cobalt);color:#fff;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
@@ -140,6 +157,16 @@ def tsplit(title):
     m = re.match(r"(\d\d:\d\d)–(\d\d:\d\d)\s*·\s*(.*)", title)
     return (m.group(1), m.group(2), m.group(3)) if m else None
 
+def load_lik():
+    pth = os.path.join(HERE, "private", "lik.md")
+    if not os.path.exists(pth): return {}
+    d = {}
+    for part in re.split(r"^## ", open(pth, encoding="utf-8").read(), flags=re.M)[1:]:
+        k, v = part.split("\n", 1); d[k.strip()] = v.strip()
+    return d
+
+LIK = load_lik()
+
 def make_slots(secs, intro, timing_md):
     slots = []  # (group, start, end, title, md)
     # До 10:00
@@ -158,7 +185,9 @@ def make_slots(secs, intro, timing_md):
             for sg in segs[1:]:
                 m = re.match(r"\*\*(\d\d:\d\d)–(\d\d:\d\d) · ([^*]+?)\.\*\*\s*(.*)", sg.strip(), re.S)
                 if not m: continue
-                md = (("*" + lead + "*\n\n") if first and lead else "") + re.sub(r"^На экране:", "**На экране:**", m.group(4).strip())
+                rest = re.sub(r"^На экране:", "**На экране:**", m.group(4).strip())
+                scr, _, tez = rest.partition("\n\n")
+                md = (("<<SAY>>" + LIK[m.group(3)] + "<</SAY>>\n\n") if m.group(3) in LIK else "") + scr + "\n\n<<TEZ>>" + tez + "<</TEZ>>"
                 slots.append(("Старт · ликбез и настройка станции", m.group(1), m.group(2), "Ликбез: " + m.group(3), md))
                 first = False
         else:
@@ -197,17 +226,26 @@ def make_slots(secs, intro, timing_md):
 
 def slot_html(i, n, sl):
     grp, a, b, title, md = sl
-    hint = ""
+    hint = ""; say = ""
+    m = re.search(r"<<SAY>>(.*?)<</SAY>>", md, re.S)
+    if m:
+        txt = m.group(1)
+        words = len(txt.split())
+        say = ('<div class="say"><p class="say-k">Читаю вслух <span>≈ %d мин</span></p>%s</div>' % (max(1, round(words / 140)), conv(txt)))
+        md = md.replace(m.group(0), "")
+    tez = ""
+    m = re.search(r"<<TEZ>>(.*?)<</TEZ>>", md, re.S)
+    if m:
+        tez = '<details class="tez"><summary>Тезисы коротко</summary>' + conv(m.group(1)) + '</details>'
+        md = md.replace(m.group(0), "")
     m = re.search(r"<<HINT>>(.*?)<</HINT>>", md, re.S)
     if m:
         hint = '<div class="hint">' + conv(m.group(1)) + '</div>'
         md = md.replace(m.group(0), "")
-    nav = '<div class="slot-nav">%s%s</div>' % (
-        '<button type="button" class="pv">← Назад</button>' if i > 0 else '',
-        '<button type="button" class="nx">Дальше →</button>' if i < n - 1 else '')
+    nav = ''
     return ('<div class="slot" id="sl%d" data-s="%d" data-e="%d"><button type="button" class="slot-h" aria-expanded="false">'
             '<span class="tm">%s–%s</span><span class="tt">%s</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button>'
-            '<div class="slot-b">%s%s%s</div></div>') % (i, hm(a), hm(b), a, b, html.escape(title), conv(md), hint, nav)
+            '<div class="slot-b">%s%s%s%s%s</div></div>') % (i, hm(a), hm(b), a, b, html.escape(title), say, conv(md), tez, hint, nav)
 
 def build():
     raw = open(SRC, encoding="utf-8").read()
@@ -245,6 +283,7 @@ def build():
 <header class="band sp-head"><h1 class="display">Ведущий <span class="g">ИСП</span></h1>
 <p class="small" style="margin-top:10px">Только для ведущего. Группам не показывать: внутри эталон находок. Кнопка «ТЭП» открывает цифры объекта и находки поверх любого раздела, кнопка «Сейчас» ведёт к текущему отрезку.</p></header>
 {"".join(body)}
+<div class="bnav" id="bnav"><button type="button" class="pv">← Назад</button><span class="ct" id="ct"></span><button type="button" class="fz" id="fz" aria-label="Размер текста">А+</button><button type="button" class="nx">Дальше →</button></div>
 <footer class="band" style="padding-block:18px"><p class="small">AI2ARCH · ИСП · страница ведущего. Пособие бюро: <a href="https://ai2arch.ru/corp/isp">ai2arch.ru/corp/isp</a></p></footer>
 <div class="ov" id="ov"><div class="ov-p"><button class="ov-x" type="button" id="ovX" aria-label="Закрыть">×</button>
 <h2>ТЭП и находки</h2><div id="ovTep"></div><h3 style="margin:14px 0 4px;font-size:17px">Что должны найти группы</h3><div id="ovEt"></div></div></div>
@@ -267,14 +306,19 @@ def build():
   var slots=[].slice.call(document.querySelectorAll('.slot'));
   function openSlot(el,scroll){{
     slots.forEach(function(x){{ var on=(x===el&&!(x.classList.contains('on')&&scroll==='toggle')); x.classList.toggle('on',on); x.querySelector('.slot-h').setAttribute('aria-expanded',on); }});
+    sync();
     if(scroll){{ setTimeout(function(){{ el.scrollIntoView({{block:'start',behavior:'smooth'}}); }},30); }}
   }}
   slots.forEach(function(el,i){{
     el.querySelector('.slot-h').addEventListener('click',function(){{ openSlot(el,'toggle'); }});
-    var nx=el.querySelector('.nx'), pv=el.querySelector('.pv');
-    if(nx) nx.addEventListener('click',function(){{ openSlot(slots[i+1],true); }});
-    if(pv) pv.addEventListener('click',function(){{ openSlot(slots[i-1],true); }});
   }});
+  var bn=document.getElementById('bnav'), fzs=[1,1.15,1.3], fzi=0;
+  function idx(){{ for(var i=0;i<slots.length;i++) if(slots[i].classList.contains('on')) return i; return -1; }}
+  function sync(){{ var i=idx(); bn.classList.toggle('on', i>=0); document.getElementById('ct').textContent=(i+1)+' / '+slots.length;
+    bn.querySelector('.pv').style.visibility=i>0?'visible':'hidden'; bn.querySelector('.nx').style.visibility=(i>=0&&i<slots.length-1)?'visible':'hidden'; }}
+  bn.querySelector('.nx').onclick=function(){{ var i=idx(); if(i<slots.length-1) openSlot(slots[i+1],true); }};
+  bn.querySelector('.pv').onclick=function(){{ var i=idx(); if(i>0) openSlot(slots[i-1],true); }};
+  document.getElementById('fz').onclick=function(){{ fzi=(fzi+1)%fzs.length; document.documentElement.style.setProperty('--fz',fzs[fzi]); this.textContent=['А+','А++','А'][fzi]; }};
   var curEl=null;
   function tick(){{
     var d=new Date(), p=new Intl.DateTimeFormat('ru-RU',{{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hour12:false}}).format(d);
