@@ -254,12 +254,21 @@ def tools_section():
     for T in TOOLS:
         items = "".join(f'<li>{t(x)}</li>' for x in T["items"])
         cards.append(f'''<div class="tl" id="{T["id"]}"><h3>{t(T["title"])}</h3><p class="small">{t(T["lead"])}</p><ul class="sq">{items}</ul></div>''')
+    emb = ""
+    ep = os.path.join(os.path.dirname(os.path.abspath(__file__)), "private", "tep_embed.html")
+    if os.path.exists(ep):
+        doc = html.escape(open(ep, encoding="utf-8").read(), quote=True)
+        emb = ('<div class="band"><div class="grid wrap"><div class="tl emb" id="t-calc-live"><h3>Калькулятор ТЭП: работает прямо здесь</h3>'
+               '<p class="small">Откройте пример или введите свой объект. Расчёты хранятся в браузере этого компьютера. '
+               '<a href="https://ai2arch.ru/corp/tep" target="_blank" rel="noopener">Открыть на отдельной странице</a>.</p>'
+               f'<iframe class="emb-fr" title="Калькулятор ТЭП" loading="lazy" srcdoc="{doc}"></iframe></div></div></div>')
     return f'''
 <section aria-labelledby="tools-h" id="tools">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="tools-h">Инструменты бюро <span class="g">методы между занятиями</span></h2>
     <p class="small sec-note">{t(TOOLS_INTRO)} <a href="https://ai2arch.ru/corp/tep">Калькулятор ТЭП: ai2arch.ru/corp/tep</a>.</p>
   </div></div>
+  {emb}
   <div class="band"><div class="grid wrap tls">{"".join(cards)}</div></div>
 </section>'''
 
@@ -665,6 +674,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .results li::before{{ counter-increment:r; content:counter(r); display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:11px; font-weight:800; }}
 .tls{{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:22px 28px; }}
 .tl{{ border-top:1.5px solid var(--ink); padding-top:12px; }}
+.emb-fr{{ display:block; width:100%; height:min(88vh,1100px); min-height:620px; border:1px solid #d9d3c6; border-radius:12px; background:#F6F4F0; margin-top:10px; }}
 .tl h3{{ margin:0 0 6px; font-size:19px; letter-spacing:-0.02em; }}
 .tl .small{{ margin-bottom:10px; max-width:60ch; }}
 .sq{{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }}

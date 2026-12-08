@@ -263,5 +263,6 @@ if __name__ == "__main__":
     pw = os.environ.get("ISP_PASS")
     if "--plain" in sys.argv or not pw:
         open("/tmp/tep_plain.html", "w", encoding="utf-8").write(plain); print("plain -> /tmp/tep_plain.html")
+        os.makedirs(os.path.join(HERE,"private"),exist_ok=True); open(os.path.join(HERE,"private","tep_embed.html"),"w",encoding="utf-8").write(plain)
     else:
         open(OUT, "w", encoding="utf-8").write(G.encrypt(plain, pw)); print("ok (encrypted)", OUT, os.path.getsize(OUT))
