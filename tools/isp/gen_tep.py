@@ -121,7 +121,7 @@ var F=[
 ];
 var D=[
  ['dens','Плотность застройки (общая площадь / участок)','',2],['fp','Процент застройки','%',1],
- ['kEff','Коэффициент эффективности (квартиры + офисы) / общая','',3],['kEff1','То же при площади квартир с коэффициентом 1','',3],
+ ['kEff','Коэффициент эффективности по ТЗ','(общая приведённая площадь квартир + нежилые помещения коммерческого назначения) / сумма площадей всех помещений дома; норма в ТЗ — не более 0,8',3],['kEff1','То же при площади квартир с коэффициентом 1','',3],
  ['mopS','Доля МОП в общей площади','%',1],['avg','Средняя площадь квартиры','м²',1],['res','Расчётное число жителей','чел.',0],['bal','Прочие площади (общая − квартиры − офисы − МОП)','м²',2]
 ];
 var KEY='isp_tep_archive_v1';
@@ -140,7 +140,7 @@ F.forEach(function(f){
 var drows=$('drows');
 D.forEach(function(d){
   var r=document.createElement('div');r.className='t-r';
-  r.innerHTML='<label>'+d[1]+(d[2]?', '+d[2]:'')+'</label><div class="t-c" id="z_'+d[0]+'"></div><div class="t-c" id="p_'+d[0]+'"></div><div class="t-d" id="dd_'+d[0]+'"></div>';
+  r.innerHTML='<label>'+d[1]+(d[2]?(d[2].length>20?'<small>'+d[2]+'</small>':', '+d[2]):'')+'</label><div class="t-c" id="z_'+d[0]+'"></div><div class="t-c" id="p_'+d[0]+'"></div><div class="t-d" id="dd_'+d[0]+'"></div>';
   drows.appendChild(r);
 });
 var IDS=[];F.forEach(function(f){IDS.push('tz_'+f[0],'tp_'+f[0]);});IDS.push('kNorm','kMode','resNorm','tol','mop1','mop2','oName','oStage');
