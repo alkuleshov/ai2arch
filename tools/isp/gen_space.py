@@ -23,6 +23,17 @@ EXTRA = """
 .sp-bar .tep{background:var(--ink);color:var(--paper)}
 .sp-bar .brand-s{border:0;padding:0 8px 0 0;font-weight:800;letter-spacing:-.035em;font-size:15px}
 .sp-bar .now{margin-left:auto;border:0;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;padding:0 4px}
+.sp-bar .mbtn{background:var(--paper)}
+.sp-bar .mbtn[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+.mnu{position:fixed;z-index:60;top:52px;left:var(--pad);width:min(calc(100vw - 24px),400px);max-height:calc(100vh - 66px);overflow-y:auto;display:none;flex-direction:column;background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(10,15,26,.18)}
+.mnu.on{display:flex}
+.mnu a{display:block;padding:11px 12px;border-radius:10px;color:var(--ink);text-decoration:none;min-height:44px}
+.mnu a:hover,.mnu a:active{background:rgba(10,15,26,.06)}
+.mnu a b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.mnu a small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.mnu .mn-h{margin:6px 12px 2px;padding-top:8px;border-top:1.5px solid var(--grid);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.mnu a.sub{padding:9px 12px 9px 22px;font-size:15px;font-weight:700;min-height:40px}
+.grp{scroll-margin-top:58px}
 .sp-head{padding-block:22px 6px}
 .sp-head h1{margin:0;font-size:clamp(34px,7vw,58px)}
 .sp-sec{padding-block:26px 30px}
@@ -293,7 +304,7 @@ def build():
                 '<div class="prog">' + "".join(prog) + '</div></div></section>')
     arch, last = [], None
     base = len(wed)
-    arch.append('<p class="grp">Занятие 3 · среда, 9 декабря</p>')
+    arch.append('<p class="grp" id="d-wed">Занятие 3 · среда, 9 декабря</p>')
     for j, (g, rs, re_, title, md) in enumerate(wedd):
         lab = "%s–%s мин" % (rs, re_) if rs is not None else "перенос"
         arch.append(slot_html(base + 500 + j, len(wedd), (g, lab, "", title, md), arch=True))
@@ -301,7 +312,7 @@ def build():
     for j, sl in enumerate(slots):
         g = sl[0].split(" · ")[0]
         if g != last:
-            arch.append('<p class="grp">%s</p>' % html.escape(sl[0])); last = g
+            arch.append('<p class="grp"%s>%s</p>' % (' id="d-mon"' if last is None else '', html.escape(sl[0]))); last = g
         arch.append(slot_html(base + j, len(slots), sl, arch=True))
     body.append('<section class="band sp-sec" id="arch"><div class="sp-in"><h2>Архив <span style="color:var(--gray)">занятия 1–3</span></h2>'
                 '<p class="small" style="margin-bottom:6px">Программа и материалы занятий 1–2 (понедельник) и 3 (среда). Подсветки по часам нет.</p>'
@@ -310,7 +321,11 @@ def build():
         if title not in secs:
             print("НЕТ раздела:", title, file=sys.stderr); continue
         body.append('<section class="band sp-sec" id="%s"><div class="sp-in"><h2>%s <span style="color:var(--gray)">архив</span></h2>%s</div></section>' % (sid, html.escape(title), conv(secs[title])))
-    nav = '<a href="#arch">Архив</a>' + "".join('<a href="#%s">%s</a>' % (sid, lab) for _, sid, lab in SECT)
+    nav = ('<a href="#prog"><b>10 дек · четверг</b><small>сегодня, сценарий занятия 4</small></a>'
+           '<a href="#d-wed"><b>9 дек · среда</b><small>сценарий занятия 3, образы</small></a>'
+           '<a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2</small></a>'
+           '<p class="mn-h">Разделы понедельника</p>'
+           + "".join('<a class="sub" href="#%s">%s</a>' % (sid, lab) for _, sid, lab in SECT))
     return f'''<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">
@@ -319,7 +334,8 @@ def build():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap">
 <style>{CSS}
 {EXTRA}</style></head><body>
-<div class="sp-bar" id="top"><span class="brand-s">ИСП · ведущий</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><button type="button" class="jump" id="start">Старт занятия</button><a href="#prog">Среда</a>{nav}<span class="now" id="now"></span></div>
+<div class="sp-bar" id="top"><span class="brand-s">ИСП · ведущий</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><button type="button" class="jump" id="start">Старт занятия</button><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnu">Материалы ▾</button><span class="now" id="now"></span></div>
+<nav class="mnu" id="mnu" aria-label="Материалы по датам">{nav}</nav>
 <header class="band sp-head"><h1 class="display">Ведущий <span class="g">ИСП</span></h1>
 <p class="small" style="margin-top:10px">Только для ведущего. Группам не показывать: внутри эталон находок. Кнопка «ТЭП» открывает цифры объекта и находки поверх любого раздела, кнопка «Сейчас» ведёт к текущему отрезку.</p></header>
 {"".join(body)}
@@ -340,6 +356,12 @@ def build():
   document.getElementById('ovTep').innerHTML=document.getElementById('tepbox').innerHTML;
   var et=document.querySelector('#etalon table'); if(et) document.getElementById('ovEt').appendChild(et.cloneNode(true));
   document.getElementById('tepBtn').onclick=function(){{ ov.classList.add('on'); }};
+  var mb=document.getElementById('mbtn'), mn=document.getElementById('mnu');
+  function mnuSet(on){{ mn.classList.toggle('on',on); mb.setAttribute('aria-expanded',on); }}
+  mb.onclick=function(e){{ e.stopPropagation(); mnuSet(!mn.classList.contains('on')); }};
+  mn.addEventListener('click', function(e){{ if(e.target.closest('a')) mnuSet(false); }});
+  document.addEventListener('click', function(e){{ if(!mn.contains(e.target)) mnuSet(false); }});
+  document.addEventListener('keydown', function(e){{ if(e.key==='Escape') mnuSet(false); }});
   document.getElementById('ovX').onclick=function(){{ ov.classList.remove('on'); }};
   ov.addEventListener('click', function(e){{ if(e.target===ov) ov.classList.remove('on'); }});
   document.addEventListener('keydown', function(e){{ if(e.key==='Escape') ov.classList.remove('on'); }});
