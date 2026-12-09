@@ -1225,6 +1225,9 @@ body.leave .prev{opacity:0}
 </script></body></html>
 """
 
+import gate_patch
+SHELL = gate_patch.apply(SHELL)  # вход один раз для всех страниц corp/
+
 def previews(plain):
     """Размытые снимки начала страницы (размытие запечено в картинку, текст не восстановить)."""
     import base64, io
