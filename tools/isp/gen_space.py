@@ -296,7 +296,7 @@ def build():
         if g != last:
             prog.append('<p class="grp">%s</p>' % html.escape(g)); last = g
         if rs is None:
-            prog.append(slot_html(i, len(wed), (g, "перенос", "", title, md), arch=True))
+            prog.append(slot_html(i, len(wed), (g, "справка" if g == "Справка" else "перенос", "", title, md), arch=True))
         else:
             prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
     body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятие 4 <span style="color:var(--gray)">четверг, 10 декабря, 10:00–13:00</span></h2>'
