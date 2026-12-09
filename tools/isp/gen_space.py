@@ -254,8 +254,8 @@ def slot_html(i, n, sl, rel=None, arch=False):
             '<span class="tm">%s</span><span class="tt">%s</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button>'
             '<div class="slot-b">%s%s%s%s%s</div></div>') % (" arch" if arch else "", i, attrs, lab, html.escape(title), say, conv(md), tez, hint, nav)
 
-def load_wed():
-    pth = os.path.join(HERE, "private", "wed.md")
+def load_wed(name="wed.md"):
+    pth = os.path.join(HERE, "private", name)
     out = []  # (group, rs, re, title, md)
     raw = open(pth, encoding="utf-8").read()
     for part in re.split(r"^## ", raw, flags=re.M)[1:]:
@@ -275,7 +275,8 @@ def build():
     secs = {p.split("\n", 1)[0].strip(): p.split("\n", 1)[1] for p in parts[1:]}
     slots = make_slots(secs, intro, secs.get("Тайминг", ""))
     slots.sort(key=lambda x: (hm(x[1]), 0))
-    wed = load_wed()
+    wed = load_wed("thu.md")
+    wedd = load_wed("wed.md")
     body = []
     body.append('<section class="band sp-sec" id="tep"><div class="sp-in">'
                 '<h2>ТЭП <span style="color:var(--gray)">объекта</span></h2>' + tep_block("tepbox") + '</div></section>')
@@ -287,18 +288,23 @@ def build():
             prog.append(slot_html(i, len(wed), (g, "перенос", "", title, md), arch=True))
         else:
             prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
-    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятие 3 <span style="color:var(--gray)">среда, 9 декабря, 10:00–11:30</span></h2>'
+    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятие 4 <span style="color:var(--gray)">четверг, 10 декабря, 10:00–13:00</span></h2>'
                 '<p class="small" style="margin-bottom:6px">Ведёт шаги Екатерина, Александр на подстраховке. Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Каждый участник работает на своей машине, ТВ показывает одну машину с ChatGPT и Codex.</p>'
                 '<div class="prog">' + "".join(prog) + '</div></div></section>')
     arch, last = [], None
     base = len(wed)
+    arch.append('<p class="grp">Занятие 3 · среда, 9 декабря</p>')
+    for j, (g, rs, re_, title, md) in enumerate(wedd):
+        lab = "%s–%s мин" % (rs, re_) if rs is not None else "перенос"
+        arch.append(slot_html(base + 500 + j, len(wedd), (g, lab, "", title, md), arch=True))
+    base = base + 1000
     for j, sl in enumerate(slots):
         g = sl[0].split(" · ")[0]
         if g != last:
             arch.append('<p class="grp">%s</p>' % html.escape(sl[0])); last = g
         arch.append(slot_html(base + j, len(slots), sl, arch=True))
-    body.append('<section class="band sp-sec" id="arch"><div class="sp-in"><h2>Архив <span style="color:var(--gray)">занятия 1–2, понедельник</span></h2>'
-                '<p class="small" style="margin-bottom:6px">Программа и материалы первого дня (занятия 1 и 2). Подсветки по часам нет.</p>'
+    body.append('<section class="band sp-sec" id="arch"><div class="sp-in"><h2>Архив <span style="color:var(--gray)">занятия 1–3</span></h2>'
+                '<p class="small" style="margin-bottom:6px">Программа и материалы занятий 1–2 (понедельник) и 3 (среда). Подсветки по часам нет.</p>'
                 '<div class="prog">' + "".join(arch) + '</div></div></section>')
     for title, sid, _ in SECT:
         if title not in secs:
