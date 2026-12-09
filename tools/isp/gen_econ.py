@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tools_common as C
 
 BODY = r"""
-<div class="t-bar"><b>Экономика</b><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bJson">Скачать JSON</button><button type="button" id="bImp">Загрузить JSON</button><input type="file" id="fImp" accept=".json,application/json" style="display:none"><button type="button" id="bPrint">Печать</button>__NAV__</div>
+<div class="t-bar"><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bJson">Скачать JSON</button><button type="button" id="bImp">Загрузить JSON</button><input type="file" id="fImp" accept=".json,application/json" style="display:none"><button type="button" id="bPrint">Печать</button>__NAV__</div>
 <main class="t-wrap band">
 <h1 class="display">Экономическое <span class="g">обоснование</span></h1>
 <p class="t-hint"><b>Сейчас открыт условный пример, это не рыночные данные.</b> Введите до трёх вариантов объекта и параметры проекта. Страница считает выручку, затраты, прибыль, дисконтированный результат (NPV), пик финансирования и срок окупаемости в трёх сценариях и собирает готовый текст для заказчика. Данные остаются в вашем браузере, на сервер ничего не уходит.</p>
