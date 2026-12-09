@@ -33,6 +33,7 @@ CSS = """
 .env-b img{display:block;width:22px;height:22px}
 .env-b b{font-size:14px;font-weight:800;letter-spacing:-.03em}
 .env-b small{font-size:12px;font-weight:600;color:rgba(246,244,240,.6)}
+.env-beta{flex:none;margin-left:2px;padding:2px 7px;border-radius:999px;background:#1A82FF;color:#fff;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
 .env-s{flex:none;width:1px;height:20px;margin:0 8px;background:rgba(246,244,240,.25)}
 .env a.env-t{flex:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;color:rgba(246,244,240,.82);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:background .15s,color .15s}
 .env a.env-t:hover{background:rgba(246,244,240,.12);color:#fff}
@@ -76,7 +77,7 @@ def bar(active):
         tabs.append('<a class="env-t%s" href="/corp/%s">%s</a>' % (on, slug, name))
     return ('<nav class="env" id="env" aria-label="Разделы рабочей среды ИСП">'
             '<a class="env-b" href="/corp/isp"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22">'
-            '<b>ИСП</b><small>Рабочая среда</small></a>' + "".join(tabs) + '</nav>'
+            '<b>ИСП</b><small>Рабочая среда</small><em class="env-beta" title="Бета-версия: инструмент в тестировании">бета</em></a>' + "".join(tabs) + '</nav>'
             '<script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");'
             'if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-80;})();</script>')
 
