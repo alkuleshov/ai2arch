@@ -66,11 +66,15 @@ select.t-in{text-align:left}
  .t-two{grid-template-columns:1fr}
  .t-name{grid-template-columns:1fr}
 }
+.t-nav{display:flex;gap:4px;margin-left:auto}
+.t-nav a{flex:none;height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;font:600 12.5px/1 var(--sans);color:var(--ink);text-decoration:none;border:1px solid transparent}
+.t-nav a:hover{border-color:#c9c2b2;background:#fff}
+@media(max-width:640px){.t-nav{display:none}}
 @media print{.t-bar,.no-print{display:none!important}.t-in{background:#fff;border-color:#999}.t-sec{border:0;box-shadow:0;padding:0}body{padding:0}}
 """
 
 BODY = r"""
-<div class="t-bar"><b>Калькулятор ТЭП</b><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bArch">Архив</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bPrint">Печать</button></div>
+<div class="t-bar"><b>Калькулятор ТЭП</b><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bArch">Архив</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bPrint">Печать</button><span class="t-nav"><a href="/corp/sverka">Сверка ТЗ и ТЭП</a><a href="/corp/econ">Экономика</a><a href="/corp/zapiska">Записка</a><a href="/corp/mini">Мини-инструменты</a><a href="/corp/extract">Данные из PDF</a></span></div>
 <main class="t-wrap band">
 <h1 class="display">Калькулятор <span class="g">ТЭП</span></h1>
 <p class="t-hint"><b>Сейчас открыт пример: ТЗ и ТЭП объекта ИСП (Луганск).</b> Кнопка «Новый» очищает поля для своего объекта, «Пример» возвращает этот. Введите показатели из ТЗ и из ТЭП. Всё считается сразу: коэффициенты, баланс, расхождения и список вопросов заказчику. Данные остаются в вашем браузере, на сервер ничего не уходит. Чтобы не потерять, нажмите «Сохранить» (архив в этом браузере) или скачайте файл JSON.</p>
@@ -92,6 +96,7 @@ BODY = r"""
 <div class="t-two">
 <div class="f"><label for="kNorm">Норма К эффективности из ТЗ</label><input class="t-in" id="kNorm" inputmode="decimal" placeholder="0,8"></div>
 <div class="f"><label for="kMode">Формулировка</label><select class="t-in" id="kMode"><option value="max">не более</option><option value="min">не менее</option></select></div>
+<div class="f"><label for="kDen">Знаменатель коэффициента эффективности</label><select class="t-in" id="kDen"><option value="total">общая площадь здания</option><option value="rooms">сумма площадей всех помещений</option></select></div>
 <div class="f"><label for="resNorm">Обеспеченность, м²/чел</label><input class="t-in" id="resNorm" inputmode="decimal" placeholder="33"></div>
 <div class="f"><label for="tol">Допуск расхождения, %</label><input class="t-in" id="tol" inputmode="decimal" placeholder="5"></div>
 <div class="f"><label for="mop1">МОП секция 1, м²</label><input class="t-in" id="mop1" inputmode="decimal"></div>
@@ -114,14 +119,14 @@ JS = r"""
 var F=[
  ['plot','Площадь участка','м²',2],['foot','Площадь застройки','м²',2],['total','Общая площадь здания','м²',2],
  ['flats','Квартиры: приведённая площадь','м²',2,'с понижающими коэффициентами'],['flats1','Квартиры: площадь с коэффициентом 1','м²',2,'если считали отдельно'],
- ['office','Встроенные помещения (офисы)','м²',2],['mop','Места общего пользования (МОП)','м²',2],
+ ['rooms','Сумма площадей всех помещений','м²',2,'знаменатель коэффициента эффективности, если считают так'],['office','Встроенные помещения (офисы)','м²',2],['mop','Места общего пользования (МОП)','м²',2],
  ['floors','Этажность','эт.',0],['height','Высота здания','м',2],['sect','Секций','шт',0],
  ['cnt','Квартир всего','шт',0],['c_s','из них студии','шт',0],['c_1','из них однокомнатные','шт',0],['c_2','из них двухкомнатные и евро','шт',0],['c_3','из них трёхкомнатные и более','шт',0],
  ['park','Машино-места','шт',0],['fireh','Пожарно-техническая высота','м',2]
 ];
 var D=[
  ['dens','Плотность застройки (общая площадь / участок)','',2],['fp','Процент застройки','%',1],
- ['kEff','Коэффициент эффективности по ТЗ','(общая приведённая площадь квартир + нежилые помещения коммерческого назначения) / сумма площадей всех помещений дома; норма в ТЗ — не более 0,8',3],['kEff1','То же при площади квартир с коэффициентом 1','',3],
+ ['kEff','Коэффициент эффективности по ТЗ','(общая приведённая площадь квартир + нежилые помещения коммерческого назначения) / сумма площадей всех помещений дома (знаменатель выбирается в блоке «Нормы»); норма в ТЗ — не более 0,8',3],['kEff1','То же при площади квартир с коэффициентом 1','',3],
  ['mopS','Доля МОП в общей площади','%',1],['avg','Средняя площадь квартиры','м²',1],['res','Расчётное число жителей','чел.',0],['bal','Прочие площади (общая − квартиры − офисы − МОП)','м²',2]
 ];
 var KEY='isp_tep_archive_v1';
@@ -143,13 +148,14 @@ D.forEach(function(d){
   r.innerHTML='<label>'+d[1]+(d[2]?(d[2].length>20?'<small>'+d[2]+'</small>':', '+d[2]):'')+'</label><div class="t-c" id="z_'+d[0]+'"></div><div class="t-c" id="p_'+d[0]+'"></div><div class="t-d" id="dd_'+d[0]+'"></div>';
   drows.appendChild(r);
 });
-var IDS=[];F.forEach(function(f){IDS.push('tz_'+f[0],'tp_'+f[0]);});IDS.push('kNorm','kMode','resNorm','tol','mop1','mop2','oName','oStage');
+var IDS=[];F.forEach(function(f){IDS.push('tz_'+f[0],'tp_'+f[0]);});IDS.push('kNorm','kMode','kDen','resNorm','tol','mop1','mop2','oName','oStage');
 function get(col,k){return num($((col==='z'?'tz_':'tp_')+k).value);}
 function derive(col){
   var g=function(k){return get(col,k);},o={};
   o.dens=g('total')/g('plot');o.fp=g('foot')/g('plot')*100;
   var off=isFinite(g('office'))?g('office'):0;
-  o.kEff=(g('flats')+off)/g('total');o.kEff1=(g('flats1')+off)/g('total');
+  var den=($('kDen').value==='rooms'&&isFinite(g('rooms')))?g('rooms'):g('total');
+  o.kEff=(g('flats')+off)/den;o.kEff1=(g('flats1')+off)/den;
   o.mopS=g('mop')/g('total')*100;o.avg=g('flats')/g('cnt');
   var rn=num($('resNorm').value);var base=isFinite(g('flats1'))?g('flats1'):g('flats');
   o.res=base/rn;
@@ -171,7 +177,7 @@ function render(){
     ez.className='t-c'+(isFinite(z)?'':' na');ep.className='t-c'+(isFinite(p)?'':' na');
     var q=pct(z,p);dd.textContent=isFinite(q)?((q>0?'+':'')+fmt(q,1)+' %'):'';dd.className='t-d '+(isFinite(q)&&Math.abs(q)>tol?'up':'ok');
     if(d[0]==='bal'){dd.textContent='';}
-    if(d[0]==='kEff'&&isFinite(kn)&&isFinite(p)){var viol=(mode==='max'&&p>kn)||(mode==='min'&&p<kn);var hint=(mode==='max'&&p<kn)||(mode==='min'&&p>kn);ep.className='t-c'+((viol||hint)?' bad':'');}
+    if(d[0]==='kEff'&&isFinite(kn)&&isFinite(p)){var viol=(mode==='max'&&p>kn)||(mode==='min'&&p<kn);ep.className='t-c'+(viol?' bad':'');}
   });
   findings(Z,P,tol,kn,mode);
 }
@@ -196,6 +202,8 @@ function findings(Z,P,tol,kn,mode){
   }
   if(isFinite(Z.kEff)&&isFinite(P.kEff)&&Math.abs(pct(Z.kEff,P.kEff))>tol)L.push(['Коэффициент эффективности: по цифрам ТЗ '+fmt(Z.kEff,3)+', по ТЭП '+fmt(P.kEff,3)+'. Расхождение следует из изменения площадей.','n']);
   if(isFinite(P.kEff1)&&isFinite(P.kEff)&&Math.abs(P.kEff1-P.kEff)>0.005)L.push(['Коэффициент эффективности зависит от способа учёта квартир: '+fmt(P.kEff,3)+' с понижающими коэффициентами и '+fmt(P.kEff1,3)+' с коэффициентом 1. Уточнить, как считать по ТЗ.','n']);
+  var rm=get('p','rooms'),tt=get('p','total');
+  if(isFinite(rm)&&isFinite(tt)&&tt>0&&Math.abs(rm-tt)/tt>0.005){var f0=(get('p','flats')+(isFinite(get('p','office'))?get('p','office'):0));L.push(['Знаменатель коэффициента эффективности: общая площадь здания по ТЭП '+fmt(tt,2)+' м², сумма площадей всех помещений '+fmt(rm,2)+' м². Коэффициент получается '+fmt(f0/tt,3)+' и '+fmt(f0/rm,3)+' соответственно. Уточнить у заказчика, что считать знаменателем.','w']);}
   var m1=num($('mop1').value),m2=num($('mop2').value);
   if(isFinite(m1)&&isFinite(m2)&&m1>0&&Math.abs(m2-m1)/m1>tol/100)L.push(['МОП по секциям различается: секция 1 — '+fmt(m1,2)+' м², секция 2 — '+fmt(m2,2)+' м² (разница '+fmt(Math.abs(m2-m1),2)+' м²). Объяснить различие.','w']);
   [['park','Машино-места'],['fireh','Пожарно-техническая высота']].forEach(function(x){
@@ -208,7 +216,7 @@ function findings(Z,P,tol,kn,mode){
   L.forEach(function(x){var li=document.createElement('li');li.className=x[1];li.textContent=x[0];out.appendChild(li);});
 }
 function snapshot(){var o={};IDS.forEach(function(i){o[i]=$(i).value;});return o;}
-function apply(o){IDS.forEach(function(i){$(i).value=(o&&o[i]!=null)?o[i]:(i==='kMode'?'max':'');});render();}
+function apply(o){IDS.forEach(function(i){$(i).value=(o&&o[i]!=null)?o[i]:(i==='kMode'?'max':(i==='kDen'?'total':''));});render();}
 var EX={oName:'Пример ИСП: жилой дом со встроенными офисами, Луганск',oStage:'Стадия П, ТЭП не окончательный',kNorm:'0,8',kMode:'max',resNorm:'33',tol:'5',mop1:'1787,00',mop2:'2096,37',
  tz_total:'19700',tp_total:'22470,18',tz_flats:'',tp_flats:'15195,41',tp_flats1:'15887,93',tp_office:'366,96',tp_mop:'3883,37',tp_plot:'3750',tp_foot:'1393,23',tp_floors:'19',tz_floors:'19',tp_height:'61,35',tp_sect:'2',tz_sect:'2',tz_cnt:'432',tp_cnt:'216',tz_c_s:'144',tz_c_1:'72',tz_c_2:'216'};
 IDS.forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});

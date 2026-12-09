@@ -297,7 +297,7 @@ def tools_section():
 <section aria-labelledby="tools-h" id="tools">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="tools-h">Инструменты бюро <span class="g">методы между занятиями</span></h2>
-    <p class="small sec-note">{t(TOOLS_INTRO)} <a href="https://ai2arch.ru/corp/tep">Калькулятор ТЭП: ai2arch.ru/corp/tep</a>.</p>
+    <p class="small sec-note">{t(TOOLS_INTRO)} <a href="https://ai2arch.ru/corp/tep">Калькулятор ТЭП</a> · <a href="https://ai2arch.ru/corp/sverka">Сверка ТЗ и ТЭП</a> · <a href="https://ai2arch.ru/corp/econ">Экономика</a> · <a href="https://ai2arch.ru/corp/zapiska">Записка</a> · <a href="https://ai2arch.ru/corp/mini">Мини-инструменты</a> · <a href="https://ai2arch.ru/corp/extract">Данные из PDF</a>.</p>
   </div></div>
   {emb}
   <div class="band"><div class="grid wrap tls">{"".join(cards)}</div></div>
@@ -327,7 +327,7 @@ GENERAL = [
     ("rules", "05", "Правила данных", "Что можно загружать в ИИ"),
     ("materials", "06", "Материалы бюро", "Что остаётся после каждого занятия"),
     ("manuals", "07", "Рабочие пособия", "Основы, сверка ТЗ и ТЭП, образы: порядок работы и запросы"),
-    ("tools", "08", "Инструменты бюро", "Калькулятор ТЭП, Revit, поиск по СП, мебелировка"),
+    ("tools", "08", "Инструменты бюро", "Калькулятор ТЭП, сверка, экономика, записка, мини-инструменты, Revit, поиск по СП"),
 ]
 
 def side_nav():
