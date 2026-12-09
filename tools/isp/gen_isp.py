@@ -3,6 +3,7 @@
 import re, html, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from data_isp import *
+from data_manual import MANUALS, MANUALS_INTRO
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "corp", "isp.html")
 
@@ -249,6 +250,36 @@ def materials_section():
   </div></div>
 </section>'''
 
+def manuals_section():
+    cards, toc = [], []
+    for M in MANUALS:
+        toc.append('<a class="tc" href="#%s"><span class="tc-n">%s</span><span class="tc-t">%s<small>%s</small></span></a>' % (M["id"], M["n"], t(M["title"]), t(M["who"])))
+        body = []
+        for S in M["sections"]:
+            b = ['<h4>%s</h4>' % t(S["h"])]
+            for x in S.get("p", []):
+                b.append('<p>%s</p>' % tp(x))
+            if S.get("ul"):
+                b.append('<ul class="sq">%s</ul>' % "".join('<li>%s</li>' % tp(x) for x in S["ul"]))
+            if S.get("prompt"):
+                b.append(copy_box(S["prompt"]))
+            if S.get("prompt2"):
+                b.append(copy_box(S["prompt2"]))
+            if S.get("note"):
+                b.append('<p class="mn-note">%s</p>' % tp(S["note"]))
+            body.append('<div class="mn-s">%s</div>' % "".join(b))
+        cards.append('<article class="mn" id="%s"><p class="small mn-k">Пособие %s · %s</p><h3>%s</h3><p class="mn-lead">%s</p>%s</article>' % (
+            M["id"], M["n"], t(M["who"]), t(M["title"]), t(M["lead"]), "".join(body)))
+    return '''
+<section aria-labelledby="manuals-h" id="manuals">
+  <div class="band sec-head"><div class="grid">
+    <h2 class="display sec-title" id="manuals-h">Рабочие пособия <span class="g">по темам, без дат</span></h2>
+    <p class="small sec-note">%s</p>
+  </div></div>
+  <div class="band"><div class="grid wrap"><div class="tocg mn-toc">%s</div></div></div>
+  <div class="band"><div class="grid wrap mns">%s</div></div>
+</section>''' % (t(MANUALS_INTRO), "".join(toc), "".join(cards))
+
 def tools_section():
     cards = []
     for T in TOOLS:
@@ -295,7 +326,8 @@ GENERAL = [
     ("prep", "04", "Рабочие места", "Что установить и к какой дате"),
     ("rules", "05", "Правила данных", "Что можно загружать в ИИ"),
     ("materials", "06", "Материалы бюро", "Что остаётся после каждого занятия"),
-    ("tools", "07", "Инструменты бюро", "Калькулятор ТЭП, Revit, поиск по СП, мебелировка"),
+    ("manuals", "07", "Рабочие пособия", "Основы, сверка ТЗ и ТЭП, образы: порядок работы и запросы"),
+    ("tools", "08", "Инструменты бюро", "Калькулятор ТЭП, Revit, поиск по СП, мебелировка"),
 ]
 
 def side_nav():
@@ -672,6 +704,18 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .results{{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; counter-reset:r; }}
 .results li{{ display:grid; grid-template-columns:22px minmax(0,1fr); gap:8px; align-items:start; font-size:14px; font-weight:600; line-height:1.25; letter-spacing:-0.01em; }}
 .results li::before{{ counter-increment:r; content:counter(r); display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:11px; font-weight:800; }}
+.mns{{ display:flex; flex-direction:column; gap:44px; max-width:880px; }}
+.mn{{ border-top:2px solid var(--ink); padding-top:14px; }}
+.mn h3{{ margin:0 0 8px; font-size:26px; letter-spacing:-0.03em; line-height:1.1; }}
+.mn-lead{{ font-size:16px; font-weight:500; line-height:1.4; margin:0 0 18px; max-width:62ch; }}
+.mn-s{{ margin:0 0 20px; }}
+.mn-s h4{{ margin:0 0 8px; font-size:18px; letter-spacing:-0.02em; }}
+.mn-s p{{ font-size:15px; line-height:1.45; margin:0 0 9px; max-width:66ch; }}
+.mn-note{{ font-size:14px; padding:8px 12px; background:var(--powder,#E6EEF5); border-radius:8px; }}
+.mn-s .sq{{ margin:8px 0 10px; }}
+.mn-s .sq li{{ font-size:15px; line-height:1.4; }}
+.mn-toc{{ margin-bottom:6px; }}
+.mn-s .cp{{ margin:10px 0; }}
 .tls{{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:22px 28px; }}
 .tl{{ border-top:1.5px solid var(--ink); padding-top:12px; }}
 .emb-fr{{ display:block; width:100%; height:min(88vh,1100px); min-height:620px; border:1px solid #d9d3c6; border-radius:12px; background:#F6F4F0; margin-top:10px; }}
@@ -948,6 +992,7 @@ html.fx .head .grid{{ position:relative; }}
 </section>
 
 {materials_section()}
+{manuals_section()}
 {tools_section()}
 
 <section aria-labelledby="b1-h" id="block1">
