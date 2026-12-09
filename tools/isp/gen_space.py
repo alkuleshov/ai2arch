@@ -323,9 +323,7 @@ def build():
         body.append('<section class="band sp-sec" id="%s"><div class="sp-in"><h2>%s <span style="color:var(--gray)">архив</span></h2>%s</div></section>' % (sid, html.escape(title), conv(secs[title])))
     nav = ('<a href="#prog"><b>10 дек · четверг</b><small>сегодня, сценарий занятия 4</small></a>'
            '<a href="#d-wed"><b>9 дек · среда</b><small>сценарий занятия 3, образы</small></a>'
-           '<a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2</small></a>'
-           '<p class="mn-h">Разделы понедельника</p>'
-           + "".join('<a class="sub" href="#%s">%s</a>' % (sid, lab) for _, sid, lab in SECT))
+           '<a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2, ниже эталон, сбои, вопросы, запросы</small></a>')
     return f'''<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">
