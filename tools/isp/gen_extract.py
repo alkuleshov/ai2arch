@@ -8,7 +8,7 @@ import tools_common as C
 from fields_isp import FIELDS
 
 BODY = r"""
-<div class="t-bar"><b>Данные из PDF</b><button type="button" id="bSend" class="pri">В калькулятор</button><button type="button" id="bJson">Скачать JSON</button>__NAV__</div>
+<div class="t-bar"><button type="button" id="bSend" class="pri">В калькулятор</button><button type="button" id="bJson">Скачать JSON</button>__NAV__</div>
 <main class="t-wrap band">
 <h1 class="display">Данные из <span class="g">PDF и сканов</span></h1>
 <p class="t-hint">Для БТИ, ТЭП, ПЗЗ и других документов, которые нельзя отправлять за пределы России. Документ обрабатывает скрипт на компьютере бюро, без интернета. Здесь вы загружаете его результат, проверяете найденные числа по фрагментам и отправляете в калькулятор.</p>

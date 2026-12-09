@@ -4,10 +4,11 @@
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_isp as G
+import env_nav
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "corp", "tep.html")
-CSS = re.search(r"<style>(.*?)</style>", G.build(), re.S).group(1)
+CSS = re.search(r"<style>(.*?)</style>", G.build(), re.S).group(1).replace(env_nav.CSS + env_nav.CSS_HOME, "") + env_nav.CSS
 
 EXTRA = r"""
 body{padding-bottom:48px}
@@ -66,15 +67,11 @@ select.t-in{text-align:left}
  .t-two{grid-template-columns:1fr}
  .t-name{grid-template-columns:1fr}
 }
-.t-nav{display:flex;gap:4px;margin-left:auto}
-.t-nav a{flex:none;height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;font:600 12.5px/1 var(--sans);color:var(--ink);text-decoration:none;border:1px solid transparent}
-.t-nav a:hover{border-color:#c9c2b2;background:#fff}
-@media(max-width:640px){.t-nav{display:none}}
 @media print{.t-bar,.no-print{display:none!important}.t-in{background:#fff;border-color:#999}.t-sec{border:0;box-shadow:0;padding:0}body{padding:0}}
 """
 
 BODY = r"""
-<div class="t-bar"><b>Калькулятор ТЭП</b><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bArch">Архив</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bPrint">Печать</button><span class="t-nav"><a href="/corp/sverka">Сверка ТЗ и ТЭП</a><a href="/corp/econ">Экономика</a><a href="/corp/zapiska">Записка</a><a href="/corp/mini">Мини-инструменты</a><a href="/corp/extract">Данные из PDF</a></span></div>
+<div class="t-bar"><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bArch">Архив</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bPrint">Печать</button></div>
 <main class="t-wrap band">
 <h1 class="display">Калькулятор <span class="g">ТЭП</span></h1>
 <p class="t-hint"><b>Сейчас открыт пример: ТЗ и ТЭП объекта ИСП (Луганск).</b> Кнопка «Новый» очищает поля для своего объекта, «Пример» возвращает этот. Введите показатели из ТЗ и из ТЭП. Всё считается сразу: коэффициенты, баланс, расхождения и список вопросов заказчику. Данные остаются в вашем браузере, на сервер ничего не уходит. Чтобы не потерять, нажмите «Сохранить» (архив в этом браузере) или скачайте файл JSON.</p>
@@ -262,11 +259,10 @@ def build():
     return ('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex, nofollow, noarchive"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">'
             '<title>Калькулятор ТЭП · ИСП</title><link rel="icon" type="image/x-icon" href="/favicon.ico">'
-            '<style>' + CSS + EXTRA + '</style></head><body>' + BODY + '<script>' + JS + '</script></body></html>\n')
+            '<style>' + CSS + EXTRA + env_nav.CSS_TOOLS + '</style></head><body>' + env_nav.bar('tep') + BODY + '<script>' + JS + '</script></body></html>\n')
 
 if __name__ == "__main__":
-    G.SHELL = (G.SHELL.replace("ИСП × AI2ARCH — методическое пособие", "Калькулятор ТЭП · ИСП")
-                      .replace("Методическое пособие", "Калькулятор ТЭП"))
+    G.SHELL = G.SHELL.replace("ИСП × AI2ARCH — рабочая среда", "Калькулятор ТЭП · Рабочая среда ИСП")
     plain = build()
     pw = os.environ.get("ISP_PASS")
     if "--plain" in sys.argv or not pw:

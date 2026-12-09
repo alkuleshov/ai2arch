@@ -415,8 +415,8 @@ def build():
 '''
 
 if __name__ == "__main__":
-    G.SHELL = (G.SHELL.replace("ИСП × AI2ARCH — методическое пособие", "ИСП · ведущий")
-                      .replace("Методическое пособие", "Ведущий ИСП")
+    G.SHELL = (G.SHELL.replace("ИСП × AI2ARCH — рабочая среда", "ИСП · ведущий")
+                      .replace("Рабочая среда", "Ведущий ИСП").replace("Входим в рабочую среду", "Открываем страницу ведущего")
                       .replace("Корпоративное обучение", "Только для ведущего"))
     plain = build()
     pw = os.environ.get("ISP_SPACE_PASS")

@@ -65,11 +65,10 @@ def collect_prompts():
     return out
 
 BODY = r"""
-<div class="t-bar"><b>Мини-инструменты</b>__NAV__</div>
+<div class="t-bar"><span class="t-tabs"><button type="button" class="on" data-p="p1">Баланс квартир</button><button type="button" data-p="p2">Замечания экспертизы</button><button type="button" data-p="p3">Чек-лист АР</button><button type="button" data-p="p4">Банк промптов</button></span></div>
 <main class="t-wrap band">
 <h1 class="display">Мини-<span class="g">инструменты</span></h1>
 <p class="t-hint">Четыре небольших инструмента для ежедневной работы бюро. Данные хранятся в браузере этого компьютера и на сервер не уходят. Для общей папки бюро есть экспорт в файл.</p>
-<div class="t-tabs"><button type="button" class="on" data-p="p1">Баланс квартир</button><button type="button" data-p="p2">Замечания экспертизы</button><button type="button" data-p="p3">Чек-лист АР</button><button type="button" data-p="p4">Банк промптов</button></div>
 
 <div class="t-pane on" id="p1"><section class="t-sec"><h2>Баланс <span style="color:var(--gray)">типов квартир</span></h2>
 <p class="t-hint">Введите число и общую площадь квартир по типам. Целевые доли в процентах по числу квартир берите из ТЗ, поле можно оставить пустым.</p>

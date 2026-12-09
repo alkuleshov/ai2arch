@@ -8,7 +8,7 @@ import tools_common as C
 from fields_isp import FIELDS, K_NORM, RES_NORM
 
 BODY = r"""
-<div class="t-bar"><b>Сверка ТЗ и ТЭП</b><button type="button" id="bSend" class="pri">В калькулятор</button><button type="button" id="bJson">Скачать JSON</button><button type="button" id="bClear">Очистить</button>__NAV__</div>
+<div class="t-bar"><button type="button" id="bSend" class="pri">В калькулятор</button><button type="button" id="bJson">Скачать JSON</button><button type="button" id="bClear">Очистить</button>__NAV__</div>
 <main class="t-wrap band">
 <h1 class="display">Сверка <span class="g">ТЗ и ТЭП</span></h1>
 <p class="t-hint">Загрузите документы или вставьте их текст. Страница найдёт в тексте числа рядом с названиями показателей и предложит их кнопками; вы выбираете нужное и проверяете по документу. Затем нажмите «В калькулятор»: данные попадут в архив калькулятора ТЭП на этом компьютере. Документы остаются в браузере, на сервер ничего не уходит. Данные заказчика в ИИ не загружаем, но в эту страницу можно: она не отправляет их никуда.</p>

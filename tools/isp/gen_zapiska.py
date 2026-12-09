@@ -131,7 +131,7 @@ TEMPLATES = [
 ]
 
 BODY = r"""
-<div class="t-bar"><b>Пояснительная записка</b><button type="button" id="bCopy" class="pri">Скопировать</button><button type="button" id="bTxt">Скачать .txt</button><button type="button" id="bClear">Очистить поля</button>__NAV__</div>
+<div class="t-bar"><button type="button" id="bCopy" class="pri">Скопировать</button><button type="button" id="bTxt">Скачать .txt</button><button type="button" id="bClear">Очистить поля</button>__NAV__</div>
 <main class="t-wrap band">
 <h1 class="display">Пояснительная <span class="g">записка</span></h1>
 <p class="t-hint">Выберите шаблон по типу объекта и данные расчёта из калькулятора ТЭП (архив этого браузера) или впишите значения. Страница подставляет их в структуру записки. Где данных нет, остаётся пометка [ЗАПОЛНИТЬ: …]: ничего не додумываем. Перечень нормативов и реквизиты ТЗ вносите из документов, в шаблоне их по памяти нет.</p>

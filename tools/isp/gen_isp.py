@@ -4,6 +4,7 @@ import re, html, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from data_isp import *
 from data_manual import MANUALS, MANUALS_INTRO
+import env_nav  # меню разделов рабочей среды ИСП
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "corp", "isp.html")
 
@@ -285,19 +286,12 @@ def tools_section():
     for T in TOOLS:
         items = "".join(f'<li>{t(x)}</li>' for x in T["items"])
         cards.append(f'''<div class="tl" id="{T["id"]}"><h3>{t(T["title"])}</h3><p class="small">{t(T["lead"])}</p><ul class="sq">{items}</ul></div>''')
-    emb = ""
-    ep = os.path.join(os.path.dirname(os.path.abspath(__file__)), "private", "tep_embed.html")
-    if os.path.exists(ep):
-        doc = html.escape(open(ep, encoding="utf-8").read(), quote=True)
-        emb = ('<div class="band"><div class="grid wrap"><div class="tl emb" id="t-calc-live"><h3>Калькулятор ТЭП: работает прямо здесь</h3>'
-               '<p class="small">Откройте пример или введите свой объект. Расчёты хранятся в браузере этого компьютера. '
-               '<a href="https://ai2arch.ru/corp/tep" target="_blank" rel="noopener">Открыть на отдельной странице</a>.</p>'
-               f'<iframe class="emb-fr" title="Калькулятор ТЭП" loading="lazy" srcdoc="{doc}"></iframe></div></div></div>')
+    emb = env_nav.tiles()  # инструменты открываются отдельными страницами среды
     return f'''
 <section aria-labelledby="tools-h" id="tools">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="tools-h">Инструменты бюро <span class="g">методы между занятиями</span></h2>
-    <p class="small sec-note">{t(TOOLS_INTRO)} <a href="https://ai2arch.ru/corp/tep">Калькулятор ТЭП</a> · <a href="https://ai2arch.ru/corp/sverka">Сверка ТЗ и ТЭП</a> · <a href="https://ai2arch.ru/corp/econ">Экономика</a> · <a href="https://ai2arch.ru/corp/zapiska">Записка</a> · <a href="https://ai2arch.ru/corp/mini">Мини-инструменты</a> · <a href="https://ai2arch.ru/corp/extract">Данные из PDF</a>.</p>
+    <p class="small sec-note">{t(TOOLS_INTRO)}</p>
   </div></div>
   {emb}
   <div class="band"><div class="grid wrap tls">{"".join(cards)}</div></div>
@@ -418,6 +412,7 @@ def build():
     cards1 = "".join(session_card(i, s) for i, s in enumerate(SESSIONS, 1) if s["block"] == 1)
     cards2 = "".join(session_card(i, s) for i, s in enumerate(SESSIONS, 1) if s["block"] == 2)
 
+    ENV_CSS, ENV_BAR = env_nav.CSS + env_nav.CSS_HOME, env_nav.bar("isp")
     return f'''<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -427,7 +422,7 @@ def build():
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6F4F0">
-<title>ИСП × AI2ARCH — методическое пособие</title>
+<title>ИСП × AI2ARCH — рабочая среда</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -885,9 +880,10 @@ html.fx .head .grid{{ position:relative; }}
   .dark .results li{{ color:var(--ink); }} .dk-title .g{{ color:var(--gray); }}
   body{{ font-size:12px; }}
 }}
-</style>
+{ENV_CSS}</style>
 </head>
 <body>
+{ENV_BAR}
 <div class="topbar">
   <a class="tb-brand" href="#top">ИСП × AI2ARCH</a>
   <span class="tb-cur" id="tbCur">Содержание</span>
@@ -895,7 +891,7 @@ html.fx .head .grid{{ position:relative; }}
 </div>
 <div class="app">
 <aside class="side" id="side" aria-label="Содержание пособия">
-  <div class="sd-top"><a class="sd-brand" href="/"><span class="sd-logo"><img src="/images/ai2arch-sign.png" alt="" width="26" height="26"></span><span class="sd-bt"><b>AI2ARCH</b><small>ИСП · методическое пособие</small></span></a><button class="sd-close" type="button" aria-label="Закрыть меню">×</button></div>
+  <div class="sd-top"><a class="sd-brand" href="/"><span class="sd-logo"><img src="/images/ai2arch-sign.png" alt="" width="26" height="26"></span><span class="sd-bt"><b>AI2ARCH</b><small>ИСП · рабочая среда</small></span></a><button class="sd-close" type="button" aria-label="Закрыть меню">×</button></div>
   <nav class="sd-nav">
       {side_nav()}
   </nav>
@@ -906,8 +902,8 @@ html.fx .head .grid{{ position:relative; }}
 <div class="first">
 <header class="band head">
   <div class="grid">
-    <h1 class="display brand">ИСП × AI2ARCH <span class="g">Методическое пособие для&nbsp;сотрудников</span></h1>
-    <p class="small head-text">Корпоративное обучение ИИ для&nbsp;проектного бюро ИСП: расписание и&nbsp;описание каждого занятия под&nbsp;задачи бюро.</p>
+    <h1 class="display brand">ИСП × AI2ARCH <span class="g">Рабочая среда бюро</span></h1>
+    <p class="small head-text">Всё для&nbsp;работы бюро ИСП с&nbsp;ИИ в&nbsp;одном месте: правила, рабочие пособия по&nbsp;темам, инструменты в&nbsp;меню сверху и&nbsp;расписание занятий.</p>
     <p class="small head-text head-text--2"><b>Время московское.</b> Час занятия&nbsp;— астрономический, 60&nbsp;минут. Блок&nbsp;2, февраль 2027 года&nbsp;— даты ориентировочные.</p>
   </div>
 </header>
@@ -1019,7 +1015,7 @@ html.fx .head .grid{{ position:relative; }}
     <div class="foot-b"><p>Лаборатория проектного интеллекта</p></div>
     <div class="foot-c">
       <p class="small"><b>Вопросы по&nbsp;программе, переносы и&nbsp;материалы&nbsp;— Александр Кулешов.</b></p>
-      <p class="small" style="margin-top:6px">Пособие для&nbsp;сотрудников ИСП. Материалы занятий бюро использует внутри компании.</p>
+      <p class="small" style="margin-top:6px">Рабочая среда для&nbsp;сотрудников ИСП. Материалы занятий бюро использует внутри компании.</p>
       <a class="btn" href="https://t.me/alkuleshov" rel="noopener" target="_blank">Telegram @alkuleshov</a>
     </div>
   </div>
@@ -1107,7 +1103,7 @@ html.fx .head .grid{{ position:relative; }}
 SHELL = """<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F6F4F0">
-<title>ИСП × AI2ARCH — методическое пособие</title>
+<title>ИСП × AI2ARCH — рабочая среда</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap">
 <style>
@@ -1153,7 +1149,7 @@ body.leave .prev{opacity:0}
 <main class="gate">
   <div class="card">
     <p class="k"><img src="/images/ai2arch-sign.png" alt="">Корпоративное обучение</p>
-    <h1>ИСП × AI2ARCH <span class="g" id="g">Методическое пособие</span></h1>
+    <h1>ИСП × AI2ARCH <span class="g" id="g">Рабочая среда</span></h1>
     <form id="f" autocomplete="on">
       <div class="pill"><input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" enterkeyhint="go" required><button id="b" type="submit" aria-label="Войти">→</button></div>
       <p class="err" id="e" role="alert"></p>
@@ -1194,7 +1190,7 @@ body.leave .prev{opacity:0}
   function magic(html){
     inp.disabled=true; bt.disabled=true; er.textContent='';
     if(calm){ show(html, false); return; }
-    var say=d.createElement('span'); say.className='say'; say.textContent='Открываем пособие'; f.querySelector('.pill').appendChild(say);
+    var say=d.createElement('span'); say.className='say'; say.textContent='Входим в рабочую среду'; f.querySelector('.pill').appendChild(say);
     f.classList.add('opening');
     burst(22,0); burst(16,.45); burst(10,.95);
     d.getElementById('g').classList.add('shine');

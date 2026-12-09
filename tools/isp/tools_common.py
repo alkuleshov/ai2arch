@@ -5,6 +5,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_isp as G
 import gen_tep as T
+import env_nav
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.join(HERE, "..", "..", "corp")
@@ -20,10 +21,6 @@ TOOLS = [
 ]
 
 EXTRA = r"""
-.t-nav{display:flex;gap:4px;margin-left:auto}
-.t-nav a{flex:none;height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;font:600 12.5px/1 var(--sans);color:var(--ink);text-decoration:none;border:1px solid transparent}
-.t-nav a:hover{border-color:#c9c2b2;background:#fff}
-.t-nav a.on{background:var(--ink);color:var(--paper)}
 .t-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
 .t-tabs button{height:34px;padding:0 14px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--ink);font:700 13px/1 var(--sans);cursor:pointer}
 .t-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -48,19 +45,19 @@ pre.t-pre{white-space:pre-wrap;margin:0;padding:12px;background:#F6F4F0;border:1
 .t-two.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .t-r.w3{grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.5fr)}
 .t-r.w2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
-@media(max-width:640px){.t-nav{display:none}.t-two.c2{grid-template-columns:1fr}.t-r.w3,.t-r.w2{grid-template-columns:1fr}}
+@media(max-width:640px){.t-two.c2{grid-template-columns:1fr}.t-r.w3,.t-r.w2{grid-template-columns:1fr}}
 """
 
 def nav(slug):
-    return '<span class="t-nav">' + "".join(
-        '<a href="/corp/%s"%s>%s</a>' % (s, ' class="on"' if s == slug else "", n) for s, n in TOOLS) + "</span>"
+    """Старое меню внутри строки кнопок больше не нужно: разделы среды в env_nav.bar()."""
+    return ""
 
 def page(slug, title, body, js, css=""):
     return ('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex, nofollow, noarchive"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">'
-            '<title>%s · ИСП</title><link rel="icon" type="image/x-icon" href="/favicon.ico">'
+            '<title>%s · Рабочая среда ИСП</title><link rel="icon" type="image/x-icon" href="/favicon.ico">'
             '<style>%s</style></head><body>%s<script>%s</script></body></html>\n') % (
-            title, T.CSS + T.EXTRA + EXTRA + css, body, js)
+            title, T.CSS + T.EXTRA + EXTRA + env_nav.CSS_TOOLS + css, env_nav.bar(slug) + body, js)
 
 COMMON_JS = r"""
 function $(i){return document.getElementById(i);}
@@ -76,8 +73,7 @@ function tabs(){var bs=document.querySelectorAll('.t-tabs button');bs.forEach(fu
 
 def run(slug, title, bar_title, build_fn):
     """build_fn() -> plain html. Без ISP_PASS или с --plain пишет /tmp/<slug>_plain.html, иначе corp/<slug>.html под паролем."""
-    G.SHELL = (G.SHELL.replace("ИСП × AI2ARCH — методическое пособие", title + " · ИСП")
-                      .replace("Методическое пособие", bar_title))
+    G.SHELL = G.SHELL.replace("ИСП × AI2ARCH — рабочая среда", title + " · Рабочая среда ИСП")
     plain = build_fn()
     pw = os.environ.get("ISP_PASS")
     if "--plain" in sys.argv or not pw:
