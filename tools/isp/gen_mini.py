@@ -74,8 +74,8 @@ BODY = r"""
 <p class="t-hint">Четыре небольших инструмента для ежедневной работы бюро. Данные хранятся в браузере этого компьютера и на сервер не уходят. Для общей папки бюро есть экспорт в файл.</p>
 
 <div class="t-pane on" id="p1"><section class="t-sec"><h2>Баланс <span style="color:var(--gray)">типов квартир</span></h2>
-<p class="t-hint">Введите число и общую площадь квартир по типам. Целевые доли в процентах по числу квартир берите из ТЗ, поле можно оставить пустым.</p>
-<div class="t-sc"><table class="t-tbl" id="bal"><thead><tr><th>Тип</th><th>Квартир, шт</th><th>Площадь, м²</th><th>Цель, % по числу</th><th>Доля по числу</th><th>Доля по площади</th><th>Средняя, м²</th><th>Δ к цели</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p class="t-hint">По каждому типу введите число квартир и среднюю площадь одной квартиры (например, студии 29 м²). Общая площадь типа считается сама. «Цель» — доля типа в ТЗ в процентах по числу квартир, поле можно оставить пустым.</p>
+<div class="t-sc"><table class="t-tbl" id="bal"><thead><tr><th>Тип</th><th>Квартир, шт</th><th>Средняя площадь одной квартиры, м²</th><th>Цель, % по числу</th><th>Доля по числу</th><th>Доля по площади</th><th>Общая площадь типа, м²</th><th>Δ к цели</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
 <p class="t-hint" id="balNote" style="margin-top:10px"></p>
 <div class="t-row"><button type="button" class="t-btn" id="balArc">Взять число квартир из архива калькулятора</button><button type="button" class="t-btn" id="balClr">Очистить</button></div></section></div>
 
@@ -108,21 +108,21 @@ tabs();
 var CHECK=__CHECK__,PROMPTS=__PROMPTS__;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 /* ---------- баланс квартир ---------- */
-var TYPES=['Студии','Однокомнатные','Двухкомнатные и евро','Трёхкомнатные и более'],BK='isp_balance_v1';
+var TYPES=['Студии','Однокомнатные','Двухкомнатные и евро','Трёхкомнатные и более'],BK='isp_balance_v2';
 var bb=document.querySelector('#bal tbody');
 TYPES.forEach(function(t,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+t+'</td><td><input class="t-in" id="bn'+i+'" inputmode="decimal"></td><td><input class="t-in" id="ba'+i+'" inputmode="decimal"></td><td><input class="t-in" id="bt'+i+'" inputmode="decimal"></td><td id="bs'+i+'"></td><td id="bp'+i+'"></td><td id="bv'+i+'"></td><td id="bd'+i+'"></td>';bb.appendChild(tr);});
 var BI=[];TYPES.forEach(function(t,i){BI.push('bn'+i,'ba'+i,'bt'+i);});
 function bal(){
   var N=0,A=0,i,n=[],a=[];
-  for(i=0;i<4;i++){n[i]=num($('bn'+i).value);a[i]=num($('ba'+i).value);if(isFinite(n[i]))N+=n[i];if(isFinite(a[i]))A+=a[i];}
+  for(i=0;i<4;i++){n[i]=num($('bn'+i).value);a[i]=num($('ba'+i).value);if(isFinite(n[i]))N+=n[i];if(isFinite(n[i])&&isFinite(a[i]))A+=n[i]*a[i];}
   var notes=[];
   for(i=0;i<4;i++){
-    var sh=N>0&&isFinite(n[i])?n[i]/N*100:NaN,pa=A>0&&isFinite(a[i])?a[i]/A*100:NaN,av=(isFinite(n[i])&&n[i]>0&&isFinite(a[i]))?a[i]/n[i]:NaN,tg=num($('bt'+i).value);
+    var sh=N>0&&isFinite(n[i])?n[i]/N*100:NaN,av=(isFinite(n[i])&&n[i]>0&&isFinite(a[i]))?n[i]*a[i]:NaN,pa=A>0&&isFinite(av)?av/A*100:NaN,tg=num($('bt'+i).value);
     $('bs'+i).textContent=fmt(sh,1);$('bp'+i).textContent=fmt(pa,1);$('bv'+i).textContent=fmt(av,1);
     var d=(isFinite(sh)&&isFinite(tg))?sh-tg:NaN,c=$('bd'+i);c.textContent=isFinite(d)?((d>0?'+':'')+fmt(d,1)+' п.п.'):'';c.className=isFinite(d)&&Math.abs(d)>2?'bad':'';
     if(isFinite(d)&&Math.abs(d)>2)notes.push(TYPES[i].toLowerCase()+': '+(d>0?'больше':'меньше')+' цели на '+fmt(Math.abs(d),1)+' п.п.');
   }
-  $('balNote').textContent=N>0?('Всего квартир '+fmt(N,0)+(A>0?', площадь '+fmt(A,1)+' м², средняя '+fmt(A/N,1)+' м².':'.')+(notes.length?' Отклонения от цели (больше 2 п.п.): '+notes.join('; ')+'.':'')):'Введите число квартир по типам.';
+  $('balNote').textContent=N>0?('Всего квартир '+fmt(N,0)+(A>0?', общая площадь '+fmt(A,1)+' м², средняя площадь квартиры '+fmt(A/N,1)+' м².':'.')+(notes.length?' Отклонения от цели (больше 2 п.п.): '+notes.join('; ')+'.':'')):'Введите число квартир по типам.';
   var tg=0,any=false;for(i=0;i<4;i++){var t=num($('bt'+i).value);if(isFinite(t)){tg+=t;any=true;}}
   if(any&&Math.abs(tg-100)>0.5)$('balNote').textContent+=' Сумма целей '+fmt(tg,1)+' %, а не 100.';
   lsSet(BK,BI.map(function(id){return $(id).value;}));
