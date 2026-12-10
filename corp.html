@@ -411,7 +411,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 </div></section>
 
 <section class="blk" id="sreda"><div class="wrap">
-  <div class="sh"><div><div class="num">После обучения</div><h2>Рабочая среда бюро</h2></div><p>Пособие с правилами и промптами бюро и пять веб-инструментов на вашем сервере: калькулятор ТЭП, сверка ТЗ и ТЭП, экономика, записка, мини-инструменты. Данные проектов остаются на компьютерах бюро.</p></div>
+  <div class="sh"><div><div class="num">После обучения</div><h2>Рабочая среда бюро</h2></div><p>Пособие с правилами и промптами бюро и пять веб-инструментов на сервере бюро: калькулятор ТЭП, сверка ТЗ и ТЭП, экономика, записка, мини-инструменты, плюс главная страница с информацией о бюро. Сервер и домен в цену не входят. Данные проектов остаются на компьютерах бюро.</p></div>
   <div class="cn-go"><a class="btn pri" href="corp/sreda">Демо и цены</a><button type="button" class="btn ghost" id="addEnv">Добавить в программу</button></div>
 </div></section>
 
@@ -551,7 +551,7 @@ function renderParams(){
   if (D.env){
     $('#gEnv').innerHTML = ['Нет', 'Да'].map((l,i) => `<button type="button" data-env="${i}" aria-pressed="${i===(S.env?1:0)}">${l}</button>`).join('');
     $('#addEnv').textContent = `Добавить в программу · ${rub(D.env.price)}`;
-    $('#gEnvNote').innerHTML = `Пособие и пять инструментов на сервере бюро · ${rub(D.env.price)} · <a href="corp/sreda">что входит</a>`;
+    $('#gEnvNote').innerHTML = `Пособие и пять инструментов на сервере бюро · ${rub(D.env.price)} · сервер и домен не входят · <a href="corp/sreda">что входит</a>`;
   }
 }
 function modHTML(id){
