@@ -131,7 +131,7 @@ TEP_CARDS = [
 
 def tep_block(dom_id):
     cards = "".join('<div class="tep-c %s"><small>%s</small><b>%s</b><em>%s</em></div>' % (c, a, b, d) for a, b, d, c in TEP_CARDS)
-    obj = ("Жилой дом со встроенными офисами, Луганск, стадия П, подготовка к экспертизе. "
+    obj = ("Жилой дом со встроенными офисами, стадия П, подготовка к экспертизе. "
            "Модель Revit: АР и ЖБ по секциям 1 и 2 (4 файла). В нейросети можно всё, кроме данных заказчика.")
     return ('<div id="%s"><p class="small" style="max-width:80ch;margin-bottom:6px">%s</p>'
             '<div class="tep-g">%s</div>'
