@@ -16,7 +16,7 @@
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fields_isp import FIELDS, K_NORM, RES_NORM
+from fields_isp import FIELDS, K_NORM, RES_NORM, DENS_NORM, FP_NORM
 
 NUM = re.compile(r"(?:\d{1,3}(?:[\s ]\d{3})+|\d+)(?:[.,]\d+)?")
 
@@ -130,11 +130,18 @@ def extract(text, role):
     if role == "tz":
         m = re.search(K_NORM, text, re.I)
         if m:
-            data["kMode"] = "max" if re.search("более", m.group(1), re.I) else "min"
+            data["kMode"] = "min" if re.search("менее|меньше|ниже", m.group(1), re.I) else "max"
             data["kNorm"] = m.group(2)
         m = re.search(RES_NORM, text, re.I)
         if m:
             data["resNorm"] = m.group(1)
+        m = re.search(DENS_NORM, text, re.I)
+        if m:
+            data["dNorm"], data["dUnit"] = m.group(1), ("ha" if m.group(2) else "k")
+        m = re.search(FP_NORM, text, re.I)
+        if m:
+            v = float(m.group(1).replace(",", "."))
+            data["fpNorm"] = m.group(1) if (m.group(2) or v > 1) else ("%g" % (v * 100)).replace(".", ",")
     return data, found
 
 

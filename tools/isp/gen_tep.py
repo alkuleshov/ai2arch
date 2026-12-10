@@ -90,10 +90,14 @@ BODY = r"""
 <div id="rows"></div></section>
 
 <section class="t-sec"><h2>Нормы <span style="color:var(--gray)">и допуски</span></h2>
+<p class="t-hint">Предельные плотность и процент застройки участка берутся из ГПЗУ (градостроительного регламента ПЗЗ). Значения СП 42.13330 даны для квартала целиком и для участка не подходят. Если поле пустое, превышение не проверяется.</p>
 <div class="t-two">
 <div class="f"><label for="kNorm">Норма К эффективности из ТЗ</label><input class="t-in" id="kNorm" inputmode="decimal" placeholder="0,8"></div>
 <div class="f"><label for="kMode">Формулировка</label><select class="t-in" id="kMode"><option value="max">не более</option><option value="min">не менее</option></select></div>
 <div class="f"><label for="kDen">Знаменатель коэффициента эффективности</label><select class="t-in" id="kDen"><option value="total">общая площадь здания</option><option value="rooms">сумма площадей всех помещений</option></select></div>
+<div class="f"><label for="dNorm">Плотность застройки по ПЗЗ или ГПЗУ, не более</label><input class="t-in" id="dNorm" inputmode="decimal" placeholder="из ГПЗУ"></div>
+<div class="f"><label for="dUnit">Единица плотности в документе</label><select class="t-in" id="dUnit"><option value="k">коэффициент (м²/м²)</option><option value="ha">тыс. м²/га</option></select></div>
+<div class="f"><label for="fpNorm">Процент застройки по ПЗЗ или ГПЗУ, не более, %</label><input class="t-in" id="fpNorm" inputmode="decimal" placeholder="из ГПЗУ"></div>
 <div class="f"><label for="resNorm">Обеспеченность, м²/чел</label><input class="t-in" id="resNorm" inputmode="decimal" placeholder="33"></div>
 <div class="f"><label for="tol">Допуск расхождения, %</label><input class="t-in" id="tol" inputmode="decimal" placeholder="5"></div>
 <div class="f"><label for="mop1">МОП секция 1, м²</label><input class="t-in" id="mop1" inputmode="decimal"></div>
@@ -114,7 +118,7 @@ BODY = r"""
 JS = r"""
 (function(){
 var F=[
- ['plot','Площадь участка','м²',2],['foot','Площадь застройки','м²',2],['total','Общая площадь здания','м²',2],
+ ['plot','Площадь участка','м²',2],['foot','Площадь застройки','м²',2],['total','Общая площадь здания','м²',2],['gfa','Суммарная поэтажная площадь надземных этажей','м²',2,'по внешним размерам здания, без подземных этажей; нужна для плотности застройки'],
  ['flats','Квартиры: приведённая площадь','м²',2,'с понижающими коэффициентами'],['flats1','Квартиры: площадь с коэффициентом 1','м²',2,'если считали отдельно'],
  ['rooms','Сумма площадей всех помещений','м²',2,'знаменатель коэффициента эффективности, если считают так'],['office','Встроенные помещения (офисы)','м²',2],['mop','Места общего пользования (МОП)','м²',2],
  ['floors','Этажность','эт.',0],['height','Высота здания','м',2],['sect','Секций','шт',0],
@@ -122,7 +126,7 @@ var F=[
  ['park','Машино-места','шт',0],['fireh','Пожарно-техническая высота','м',2]
 ];
 var D=[
- ['dens','Плотность застройки (общая площадь / участок)','',2],['fp','Процент застройки','%',1],
+ ['dens','Плотность застройки, коэффициент','суммарная поэтажная площадь надземных этажей / площадь участка (СП 42.13330, приложение Б). Знак ≈: поэтажная площадь не введена, посчитано по общей площади здания',2],['densHa','Плотность застройки, тыс. м²/га','так её часто задают ПЗЗ и ГПЗУ: коэффициент × 10',1],['fp','Процент застройки','%',1],
  ['kEff','Коэффициент эффективности по ТЗ','(общая приведённая площадь квартир + нежилые помещения коммерческого назначения) / сумма площадей всех помещений дома (знаменатель выбирается в блоке «Нормы»); норма в ТЗ — не более 0,8',3],['kEff1','То же при площади квартир с коэффициентом 1','',3],
  ['mopS','Доля МОП в общей площади','%',1],['avg','Средняя площадь квартиры','м²',1],['res','Расчётное число жителей','чел.',0],['bal','Прочие площади (общая − квартиры − офисы − МОП)','м²',2]
 ];
@@ -145,11 +149,11 @@ D.forEach(function(d){
   r.innerHTML='<label>'+d[1]+(d[2]?(d[2].length>20?'<small>'+d[2]+'</small>':', '+d[2]):'')+'</label><div class="t-c" id="z_'+d[0]+'"></div><div class="t-c" id="p_'+d[0]+'"></div><div class="t-d" id="dd_'+d[0]+'"></div>';
   drows.appendChild(r);
 });
-var IDS=[];F.forEach(function(f){IDS.push('tz_'+f[0],'tp_'+f[0]);});IDS.push('kNorm','kMode','kDen','resNorm','tol','mop1','mop2','oName','oStage');
+var IDS=[];F.forEach(function(f){IDS.push('tz_'+f[0],'tp_'+f[0]);});IDS.push('kNorm','kMode','kDen','dNorm','dUnit','fpNorm','resNorm','tol','mop1','mop2','oName','oStage');
 function get(col,k){return num($((col==='z'?'tz_':'tp_')+k).value);}
 function derive(col){
   var g=function(k){return get(col,k);},o={};
-  o.dens=g('total')/g('plot');o.fp=g('foot')/g('plot')*100;
+  var fa=isFinite(g('gfa'))?g('gfa'):g('total');o.densApprox=!isFinite(g('gfa'));o.dens=fa/g('plot');o.densHa=o.dens*10;o.fp=g('foot')/g('plot')*100;
   var off=isFinite(g('office'))?g('office'):0;
   var den=($('kDen').value==='rooms'&&isFinite(g('rooms')))?g('rooms'):g('total');
   o.kEff=(g('flats')+off)/den;o.kEff1=(g('flats1')+off)/den;
@@ -167,19 +171,24 @@ function render(){
     var a=get('z',f[0]),b=get('p',f[0]),d=$('d_'+f[0]),p=pct(a,b);
     if(isFinite(p)){d.textContent=(p>0?'+':'')+fmt(p,1)+' %';d.className='t-d'+(Math.abs(p)>tol?' up':' ok');}else{d.textContent='';d.className='t-d';}
   });
-  var Z=derive('z'),P=derive('p'),kn=num($('kNorm').value),mode=$('kMode').value;
+  var Z=derive('z'),P=derive('p'),kn=num($('kNorm').value),mode=$('kMode').value,fpn=num($('fpNorm').value);
+  var dk=num($('dNorm').value);if(isFinite(dk)&&$('dUnit').value==='ha')dk=dk/10;
   D.forEach(function(d){
     var z=Z[d[0]],p=P[d[0]],ez=$('z_'+d[0]),ep=$('p_'+d[0]),dd=$('dd_'+d[0]);
     ez.textContent=isFinite(z)?fmt(z,d[3]):'—';ep.textContent=isFinite(p)?fmt(p,d[3]):'—';
     ez.className='t-c'+(isFinite(z)?'':' na');ep.className='t-c'+(isFinite(p)?'':' na');
     var q=pct(z,p);dd.textContent=isFinite(q)?((q>0?'+':'')+fmt(q,1)+' %'):'';dd.className='t-d '+(isFinite(q)&&Math.abs(q)>tol?'up':'ok');
     if(d[0]==='bal'){dd.textContent='';}
+    if((d[0]==='dens'||d[0]==='densHa')){if(Z.densApprox&&isFinite(z))ez.textContent='≈ '+ez.textContent;if(P.densApprox&&isFinite(p))ep.textContent='≈ '+ep.textContent;}
+    if(d[0]==='dens'&&isFinite(dk)){if(isFinite(z)&&z>dk)ez.className='t-c bad';if(isFinite(p)&&p>dk)ep.className='t-c bad';}
+    if(d[0]==='densHa'&&isFinite(dk)){if(isFinite(z)&&z>dk*10)ez.className='t-c bad';if(isFinite(p)&&p>dk*10)ep.className='t-c bad';}
+    if(d[0]==='fp'&&isFinite(fpn)){if(isFinite(z)&&z>fpn)ez.className='t-c bad';if(isFinite(p)&&p>fpn)ep.className='t-c bad';}
     if(d[0]==='kEff'&&isFinite(kn)&&isFinite(p)){var viol=(mode==='max'&&p>kn)||(mode==='min'&&p<kn);ep.className='t-c'+(viol?' bad':'');}
   });
-  findings(Z,P,tol,kn,mode);
+  findings(Z,P,tol,kn,mode,dk,fpn);
 }
 var LAST=[];
-function findings(Z,P,tol,kn,mode){
+function findings(Z,P,tol,kn,mode,dk,fpn){
   var L=[];
   F.forEach(function(f){
     var a=get('z',f[0]),b=get('p',f[0]),p=pct(a,b);
@@ -201,6 +210,11 @@ function findings(Z,P,tol,kn,mode){
   if(isFinite(P.kEff1)&&isFinite(P.kEff)&&Math.abs(P.kEff1-P.kEff)>0.005)L.push(['Коэффициент эффективности зависит от способа учёта квартир: '+fmt(P.kEff,3)+' с понижающими коэффициентами и '+fmt(P.kEff1,3)+' с коэффициентом 1. Уточнить, как считать по ТЗ.','n']);
   var rm=get('p','rooms'),tt=get('p','total');
   if(isFinite(rm)&&isFinite(tt)&&tt>0&&Math.abs(rm-tt)/tt>0.005){var f0=(get('p','flats')+(isFinite(get('p','office'))?get('p','office'):0));L.push(['Знаменатель коэффициента эффективности: общая площадь здания по ТЭП '+fmt(tt,2)+' м², сумма площадей всех помещений '+fmt(rm,2)+' м². Коэффициент получается '+fmt(f0/tt,3)+' и '+fmt(f0/rm,3)+' соответственно. Уточнить у заказчика, что считать знаменателем.','w']);}
+  ['p','z'].forEach(function(c){var X=c==='p'?P:Z,src=c==='p'?'ТЭП':'ТЗ';
+    if(isFinite(dk)&&isFinite(X.dens)&&X.dens>dk)L.push(['Плотность застройки по '+src+' '+(X.densApprox?'≈ ':'')+fmt(X.dens,2)+' ('+fmt(X.densHa,1)+' тыс. м²/га) больше предельной '+fmt(dk,2)+' ('+fmt(dk*10,1)+' тыс. м²/га). Подтвердить предельное значение по ГПЗУ и как ПЗЗ считают площадь (по внешним размерам, только надземные этажи); при превышении нужно отклонение от предельных параметров или изменение решения.','w']);
+    if(isFinite(fpn)&&isFinite(X.fp)&&X.fp>fpn)L.push(['Процент застройки по '+src+' '+fmt(X.fp,1)+' % больше предельного '+fmt(fpn,1)+' %. Проверить площадь застройки и предельный процент по ГПЗУ.','w']);
+  });
+  if(P.densApprox&&isFinite(P.dens))L.push(['Плотность застройки посчитана по общей площади здания ('+fmt(P.dens,2)+'). По СП 42.13330 нужна суммарная поэтажная площадь надземных этажей по внешним размерам, она обычно больше общей площади. Внести её в ТЭП или запросить у автора ТЭП; предельное значение взять из ГПЗУ.','n']);
   var m1=num($('mop1').value),m2=num($('mop2').value);
   if(isFinite(m1)&&isFinite(m2)&&m1>0&&Math.abs(m2-m1)/m1>tol/100)L.push(['МОП по секциям различается: секция 1 — '+fmt(m1,2)+' м², секция 2 — '+fmt(m2,2)+' м² (разница '+fmt(Math.abs(m2-m1),2)+' м²). Объяснить различие.','w']);
   [['park','Машино-места'],['fireh','Пожарно-техническая высота']].forEach(function(x){
@@ -213,7 +227,7 @@ function findings(Z,P,tol,kn,mode){
   L.forEach(function(x){var li=document.createElement('li');li.className=x[1];li.textContent=x[0];out.appendChild(li);});
 }
 function snapshot(){var o={};IDS.forEach(function(i){o[i]=$(i).value;});return o;}
-function apply(o){IDS.forEach(function(i){$(i).value=(o&&o[i]!=null)?o[i]:(i==='kMode'?'max':(i==='kDen'?'total':''));});render();}
+function apply(o){IDS.forEach(function(i){$(i).value=(o&&o[i]!=null)?o[i]:(i==='kMode'?'max':(i==='kDen'?'total':(i==='dUnit'?'k':'')));});render();}
 var EX={oName:'Пример ИСП: жилой дом со встроенными офисами, Луганск',oStage:'Стадия П, ТЭП не окончательный',kNorm:'0,8',kMode:'max',resNorm:'33',tol:'5',mop1:'1787,00',mop2:'2096,37',
  tz_total:'19700',tp_total:'22470,18',tz_flats:'',tp_flats:'15195,41',tp_flats1:'15887,93',tp_office:'366,96',tp_mop:'3883,37',tp_plot:'3750',tp_foot:'1393,23',tp_floors:'19',tz_floors:'19',tp_height:'61,35',tp_sect:'2',tz_sect:'2',tz_cnt:'432',tp_cnt:'216',tz_c_s:'144',tz_c_1:'72',tz_c_2:'216'};
 IDS.forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});
