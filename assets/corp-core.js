@@ -20,7 +20,7 @@
   /* ---------- состояние и расчёт ---------- */
   function blank() {
     const m = {}; CAT.forEach(x => m[x.id] = { lvl: -1, own: false, fmt: 1, n: 6 });
-    return { order: CAT.map(x => x.id), m, fmt: 1, n: 6, sup: 0, preset: 'own' };
+    return { order: CAT.map(x => x.id), m, fmt: 1, n: 6, sup: 0, env: false, preset: 'own' };
   }
   function presetState(key) {
     const s = blank(); s.preset = key;
@@ -45,6 +45,7 @@
       if (r.req) { req++; return; } t += r.price; if (r.fmt === 1) off += r.hours; else on += r.hours;
     });
     t += st.sup * D.support;
+    if (st.env && D.env) t += D.env.price;
     return { t, off, on, mods, req, maxN, minN };
   }
   /* строки программы для документов */
@@ -54,6 +55,7 @@
       const r = cost(st, id); if (!r.on) return; const x = byId[id];
       R.push({ name: x.name, depth: LV[st.m[id].lvl], fmt: FMT[r.fmt], n: r.n, hours: r.req ? null : r.hours, price: r.req ? null : r.price, result: x.result });
     });
+    if (st.env && D.env) R.push({ name: D.env.name, depth: 'Под ключ', fmt: '—', n: '', hours: null, price: D.env.price, result: D.env.result });
     if (st.sup) R.push({ name: 'Сопровождение после обучения', depth: `${st.sup} мес.`, fmt: 'Онлайн', n: '', hours: null, price: st.sup * D.support, result: 'Чат и онлайн-сессия раз в месяц' });
     return R;
   }
@@ -64,7 +66,7 @@
   function encode(st) {
     let bits = '';
     const put = (v, w) => { bits += v.toString(2).padStart(w, '0'); };
-    put(1, 3); put(st.fmt, 1); put(st.n - 1, 5); put(st.sup, 4); put(Math.max(0, PRESET_KEYS.indexOf(st.preset)), 2);
+    put(st.env ? 2 : 1, 3); put(st.fmt, 1); put(st.n - 1, 5); put(st.sup, 4); put(Math.max(0, PRESET_KEYS.indexOf(st.preset)), 2);
     const on = st.order.filter(id => st.m[id].lvl >= 0);
     put(on.length, 4);
     on.forEach(id => { const c = st.m[id]; put(CAT.findIndex(x => x.id === id), 4); put(c.lvl, 2); put(c.own ? 1 : 0, 1); put(c.fmt, 1); put(c.n - 1, 5); });
@@ -77,8 +79,8 @@
       if (!/^[A-Za-z0-9_-]{3,64}$/.test(code)) return null;
       let bits = ''; for (const ch of code) bits += B64.indexOf(ch).toString(2).padStart(6, '0');
       let p = 0; const get = w => { if (p + w > bits.length) throw 0; const v = parseInt(bits.slice(p, p + w), 2); p += w; return v; };
-      if (get(3) !== 1) return null;
-      const s = blank(); s.fmt = get(1); s.n = clampN(get(5) + 1); s.sup = Math.min(12, get(4)); s.preset = PRESET_KEYS[get(2)] || 'own';
+      const ver = get(3); if (ver !== 1 && ver !== 2) return null;
+      const s = blank(); s.env = ver === 2; s.fmt = get(1); s.n = clampN(get(5) + 1); s.sup = Math.min(12, get(4)); s.preset = PRESET_KEYS[get(2)] || 'own';
       const k = get(4), order = [];
       for (let i = 0; i < k; i++) {
         const idx = get(4), lvl = get(2), own = get(1), f = get(1), n = get(5) + 1, x = CAT[idx];
@@ -198,10 +200,11 @@
   }
   function invoiceDoc(st, code, f) {
     const id = programId(code), T = totals(st), pre = Math.round(T.t * D.prepay), no = `${id}`;
-    const purpose = `Оплата по счёту-договору № ${no} от ${today()} за информационно-консультационные услуги. НДС не облагается (УСН)`;
+    const purpose = `Оплата по счёту-договору № ${no} от ${today()} за информационно-консультационные услуги${st.env ? ' и настройку рабочей среды' : ''}. НДС не облагается (УСН)`;
     const party = (label, lines) => ({ stack: [{ text: label, color: MUTED, fontSize: 8, bold: true, margin: [0, 0, 0, 2] }, ...lines.filter(Boolean).map(t => ({ text: t }))] });
     const terms = [
       `Исполнитель оказывает Заказчику информационно-консультационные услуги в форме практических семинаров по применению искусственного интеллекта в проектной работе по программе, указанной в таблице.`,
+      ...(st.env && D.env ? [`Исполнитель настраивает рабочую среду бюро (пособие и веб-инструменты по таблице), передаёт её Заказчику не позднее 10 рабочих дней после последнего занятия и размещает на сервере или хостинге Заказчика. Заказчик получает бессрочную неисключительную лицензию на использование среды внутри компании, права на программный код инструментов остаются у Исполнителя. Акт по рабочей среде направляется после её передачи.`] : []),
       `Занятия проводятся в дни и время: ${f.dates}. Час занятия — астрономический (60 минут). Формат и состав участников — по таблице. Изменение дат возможно по согласованию сторон.`,
       `Настоящий счёт является офертой. Оплата Заказчиком счёта означает акцепт оферты и заключение договора на изложенных условиях (п. 3 ст. 434, п. 3 ст. 438 ГК РФ).`,
       `Порядок оплаты: 100% (${rub(pre)}) — в течение 5 рабочих дней с даты счёта и до первого занятия. НДС не облагается.`,

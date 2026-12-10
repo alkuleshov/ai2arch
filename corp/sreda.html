@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Рабочая среда бюро · Лаборатория проектного интеллекта AI2ARCH</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Рабочая среда проектного бюро после обучения ИИ: пособие с правилами и промптами, калькулятор ТЭП, сверка ТЗ и ТЭП, экономика, записка и мини-инструменты на сервере бюро. Демо и цены.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap');
+:root{--navy:#0A0F1A;--dark:#13234B;--ink:#0A0F1A;--muted:#5A6070;--faint:#6F7482;--bg:#F6F4F0;--paper:#FBFAF7;--line:#DEDAD2;--accent:#2B4FD8;--accent-l:#E3EAFC;--head:60px;--sans:'Inter Tight','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--head) + 12px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--head);background:var(--bg);border-bottom:1px solid var(--ink)}
+.hd .wrap{height:100%;display:flex;align-items:center;gap:18px}
+.hd-back{display:flex;align-items:center;gap:10px;color:var(--ink);white-space:nowrap;text-decoration:none!important}
+.hd-back img{width:36px;height:36px}
+.hd-back b{display:block;font-size:17px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.hd-back small{display:block;font-size:11px;line-height:1.2;color:var(--faint);font-weight:700}
+.hd nav{display:flex;gap:6px;flex:1;justify-content:center}
+.hd nav a{font-size:14px;font-weight:600;color:var(--ink);padding:6px 4px}
+.hd nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.hd-btn{margin-left:auto;font:700 13px var(--sans);border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:8px 14px;white-space:nowrap;text-decoration:none!important}
+.hd-btn:hover{background:var(--ink);color:var(--paper)}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--head) + 48px) 0 56px}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-bottom:14px}
+h1{font-size:clamp(40px,6vw,68px);line-height:.96;letter-spacing:-.045em;font-weight:800;margin-bottom:20px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--faint)}
+.lead{font-size:18px;color:var(--muted);max-width:560px;line-height:1.4}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:0 22px;min-height:48px;font-size:15px;font-weight:700;border:1.5px solid transparent;text-decoration:none!important;transition:background .15s,color .15s}
+.btn.pri{background:var(--ink);color:var(--paper)}.btn.pri:hover{background:#1E2636}
+.btn.ghost{color:var(--ink);border-color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.facts span{font-size:13px;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:5px 12px}
+.hp{background:var(--paper);border:1px solid var(--ink);padding:22px}
+.hp h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.hp .pr{font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.04em;margin:10px 0 2px}
+.hp .ps{font-size:14px;color:var(--muted);margin-bottom:12px}
+.hp ul{list-style:none;border-top:1px solid var(--line)}
+.hp li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:700}
+.hp li span{font-weight:500;color:var(--muted);text-align:right}
+.hp-all{display:block;margin-top:14px;font-size:14px;font-weight:700;text-align:center;color:var(--ink)}
+section.blk{padding:56px 0;border-top:1px solid var(--ink)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.sh .num{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sh h2{font-size:clamp(34px,4.6vw,52px);line-height:1;letter-spacing:-.04em;font-weight:800}
+.sh p{font-size:15px;color:var(--muted);max-width:440px}
+.cns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cn{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);padding:20px}
+.tagline{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.cn h3{font-size:24px;line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:8px 0}
+.cn p{font-size:14px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;border:1px solid var(--ink)}
+.rules div{padding:16px 18px;border-left:1px solid var(--line);font-size:14px;color:var(--muted)}
+.rules div:first-child{border-left:0}
+.rules b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);padding:18px;color:var(--ink);text-decoration:none!important;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--ink);background:#fff}
+.tile b{font-size:20px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.tile span{font-size:14px;color:var(--muted);margin:8px 0 14px;flex:1}
+.tile i{font-style:normal;font-size:14px;font-weight:700;color:var(--accent)}
+.note{margin-top:16px;font-size:14px;color:var(--muted);max-width:860px}
+.pl{border-top:1px solid var(--ink)}
+.pr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 190px;gap:8px 28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.pr-row h3{font-size:22px;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.pr-row p{font-size:15px;color:var(--muted)}
+.pr-row .sum{font-size:26px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;text-align:right}
+.pr-row .sum small{display:block;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.pr-row.main .sum{color:var(--accent)}
+.talk{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:22px;border:1px solid var(--ink);padding:14px 18px}
+.talk p{font-size:15px;color:var(--muted);max-width:640px}.talk strong{color:var(--ink)}
+.talk-btn{font:700 14px var(--sans);color:var(--paper);background:var(--accent);border-radius:999px;padding:10px 18px;white-space:nowrap;text-decoration:none!important}
+.talk-btn:hover{background:#1E3FBF}
+.faq{max-width:860px;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-size:17px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:20px;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq p{font-size:15px;color:var(--muted);padding:0 0 16px}
+footer{border-top:1px solid var(--ink);padding:28px 0 40px;font-size:13px;color:var(--muted)}
+footer .ft-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px 32px;align-items:center}
+.ft-brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none!important}
+.ft-brand b{display:block;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.ft-brand small{display:block;font-size:12px;color:var(--faint);font-weight:600;margin-top:2px}
+.ft-note{text-align:right}
+@media(max-width:1080px){.cns{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){.hd nav{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}footer .ft-row{grid-template-columns:minmax(0,1fr)}.ft-note{text-align:left}}
+@media(max-width:760px){
+ .wrap{padding:0 16px}
+ .hero{min-height:0;padding:calc(var(--head) + 24px) 0 32px}
+ .hero .wrap{gap:20px}
+ h1{font-size:clamp(34px,10vw,44px);margin-bottom:12px}
+ .lead{font-size:15px}
+ .cta{margin-top:18px;flex-wrap:nowrap}
+ .cta .btn{flex:1 1 0;min-height:44px;padding:0 10px;font-size:14px}
+ .facts{display:none}
+ .hp{padding:16px}
+ .hp .pr{font-size:36px}
+ section.blk{padding:40px 0}
+ .cns,.tiles,.rules{grid-template-columns:minmax(0,1fr)}
+ .rules div{border-left:0;border-top:1px solid var(--line)}
+ .rules div:first-child{border-top:0}
+ .pr-row{grid-template-columns:minmax(0,1fr) auto}
+ .pr-row p{grid-column:1 / -1;grid-row:2}
+ .pr-row .sum{font-size:22px}
+ .hd-back small{white-space:normal;max-width:138px}
+}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113526373', 'ym');
+
+    ym(113526373, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/113526373" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="hd-back" href="/" aria-label="AI2ARCH — на главную"><img src="/images/ai2arch-sign.png" width="36" height="36" alt=""><span><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
+  <nav><a href="#inside">Состав</a><a href="#demo">Демо</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
+  <a class="hd-btn" href="/corp.html">Обучение для бюро</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Корпоративное обучение · Лаборатория проектного интеллекта</div>
+    <h1>Рабочая среда <em>бюро</em></h1>
+    <p class="lead">После обучения у команды остаётся своё место для работы с ИИ: пособие с правилами и промптами бюро и веб-инструменты для ежедневных задач. Среда стоит на вашем сервере, а данные проектов не покидают компьютеры сотрудников.</p>
+    <div class="cta"><a class="btn pri" href="#demo">Открыть демо</a><a class="btn ghost" href="#price">Цены</a></div>
+    <div class="facts"><span>Пособие бюро</span><span>Пять инструментов</span><span>На сервере бюро</span><span>Без установки программ</span></div>
+  </div>
+  <div class="hp">
+    <h3>Рабочая среда бюро</h3>
+    <div class="pr" data-price="env">90 000 ₽</div>
+    <p class="ps">Фиксированная цена, добавляется к программе обучения</p>
+    <ul>
+      <li>Пособие бюро <span>правила и промпты</span></li>
+      <li>Веб-инструменты <span>пять штук</span></li>
+      <li>Страница бюро <span>со входом в среду</span></li>
+      <li>Размещение <span>на сервере бюро</span></li>
+    </ul>
+    <a class="hp-all" href="/corp.html#builder">Добавить в программу обучения →</a>
+  </div>
+</div></section>
+
+<section class="blk" id="inside"><div class="wrap">
+  <div class="sh"><div><div class="num">Состав</div><h2>Что получает бюро</h2></div><p>Среду собираем по итогам обучения и под стандарты вашего бюро.</p></div>
+  <div class="cns">
+    <div class="cn"><div class="tagline">Пособие</div><h3>Порядок работы с ИИ</h3><p>Правила, тезисы и промпты по темам обучения: что делает архитектор, что проверяет ГАП, какие данные нельзя загружать в нейросети. Без дат и лишних слов: открыл и работаешь.</p></div>
+    <div class="cn"><div class="tagline">Инструменты</div><h3>Пять веб-инструментов</h3><p>Калькулятор ТЭП, сверка ТЗ и ТЭП, экономическое обоснование, пояснительная записка и мини-инструменты. Открываются в браузере, ставить ничего не нужно.</p></div>
+    <div class="cn"><div class="tagline">Страница бюро</div><h3>Визитка со входом</h3><p>Одностраничник с названием, профилем и контактами бюро. С него сотрудники входят в среду по паролю.</p></div>
+    <div class="cn"><div class="tagline">Размещение</div><h3>На вашем сервере</h3><p>Размещаем среду на сервере или хостинге бюро и передаём инструкцию для IT: как обновлять страницы и менять пароль.</p></div>
+  </div>
+  <div class="rules">
+    <div><b>Расчёты в браузере</b>Инструменты считают на компьютере сотрудника, сервер только отдаёт страницы.</div>
+    <div><b>Данные остаются в бюро</b>Файлы и цифры проектов не уходят ни нам, ни в нейросети.</div>
+    <div><b>Логины — только в России</b>Кабинет сотрудников с входом по логинам ставим на сервер в России.</div>
+  </div>
+</div></section>
+
+<section class="blk" id="demo"><div class="wrap">
+  <div class="sh"><div><div class="num">Попробуйте</div><h2>Демо на вымышленном объекте</h2></div><p>Инструменты открываются с примером жилого дома. Меняйте цифры, сохраняйте расчёты и переходите между инструментами: всё хранится только в вашем браузере.</p></div>
+  <div class="tiles">
+    <a class="tile" href="/corp/demo/tep"><b>Калькулятор ТЭП</b><span>Показатели объекта, сверка с ТЗ, коэффициент эффективности, обеспеченность жильём, печать и архив расчётов.</span><i>Открыть →</i></a>
+    <a class="tile" href="/corp/demo/sverka"><b>Сверка ТЗ и ТЭП</b><span>Загружаете ТЗ и ТЭП, инструмент находит числа с фрагментом документа и переносит их в калькулятор.</span><i>Открыть →</i></a>
+    <a class="tile" href="/corp/demo/econ"><b>Экономика</b><span>Три сценария, до трёх вариантов объекта, NPV, пик финансирования, окупаемость и текст для заказчика.</span><i>Открыть →</i></a>
+    <a class="tile" href="/corp/demo/zapiska"><b>Записка</b><span>Три шаблона пояснительной записки, данные из калькулятора и пометки там, где нужно дописать.</span><i>Открыть →</i></a>
+    <a class="tile" href="/corp/demo/mini"><b>Мини-инструменты</b><span>Баланс типов квартир, реестр замечаний экспертизы, чек-лист проверки АР, банк промптов.</span><i>Открыть →</i></a>
+  </div>
+  <p class="note">В демо банк промптов показывает только общие промпты. В среде бюро в нём собраны промпты, которые команда отработала на занятиях.</p>
+</div></section>
+
+<section class="blk" id="price"><div class="wrap">
+  <div class="sh"><div><div class="num">Цены</div><h2>Сколько стоит</h2></div><p>НДС не облагается (УСН). Стоимость и сроки фиксируются в счёте-договоре.</p></div>
+  <div class="pl">
+    <div class="pr-row main"><h3>Рабочая среда бюро</h3><p>Пособие бюро, пять инструментов под ваши стандарты, визитка со входом, размещение на сервере бюро. Срок — 1–2 недели после последнего занятия. Добавляется в программу в конструкторе обучения и входит в тот же счёт-договор.</p><div class="sum" data-price="env">90 000 ₽</div></div>
+    <div class="pr-row"><h3>Инструмент под задачу бюро</h3><p>Простой: форма, расчёт, печать и архив. Сложный: разбор PDF и сканов прямо на компьютерах бюро, своя база данных или связь с другими программами.</p><div class="sum"><span data-price="tool0">45 000 ₽</span><small>сложный — <span data-price="tool1">95 000 ₽</span></small></div></div>
+    <div class="pr-row"><h3>Кабинет сотрудников</h3><p>Вход по логинам и роли вместо общего пароля, база на сервере в России.</p><div class="sum" data-price="cabinet">60 000 ₽</div></div>
+    <div class="pr-row"><h3>Сопровождение среды</h3><p>Правки, обновления инструментов и промптов.</p><div class="sum"><span data-price="esup">15 000 ₽</span><small>в месяц</small></div></div>
+  </div>
+  <div class="cta"><a class="btn pri" href="/corp.html#builder">Добавить среду в программу</a></div>
+  <div class="talk"><p><strong>Нужен инструмент под вашу задачу? Опишите её, оценим на встрече до оплаты.</strong></p><a class="talk-btn" href="https://t.me/alkuleshov" target="_blank" rel="noopener">Записаться на консультацию</a></div>
+</div></section>
+
+<section class="blk" id="faq"><div class="wrap">
+  <div class="sh"><div><div class="num">Вопросы</div><h2>Частые вопросы</h2></div></div>
+  <div class="faq">
+    <details><summary>Можно заказать среду без обучения?</summary><p>Среда собирается по итогам обучения: в пособие входят правила и промпты, которые команда отработала на занятиях. Инструмент под задачу можно заказать и отдельно.</p></details>
+    <details><summary>Куда уходят данные наших проектов?</summary><p>Никуда. Инструменты считают в браузере на компьютере сотрудника, файлы и цифры не отправляются ни нам, ни в нейросети. Архив расчётов хранится в браузере и выгружается файлом.</p></details>
+    <details><summary>Нужен ли бюро свой сервер?</summary><p>Нет. Для среды с общим паролем хватит обычного хостинга с HTTPS. Для кабинета сотрудников с логинами нужен сервер в России. Поможем выбрать и всё разместим.</p></details>
+    <details><summary>Кому принадлежат инструменты?</summary><p>Бюро получает бессрочную неисключительную лицензию и пользуется средой внутри компании без ограничений. Ядро инструментов остаётся у лаборатории, поэтому мы можем его обновлять. Исключительные права на инструмент, сделанный только для вашего бюро, обсуждаются отдельно.</p></details>
+    <details><summary>Что, если инструмент считает с ошибкой?</summary><p>Первые недели инструменты работают с плашкой «бета»: команда проверяет их на своих объектах и присылает замечания. Ошибки в расчётах исправляем без доплаты.</p></details>
+    <details><summary>Чем сопровождение среды отличается от сопровождения после обучения?</summary><p>Сопровождение после обучения — это чат и онлайн-сессия раз в месяц, ответы на вопросы команды. Сопровождение среды — правки и обновления самих инструментов и промптов.</p></details>
+    <details><summary>Что с конфиденциальностью?</summary><p>Конфиденциальность обоюдная и входит в счёт-договор. Мы не разглашаем сведения о ваших проектах и не называем бюро своим клиентом без согласия.</p></details>
+  </div>
+  <div class="talk"><p><strong>Не нашли свой вопрос? Спросите, ответим лично.</strong></p><a class="talk-btn" href="https://t.me/alkuleshov" target="_blank" rel="noopener">Записаться на консультацию</a></div>
+</div></section>
+
+<footer><div class="wrap ft-row">
+  <a class="ft-brand" href="/"><img src="/images/ai2arch-tile.png" width="48" height="48" alt=""><span><b>AI2ARCH · 2026</b><small>Лаборатория проектного интеллекта</small></span></a>
+  <p class="ft-req"><span id="reqLine"></span></p>
+  <p class="ft-note">Цены ориентировочные, НДС не облагается (УСН). Стоимость фиксируется в счёте-договоре.</p>
+</div></footer>
+
+<script src="/assets/corp-data.js"></script>
+<script src="/assets/corp-req.js"></script>
+<script>
+(function(){
+  var D = window.CORP_DATA || {}, E = D.env, R = window.CORP_REQ;
+  var rub = function(v){ return Math.round(v).toLocaleString('ru-RU') + ' ₽'; };
+  if (E) {
+    var map = { env: E.price, tool0: E.tool && E.tool[0], tool1: E.tool && E.tool[1], cabinet: E.cabinet, esup: E.support };
+    document.querySelectorAll('[data-price]').forEach(function(el){ var v = map[el.dataset.price]; if (typeof v === 'number') el.textContent = rub(v); });
+  }
+  if (R && R.name) document.getElementById('reqLine').textContent = R.name + ' · ИНН ' + R.inn + (R.ogrnip ? ' · ОГРНИП ' + R.ogrnip : '');
+})();
+</script>
+</body>
+</html>
