@@ -59,7 +59,7 @@ EXTRA = """
 .tep-c b{display:block;margin-top:4px;font-size:clamp(20px,3.4vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .tep-c em{display:block;margin-top:5px;font-style:normal;font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
 .tep-c.hot{background:var(--blush)}
-.tep-c.warn{background:var(--sand)}
+.tep-c.warn{background:var(--powder)}
 .ov{position:fixed;inset:0;z-index:80;display:none;background:rgba(10,15,26,.45)}
 .ov.on{display:block}
 .ov-p{position:absolute;top:0;right:0;bottom:0;width:min(100%,760px);overflow-y:auto;background:var(--paper);border-left:1.5px solid var(--ink);padding:16px 18px 40px}
