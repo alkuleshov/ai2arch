@@ -97,10 +97,8 @@ BURGER_JS = ('<script>(function(){var b=document.querySelector(".env-burger");if
 
 
 def wrap(active, body):
-    """Страница инструмента в раме главной: то же боковое меню (содержание среды и инструменты), контент справа."""
-    import gen_isp
-    return ('<div class="app">' + gen_isp.side_aside("/corp/isp", active) + '<div class="main">' + body + '</div></div>'
-            '<div class="scrim" aria-hidden="true"></div>' + BURGER_JS)
+    """Страница инструмента: только верхняя строка среды, без бокового меню (решение 10.12.2026)."""
+    return body
 
 
 def bar(active):
@@ -112,7 +110,7 @@ def bar(active):
         on = ' on" aria-current="page' if slug == active else ""
         tabs.append('<a class="env-t%s" href="/corp/%s">%s</a>' % (on, slug, name))
     return ('<nav class="env" id="env" aria-label="Разделы рабочей среды ИСП">'
-            + (BURGER if active != "isp" else "") +
+            +
             '<a class="env-b" href="/corp/isp"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22">'
             '<b>ИСП</b><small>Рабочая среда</small><em class="env-beta" title="Бета-версия: инструмент в тестировании">бета</em></a>' + "".join(tabs) + '</nav>'
             '<script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");'

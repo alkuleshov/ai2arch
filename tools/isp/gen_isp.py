@@ -332,7 +332,7 @@ def side_nav(prefix="", active=None):
     o = [f'<a href="{prefix}#toc" data-l="Содержание"><span>—</span>Содержание</a>']
     for k, n, a, _ in GENERAL:
         o.append(f'<a href="{prefix}#{k}" data-l="{a}"><span>{n}</span>{t(a)}</a>')
-        if k == "tools":
+        if k == "tools" and prefix:
             for ts, tn, _d in env_nav.TILES:
                 on = ' is-on" aria-current="page' if ts == active else ""
                 o.append(f'<a class="sd-tl{on}" href="/corp/{ts}" data-l="Инструмент: {tn}"><span></span>{t(tn)}</a>')
