@@ -375,7 +375,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 <body>
 <header class="hd"><div class="wrap">
   <a class="hd-back" href="./" aria-label="AI2ARCH — на главную"><img src="images/ai2arch-sign.png" width="40" height="40" alt=""><span><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
-  <nav><a href="#programs">Программы</a><a href="#connectors">Коннекторы</a><a href="#builder">Конструктор</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
+  <nav><a href="#programs">Программы</a><a href="#connectors">Коннекторы</a><a href="#sreda">Среда</a><a href="#builder">Конструктор</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
   <button class="hd-btn" id="shareTop" type="button">Скопировать ссылку</button>
 </div></header>
 
@@ -410,6 +410,11 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
   <div class="talk"><p><strong>Не уверены, подойдёт ли коннектор к вашей версии Revit? Проверим вместе до оплаты.</strong></p><a class="talk-btn" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener">Записаться на консультацию</a></div>
 </div></section>
 
+<section class="blk" id="sreda"><div class="wrap">
+  <div class="sh"><div><div class="num">После обучения</div><h2>Рабочая среда бюро</h2></div><p>Пособие с правилами и промптами бюро и пять веб-инструментов на вашем сервере: калькулятор ТЭП, сверка ТЗ и ТЭП, экономика, записка, мини-инструменты. Данные проектов остаются на компьютерах бюро.</p></div>
+  <div class="cn-go"><a class="btn pri" href="corp/sreda">Демо и цены</a><button type="button" class="btn ghost" id="addEnv">Добавить в программу</button></div>
+</div></section>
+
 <section class="blk" id="builder" style="padding-top:10px"><div class="wrap">
   <div class="sh"><div><div class="num">Шаг 2</div><h2>Настройте под бюро</h2></div><p>Глубина — главное: «Нет» выключает модуль. Остальное можно не трогать.</p></div>
   <div class="bgrid">
@@ -418,6 +423,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
         <div class="param"><label>Формат занятий</label><div class="seg" id="gFmt"></div><small id="gFmtNote">Очно — в офисе бюро в Ростове-на-Дону</small></div>
         <div class="param"><label>Участников</label><div class="step" id="gN"><button type="button" data-d="-1" aria-label="Меньше">−</button><output></output><button type="button" data-d="1" aria-label="Больше">+</button></div><small id="gNNote"></small></div>
         <div class="param"><label>Сопровождение после</label><div class="step" id="gSup"><button type="button" data-d="-1" aria-label="Меньше">−</button><output></output><button type="button" data-d="1" aria-label="Больше">+</button></div><small>Чат и онлайн-сессия раз в месяц</small></div>
+        <div class="param" style="grid-column:1 / -1"><label>Рабочая среда бюро</label><div class="seg" id="gEnv" style="max-width:320px"></div><small id="gEnvNote"></small></div>
       </div>
       <div id="catalog"></div>
     </div>
@@ -542,6 +548,11 @@ function renderParams(){
   $('#gN output').textContent = `${S.n} чел.`;
   const t = tierOf(S.n); $('#gNNote').textContent = t.k === 1 ? 'Группа до 6 человек — базовая цена' : `Группа ${S.n} чел.: ×${num(t.k)} к цене (каждый человек сверх 6 — ${S.n <= 10 ? '+5%' : '+4%'} к базе)`;
   $('#gSup output').textContent = S.sup ? `${S.sup} мес.` : 'нет';
+  if (D.env){
+    $('#gEnv').innerHTML = ['Нет', 'Да'].map((l,i) => `<button type="button" data-env="${i}" aria-pressed="${i===(S.env?1:0)}">${l}</button>`).join('');
+    $('#addEnv').textContent = `Добавить в программу · ${rub(D.env.price)}`;
+    $('#gEnvNote').innerHTML = `Пособие и пять инструментов на сервере бюро · ${rub(D.env.price)} · <a href="corp/sreda">что входит</a>`;
+  }
 }
 function modHTML(id){
   const x = byId[id], c = S.m[id], r = cost(S, id), e = eff(S, id);
@@ -583,6 +594,7 @@ function renderCanvas(){
   let k = 2;
   S.order.forEach(id => { const r = cost(S, id); if (!r.on) return; const x = byId[id], c = S.m[id];
     rows.push(`<li class="cv" data-id="${id}"><button class="h" type="button" aria-label="Перетащить">⋮⋮</button><div>${k++}. ${x.name}<small>${LV[c.lvl]} · ${FMT[r.fmt].toLowerCase()} · ${r.n} чел.${r.req?'':' · '+num(r.hours)+' ч'}</small></div><span style="display:flex;align-items:center;gap:4px"><em>${r.req?'по запросу':rub(r.price)}</em><span class="ar"><button type="button" data-mv="-1" aria-label="Выше">▲</button><button type="button" data-mv="1" aria-label="Ниже">▼</button></span></span></li>`); });
+  if (S.env && D.env) rows.push(`<li class="cv"><button class="h fix" type="button" tabindex="-1">+</button><div>${D.env.name}<small>под ключ, после обучения</small></div><em>${rub(D.env.price)}</em></li>`);
   if (S.sup) rows.push(`<li class="cv"><button class="h fix" type="button" tabindex="-1">+</button><div>Сопровождение<small>${S.sup} мес.</small></div><em>${rub(S.sup*D.support)}</em></li>`);
   if (!T.mods) rows.push(`<li class="empty">Выберите программу выше или включите модули в конструкторе.</li>`);
   $('#canvas').innerHTML = rows.join('');
@@ -611,7 +623,7 @@ const sheet = open => { $('#summary').classList.toggle('open', open); $('#shade'
 document.addEventListener('click', async e => {
   const b = e.target.closest('button,a,input'); if (!b) return;
   const mod = b.closest('.mod'), id = mod && mod.dataset.id, c = id && S.m[id];
-  if (b.dataset.preset){ S = b.dataset.preset === 'own' ? blank() : presetState(b.dataset.preset); render(); goal('corp_preset');
+  if (b.dataset.preset){ const env = S.env; S = b.dataset.preset === 'own' ? blank() : presetState(b.dataset.preset); S.env = env; render(); goal('corp_preset');
     document.getElementById('builder').scrollIntoView({behavior:'smooth'}); toast(b.dataset.preset === 'own' ? 'Включайте модули в конструкторе' : `Программа «${D.presets[b.dataset.preset].name}» загружена`); return; }
   if (b.hasAttribute('data-more') && mod){ const o = mod.classList.toggle('open'); b.textContent = o ? 'Свернуть ▴' : 'Подробнее ▾'; b.setAttribute('aria-expanded', o); return; }
   if (b.dataset.lvl !== undefined && c){ c.lvl = +b.dataset.lvl - 1; S.preset = 'own'; render(); return; }
@@ -620,6 +632,8 @@ document.addEventListener('click', async e => {
   if (b.dataset.n !== undefined && c){ c.n = clampN(c.n + +b.dataset.n); S.preset = 'own'; render(); return; }
   if (b.dataset.gfmt !== undefined){ S.fmt = +b.dataset.gfmt; render(); return; }
   if (b.closest('#gN')){ S.n = clampN(S.n + +b.dataset.d); render(); return; }
+  if (b.dataset.env !== undefined){ S.env = b.dataset.env === '1'; render(); if (S.env) goal('corp_env'); return; }
+  if (b.id === 'addEnv'){ S.env = true; render(); goal('corp_env'); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); toast('Рабочая среда добавлена в программу'); return; }
   if (b.closest('#gSup')){ S.sup = Math.min(12, Math.max(0, S.sup + +b.dataset.d)); render(); return; }
   if (b.dataset.mv !== undefined){ const cid = b.closest('.cv').dataset.id; const on = S.order.filter(i => S.m[i].lvl >= 0);
     const i = on.indexOf(cid), j = i + +b.dataset.mv; if (j < 0 || j >= on.length) return;
