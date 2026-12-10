@@ -5,14 +5,14 @@
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tools_common as C
-from fields_isp import FIELDS, K_NORM, RES_NORM
+from fields_isp import FIELDS, K_NORM, RES_NORM, DENS_NORM, FP_NORM
 
 BODY = r"""
 <div class="t-bar"><button type="button" id="bSend" class="pri">В калькулятор</button><button type="button" id="bJson">Скачать JSON</button><button type="button" id="bClear">Очистить</button>__NAV__</div>
 <main class="t-wrap band">
 <h1 class="display">Сверка <span class="g">ТЗ и ТЭП</span></h1>
 <p class="t-hint">Загрузите документы или вставьте их текст. Страница найдёт в тексте числа рядом с названиями показателей и предложит их кнопками; вы выбираете нужное и проверяете по документу. Затем нажмите «В калькулятор»: данные попадут в архив калькулятора ТЭП на этом компьютере. Документы остаются в браузере, на сервер ничего не уходит. Данные заказчика в ИИ не загружаем, но в эту страницу можно: она не отправляет их никуда.</p>
-<div class="t-note">Форматы: .txt, .md, .csv и .docx. Для PDF откройте файл, выделите весь текст (Ctrl+A), скопируйте и вставьте в поле. Для сканов и изображений есть вкладка «Данные из PDF».</div>
+<div class="t-note">Форматы: .txt, .md, .csv и .docx. Для PDF откройте файл, выделите весь текст (Ctrl+A), скопируйте и вставьте в поле. Для сканов, фото и сложных PDF есть страница «Данные из PDF» с готовым запросом для ИИ-чата.</div>
 
 <section class="t-sec"><h2>Документы</h2>
 <div class="t-two c2">
@@ -29,10 +29,13 @@ BODY = r"""
 <p class="t-hint">Кнопки под полем — числа, найденные рядом с названием показателя (наведите курсор: виден фрагмент документа). Нажмите нужную или впишите число сами. Пустое поле — показателя в документе нет или не найден.</p>
 <div id="map"></div></section>
 
-<section class="t-sec"><h2>Нормы <span style="color:var(--gray)">из ТЗ</span></h2>
+<section class="t-sec"><h2>Нормы <span style="color:var(--gray)">из ТЗ, ПЗЗ или ГПЗУ</span></h2>
 <div class="t-two"><div class="f"><label for="kNorm">Норма коэффициента эффективности</label><input class="t-in" id="kNorm" inputmode="decimal"></div>
 <div class="f"><label for="kMode">Формулировка</label><select class="t-in" id="kMode"><option value="max">не более</option><option value="min">не менее</option></select></div>
-<div class="f"><label for="resNorm">Обеспеченность, м²/чел</label><input class="t-in" id="resNorm" inputmode="decimal"></div></div>
+<div class="f"><label for="resNorm">Обеспеченность, м²/чел</label><input class="t-in" id="resNorm" inputmode="decimal"></div>
+<div class="f"><label for="dNorm">Плотность застройки, не более</label><input class="t-in" id="dNorm" inputmode="decimal"></div>
+<div class="f"><label for="dUnit">Единица плотности</label><select class="t-in" id="dUnit"><option value="k">коэффициент (м²/м²)</option><option value="ha">тыс. м²/га</option></select></div>
+<div class="f"><label for="fpNorm">Процент застройки, не более, %</label><input class="t-in" id="fpNorm" inputmode="decimal"></div></div>
 <div class="t-name" style="margin-top:12px"><div class="f"><label class="t-hint" for="oName" style="margin:0 0 4px">Название объекта</label><input class="t-in l" id="oName"></div>
 <div class="f"><label class="t-hint" for="oStage" style="margin:0 0 4px">Стадия / заметка</label><input class="t-in l" id="oStage"></div></div></section>
 
@@ -45,7 +48,7 @@ BODY = r"""
 JS = C.COMMON_JS + r"""
 (function(){
 var FIELDS=__FIELDS__;
-var KNORM=new RegExp(__KNORM__,'i'),RESN=new RegExp(__RESNORM__,'i');
+var KNORM=new RegExp(__KNORM__,'i'),RESN=new RegExp(__RESNORM__,'i'),DENSN=new RegExp(__DENSNORM__,'i'),FPN=new RegExp(__FPNORM__,'i');
 var KEY='isp_tep_archive_v1';
 var NUM=/(?:\d{1,3}(?:[\s ]\d{3})+|\d+)(?:[.,]\d+)?/g;
 var mapEl=$('map'),selF=$('selF');
@@ -92,7 +95,9 @@ function analyze(col){
   var text=$(col==='tz'?'txTZ':'txTP').value;
   FIELDS.forEach(function(f){chips(col,f[0],text?findCand(text,f[3]):[]);});
   if(col==='tz'){
-    var m=KNORM.exec(text);if(m){$('kMode').value=/более/i.test(m[1])?'max':'min';$('kNorm').value=m[2];}
+    var m=KNORM.exec(text);if(m){$('kMode').value=/менее|меньше|ниже/i.test(m[1])?'min':'max';$('kNorm').value=m[2];}
+    var dn=DENSN.exec(text);if(dn){$('dNorm').value=dn[1];$('dUnit').value=dn[2]?'ha':'k';}
+    var fq=FPN.exec(text);if(fq){var fv=num(fq[1]);$('fpNorm').value=(fq[2]||fv>1)?fq[1]:fmt(fv*100,0);}
     var r=RESN.exec(text);if(r)$('resNorm').value=r[1];
     reqs(text);
   }
@@ -145,7 +150,7 @@ function pickNum(s){NUM.lastIndex=0;var m=NUM.exec(s);return m?m[0].replace(/[\s
 $('bSelTZ').onclick=function(){var v=pickNum(selText('txTZ'));if(v)$('tz_'+selF.value).value=v;else alert('Выделите число в тексте ТЗ');};
 $('bSelTP').onclick=function(){var v=pickNum(selText('txTP'));if(v)$('tp_'+selF.value).value=v;else alert('Выделите число в тексте ТЭП');};
 function data(){var o={};FIELDS.forEach(function(f){['tz_','tp_'].forEach(function(p){var v=$(p+f[0]).value.trim();if(v)o[p+f[0]]=v;});});
-  ['kNorm','kMode','resNorm','oName','oStage'].forEach(function(i){var v=$(i).value;if(v)o[i]=v;});if(!o.tol)o.tol='5';return o;}
+  ['kNorm','kMode','resNorm','dNorm','dUnit','fpNorm','oName','oStage'].forEach(function(i){var v=$(i).value;if(v)o[i]=v;});if(!o.tol)o.tol='5';return o;}
 $('bSend').onclick=function(){
   var d=data();if(Object.keys(d).length<3){alert('Заполните хотя бы несколько показателей');return;}
   var it={name:($('oName').value||'Сверка без названия'),date:new Date().toLocaleString('ru-RU')+' · из сверки',data:d};
@@ -154,7 +159,7 @@ $('bSend').onclick=function(){
   if(!ok)dlText('sverka.json',JSON.stringify({name:it.name,data:d},null,1),'application/json');
 };
 $('bJson').onclick=function(){dlText(($('oName').value||'sverka').replace(/[^\wА-Яа-яЁё.-]+/g,'_')+'.json',JSON.stringify({name:$('oName').value||'Сверка',data:data()},null,1),'application/json');};
-$('bClear').onclick=function(){if(!confirm('Очистить тексты и поля?'))return;document.querySelectorAll('#map input,#txTZ,#txTP,#kNorm,#resNorm,#oName,#oStage').forEach(function(e){e.value='';});$('kMode').value='max';$('nTZ').textContent='';$('nTP').textContent='';analyze('tz');analyze('tp');};
+$('bClear').onclick=function(){if(!confirm('Очистить тексты и поля?'))return;document.querySelectorAll('#map input,#txTZ,#txTP,#kNorm,#resNorm,#dNorm,#fpNorm,#oName,#oStage').forEach(function(e){e.value='';});$('kMode').value='max';$('dUnit').value='k';$('nTZ').textContent='';$('nTP').textContent='';analyze('tz');analyze('tp');};
 analyze('tz');analyze('tp');
 window.__sverka={analyze:analyze,data:data};
 })();
@@ -163,7 +168,9 @@ window.__sverka={analyze:analyze,data:data};
 def build():
     js = (JS.replace("__FIELDS__", json.dumps([[k, n, u, p] for k, n, u, p in FIELDS], ensure_ascii=False))
             .replace("__KNORM__", json.dumps(K_NORM, ensure_ascii=False))
-            .replace("__RESNORM__", json.dumps(RES_NORM, ensure_ascii=False)))
+            .replace("__RESNORM__", json.dumps(RES_NORM, ensure_ascii=False))
+            .replace("__DENSNORM__", json.dumps(DENS_NORM, ensure_ascii=False))
+            .replace("__FPNORM__", json.dumps(FP_NORM, ensure_ascii=False)))
     return C.page("sverka", "Сверка ТЗ и ТЭП", BODY.replace("__NAV__", C.nav("sverka")), js,
                   css=".ch{margin-top:4px;min-height:4px}")
 
