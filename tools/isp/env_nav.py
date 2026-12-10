@@ -48,12 +48,30 @@ CSS_TOOLS = """
 .t-bar{top:%(h)dpx;z-index:60}
 .t-bar .t-tabs{display:flex;gap:6px;margin:0;flex-wrap:nowrap}
 .t-bar .t-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-""" % {"h": ENV_H}
+.topbar{display:none}
+[id]{scroll-margin-top:%(m1)dpx}
+@media (max-width:1099px){.side{top:%(h)dpx;z-index:65}.scrim{z-index:64}}
+@media (min-width:1100px){.side{top:%(h)dpx;height:calc(100vh - %(h)dpx)}[id]{scroll-margin-top:%(m3)dpx}}
+.env-burger{display:none;flex:none;position:sticky;left:0;z-index:3;align-items:center;gap:8px;height:32px;margin:0 8px 0 0;padding:0 12px 0 10px;border:0;border-radius:8px;background:#F6F4F0;color:#0A0F1A;font:700 12.5px/1 var(--sans,"Inter",system-ui,sans-serif);cursor:pointer}
+.env-burger svg{width:14px;height:14px}
+@media (max-width:1099px){.env-burger{display:inline-flex}}
+/* подписи колонок ТЗ / ТЭП остаются на виду при прокрутке длинной таблицы */
+.t-hd{position:sticky;top:%(sk)dpx;z-index:45;background:#fff;padding-top:8px;margin-top:0}
+@media (max-width:640px){
+ .t-hd{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px!important}
+ .t-hd span:first-child{display:none}
+ .t-hd.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .t-r.w3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:4px}
+ .t-r.w3>label{grid-column:1/-1}
+}
+@media print{.side,.scrim,.env-burger{display:none!important}.app{display:block!important}}
+""" % {"h": ENV_H, "m1": 54 + ENV_H + 12, "m3": ENV_H + 66, "sk": ENV_H + 49}
 
 # Добавка для главной страницы среды: её закреплённые части уходят под строку разделов
 CSS_HOME = """
 .topbar{top:%(h)dpx}
 [id]{scroll-margin-top:%(m1)dpx}
+@media (max-width:1099px){.side{top:%(h)dpx;z-index:65}.scrim{z-index:64}}
 @media (min-width:1100px){.side{top:%(h)dpx;height:calc(100vh - %(h)dpx)}[id]{scroll-margin-top:%(m2)dpx}}
 .tl-tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
 .tl-tile{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;transition:background .15s,color .15s,transform .15s}
@@ -67,6 +85,24 @@ CSS_HOME = """
 """ % {"h": ENV_H, "m1": 66 + ENV_H, "m2": 12 + ENV_H}
 
 
+BURGER = ('<button class="env-burger" type="button" aria-controls="side" aria-expanded="false">'
+          '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="2"/></svg>Содержание</button>')
+
+BURGER_JS = ('<script>(function(){var b=document.querySelector(".env-burger");if(!b)return;var d=document.body;'
+             'function o(v){d.classList.toggle("nav-open",v);b.setAttribute("aria-expanded",v?"true":"false");}'
+             'b.addEventListener("click",function(){o(!d.classList.contains("nav-open"));});'
+             'var c=document.querySelector(".sd-close");if(c)c.addEventListener("click",function(){o(false);});'
+             'var s=document.querySelector(".scrim");if(s)s.addEventListener("click",function(){o(false);});'
+             'document.addEventListener("keydown",function(e){if(e.key==="Escape")o(false);});})();</script>')
+
+
+def wrap(active, body):
+    """Страница инструмента в раме главной: то же боковое меню (содержание среды и инструменты), контент справа."""
+    import gen_isp
+    return ('<div class="app">' + gen_isp.side_aside("/corp/isp", active) + '<div class="main">' + body + '</div></div>'
+            '<div class="scrim" aria-hidden="true"></div>' + BURGER_JS)
+
+
 def bar(active):
     """Строка разделов среды. active — slug текущей страницы."""
     tabs = []
@@ -76,10 +112,11 @@ def bar(active):
         on = ' on" aria-current="page' if slug == active else ""
         tabs.append('<a class="env-t%s" href="/corp/%s">%s</a>' % (on, slug, name))
     return ('<nav class="env" id="env" aria-label="Разделы рабочей среды ИСП">'
+            + (BURGER if active != "isp" else "") +
             '<a class="env-b" href="/corp/isp"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22">'
             '<b>ИСП</b><small>Рабочая среда</small><em class="env-beta" title="Бета-версия: инструмент в тестировании">бета</em></a>' + "".join(tabs) + '</nav>'
             '<script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");'
-            'if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-80;})();</script>')
+            'var g=n&&n.querySelector(".env-burger");if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(g&&g.offsetWidth?g.offsetWidth+16:80);})();</script>')
 
 
 def tiles():

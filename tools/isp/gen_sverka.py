@@ -27,6 +27,7 @@ BODY = r"""
 
 <section class="t-sec"><h2>Разметка <span style="color:var(--gray)">показателей</span></h2>
 <p class="t-hint">Кнопки под полем — числа, найденные рядом с названием показателя (наведите курсор: виден фрагмент документа). Нажмите нужную или впишите число сами. Пустое поле — показателя в документе нет или не найден.</p>
+<div class="t-hd" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.5fr)"><span>Показатель</span><span style="text-align:left">По ТЗ</span><span style="text-align:left">По ТЭП</span></div>
 <div id="map"></div></section>
 
 <section class="t-sec"><h2>Нормы <span style="color:var(--gray)">из ТЗ, ПЗЗ или ГПЗУ</span></h2>

@@ -324,20 +324,31 @@ GENERAL = [
     ("tools", "08", "Инструменты бюро", "Калькулятор ТЭП, сверка, экономика, записка, мини-инструменты, Revit, поиск по СП"),
 ]
 
-def side_nav():
-    o = ['<a href="#toc" data-l="Содержание"><span>—</span>Содержание</a>']
+def side_nav(prefix="", active=None):
+    """Боковое меню. prefix="/corp/isp" для страниц инструментов (ссылки на разделы главной), active — slug открытого инструмента."""
+    o = [f'<a href="{prefix}#toc" data-l="Содержание"><span>—</span>Содержание</a>']
     for k, n, a, _ in GENERAL:
-        o.append(f'<a href="#{k}" data-l="{a}"><span>{n}</span>{t(a)}</a>')
+        o.append(f'<a href="{prefix}#{k}" data-l="{a}"><span>{n}</span>{t(a)}</a>')
+        if k == "tools":
+            for ts, tn, _d in env_nav.TILES:
+                on = ' is-on" aria-current="page' if ts == active else ""
+                o.append(f'<a class="sd-tl{on}" href="/corp/{ts}" data-l="Инструмент: {tn}"><span></span>{t(tn)}</a>')
     cur = None
     for i, s in enumerate(SESSIONS, 1):
         if s["block"] != cur:
             if cur == 1:
-                o.append(f'<a class="sd-pz" href="#pause" data-l="Пауза: задание между блоками"><span>пауза</span>Задание на паузу</a>')
+                o.append(f'<a class="sd-pz" href="{prefix}#pause" data-l="Пауза: задание между блоками"><span>пауза</span>Задание на паузу</a>')
             cur = s["block"]; b = BLOCKS[cur]
-            o.append(f'<a class="sd-blk" href="#block{cur}" data-l="Блок {cur}: {b["name"]}"><span>Блок {cur}</span>{t(b["name"])}</a>')
+            o.append(f'<a class="sd-blk" href="{prefix}#block{cur}" data-l="Блок {cur}: {b["name"]}"><span>Блок {cur}</span>{t(b["name"])}</a>')
         wd, d = dshort(s["date"])
-        o.append(f'<a class="sd-s" href="#s{i:02d}" data-l="{i:02d} · {s["title"]}{part(s)}"><span>{d}</span>{t(SHORT.get(s["title"], s["title"]))}{part(s)}</a>')
+        o.append(f'<a class="sd-s" href="{prefix}#s{i:02d}" data-l="{i:02d} · {s["title"]}{part(s)}"><span>{d}</span>{t(SHORT.get(s["title"], s["title"]))}{part(s)}</a>')
     return "\n      ".join(o)
+
+def side_aside(prefix="", active=None):
+    return ('<aside class="side" id="side" aria-label="Содержание пособия">\n'
+            '  <div class="sd-top"><a class="sd-brand" href="/"><span class="sd-logo"><img src="/images/ai2arch-sign.png" alt="" width="26" height="26"></span><span class="sd-bt"><b>AI2ARCH</b><small>ИСП · рабочая среда</small></span></a><button class="sd-close" type="button" aria-label="Закрыть меню">×</button></div>\n'
+            '  <nav class="sd-nav">\n      ' + side_nav(prefix, active) + '\n  </nav>\n'
+            '  <a class="sd-tg" href="https://t.me/alkuleshov" rel="noopener" target="_blank">Вопросы: @alkuleshov</a>\n</aside>')
 
 def toc_block(bn):
     b = BLOCKS[bn]
@@ -508,6 +519,8 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .sd-nav .sd-blk.is-on{{ border-radius:5px; }}
 .sd-nav .sd-pz{{ border-top:1px dashed var(--gray); border-radius:0; }}
 .sd-nav .sd-pz.is-on{{ border-radius:5px; }}
+.sd-nav .sd-tl{{ height:calc(var(--rh) * .92); font-size:clamp(11.5px, calc(var(--rh) * .44), 13px); font-weight:600; }}
+.sd-nav .sd-tl.is-on{{ font-weight:800; }}
 .sd-tg{{ margin-top:auto; padding-top:10px; font-size:11.5px; font-weight:700; color:var(--muted); text-decoration:none; }}
 .sd-tg:hover{{ color:var(--ink); text-decoration:underline; }}
 [id]{{ scroll-margin-top:66px; }}
@@ -890,13 +903,7 @@ html.fx .head .grid{{ position:relative; }}
   <button class="tb-btn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="2"/></svg>Содержание</button>
 </div>
 <div class="app">
-<aside class="side" id="side" aria-label="Содержание пособия">
-  <div class="sd-top"><a class="sd-brand" href="/"><span class="sd-logo"><img src="/images/ai2arch-sign.png" alt="" width="26" height="26"></span><span class="sd-bt"><b>AI2ARCH</b><small>ИСП · рабочая среда</small></span></a><button class="sd-close" type="button" aria-label="Закрыть меню">×</button></div>
-  <nav class="sd-nav">
-      {side_nav()}
-  </nav>
-  <a class="sd-tg" href="https://t.me/alkuleshov" rel="noopener" target="_blank">Вопросы: @alkuleshov</a>
-</aside>
+{side_aside()}
 <main class="main" id="top">
 
 <div class="first">

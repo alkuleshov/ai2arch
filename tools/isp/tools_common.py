@@ -57,7 +57,7 @@ def page(slug, title, body, js, css=""):
             '<meta name="robots" content="noindex, nofollow, noarchive"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">'
             '<title>%s · Рабочая среда ИСП</title><link rel="icon" type="image/x-icon" href="/favicon.ico">'
             '<style>%s</style></head><body>%s<script>%s</script></body></html>\n') % (
-            title, T.CSS + T.EXTRA + EXTRA + env_nav.CSS_TOOLS + css, env_nav.bar(slug) + body, js)
+            title, T.CSS + T.EXTRA + EXTRA + env_nav.CSS_TOOLS + css, env_nav.bar(slug) + env_nav.wrap(slug, body), js)
 
 COMMON_JS = r"""
 function $(i){return document.getElementById(i);}
