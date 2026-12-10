@@ -273,7 +273,7 @@ def build():
     return ('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex, nofollow, noarchive"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">'
             '<title>Калькулятор ТЭП · ИСП</title><link rel="icon" type="image/x-icon" href="/favicon.ico">'
-            '<style>' + CSS + EXTRA + env_nav.CSS_TOOLS + '</style></head><body>' + env_nav.bar('tep') + BODY + '<script>' + JS + '</script></body></html>\n')
+            '<style>' + CSS + EXTRA + env_nav.CSS_TOOLS + '</style></head><body>' + env_nav.bar('tep') + env_nav.wrap('tep', BODY) + '<script>' + JS + '</script></body></html>\n')
 
 if __name__ == "__main__":
     G.SHELL = G.SHELL.replace("ИСП × AI2ARCH — рабочая среда", "Калькулятор ТЭП · Рабочая среда ИСП")
