@@ -3,6 +3,8 @@
 Верхняя строка (тёмная) — разделы среды, одинаковая на всех страницах. Под ней — кнопки конкретной страницы
 (в инструментах: сохранить, пример, загрузить; на главной: содержание). Используется gen_isp.py, gen_tep.py и tools_common.py."""
 
+import re
+
 ENV_H = 46  # высота строки разделов, px
 
 # slug -> подпись в меню. "isp" — главная страница среды (бывшее методическое пособие)
@@ -45,6 +47,21 @@ CSS = """
 
 # Добавка для страниц инструментов: строка кнопок страницы прилипает под строкой разделов
 CSS_TOOLS = """
+.t-bar .how-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.t-bar .how-btn i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%%;background:var(--ink);color:var(--paper);font:800 10.5px/1 var(--sans);font-style:normal}
+@media (max-width:700px){.t-bar .how-btn{order:-1;margin-left:0;padding:0 8px}.t-bar .how-btn .how-t{display:none}}
+.t-bar .how-btn:hover i{background:#fff;color:var(--cobalt)}
+dialog.how-d{width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 60px);margin:auto;padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 60px rgba(10,15,26,.28);font:400 13.5px/1.5 var(--sans)}
+dialog.how-d::backdrop{background:rgba(10,15,26,.42)}
+.how-d .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 10px;border-bottom:1px solid #eee9dc}
+.how-d .hd b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.how-d .hd button{flex:none;width:30px;height:30px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--ink);font:600 16px/1 var(--sans);cursor:pointer}
+.how-d .hd button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.how-d ol{margin:0;padding:12px 18px 16px 36px;overflow:auto}
+.how-d li{margin:0 0 7px}
+.how-d li:last-child{margin:0}
+@media print{.how-btn,.how-d{display:none!important}}
+
 .t-bar{top:%(h)dpx;z-index:60}
 .t-bar .t-tabs{display:flex;gap:6px;margin:0;flex-wrap:nowrap}
 .t-bar .t-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -96,8 +113,70 @@ BURGER_JS = ('<script>(function(){var b=document.querySelector(".env-burger");if
              'document.addEventListener("keydown",function(e){if(e.key==="Escape")o(false);});})();</script>')
 
 
+# Куда заполнять: короткая выжимка для каждой страницы, показывается первой в инструкции
+WHERE = {
+    "tep": ["Жёлтые поля — ваш ввод, белые считаются сами, розовые — на что смотреть.",
+            "В «Показатели» числа из задания вносите в колонку «По ТЗ», числа из ТЭП — в «По ТЭП». Разница считается сама. Нет показателя в ТЗ — оставьте поле пустым.",
+            "Название и стадию объекта впишите в блок «Объект»: так расчёт легко найти в архиве.",
+            "Предельные плотность и процент застройки берите из ГПЗУ и вносите в «Нормы и допуски».",
+            "«Сохранить» кладёт расчёт в архив этого браузера, для общей папки есть выгрузка в файл."],
+    "sverka": ["В «Документы» вставьте текст ТЗ слева и ТЭП справа или загрузите файл (txt, docx). Из PDF скопируйте текст.",
+               "В «Разметке показателей» под каждым полем появятся найденные числа: нажмите нужное, оно запишется в поле. Нет подходящего — впишите сами.",
+               "Нормы страница находит сама: проверьте и поправьте.",
+               "«В калькулятор» отправляет данные в архив калькулятора ТЭП."],
+    "econ": ["Жёлтые поля — ваш ввод, белые считаются сами, розовые — убыток или не окупается.",
+             "В «Объект и варианты» вносите до трёх вариантов (А, Б, В): площади, цену продажи и себестоимость за м². Пустой вариант не считается.",
+             "В «Параметры проекта» — земля, сроки, ставка дисконтирования. В «Сценарии» — сдвиги цены, себестоимости и сроков.",
+             "Источник цен впишите сверху: он попадёт в текст для заказчика. Результат и текст считаются сами."],
+    "zapiska": ["Выберите шаблон по типу объекта и расчёт из архива калькулятора: числа подставятся сами.",
+                "В «Данные» поправьте любое число или впишите недостающее.",
+                "В тексте места без данных помечены [ЗАПОЛНИТЬ: …]: вносите их последним шагом, после правки данных."],
+    "mini": ["Вкладки сверху: баланс квартир, замечания экспертизы, чек-лист АР, банк промптов.",
+             "Баланс: по типам вводите число квартир и площадь. Целевую долю берите из ТЗ, поле можно оставить пустым.",
+             "Замечания: одна строка — одно замечание, выгрузка в CSV.",
+             "Банк промптов: найдите запрос и скопируйте кнопкой."],
+    "extract": ["Нажмите «Копировать запрос для ТЭП» или «для ТЗ или ГПЗУ» и вставьте его в ИИ-чат вместе с документом.",
+                "Ответ чата целиком вставьте в поле «Ответ чата». ТЭП и ТЗ можно по очереди.",
+                "Проверьте числа по фрагментам документа и нажмите «В калькулятор»."],
+}
+NAMES = {"tep": "Калькулятор ТЭП", "sverka": "Сверка ТЗ и ТЭП", "econ": "Экономика", "zapiska": "Записка", "mini": "Мини-инструменты", "extract": "Данные из PDF"}
+
+
+HOW_JS = ('<script>(function(){var d=document.getElementById("howD"),b=document.getElementById("howB");if(!d||!b)return;'
+          'b.addEventListener("click",function(){if(d.showModal)d.showModal();else d.setAttribute("open","");});'
+          'd.querySelector(".hd button").addEventListener("click",function(){d.close();});'
+          'd.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script>')
+
+
+def howto(slug):
+    """Окно «Как заполнять»: (кнопка для панели, разметка окна) или None."""
+    import gen_isp
+    wh = WHERE.get(slug)
+    if not wh:
+        return None
+    t = gen_isp.t
+    btn = '<button type="button" class="how-btn" id="howB" aria-haspopup="dialog" aria-label="Инструкция" title="Инструкция"><i>?</i><span class="how-t">Инструкция</span></button>'
+    dlg = ('<dialog class="how-d" id="howD" aria-label="Как заполнять"><div class="hd"><b>Как заполнять · %s</b>'
+           '<button type="button" aria-label="Закрыть">×</button></div><ol>%s</ol></dialog>'
+           % (NAMES.get(slug, ""), "".join("<li>%s</li>" % t(x) for x in wh)))
+    return btn, dlg
+
+
 def wrap(active, body):
     """Страница инструмента: только верхняя строка среды, без бокового меню (решение 10.12.2026)."""
+    h = howto(active)
+    if h:
+        btn, dlg = h
+        i = body.find('<div class="t-bar"')
+        if i >= 0:
+            depth, j = 0, i
+            for m in re.finditer(r"<div\b|</div>", body[i:]):
+                depth += 1 if m.group().startswith("<div") else -1
+                if depth == 0:
+                    j = i + m.start()
+                    break
+            body = body[:j] + btn + body[j:]
+            body += dlg + HOW_JS
     return body
 
 
