@@ -418,9 +418,14 @@ if __name__ == "__main__":
                       .replace("Корпоративное обучение", "Только для ведущего"))
     plain = build()
     pw = os.environ.get("ISP_SPACE_PASS")
-    if "--plain" in sys.argv or not pw:
+    if "--open" in sys.argv:
+        pw = None
+    if ("--plain" in sys.argv or not pw) and "--open" not in sys.argv:
         open("/tmp/space_plain.html", "w", encoding="utf-8").write(plain)
         print("plain -> /tmp/space_plain.html")
+    elif "--open" in sys.argv:
+        open(OUT, "w", encoding="utf-8").write(plain)
+        print("ok (open, без пароля)", OUT, os.path.getsize(OUT))
     else:
         open(OUT, "w", encoding="utf-8").write(G.encrypt(plain, pw))
         print("ok (encrypted)", OUT, os.path.getsize(OUT))
