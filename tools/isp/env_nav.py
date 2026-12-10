@@ -3,6 +3,8 @@
 Верхняя строка (тёмная) — разделы среды, одинаковая на всех страницах. Под ней — кнопки конкретной страницы
 (в инструментах: сохранить, пример, загрузить; на главной: содержание). Используется gen_isp.py, gen_tep.py и tools_common.py."""
 
+import re
+
 ENV_H = 46  # высота строки разделов, px
 
 # slug -> подпись в меню. "isp" — главная страница среды (бывшее методическое пособие)
@@ -45,25 +47,20 @@ CSS = """
 
 # Добавка для страниц инструментов: строка кнопок страницы прилипает под строкой разделов
 CSS_TOOLS = """
-.t-how{margin:12px 0 4px}
-.t-how>summary{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--ink);font:700 13px/1 var(--sans);cursor:pointer;list-style:none;transition:background .15s,color .15s,border-color .15s}
-.t-how>summary::-webkit-details-marker{display:none}
-.t-how>summary::before{content:"?";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%%;background:var(--ink);color:var(--paper);font-size:11px;font-weight:800}
-.t-how>summary:hover{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.t-how>summary:hover::before{background:#fff;color:var(--cobalt)}
-.t-how>summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
-.t-how[open]>summary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.t-how[open]>summary::before{background:var(--paper);color:var(--ink)}
-.t-how .hw{margin-top:10px;padding:16px 18px;background:#fff;border:1px solid #e4dfd2;border-radius:12px;max-width:76ch;font-size:13.5px;line-height:1.5}
-.t-how .hw h3{margin:0 0 6px;font-size:14px;font-weight:800;letter-spacing:-.01em}
-.t-how .hw p{margin:0 0 10px;color:var(--ink)}
-.t-how .hw ul{margin:0 0 12px;padding-left:18px}
-.t-how .hw li{margin:0 0 5px}
-.t-how .hw .wh{margin:0 0 14px;padding:12px 14px;background:#FFFBE3;border:1px solid #eadf9c;border-radius:10px}
-.t-how .hw .wh h3{margin-bottom:4px}
-.t-how .hw .wh ul{margin:0;padding-left:18px}
-.t-how .hw .wh li:last-child{margin-bottom:0}
-@media print{.t-how{display:none!important}}
+.t-bar .how-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.t-bar .how-btn i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%%;background:var(--ink);color:var(--paper);font:800 10.5px/1 var(--sans);font-style:normal}
+@media (max-width:700px){.t-bar .how-btn{order:-1;margin-left:0;padding:0 8px}.t-bar .how-btn .how-t{display:none}}
+.t-bar .how-btn:hover i{background:#fff;color:var(--cobalt)}
+dialog.how-d{width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 60px);margin:auto;padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 60px rgba(10,15,26,.28);font:400 13.5px/1.5 var(--sans)}
+dialog.how-d::backdrop{background:rgba(10,15,26,.42)}
+.how-d .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 10px;border-bottom:1px solid #eee9dc}
+.how-d .hd b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.how-d .hd button{flex:none;width:30px;height:30px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--ink);font:600 16px/1 var(--sans);cursor:pointer}
+.how-d .hd button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.how-d ol{margin:0;padding:12px 18px 16px 36px;overflow:auto}
+.how-d li{margin:0 0 7px}
+.how-d li:last-child{margin:0}
+@media print{.how-btn,.how-d{display:none!important}}
 
 .t-bar{top:%(h)dpx;z-index:60}
 .t-bar .t-tabs{display:flex;gap:6px;margin:0;flex-wrap:nowrap}
@@ -118,53 +115,68 @@ BURGER_JS = ('<script>(function(){var b=document.querySelector(".env-burger");if
 
 # Куда заполнять: короткая выжимка для каждой страницы, показывается первой в инструкции
 WHERE = {
-    "tep": ["Жёлтые поля — ваш ввод. Белые считаются сами, розовые показывают, на что смотреть.",
-            "Таблица «Показатели»: в колонку «По ТЗ» вносите числа из задания на проектирование, в колонку «По ТЭП» — числа из ТЭП. Колонка Δ считается сама. Если показателя в ТЗ нет, колонку «По ТЗ» оставьте пустой: сравнение по нему пропустится.",
-            "Название объекта и стадию вписывайте в блок «Объект» сверху, чтобы расчёт было легко найти в архиве.",
-            "Блок «Нормы и допуски» — нормативы и допуск расхождения; предельные плотность и процент застройки берите из ГПЗУ.",
-            "Подписи «По ТЗ / По ТЭП» остаются под верхней панелью при прокрутке, так что всегда видно, какая колонка какая."],
-    "sverka": ["Блок «Документы»: слева поле ТЗ, справа поле ТЭП. Вставьте в них текст или загрузите файл кнопкой «Загрузить файл» (txt, docx). Из PDF скопируйте текст и вставьте.",
-               "Блок «Разметка показателей»: колонки «По ТЗ» и «По ТЭП». Под каждым полем появятся кнопки с найденными числами: нажмите нужное, и оно запишется в поле. Если подходящего числа нет, впишите его сами.",
-               "Блок «Нормы»: норма коэффициента эффективности, обеспеченность, предельные плотность и процент застройки. Страница находит их сама, проверьте и поправьте.",
-               "Когда всё выбрано, нажмите «В калькулятор»: данные попадут в архив калькулятора ТЭП."],
-    "econ": ["Жёлтые поля — ваш ввод. Белые считаются сами, розовые — убыток или проект не окупается.",
-             "Блок «Объект и варианты»: название, источник цен и себестоимости, затем до трёх вариантов (А, Б, В) по столбцам: продаваемая и общая площадь, цена продажи и себестоимость за м². Пустой вариант не считается.",
-             "Блок «Параметры проекта»: земля, сроки, ставка дисконтирования. Блок «Сценарии»: сдвиги цены, себестоимости и сроков для оптимистичного и пессимистичного сценариев.",
-             "Блоки «Результат» и «Текст для заказчика» считаются сами. Источник цен, который вы вписали сверху, попадёт в текст."],
-    "zapiska": ["Сверху выберите шаблон по типу объекта и расчёт из архива калькулятора: числа подставятся сами.",
-                "Блок «Данные»: здесь можно поправить любое число руками или вписать недостающее. Расчётные значения (процент застройки, плотность, коэффициент эффективности) считаются сами, но их можно перебить.",
-                "Места, где данных нет, в тексте помечены [ЗАПОЛНИТЬ: …]. Вносите их в готовый текст последним шагом, после правки данных."],
-    "mini": ["Четыре вкладки сверху: «Баланс квартир», «Замечания экспертизы», «Чек-лист АР», «Банк промптов».",
-             "Баланс квартир: по каждому типу вводите число квартир и общую площадь. Целевую долю в процентах берите из ТЗ, поле можно оставить пустым.",
-             "Замечания экспертизы: каждое замечание — отдельная строка (раздел, замечание, ответ, ответственный, срок, статус).",
-             "Чек-лист АР: отмечайте пункты галочками. Банк промптов: ищите нужный запрос и копируйте кнопкой, свой можно добавить."],
-    "extract": ["Шаг 1. Нажмите «Копировать запрос для ТЭП» или «для ТЗ или ГПЗУ» и вставьте его в ИИ-чат вместе с документом.",
-                "Шаг 2. Ответ чата целиком вставьте в большое поле «Ответ чата» на этой странице. ТЭП и ТЗ можно вставлять по очереди.",
-                "Шаг 3. Проверьте найденные числа по фрагментам документа под полями и нажмите «В калькулятор»."],
+    "tep": ["Жёлтые поля — ваш ввод, белые считаются сами, розовые — на что смотреть.",
+            "В «Показатели» числа из задания вносите в колонку «По ТЗ», числа из ТЭП — в «По ТЭП». Разница считается сама. Нет показателя в ТЗ — оставьте поле пустым.",
+            "Название и стадию объекта впишите в блок «Объект»: так расчёт легко найти в архиве.",
+            "Предельные плотность и процент застройки берите из ГПЗУ и вносите в «Нормы и допуски».",
+            "«Сохранить» кладёт расчёт в архив этого браузера, для общей папки есть выгрузка в файл."],
+    "sverka": ["В «Документы» вставьте текст ТЗ слева и ТЭП справа или загрузите файл (txt, docx). Из PDF скопируйте текст.",
+               "В «Разметке показателей» под каждым полем появятся найденные числа: нажмите нужное, оно запишется в поле. Нет подходящего — впишите сами.",
+               "Нормы страница находит сама: проверьте и поправьте.",
+               "«В калькулятор» отправляет данные в архив калькулятора ТЭП."],
+    "econ": ["Жёлтые поля — ваш ввод, белые считаются сами, розовые — убыток или не окупается.",
+             "В «Объект и варианты» вносите до трёх вариантов (А, Б, В): площади, цену продажи и себестоимость за м². Пустой вариант не считается.",
+             "В «Параметры проекта» — земля, сроки, ставка дисконтирования. В «Сценарии» — сдвиги цены, себестоимости и сроков.",
+             "Источник цен впишите сверху: он попадёт в текст для заказчика. Результат и текст считаются сами."],
+    "zapiska": ["Выберите шаблон по типу объекта и расчёт из архива калькулятора: числа подставятся сами.",
+                "В «Данные» поправьте любое число или впишите недостающее.",
+                "В тексте места без данных помечены [ЗАПОЛНИТЬ: …]: вносите их последним шагом, после правки данных."],
+    "mini": ["Вкладки сверху: баланс квартир, замечания экспертизы, чек-лист АР, банк промптов.",
+             "Баланс: по типам вводите число квартир и площадь. Целевую долю берите из ТЗ, поле можно оставить пустым.",
+             "Замечания: одна строка — одно замечание, выгрузка в CSV.",
+             "Банк промптов: найдите запрос и скопируйте кнопкой."],
+    "extract": ["Нажмите «Копировать запрос для ТЭП» или «для ТЗ или ГПЗУ» и вставьте его в ИИ-чат вместе с документом.",
+                "Ответ чата целиком вставьте в поле «Ответ чата». ТЭП и ТЗ можно по очереди.",
+                "Проверьте числа по фрагментам документа и нажмите «В калькулятор»."],
 }
+NAMES = {"tep": "Калькулятор ТЭП", "sverka": "Сверка ТЗ и ТЭП", "econ": "Экономика", "zapiska": "Записка", "mini": "Мини-инструменты", "extract": "Данные из PDF"}
+
+
+HOW_JS = ('<script>(function(){var d=document.getElementById("howD"),b=document.getElementById("howB");if(!d||!b)return;'
+          'b.addEventListener("click",function(){if(d.showModal)d.showModal();else d.setAttribute("open","");});'
+          'd.querySelector(".hd button").addEventListener("click",function(){d.close();});'
+          'd.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script>')
 
 
 def howto(slug):
-    """Кнопка «Инструкция» под заголовком страницы инструмента: куда заполнять и как это работает (описание из главной среды)."""
+    """Окно «Как заполнять»: (кнопка для панели, разметка окна) или None."""
     import gen_isp
-    ids = {"tep": "t-calc", "sverka": "t-sverka", "econ": "t-econ", "zapiska": "t-zapiska", "mini": "t-mini", "extract": "t-extract"}
-    card = next((c for c in gen_isp.TOOLS if c["id"] == ids.get(slug)), None)
-    if not card:
-        return ""
+    wh = WHERE.get(slug)
+    if not wh:
+        return None
     t = gen_isp.t
-    wh = "".join("<li>%s</li>" % t(x) for x in WHERE.get(slug, []))
-    items = "".join("<li>%s</li>" % t(x) for x in card["items"] if not x.startswith("Следующая итерация"))
-    return ('<details class="t-how"><summary>Инструкция</summary><div class="hw">'
-            + ('<div class="wh"><h3>Куда заполнять</h3><ul>%s</ul></div>' % wh if wh else "")
-            + '<h3>Как это работает</h3><p>%s</p><ul>%s</ul></div></details>' % (t(card["lead"]), items))
+    btn = '<button type="button" class="how-btn" id="howB" aria-haspopup="dialog" aria-label="Инструкция" title="Инструкция"><i>?</i><span class="how-t">Инструкция</span></button>'
+    dlg = ('<dialog class="how-d" id="howD" aria-label="Как заполнять"><div class="hd"><b>Как заполнять · %s</b>'
+           '<button type="button" aria-label="Закрыть">×</button></div><ol>%s</ol></dialog>'
+           % (NAMES.get(slug, ""), "".join("<li>%s</li>" % t(x) for x in wh)))
+    return btn, dlg
 
 
 def wrap(active, body):
     """Страница инструмента: только верхняя строка среды, без бокового меню (решение 10.12.2026)."""
     h = howto(active)
-    if h and "</h1>" in body:
-        i = body.index("</h1>") + 5
-        body = body[:i] + h + body[i:]
+    if h:
+        btn, dlg = h
+        i = body.find('<div class="t-bar"')
+        if i >= 0:
+            depth, j = 0, i
+            for m in re.finditer(r"<div\b|</div>", body[i:]):
+                depth += 1 if m.group().startswith("<div") else -1
+                if depth == 0:
+                    j = i + m.start()
+                    break
+            body = body[:j] + btn + body[j:]
+            body += dlg + HOW_JS
     return body
 
 
