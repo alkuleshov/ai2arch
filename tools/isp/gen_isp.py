@@ -266,6 +266,9 @@ def manuals_section():
                 b.append(copy_box(S["prompt"]))
             if S.get("prompt2"):
                 b.append(copy_box(S["prompt2"]))
+            for pt, px in S.get("prompts", []):
+                b.append('<p class="mn-pt"><b>%s</b></p>' % t(pt))
+                b.append(copy_box(px))
             if S.get("note"):
                 b.append('<p class="mn-note">%s</p>' % tp(S["note"]))
             body.append('<div class="mn-s">%s</div>' % "".join(b))
@@ -320,7 +323,7 @@ GENERAL = [
     ("prep", "04", "Рабочие места", "Что установить и к какой дате"),
     ("rules", "05", "Правила данных", "Что можно загружать в ИИ"),
     ("materials", "06", "Материалы бюро", "Что остаётся после каждого занятия"),
-    ("manuals", "07", "Рабочие пособия", "Основы, сверка ТЗ и ТЭП, образы: порядок работы и запросы"),
+    ("manuals", "07", "Рабочие пособия", "Основы, сверка ТЗ и ТЭП, образы, визуализации: порядок работы и запросы"),
     ("tools", "08", "Инструменты бюро", "Калькулятор ТЭП, сверка, экономика, записка, мини-инструменты, Revit, поиск по СП"),
 ]
 
@@ -710,6 +713,7 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .mn-s .sq{{ margin:8px 0 10px; }}
 .mn-s .sq li{{ font-size:15px; line-height:1.4; }}
 .mn-toc{{ margin-bottom:6px; }}
+.mn-pt{{ margin:12px 0 2px; font-size:14px; }}
 .mn-s .cp{{ margin:10px 0; }}
 .tls{{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:22px 28px; }}
 .tl{{ border-top:1.5px solid var(--ink); padding-top:12px; }}
