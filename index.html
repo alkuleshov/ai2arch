@@ -20,9 +20,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/assets/fonts.css">
 <style>
 /* Главная: лаборатория (исследуем · обучаем · внедряем) + все платные услуги + запись на курс на самой странице */
 :root{
@@ -91,6 +89,7 @@ h1,h2,h3,p{ margin:0; }
 .scroll-cue{ display:none; }
 .hero-g{ display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
 .brand{ font-size:clamp(30px, 8.4vw, 76px); }
+@media (min-width:900px){ .brand{ font-size:clamp(46px, calc((100vw - 112px) / 15.6), 76px); } }
 .brand .g{ display:block; }
 .hero-lead{ font-size:clamp(15px, 1.5vw, 19px); line-height:1.3; font-weight:600; letter-spacing:-0.015em; max-width:46ch; }
 .hero-lead b{ color:var(--cobalt); }

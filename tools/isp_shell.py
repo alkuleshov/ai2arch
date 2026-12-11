@@ -59,7 +59,7 @@ def page(key, title, desc, sub, sections, main_html, head_extra='', script=''):
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="isp-shell.css">
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html{{background:#F6F4F0}}body{{background:#F6F4F0;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;color:#0A0F1A}}a{{color:inherit}}{head_extra}</style>
 </head>

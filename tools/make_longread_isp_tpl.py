@@ -7,8 +7,8 @@ R = Path(__file__).resolve().parent.parent
 t = (R / 'templates' / 'longread.html').read_text(encoding='utf-8')
 
 # 1. шрифты и подключение общей оболочки
-t = t.replace("@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');",
-              "@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');")
+t = t.replace("@import url(/assets/fonts.css);",
+              "@import url(/assets/fonts.css);")
 t = t.replace('<style>', '<link rel="stylesheet" href="isp-shell.css">\n<style>', 1)
 
 # 2. старые стили шапки/оглавления/героя больше не нужны — вырезаем
