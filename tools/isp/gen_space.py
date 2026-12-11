@@ -311,7 +311,7 @@ def build():
         else:
             prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
     body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятия 5–6 <span style="color:var(--gray)">понедельник, 14 декабря, 10:00–13:00</span></h2>'
-                '<p class="small" style="margin-bottom:6px">Codex (Александр) → «Презентации» (Екатерина) → «Тексты» (Александр). Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Все повторяют за ведущим на своих машинах; Codex — одна машина на пару. Запросы участники копируют из файла набора дня.</p>'
+                '<p class="small" style="margin-bottom:6px">Весь день ведёт Екатерина: Codex → «Презентации» → «Тексты». Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Все повторяют за ведущим на своих машинах; Codex — одна машина на пару. Запросы участники копируют из файла набора дня.</p>'
                 '<div class="prog">' + "".join(prog) + '</div></div></section>')
 
     def plain(items, base, head_id=None, head=None):
