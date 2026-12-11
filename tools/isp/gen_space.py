@@ -131,7 +131,7 @@ TEP_CARDS = [
 
 def tep_block(dom_id):
     cards = "".join('<div class="tep-c %s"><small>%s</small><b>%s</b><em>%s</em></div>' % (c, a, b, d) for a, b, d, c in TEP_CARDS)
-    obj = ("Жилой дом со встроенными офисами, Луганск, стадия П, подготовка к экспертизе. "
+    obj = ("Жилой дом со встроенными офисами, стадия П, подготовка к экспертизе. "
            "Модель Revit: АР и ЖБ по секциям 1 и 2 (4 файла). В нейросети можно всё, кроме данных заказчика.")
     return ('<div id="%s"><p class="small" style="max-width:80ch;margin-bottom:6px">%s</p>'
             '<div class="tep-g">%s</div>'
@@ -269,6 +269,15 @@ def load_wed(name="wed.md"):
     pth = os.path.join(HERE, "private", name)
     out = []  # (group, rs, re, title, md)
     raw = open(pth, encoding="utf-8").read()
+    # строки с «#» внутри блоков кода прячем, чтобы они не делили сценарий на группы и шаги
+    lines, inf = [], False
+    for ln in raw.split("\n"):
+        if ln.startswith("```"):
+            inf = not inf
+        elif inf and ln.startswith("#"):
+            ln = "\u2063" + ln
+        lines.append(ln)
+    raw = "\n".join(lines)
     for part in re.split(r"^## ", raw, flags=re.M)[1:]:
         grp, rest = part.split("\n", 1)
         for sp in re.split(r"^### ", rest, flags=re.M)[1:]:
@@ -277,7 +286,7 @@ def load_wed(name="wed.md"):
             if not m:
                 out.append((grp.strip(), None, None, title.strip(), body.strip())); continue
             out.append((grp.strip(), int(m.group(1)), int(m.group(2)), m.group(3).strip(), body.strip()))
-    return out
+    return [(g, a, b, t, md.replace("\u2063", "")) for g, a, b, t, md in out]
 
 def build():
     raw = open(SRC, encoding="utf-8").read()
@@ -286,7 +295,9 @@ def build():
     secs = {p.split("\n", 1)[0].strip(): p.split("\n", 1)[1] for p in parts[1:]}
     slots = make_slots(secs, intro, secs.get("Тайминг", ""))
     slots.sort(key=lambda x: (hm(x[1]), 0))
-    wed = load_wed("thu.md")
+    wed = load_wed("mon.md")
+    w16 = load_wed("wed16.md")
+    thu = load_wed("thu.md")
     wedd = load_wed("wed.md")
     body = []
     body.append('<section class="band sp-sec" id="tep"><div class="sp-in">'
@@ -299,30 +310,44 @@ def build():
             prog.append(slot_html(i, len(wed), (g, "справка" if g == "Справка" else "перенос", "", title, md), arch=True))
         else:
             prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
-    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятие 4 <span style="color:var(--gray)">четверг, 10 декабря, 10:00–13:00</span></h2>'
-                '<p class="small" style="margin-bottom:6px">Ведёт шаги Екатерина, Александр на подстраховке. Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Каждый участник работает на своей машине, ТВ показывает одну машину с ChatGPT и Codex.</p>'
+    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятия 5–6 <span style="color:var(--gray)">понедельник, 14 декабря, 10:00–13:00</span></h2>'
+                '<p class="small" style="margin-bottom:6px">Весь день ведёт Екатерина: Codex → «Презентации» → «Тексты». Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Все повторяют за ведущим на своих машинах; Codex — одна машина на пару. Запросы участники копируют из файла набора дня.</p>'
                 '<div class="prog">' + "".join(prog) + '</div></div></section>')
+
+    def plain(items, base, head_id=None, head=None):
+        out, lst = [], None
+        if head:
+            out.append('<p class="grp"%s>%s</p>' % (' id="%s"' % head_id if head_id else '', html.escape(head)))
+        for j, (g, rs, re_, title, md) in enumerate(items):
+            if g != lst:
+                out.append('<p class="grp">%s</p>' % html.escape(g)); lst = g
+            lab = ("%d–%d мин" % (rs, re_)).replace("-", "−") if rs is not None else "справка"
+            out.append(slot_html(base + j, len(items), (g, lab, "", title, md), arch=True))
+        return out
+
+    body.append('<section class="band sp-sec" id="w16"><div class="sp-in"><h2>Занятие 7 <span style="color:var(--gray)">среда, 16 декабря · черновик</span></h2>'
+                '<p class="small" style="margin-bottom:6px">«Нормы и проверка документации», ведёт Александр. Расширенный сценарий для чтения подряд: речь, шаги для всех машин, запросы, ответы на вопросы. Подсветки по часам пока нет: во вторник сценарий станет текущим.</p>'
+                '<div class="prog">' + "".join(plain(w16, 2000)) + '</div></div></section>')
     arch, last = [], None
-    base = len(wed)
-    arch.append('<p class="grp" id="d-wed">Занятие 3 · среда, 9 декабря</p>')
-    for j, (g, rs, re_, title, md) in enumerate(wedd):
-        lab = "%s–%s мин" % (rs, re_) if rs is not None else "перенос"
-        arch.append(slot_html(base + 500 + j, len(wedd), (g, lab, "", title, md), arch=True))
-    base = base + 1000
+    arch += plain(thu, 3000, "d-thu", "Занятие 4 · четверг, 10 декабря")
+    arch += plain(wedd, 4000, "d-wed", "Занятие 3 · среда, 9 декабря")
+    base = 5000
     for j, sl in enumerate(slots):
         g = sl[0].split(" · ")[0]
         if g != last:
             arch.append('<p class="grp"%s>%s</p>' % (' id="d-mon"' if last is None else '', html.escape(sl[0]))); last = g
         arch.append(slot_html(base + j, len(slots), sl, arch=True))
-    body.append('<section class="band sp-sec" id="arch"><div class="sp-in"><h2>Архив <span style="color:var(--gray)">занятия 1–3</span></h2>'
-                '<p class="small" style="margin-bottom:6px">Программа и материалы занятий 1–2 (понедельник) и 3 (среда). Подсветки по часам нет.</p>'
+    body.append('<section class="band sp-sec" id="arch"><div class="sp-in"><h2>Архив <span style="color:var(--gray)">занятия 1–4</span></h2>'
+                '<p class="small" style="margin-bottom:6px">Сценарии 10, 9 и 7 декабря. Подсветки по часам нет.</p>'
                 '<div class="prog">' + "".join(arch) + '</div></div></section>')
     for title, sid, _ in SECT:
         if title not in secs:
             print("НЕТ раздела:", title, file=sys.stderr); continue
         body.append('<section class="band sp-sec" id="%s"><div class="sp-in"><h2>%s <span style="color:var(--gray)">архив</span></h2>%s</div></section>' % (sid, html.escape(title), conv(secs[title])))
-    nav = ('<a href="#prog"><b>10 дек · четверг</b><small>сегодня, сценарий занятия 4</small></a>'
-           '<a href="#d-wed"><b>9 дек · среда</b><small>сценарий занятия 3, образы</small></a>'
+    nav = ('<a href="#prog"><b>14 дек · понедельник</b><small>сценарий занятий 5–6: Codex, презентации, тексты</small></a>'
+           '<a href="#w16"><b>16 дек · среда</b><small>черновик занятия 7: нормы, проверка АР, Codex, рабочая среда</small></a>'
+           '<a href="#d-thu"><b>10 дек · четверг</b><small>архив занятия 4, визуализации</small></a>'
+           '<a href="#d-wed"><b>9 дек · среда</b><small>архив занятия 3, образы</small></a>'
            '<a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2, ниже эталон, сбои, вопросы, запросы</small></a>')
     return f'''<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -418,9 +443,14 @@ if __name__ == "__main__":
                       .replace("Корпоративное обучение", "Только для ведущего"))
     plain = build()
     pw = os.environ.get("ISP_SPACE_PASS")
-    if "--plain" in sys.argv or not pw:
+    if "--open" in sys.argv:
+        pw = None
+    if ("--plain" in sys.argv or not pw) and "--open" not in sys.argv:
         open("/tmp/space_plain.html", "w", encoding="utf-8").write(plain)
         print("plain -> /tmp/space_plain.html")
+    elif "--open" in sys.argv:
+        open(OUT, "w", encoding="utf-8").write(plain)
+        print("ok (open, без пароля)", OUT, os.path.getsize(OUT))
     else:
         open(OUT, "w", encoding="utf-8").write(G.encrypt(plain, pw))
         print("ok (encrypted)", OUT, os.path.getsize(OUT))
