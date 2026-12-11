@@ -104,7 +104,7 @@ def check_list():
 
 
 def normy(md):
-    m = re.search(r"### Список сводов для базы норм.*?\n(.*?)\n### ", md, re.S)
+    m = re.search(r"### Список сводов для (?:базы норм|проекта «Нормы ИСП»).*?\n(.*?)\n### ", md, re.S)
     return ("Список сводов для проекта «Нормы» в ChatGPT\r\n\r\n" + m.group(1).strip().replace("\n", "\r\n") + "\r\n") if m else None
 
 
@@ -126,19 +126,23 @@ def main():
     mon = open(os.path.join(PRIV, "mon.md"), encoding="utf-8").read()
     wed = open(os.path.join(PRIV, "wed16.md"), encoding="utf-8").read()
     pm, pw = prompts(mon), prompts(wed)
-    write_zip("nabor-14-12.zip", {
+    files = {
         "teap_obekt.csv": TEP_CSV,
         "tz_vyderzhka.txt": TZ_TXT,
-        "ZAPROSY_14_12.txt": prompts_txt("Запросы занятия 14 декабря: Codex, презентации, тексты", pm),
-    })
-    files = {
         "kontur_etazha.dxf": dxf_contour(),
-        "usloviya.md": fence_after(wed, "### Условия раскладки"),
-        "mebel.md": fence_after(wed, "### Словарь мебели"),
-        "ZAPROSY_16_12.txt": prompts_txt("Запросы занятия 16 декабря: нормы, проверка АР, Codex", pw),
+        "usloviya.md": fence_after(mon, "### Условия раскладки"),
+        "mebel.md": fence_after(mon, "### Словарь мебели"),
+        "instrukciya_proekta_normy.txt": fence_after(mon, "### Инструкция проекта"),
+        "normy_spisok.txt": normy(mon),
         "chek_list_AR.txt": check_list(),
-        "normy_spisok.txt": normy(wed),
-        "instrukciya_proekta_normy.txt": fence_after(wed, "### Инструкция проекта"),
+        "ZAPROSY_14_12.txt": prompts_txt("Запросы занятия 14 декабря: Codex, презентации, тексты, нормы", pm),
+    }
+    assert all(files.values()), [k for k, v in files.items() if not v]
+    write_zip("nabor-14-12.zip", files)
+    files = {
+        "ZAPROSY_16_12.txt": prompts_txt("Запросы занятия 16 декабря: чек-лист бюро, Codex на каждый день", pw),
+        "reglament_chernovik.txt": fence_after(wed, "### Черновик регламента"),
+        "chek_list_AR.txt": check_list(),
     }
     assert all(files.values()), [k for k, v in files.items() if not v]
     write_zip("nabor-16-12.zip", files)

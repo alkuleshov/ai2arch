@@ -311,7 +311,7 @@ def build():
         else:
             prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
     body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятия 5–6 <span style="color:var(--gray)">понедельник, 14 декабря, 10:00–13:00</span></h2>'
-                '<p class="small" style="margin-bottom:6px">Весь день ведёт Екатерина: Codex → «Презентации» → «Тексты». Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Все повторяют за ведущим на своих машинах; Codex — одна машина на пару. Запросы участники копируют из файла набора дня.</p>'
+                '<p class="small" style="margin-bottom:6px">Весь день ведёт Екатерина: Codex → «Презентации» (с вариантами квартирографии) → «Тексты» (с базой норм и самопроверкой АР). Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Все повторяют за ведущим на своих машинах; Codex — одна машина на пару. Запросы участники копируют из файла набора дня.</p>'
                 '<div class="prog">' + "".join(prog) + '</div></div></section>')
 
     def plain(items, base, head_id=None, head=None):
@@ -326,7 +326,7 @@ def build():
         return out
 
     body.append('<section class="band sp-sec" id="w16"><div class="sp-in"><h2>Занятие 7 <span style="color:var(--gray)">среда, 16 декабря · черновик</span></h2>'
-                '<p class="small" style="margin-bottom:6px">«Нормы и проверка документации», ведёт Александр. Расширенный сценарий для чтения подряд: речь, шаги для всех машин, запросы, ответы на вопросы. Подсветки по часам пока нет: во вторник сценарий станет текущим.</p>'
+                '<p class="small" style="margin-bottom:6px">«Нормы и проверка документации», ведёт Александр. Итоговое занятие блока: рефлексия и замеры, чек-лист и порядок проверки, разговор по инструментам, прогон по запросам, регламент. Подсветки по часам пока нет: во вторник сценарий станет текущим.</p>'
                 '<div class="prog">' + "".join(plain(w16, 2000)) + '</div></div></section>')
     arch, last = [], None
     arch += plain(thu, 3000, "d-thu", "Занятие 4 · четверг, 10 декабря")
@@ -345,7 +345,7 @@ def build():
             print("НЕТ раздела:", title, file=sys.stderr); continue
         body.append('<section class="band sp-sec" id="%s"><div class="sp-in"><h2>%s <span style="color:var(--gray)">архив</span></h2>%s</div></section>' % (sid, html.escape(title), conv(secs[title])))
     nav = ('<a href="#prog"><b>14 дек · понедельник</b><small>сценарий занятий 5–6: Codex, презентации, тексты</small></a>'
-           '<a href="#w16"><b>16 дек · среда</b><small>черновик занятия 7: нормы, проверка АР, Codex, рабочая среда</small></a>'
+           '<a href="#w16"><b>16 дек · среда</b><small>черновик занятия 7: итоги блока, чек-лист, рабочая среда, регламент</small></a>'
            '<a href="#d-thu"><b>10 дек · четверг</b><small>архив занятия 4, визуализации</small></a>'
            '<a href="#d-wed"><b>9 дек · среда</b><small>архив занятия 3, образы</small></a>'
            '<a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2, ниже эталон, сбои, вопросы, запросы</small></a>')
