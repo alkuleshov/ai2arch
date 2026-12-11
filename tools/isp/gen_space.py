@@ -329,7 +329,7 @@ def build():
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">
 <title>ИСП · ведущий</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/assets/fonts.css">
 <style>{CSS}
 {EXTRA}</style></head><body>
 <div class="sp-bar" id="top"><span class="brand-s">ИСП · ведущий</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><button type="button" class="jump" id="start">Старт занятия</button><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnu">Материалы ▾</button><span class="now" id="now"></span></div>

@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap');
+@import url(/assets/fonts.css);
 :root{--navy:#0A0F1A;--dark:#13234B;--ink:#0A0F1A;--muted:#5A6070;--faint:#6F7482;--bg:#F6F4F0;--paper:#FBFAF7;--line:#DEDAD2;--accent:#2B4FD8;--accent-l:#E3EAFC;--accent-b:#A9BEEB;--rose:#EDC3D2;--rose-l:#F8E6EE;--rose-ink:#8A2D57;--sand:#E6D9BE;--powder:#BED0EE;--head:60px;--r:14px;--sans:'Inter Tight','Helvetica Neue',Arial,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--head) + 12px)}
@@ -411,7 +411,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 </div></section>
 
 <section class="blk" id="sreda"><div class="wrap">
-  <div class="sh"><div><div class="num">После обучения</div><h2>Рабочая среда бюро</h2></div><p>Пособие с правилами и промптами бюро и пять веб-инструментов на вашем сервере: калькулятор ТЭП, сверка ТЗ и ТЭП, экономика, записка, мини-инструменты. Данные проектов остаются на компьютерах бюро.</p></div>
+  <div class="sh"><div><div class="num">После обучения</div><h2>Рабочая среда бюро</h2></div><p>Пособие с правилами и промптами бюро и пять веб-инструментов на сервере бюро: калькулятор ТЭП, сверка ТЗ и ТЭП, экономика, записка, мини-инструменты, плюс главная страница с информацией о бюро. Сервер и домен в цену не входят. Данные проектов остаются на компьютерах бюро.</p></div>
   <div class="cn-go"><a class="btn pri" href="corp/sreda">Демо и цены</a><button type="button" class="btn ghost" id="addEnv">Добавить в программу</button></div>
 </div></section>
 
@@ -551,7 +551,7 @@ function renderParams(){
   if (D.env){
     $('#gEnv').innerHTML = ['Нет', 'Да'].map((l,i) => `<button type="button" data-env="${i}" aria-pressed="${i===(S.env?1:0)}">${l}</button>`).join('');
     $('#addEnv').textContent = `Добавить в программу · ${rub(D.env.price)}`;
-    $('#gEnvNote').innerHTML = `Пособие и пять инструментов на сервере бюро · ${rub(D.env.price)} · <a href="corp/sreda">что входит</a>`;
+    $('#gEnvNote').innerHTML = `Пособие и пять инструментов на сервере бюро · ${rub(D.env.price)} · сервер и домен не входят · <a href="corp/sreda">что входит</a>`;
   }
 }
 function modHTML(id){
