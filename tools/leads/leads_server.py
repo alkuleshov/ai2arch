@@ -6,17 +6,19 @@
 Переменные окружения (файл .env рядом):
   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS  почта для уведомлений (например smtp.yandex.ru, 465, пароль приложения)
   NOTIFY_TO        кому слать (по умолчанию SMTP_USER)
+  LEADS_ADMIN_KEY  пароль для страницы со списком заявок (/lead/admin), логин любой
   LEADS_PULL_KEY   (необязательно) ключ для leads_notify.py, если нужны уведомления другим путём
   LEADS_HOST       адрес привязки (172.20.0.1 на сервере в Новосибирске)
   LEADS_DB         путь к базе, по умолчанию /var/lib/ai2arch-leads/leads.db
   LEADS_PORT       порт, по умолчанию 8710
 Зависимость: pip install aiohttp
 """
-import os, json, time, sqlite3, hmac, asyncio, smtplib, ssl
+import os, io, csv, json, time, sqlite3, hmac, html, base64, asyncio, smtplib, ssl
 from email.message import EmailMessage
 from aiohttp import web
 
 PULL_KEY = os.environ.get("LEADS_PULL_KEY", "")
+ADMIN_KEY = os.environ.get("LEADS_ADMIN_KEY", "")
 SMTP_HOST = os.environ.get("SMTP_HOST", "")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "465"))
 SMTP_USER = os.environ.get("SMTP_USER", "")
@@ -124,9 +126,74 @@ async def ack(req):
     c.commit(); c.close()
     return web.json_response({"ok": True})
 
+COLS = [("id", "№"), ("ts", "Дата (сервер, UTC)"), ("name", "Имя"), ("phone", "Контакт"), ("email", "Email"),
+        ("course", "Продукт"), ("source", "Откуда"), ("track", "Трек"), ("education", "Образование"),
+        ("certEligible", "Документ"), ("company", "Компания"), ("inn", "ИНН"), ("sum", "Сумма"),
+        ("event", "Событие"), ("comment", "Комментарий")]
+
+def admin_ok(req):
+    h = req.headers.get("Authorization", "")
+    if not ADMIN_KEY or not h.startswith("Basic "):
+        return False
+    try:
+        pwd = base64.b64decode(h[6:]).decode("utf-8", "replace").split(":", 1)[1]
+    except Exception:
+        return False
+    return hmac.compare_digest(pwd, ADMIN_KEY)
+
+def rows_all():
+    c = db()
+    rows = c.execute("select id, ts, data from leads order by id desc").fetchall()
+    c.close()
+    out = []
+    for i, ts, data in rows:
+        d = json.loads(data); d["id"] = i; d["ts"] = ts
+        out.append(d)
+    return out
+
+async def deny():
+    await asyncio.sleep(1)
+    return web.Response(status=401, headers={"WWW-Authenticate": 'Basic realm="ai2arch leads"'}, text="Нужен пароль")
+
+async def admin(req):
+    if not admin_ok(req):
+        return await deny()
+    rows = rows_all()
+    head = "".join(f"<th>{html.escape(t)}</th>" for _, t in COLS)
+    body = "".join("<tr>" + "".join(f"<td>{html.escape(str(r.get(k, '')))}</td>" for k, _ in COLS) + "</tr>" for r in rows)
+    page = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Заявки ai2arch.ru</title>
+<style>body{{font:14px/1.4 system-ui,sans-serif;margin:16px;color:#0A0F1A;background:#F6F4F0}}h1{{font-size:20px}}
+.bar{{display:flex;gap:12px;align-items:center;margin:8px 0 14px;flex-wrap:wrap}}a.btn{{background:#13234B;color:#fff;padding:8px 14px;text-decoration:none;font-weight:600}}
+input{{padding:8px;border:1px solid #bbb;min-width:220px}}.wrap{{overflow:auto}}table{{border-collapse:collapse;background:#fff;min-width:900px}}
+th,td{{border:1px solid #ddd;padding:6px 9px;text-align:left;vertical-align:top;max-width:360px}}th{{background:#13234B;color:#fff;position:sticky;top:0}}
+tr:nth-child(even) td{{background:#faf8f5}}</style></head><body>
+<h1>Заявки ai2arch.ru <small>({len(rows)})</small></h1>
+<div class="bar"><a class="btn" href="/lead/admin.csv">Скачать CSV (Excel, Google Таблицы)</a>
+<input id="q" placeholder="Поиск по таблице" oninput="f()"></div>
+<div class="wrap"><table id="t"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>
+<script>function f(){{var q=document.getElementById('q').value.toLowerCase();
+document.querySelectorAll('#t tbody tr').forEach(function(r){{r.style.display=r.textContent.toLowerCase().indexOf(q)<0?'none':''}})}}</script>
+</body></html>"""
+    return web.Response(text=page, content_type="text/html", headers={"Cache-Control": "no-store"})
+
+async def admin_csv(req):
+    if not admin_ok(req):
+        return await deny()
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter=";")
+    w.writerow([t for _, t in COLS])
+    for r in rows_all():
+        w.writerow([str(r.get(k, "")).replace("\n", " ") for k, _ in COLS])
+    data = ("\ufeff" + buf.getvalue()).encode("utf-8")
+    return web.Response(body=data, content_type="text/csv", charset="utf-8",
+                        headers={"Content-Disposition": 'attachment; filename="leads.csv"', "Cache-Control": "no-store"})
+
 app = web.Application(client_max_size=64 * 1024)
 app.router.add_route("*", "/lead", lead)
 app.router.add_get("/lead/pending", pending)
 app.router.add_post("/lead/ack", ack)
+app.router.add_get("/lead/admin", admin)
+app.router.add_get("/lead/admin.csv", admin_csv)
 if __name__ == "__main__":
     web.run_app(app, host=os.environ.get("LEADS_HOST", "127.0.0.1"), port=PORT)
