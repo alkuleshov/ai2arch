@@ -161,15 +161,15 @@ async def admin(req):
     if not admin_ok(req):
         return await deny()
     rows = rows_all()
-    head = "".join(f"<th>{html.escape(t)}</th>" for _, t in COLS)
-    body = "".join("<tr>" + "".join(f"<td>{html.escape(str(r.get(k, '')))}</td>" for k, _ in COLS) + "</tr>" for r in rows)
+    head = "<th></th>" + "".join(f"<th>{html.escape(t)}</th>" for _, t in COLS)
+    body = "".join("<tr><td><button class='x' title='Удалить' onclick='del(" + str(int(r["id"])) + ")'>×</button></td>" + "".join(f"<td>{html.escape(str(r.get(k, '')))}</td>" for k, _ in COLS) + "</tr>" for r in rows)
     page = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Заявки ai2arch.ru</title>
 <style>body{{font:14px/1.4 system-ui,sans-serif;margin:16px;color:#0A0F1A;background:#F6F4F0}}h1{{font-size:20px}}
 .bar{{display:flex;gap:12px;align-items:center;margin:8px 0 14px;flex-wrap:wrap}}a.btn{{background:#13234B;color:#fff;padding:8px 14px;text-decoration:none;font-weight:600}}
 input{{padding:8px;border:1px solid #bbb;min-width:220px}}.wrap{{overflow:auto}}table{{border-collapse:collapse;background:#fff;min-width:900px}}
 th,td{{border:1px solid #ddd;padding:6px 9px;text-align:left;vertical-align:top;max-width:360px}}th{{background:#13234B;color:#fff;position:sticky;top:0}}
-tr:nth-child(even) td{{background:#faf8f5}}.btn2{{border:1px solid #13234B;color:#13234B;padding:7px 14px;font-weight:600;cursor:pointer}}</style></head><body>
+tr:nth-child(even) td{{background:#faf8f5}}.x{{border:0;background:#c0392b;color:#fff;font-size:16px;line-height:1;width:26px;height:26px;cursor:pointer}}.btn2{{border:1px solid #13234B;color:#13234B;padding:7px 14px;font-weight:600;cursor:pointer}}</style></head><body>
 <h1>Заявки ai2arch.ru <small>({len(rows)})</small></h1>
 <div class="bar"><a class="btn" href="/lead/admin.csv">Скачать CSV (Excel, Google Таблицы)</a>
 <input id="q" placeholder="Поиск по таблице" oninput="f()">
@@ -178,6 +178,10 @@ tr:nth-child(even) td{{background:#faf8f5}}.btn2{{border:1px solid #13234B;color
 <script>function up(i){{var x=i.files[0];if(!x)return;fetch('/lead/import',{{method:'POST',body:x,credentials:'same-origin'}})
 .then(function(r){{return r.json()}}).then(function(j){{alert('Добавлено: '+j.added+', пропущено повторов: '+j.skipped);location.reload()}})
 .catch(function(){{alert('Не получилось загрузить файл')}})}}
+function del(id){{if(!confirm('Удалить заявку № '+id+'? Это нельзя отменить.'))return;
+fetch('/lead/delete',{{method:'POST',body:JSON.stringify({{ids:[id]}}),credentials:'same-origin'}})
+.then(function(r){{return r.json()}}).then(function(){{location.reload()}})
+.catch(function(){{alert('Не получилось удалить')}})}}
 function f(){{var q=document.getElementById('q').value.toLowerCase();
 document.querySelectorAll('#t tbody tr').forEach(function(r){{r.style.display=r.textContent.toLowerCase().indexOf(q)<0?'none':''}})}}</script>
 </body></html>"""
@@ -233,6 +237,18 @@ async def admin_import(req):
     c.commit(); c.close()
     return web.json_response({"ok": True, "added": added, "skipped": skipped})
 
+async def admin_delete(req):
+    if not admin_ok(req):
+        return await deny()
+    try:
+        ids = [int(i) for i in json.loads(await req.text()).get("ids", [])]
+    except Exception:
+        return web.json_response({"ok": False}, status=400)
+    c = db()
+    c.executemany("delete from leads where id=?", [(i,) for i in ids])
+    c.commit(); c.close()
+    return web.json_response({"ok": True, "deleted": len(ids)})
+
 app = web.Application(client_max_size=2 * 1024 * 1024)
 app.router.add_route("*", "/lead", lead)
 app.router.add_get("/lead/pending", pending)
@@ -240,5 +256,6 @@ app.router.add_post("/lead/ack", ack)
 app.router.add_get("/lead/admin", admin)
 app.router.add_get("/lead/admin.csv", admin_csv)
 app.router.add_post("/lead/import", admin_import)
+app.router.add_post("/lead/delete", admin_delete)
 if __name__ == "__main__":
     web.run_app(app, host=os.environ.get("LEADS_HOST", "127.0.0.1"), port=PORT)
