@@ -13,7 +13,7 @@ BOM = "﻿"
 FORBID = ("Луганск", "Базарн", "Суворов", "Фатальчук", "Пацев")
 
 
-ORDER = ["У", "К", "П", "Т", "Н", "Ч", "А", "Г", "КВ", "МБ", "Е"]
+ORDER = ["У", "К", "П", "Т", "Н", "Ч", "А", "Г", "КВ", "МБ", "Е", "Р", "АГ", "Б"]
 
 
 def _key(item):
@@ -144,8 +144,9 @@ def main():
     assert all(files.values()), [k for k, v in files.items() if not v]
     write_zip("nabor-14-12.zip", files)
     files = {
-        "ZAPROSY_16_12.txt": prompts_txt("Запросы занятия 16 декабря: чек-лист бюро, Codex на каждый день", pw),
+        "ZAPROSY_16_12.txt": prompts_txt("Запросы занятия 16 декабря: чек-лист бюро, Codex на каждый день, агенты бюро", pw),
         "reglament_chernovik.txt": fence_after(wed, "### Черновик регламента"),
+        "AGENTS.md": fence_after(wed, "### Файл правил AGENTS.md"),
         "chek_list_AR.txt": check_list(),
     }
     assert all(files.values()), [k for k, v in files.items() if not v]
