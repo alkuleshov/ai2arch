@@ -347,6 +347,8 @@ a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
 .bureau ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); border-top:1px solid rgba(246,244,240,.25); }
 .bureau li{ padding:12px 0; border-bottom:1px solid rgba(246,244,240,.18); }
 .bureau li b{ display:block; font-size:17px; font-weight:800; letter-spacing:-0.02em; }
+.bureau li a{ display:block; color:inherit; text-decoration:none; }
+.bureau li a:hover b{ text-decoration:underline; text-underline-offset:3px; }
 .bureau li span{ font-size:14px; color:rgba(246,244,240,.72); }
 .bureau .btn{ background:var(--blush); border-color:var(--blush); color:var(--midnight); margin-top:20px; }
 @media (hover:hover){ .bureau .btn:hover{ box-shadow:4px 4px 0 var(--on-dark); } }
@@ -679,6 +681,8 @@ footer.band{ padding-block:22px 30px; }
       <li><b>Анализ участка и&nbsp;концепции</b><span>ГИС, данные, ИИ-сценарии</span></li>
       <li><b>Визуализации и&nbsp;Revit</b><span>Нейросети в&nbsp;подаче и&nbsp;проектировании</span></li>
       <li><b>Нормы и&nbsp;тексты</b><span>Пояснительные записки, ответы заказчику</span></li>
+      <li><a href="corp/sreda"><b>Рабочая среда бюро</b><span>Пособие и&nbsp;инструменты на&nbsp;сервере бюро: ТЭП, экономика, сверка, записка →</span></a></li>
+      <li><a href="corp/agent"><b>Агент под процесс бюро</b><span>Приём ТЗ, нормоконтроль, записки — под ваш регламент →</span></a></li>
     </ul>
   </div>
 </section>

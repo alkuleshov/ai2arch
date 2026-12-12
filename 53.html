@@ -334,6 +334,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
     <nav class="nav" aria-label="Разделы страницы">
       <a href="#read">Листать</a>
       <a href="#inside">Что внутри</a>
+      <a href="#channel">Канал</a>
       <a href="#courses">Курсы</a>
     </nav>
     <a class="btn btn-primary btn-sm head-dl" href="guide/ai2arch-53-sposoba.pdf" download="AI2ARCH-53-sposoba-II-dlya-arhitektora.pdf" data-dl="header">Скачать PDF</a>
@@ -352,7 +353,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
           <a class="btn btn-primary" href="#read">Листать гайд</a>
           <a class="btn btn-ghost" href="guide/ai2arch-53-sposoba.pdf" download="AI2ARCH-53-sposoba-II-dlya-arhitektora.pdf" data-dl="hero">Скачать PDF для печати</a>
         </div>
-        <p class="hero-note">Бесплатно, без регистрации. Можно пересылать коллегам.</p>
+        <p class="hero-note">Бесплатно, без регистрации. Можно пересылать коллегам. Новые способы и разборы — в&nbsp;<a href="https://t.me/ai2arch" target="_blank" rel="noopener" data-ch="hero" style="text-decoration:underline;text-underline-offset:3px">Telegram-канале «Темно-синий»</a>.</p>
       </div>
       <a class="hero-cover" href="#read" aria-label="Открыть гайд"><img src="guide/53/p01.webp" width="1200" height="1696" alt="Обложка гайда «53 способа использовать ИИ для архитектора»"></a>
     </div>
@@ -428,6 +429,15 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 </section>
 
 <!-- ═══ КУРСЫ ═══ -->
+<section class="sec" id="channel">
+  <div class="wrap">
+    <div class="kicker">Канал лаборатории</div>
+    <h2>Гайд обновляется — следите за&nbsp;новыми способами</h2>
+    <p class="lead">В&nbsp;Telegram-канале «Темно-синий» мы&nbsp;открыто ведём рабочий журнал: что проверили на&nbsp;практике, какие промпты и&nbsp;сервисы работают, результаты слушателей.</p>
+    <div class="hero-cta"><a class="btn btn-primary" href="https://t.me/ai2arch" target="_blank" rel="noopener" data-ch="end">Подписаться на&nbsp;канал</a></div>
+  </div>
+</section>
+
 <section class="sec" id="courses">
   <div class="wrap">
     <div class="kicker">Курсы AI2ARCH</div>
@@ -683,6 +693,9 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
   });
 
   // цели Метрики
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ch]'), function (a) {
+    a.addEventListener('click', function () { goal('guide_channel', { source: a.getAttribute('data-ch') }); });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-dl]'), function (a) {
     a.addEventListener('click', function () { goal('guide_download', { source: a.getAttribute('data-dl') }); });
   });

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /corp-order
+Disallow: /object-offer
+Disallow: /redev-guide
+Disallow: /archi-guide
+Disallow: /redev-schedule
+
+Sitemap: https://ai2arch.ru/sitemap.xml
