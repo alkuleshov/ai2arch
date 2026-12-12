@@ -126,10 +126,10 @@ async def ack(req):
     c.commit(); c.close()
     return web.json_response({"ok": True})
 
-COLS = [("id", "№"), ("ts", "Дата (сервер, UTC)"), ("name", "Имя"), ("phone", "Контакт"), ("email", "Email"),
-        ("course", "Продукт"), ("source", "Откуда"), ("track", "Трек"), ("education", "Образование"),
-        ("certEligible", "Документ"), ("company", "Компания"), ("inn", "ИНН"), ("sum", "Сумма"),
-        ("event", "Событие"), ("comment", "Комментарий")]
+COLS = [("id", "№"), ("ts", "Дата"), ("name", "ФИО"), ("phone", "Телефон"), ("email", "Email"),
+        ("education", "Образование"), ("certEligible", "Право на удостоверение"), ("comment", "Комментарий"),
+        ("source", "Источник"), ("course", "Курс"), ("track", "Трек"),
+        ("company", "Компания"), ("inn", "ИНН"), ("sum", "Сумма"), ("event", "Событие")]
 
 def admin_ok(req):
     h = req.headers.get("Authorization", "")
