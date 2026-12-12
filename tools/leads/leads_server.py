@@ -157,34 +157,75 @@ async def deny():
     await asyncio.sleep(1)
     return web.Response(status=401, headers={"WWW-Authenticate": 'Basic realm="ai2arch leads"'}, text="Нужен пароль")
 
+def short_ts(ts):
+    # 2026-12-12 15:44:26 -> 12.12.26 15:44
+    try:
+        d, t = ts.split(" ")
+        y, m, dd = d.split("-")
+        return f"{dd}.{m}.{y[2:]} {t[:5]}"
+    except Exception:
+        return ts
+
+def lab(label, value):
+    return f'<div><i>{html.escape(label)}</i> {html.escape(value)}</div>' if value else ""
+
+def row_html(r):
+    e = lambda k: html.escape(str(r.get(k, "")))
+    contacts = lab("", r.get("phone", "")) + lab("", r.get("email", ""))
+    course = lab("Курс:", r.get("course", "")) + lab("Трек:", r.get("track", "")) + lab("Источник:", r.get("source", ""))
+    study = lab("Образование:", r.get("education", "")) + lab("Документ:", r.get("certEligible", ""))
+    extra = (lab("Событие:", r.get("event", "")) + lab("Компания:", r.get("company", "")) +
+             lab("ИНН:", r.get("inn", "")) + lab("Сумма:", r.get("sum", "")))
+    note = (f'<div>{e("comment")}</div>' if r.get("comment") else "") + extra
+    return (f'<tr><td class="n">{int(r["id"])}</td><td class="d">{html.escape(short_ts(r["ts"]))}</td>'
+            f'<td class="nm">{e("name")}</td><td>{contacts}</td><td>{course}</td><td>{study}</td><td>{note}</td>'
+            f'<td><button class="x" title="Удалить" onclick="del({int(r["id"])})">×</button></td></tr>')
+
 async def admin(req):
     if not admin_ok(req):
         return await deny()
     rows = rows_all()
-    head = "<th></th>" + "".join(f"<th>{html.escape(t)}</th>" for _, t in COLS)
-    body = "".join("<tr><td><button class='x' title='Удалить' onclick='del(" + str(int(r["id"])) + ")'>×</button></td>" + "".join(f"<td>{html.escape(str(r.get(k, '')))}</td>" for k, _ in COLS) + "</tr>" for r in rows)
+    body = "".join(row_html(r) for r in rows)
     page = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Заявки ai2arch.ru</title>
-<style>body{{font:14px/1.4 system-ui,sans-serif;margin:16px;color:#0A0F1A;background:#F6F4F0}}h1{{font-size:20px}}
-.bar{{display:flex;gap:12px;align-items:center;margin:8px 0 14px;flex-wrap:wrap}}a.btn{{background:#13234B;color:#fff;padding:8px 14px;text-decoration:none;font-weight:600}}
-input{{padding:8px;border:1px solid #bbb;min-width:220px}}.wrap{{overflow:auto}}table{{border-collapse:collapse;background:#fff;min-width:900px}}
-th,td{{border:1px solid #ddd;padding:6px 9px;text-align:left;vertical-align:top;max-width:360px}}th{{background:#13234B;color:#fff;position:sticky;top:0}}
-tr:nth-child(even) td{{background:#faf8f5}}.x{{border:0;background:#c0392b;color:#fff;font-size:16px;line-height:1;width:26px;height:26px;cursor:pointer}}.btn2{{border:1px solid #13234B;color:#13234B;padding:7px 14px;font-weight:600;cursor:pointer}}</style></head><body>
-<h1>Заявки ai2arch.ru <small>({len(rows)})</small></h1>
-<div class="bar"><a class="btn" href="/lead/admin.csv">Скачать CSV (Excel, Google Таблицы)</a>
-<input id="q" placeholder="Поиск по таблице" oninput="f()">
-<label class="btn2">Загрузить CSV <input type="file" id="imp" accept=".csv,text/csv" hidden onchange="up(this)"></label></div>
-<div class="wrap"><table id="t"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>
-<script>function up(i){{var x=i.files[0];if(!x)return;fetch('/lead/import',{{method:'POST',body:x,credentials:'same-origin'}})
+<link rel="stylesheet" href="https://ai2arch.ru/assets/fonts.css">
+<style>
+:root{{--ink:#0A0F1A;--muted:#5A6070;--gray:#848A9A;--line:#E1DDD5;--paper:#F6F4F0;--navy:#13234B}}
+*{{box-sizing:border-box}}
+body{{font:300 12.5px/1.4 'Inter Tight','Helvetica Neue',Arial,sans-serif;margin:0;padding:18px 22px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}}
+h1{{font-size:18px;font-weight:300;letter-spacing:-.01em;margin:0 0 12px}}h1 small{{color:var(--gray);font-size:13px}}
+.bar{{display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap}}
+.bar a,.bar label{{font:400 11.5px 'Inter Tight',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);border:1px solid var(--navy);padding:6px 12px;text-decoration:none;cursor:pointer;background:transparent}}
+.bar a:hover,.bar label:hover{{background:var(--navy);color:#fff}}
+input[type=text]{{font:300 12.5px 'Inter Tight',Arial,sans-serif;padding:6px 10px;border:1px solid var(--line);background:#fff;width:220px;outline:0}}
+table{{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}}
+th{{font:500 10.5px 'Inter Tight',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 8px;border-bottom:1px solid var(--navy);position:sticky;top:0;background:#fff}}
+td{{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-wrap:break-word;overflow-wrap:anywhere}}
+td i{{font-style:normal;color:var(--gray);font-size:10.5px}}
+td.n,td.d{{color:var(--gray);font-size:11.5px}}td.nm{{font-weight:400}}
+tbody tr:hover td{{background:#faf8f5}}
+.x{{border:0;background:transparent;color:var(--gray);font-size:17px;line-height:1;cursor:pointer;padding:0 4px}}.x:hover{{color:#c0392b}}
+.empty{{color:var(--gray);padding:30px 0}}
+</style></head><body>
+<h1>Заявки ai2arch.ru <small>{len(rows)}</small></h1>
+<div class="bar"><a href="/lead/admin.csv">Скачать CSV</a>
+<label>Загрузить CSV<input type="file" id="imp" accept=".csv,text/csv" hidden onchange="up(this)"></label>
+<input type="text" id="q" placeholder="Поиск" oninput="f()"></div>
+<table id="t"><colgroup><col style="width:3%"><col style="width:7%"><col style="width:13%"><col style="width:16%"><col style="width:16%"><col style="width:17%"><col style="width:25%"><col style="width:3%"></colgroup>
+<thead><tr><th>№</th><th>Дата</th><th>ФИО</th><th>Контакты</th><th>Курс</th><th>Обучение</th><th>Комментарий</th><th></th></tr></thead>
+<tbody>{body}</tbody></table>
+{"" if rows else '<div class="empty">Заявок пока нет</div>'}
+<script>
+function f(){{var q=document.getElementById('q').value.toLowerCase();
+document.querySelectorAll('#t tbody tr').forEach(function(r){{r.style.display=r.textContent.toLowerCase().indexOf(q)<0?'none':''}})}}
+function up(i){{var x=i.files[0];if(!x)return;fetch('/lead/import',{{method:'POST',body:x,credentials:'same-origin'}})
 .then(function(r){{return r.json()}}).then(function(j){{alert('Добавлено: '+j.added+', пропущено повторов: '+j.skipped);location.reload()}})
 .catch(function(){{alert('Не получилось загрузить файл')}})}}
 function del(id){{if(!confirm('Удалить заявку № '+id+'? Это нельзя отменить.'))return;
 fetch('/lead/delete',{{method:'POST',body:JSON.stringify({{ids:[id]}}),credentials:'same-origin'}})
 .then(function(r){{return r.json()}}).then(function(){{location.reload()}})
 .catch(function(){{alert('Не получилось удалить')}})}}
-function f(){{var q=document.getElementById('q').value.toLowerCase();
-document.querySelectorAll('#t tbody tr').forEach(function(r){{r.style.display=r.textContent.toLowerCase().indexOf(q)<0?'none':''}})}}</script>
-</body></html>"""
+</script></body></html>"""
     return web.Response(text=page, content_type="text/html", headers={"Cache-Control": "no-store"})
 
 async def admin_csv(req):
