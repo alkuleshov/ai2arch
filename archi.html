@@ -1232,7 +1232,7 @@ els.js" defer></script>
 <script>
 (function () {
   // Адрес приёма заявок: тот же скрипт Google, что и на первой ступени (колонки таблицы совпадают).
-  var ENROLL_URL = 'https://script.google.com/macros/s/AKfycby1af9vPX9ucvhf1phoY_kr0BQ3q4YMAVVRNUMB0Y_xbYHxlhyp2ca69mpD3S7uTRY/exec';
+  var ENROLL_URL = 'https://leads.ai2arch.ru/lead';
 
   var modal = document.getElementById('modal');
   var form = document.getElementById('form');
@@ -1290,8 +1290,6 @@ els.js" defer></script>
       source: 'Архитектура'
     };
     btn.disabled = true; btn.textContent = 'Отправка...';
-    // Ответ скрипта Google в режиме no-cors прочитать нельзя, а переадресация иногда идёт долго.
-    // Если запрос не завершился за 5 секунд, считаем заявку отправленной: данные к этому моменту уже ушли.
     var settled = false;
     function finish(ok) {
       if (settled) return;
@@ -1304,9 +1302,9 @@ els.js" defer></script>
         done.style.display = 'block';
       } else { fail.style.display = 'block'; }
     }
-    var timer = setTimeout(function () { finish(true); }, 5000);
-    fetch(ENROLL_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
-      .then(function () { finish(true); })
+    var timer = setTimeout(function () { finish(false); }, 10000);
+    fetch(ENROLL_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
+      .then(function (r) { finish(r.ok); })
       .catch(function () { finish(false); });
   });
 

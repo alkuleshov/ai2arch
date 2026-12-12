@@ -16,7 +16,7 @@ CHAT = os.environ.get("LEADS_CHAT_ID", "")
 DB = os.environ.get("LEADS_DB", "/var/lib/ai2arch-leads/leads.db")
 PORT = int(os.environ.get("LEADS_PORT", "8710"))
 ORIGINS = {"https://ai2arch.ru", "https://www.ai2arch.ru"}
-FIELDS = ["name", "phone", "email", "edu", "right", "comment", "source", "course", "track", "event", "company", "sum"]
+FIELDS = ["name", "phone", "email", "education", "certEligible", "comment", "source", "course", "track", "event", "company", "inn", "sum"]
 _hits = {}
 
 def db():
@@ -71,4 +71,4 @@ async def lead(req):
 app = web.Application(client_max_size=64 * 1024)
 app.router.add_route("*", "/lead", lead)
 if __name__ == "__main__":
-    web.run_app(app, host="127.0.0.1", port=PORT)
+    web.run_app(app, host=os.environ.get("LEADS_HOST", "127.0.0.1"), port=PORT)

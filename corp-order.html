@@ -244,6 +244,10 @@ if (!S || !totals(S).mods){
     const b = $('#invBtn'); b.disabled = true; b.textContent = 'Готовлю счёт…';
     try{
       await Corp.downloadPdf(S, 'invoice', f); goal('corp_invoice');
+      try{ fetch('https://leads.ai2arch.ru/lead', { method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'}, body: JSON.stringify({
+        event:'Скачан счёт-договор (корпоративное обучение)', course:'Корпоративное обучение', source:'Счёт из конструктора',
+        company:f.customer, inn:f.inn||'', sum:rub(T.t) + ', предоплата ' + rub(pre),
+        comment:'Программа № ' + id + ': ' + Corp.builderUrl(code) + '. Дни и время: ' + (f.dates||'') }) }).catch(function(){}); }catch(_){}
       const purpose = `Оплата по счёту-договору № ${id} от ${date} за информационно-консультационные услуги. НДС не облагается (УСН)`;
       $('#qr').innerHTML = Corp.qrSvg(Corp.payString(pre, purpose)) + `<p>Отсканируйте в банковском приложении организации: получатель, сумма ${rub(pre)} и назначение платежа заполнятся сами.</p>`;
       $('#qr').classList.add('show'); toast('Счёт-договор скачан');

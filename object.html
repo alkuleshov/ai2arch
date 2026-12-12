@@ -643,7 +643,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 (function () {
   /* Ссылка на оплату 15 000 ₽ (многоразовый счёт ЮKassa). Пока пусто — после заявки обещаем прислать ссылку вручную. */
   var PAY_URL = 'https://yookassa.ru/my/i/awPrnN7K4CUU/l';
-  var ENROLL_URL = 'https://script.google.com/macros/s/AKfycby1af9vPX9ucvhf1phoY_kr0BQ3q4YMAVVRNUMB0Y_xbYHxlhyp2ca69mpD3S7uTRY/exec';
+  var ENROLL_URL = 'https://leads.ai2arch.ru/lead';
   var from = new URLSearchParams(location.search).get('from') || '';
   var calcInfo = (new URLSearchParams(location.search).get('calc') || '').slice(0, 600);
   function goal(name, params) { if (typeof ym === 'function') ym(113526373, 'reachGoal', name, params || {}); }
@@ -714,10 +714,9 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
         show('o-pay');
       } else { show('o-link'); }
     }
-    // Ответ скрипта Google в режиме no-cors прочитать нельзя: если запрос не завершился за 5 секунд, считаем заявку отправленной.
-    var timer = setTimeout(function () { finish(true); }, 5000);
-    fetch(ENROLL_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
-      .then(function () { finish(true); })
+    var timer = setTimeout(function () { finish(false); }, 10000);
+    fetch(ENROLL_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
+      .then(function (r) { finish(r.ok); })
       .catch(function () { finish(false); });
   });
 })();

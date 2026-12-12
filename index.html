@@ -742,7 +742,7 @@ footer.band{ padding-block:22px 30px; }
 </script>
 <script>
 (function () {
-  var ENROLL_URL = 'https://script.google.com/macros/s/AKfycby1af9vPX9ucvhf1phoY_kr0BQ3q4YMAVVRNUMB0Y_xbYHxlhyp2ca69mpD3S7uTRY/exec';
+  var ENROLL_URL = 'https://leads.ai2arch.ru/lead';
   function goal(n, p) { if (typeof ym === 'function') ym(113526373, 'reachGoal', n, p || {}); }
   var STATUS = {
     '1': ['Сотрудник ЮФУ', 'Студент ЮФУ', 'Студент другого вуза', 'Практикующий архитектор или дизайнер', 'Другое'],
@@ -796,9 +796,9 @@ footer.band{ padding-block:22px 30px; }
       document.getElementById(ok ? 'e-done' : 'e-fail').style.display = 'block';
       if (ok) goal('form_submit', { course: payload.course, from: 'index' });
     }
-    var t = setTimeout(function () { finish(true); }, 5000);
-    fetch(ENROLL_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
-      .then(function () { finish(true); }).catch(function () { finish(false); });
+    var t = setTimeout(function () { finish(false); }, 10000);
+    fetch(ENROLL_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
+      .then(function (r) { finish(r.ok); }).catch(function () { finish(false); });
   });
 })();
 </script>
