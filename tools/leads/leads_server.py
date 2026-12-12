@@ -1,18 +1,19 @@
-"""Приёмник заявок ai2arch.ru: принимает JSON с сайта, пишет в SQLite и шлёт сообщение в Telegram.
+"""Приёмник заявок ai2arch.ru: принимает JSON с сайта и пишет в SQLite.
+Уведомления в Telegram отправляет не он: их забирает скрипт leads_notify.py с другого сервера
+(GET /lead/pending и POST /lead/ack с ключом LEADS_PULL_KEY), потому что из РФ Telegram API недоступен.
 
 Запуск на сервере (Новосибирск):  python3 leads_server.py
 Переменные окружения (файл .env рядом):
-  LEADS_BOT_TOKEN  токен Telegram-бота (можно @ai2arch_bot или отдельного)
-  LEADS_CHAT_ID    ваш chat id (кому слать уведомления)
+  LEADS_PULL_KEY   секретный ключ для скрипта уведомлений (длинная случайная строка)
+  LEADS_HOST       адрес привязки (172.20.0.1 на сервере в Новосибирске)
   LEADS_DB         путь к базе, по умолчанию /var/lib/ai2arch-leads/leads.db
   LEADS_PORT       порт, по умолчанию 8710
 Зависимость: pip install aiohttp
 """
-import os, json, time, sqlite3, asyncio
-from aiohttp import web, ClientSession
+import os, json, time, sqlite3, hmac
+from aiohttp import web
 
-TOKEN = os.environ.get("LEADS_BOT_TOKEN", "")
-CHAT = os.environ.get("LEADS_CHAT_ID", "")
+PULL_KEY = os.environ.get("LEADS_PULL_KEY", "")
 DB = os.environ.get("LEADS_DB", "/var/lib/ai2arch-leads/leads.db")
 PORT = int(os.environ.get("LEADS_PORT", "8710"))
 ORIGINS = {"https://ai2arch.ru", "https://www.ai2arch.ru"}
@@ -23,6 +24,10 @@ def db():
     os.makedirs(os.path.dirname(DB), exist_ok=True)
     c = sqlite3.connect(DB)
     c.execute("create table if not exists leads(id integer primary key, ts text, ip text, data text)")
+    try:
+        c.execute("alter table leads add column notified integer default 0")
+    except sqlite3.OperationalError:
+        pass
     return c
 
 def cors(origin):
@@ -32,13 +37,6 @@ def cors(origin):
                   "Access-Control-Allow-Methods": "POST, OPTIONS",
                   "Access-Control-Allow-Headers": "Content-Type"})
     return h
-
-async def notify(text):
-    if not (TOKEN and CHAT):
-        return
-    async with ClientSession() as s:
-        await s.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-                     json={"chat_id": CHAT, "text": text[:3900]})
 
 async def lead(req):
     origin = req.headers.get("Origin", "")
@@ -63,12 +61,35 @@ async def lead(req):
     c.execute("insert into leads(ts,ip,data) values(?,?,?)",
               (time.strftime("%Y-%m-%d %H:%M:%S"), ip, json.dumps(d, ensure_ascii=False)))
     c.commit(); c.close()
-    title = d.get("event") or d.get("course") or "Заявка"
-    lines = [f"Заявка ai2arch.ru: {title}"] + [f"{k}: {v}" for k, v in d.items() if k not in ("event",)]
-    asyncio.create_task(notify("\n".join(lines)))
     return web.json_response({"ok": True}, headers=h)
+
+def authorized(req):
+    k = req.headers.get("X-Key", "")
+    return bool(PULL_KEY) and hmac.compare_digest(k, PULL_KEY)
+
+async def pending(req):
+    if not authorized(req):
+        return web.json_response({"ok": False}, status=403)
+    c = db()
+    rows = c.execute("select id, ts, data from leads where notified=0 order by id limit 20").fetchall()
+    c.close()
+    return web.json_response({"ok": True, "leads": [{"id": r[0], "ts": r[1], "data": json.loads(r[2])} for r in rows]})
+
+async def ack(req):
+    if not authorized(req):
+        return web.json_response({"ok": False}, status=403)
+    try:
+        ids = [int(i) for i in json.loads(await req.text()).get("ids", [])]
+    except Exception:
+        return web.json_response({"ok": False}, status=400)
+    c = db()
+    c.executemany("update leads set notified=1 where id=?", [(i,) for i in ids])
+    c.commit(); c.close()
+    return web.json_response({"ok": True})
 
 app = web.Application(client_max_size=64 * 1024)
 app.router.add_route("*", "/lead", lead)
+app.router.add_get("/lead/pending", pending)
+app.router.add_post("/lead/ack", ack)
 if __name__ == "__main__":
     web.run_app(app, host=os.environ.get("LEADS_HOST", "127.0.0.1"), port=PORT)
