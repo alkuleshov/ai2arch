@@ -375,7 +375,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 <body>
 <header class="hd"><div class="wrap">
   <a class="hd-back" href="./" aria-label="AI2ARCH — на главную"><img src="images/ai2arch-sign.png" width="40" height="40" alt=""><span><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
-  <nav><a href="#programs">Программы</a><a href="#connectors">Коннекторы</a><a href="#sreda">Среда</a><a href="#builder">Конструктор</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
+  <nav><a href="#programs">Программы</a><a href="#connectors">Коннекторы</a><a href="#sreda">Среда</a><a href="#agent">Агенты</a><a href="#builder">Конструктор</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
   <button class="hd-btn" id="shareTop" type="button">Скопировать ссылку</button>
 </div></header>
 
@@ -413,6 +413,11 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 <section class="blk" id="sreda"><div class="wrap">
   <div class="sh"><div><div class="num">После обучения</div><h2>Рабочая среда бюро</h2></div><p>Пособие с правилами и промптами бюро и пять веб-инструментов на сервере бюро: калькулятор ТЭП, сверка ТЗ и ТЭП, экономика, записка, мини-инструменты, плюс главная страница с информацией о бюро. Сервер и домен в цену не входят. Данные проектов остаются на компьютерах бюро.</p></div>
   <div class="cn-go"><a class="btn pri" href="corp/sreda">Демо и цены</a><button type="button" class="btn ghost" id="addEnv">Добавить в программу</button></div>
+</div></section>
+
+<section class="blk" id="agent"><div class="wrap">
+  <div class="sh"><div><div class="num">Следующий шаг</div><h2>Агент под процесс бюро</h2></div><p>ИИ-агент берёт на себя один повторяющийся процесс: приём ТЗ, нормоконтроль, записки, ответы экспертизе. Работает по правилам и базе знаний бюро на подписках, которые у вас уже есть. <span id="agentPrice">От 150 000 ₽ за процесс</span>, срок 3–4 недели, замер часов до и после.</p></div>
+  <div class="cn-go"><a class="btn pri" href="corp/agent">Как это работает и цены</a><a class="btn ghost" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener">Записаться на диагностику</a></div>
 </div></section>
 
 <section class="blk" id="builder" style="padding-top:10px"><div class="wrap">
@@ -548,6 +553,7 @@ function renderParams(){
   $('#gN output').textContent = `${S.n} чел.`;
   const t = tierOf(S.n); $('#gNNote').textContent = t.k === 1 ? 'Группа до 6 человек — базовая цена' : `Группа ${S.n} чел.: ×${num(t.k)} к цене (каждый человек сверх 6 — ${S.n <= 10 ? '+5%' : '+4%'} к базе)`;
   $('#gSup output').textContent = S.sup ? `${S.sup} мес.` : 'нет';
+  if (D.agent && document.getElementById('agentPrice')) document.getElementById('agentPrice').textContent = 'От ' + rub(D.agent.price) + ' за процесс';
   if (D.env){
     $('#gEnv').innerHTML = ['Нет', 'Да'].map((l,i) => `<button type="button" data-env="${i}" aria-pressed="${i===(S.env?1:0)}">${l}</button>`).join('');
     $('#addEnv').textContent = `Добавить в программу · ${rub(D.env.price)}`;
