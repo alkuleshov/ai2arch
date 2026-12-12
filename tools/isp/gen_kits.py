@@ -25,7 +25,11 @@ def prompts(md):
     out = []
     for m in re.finditer(r"\*\*Запрос ([^\s·*]+) · ([^*]+)\*\*\s*\n+```\n(.*?)\n```", md, re.S):
         out.append((m.group(1), m.group(2).strip(), m.group(3).strip()))
-    return sorted(out, key=_key)
+    seen, uniq = set(), []
+    for it in out:
+        if it[0] not in seen:
+            seen.add(it[0]); uniq.append(it)
+    return sorted(uniq, key=_key)
 
 
 def prompts_txt(title, items):
