@@ -32,15 +32,21 @@ PORT = int(os.environ.get("LEADS_PORT", "8710"))
 ORIGINS = {"https://ai2arch.ru", "https://www.ai2arch.ru"}
 FIELDS = ["name", "phone", "email", "education", "certEligible", "comment", "source", "course", "track", "event", "company", "inn", "sum"]
 _hits = {}
+# Воронка заявки: код, подпись, цвет точки
+STATUSES = [("new", "Новая", "#2B4FD8"), ("contact", "На связи", "#C98A1B"), ("enrolled", "В наборе", "#13234B"),
+            ("study", "Учится", "#2E8B57"), ("done", "Окончил", "#0A0F1A"), ("lost", "Отказ", "#A3A8B4")]
+ST_LABEL = {k: t for k, t, _ in STATUSES}
+ST_CODE = {t: k for k, t, _ in STATUSES}
 
 def db():
     os.makedirs(os.path.dirname(DB), exist_ok=True)
     c = sqlite3.connect(DB)
     c.execute("create table if not exists leads(id integer primary key, ts text, ip text, data text)")
-    try:
-        c.execute("alter table leads add column notified integer default 0")
-    except sqlite3.OperationalError:
-        pass
+    for col in ("notified integer default 0", "status text default 'new'", "status_ts text"):
+        try:
+            c.execute("alter table leads add column " + col)
+        except sqlite3.OperationalError:
+            pass
     return c
 
 def send_mail(lead_id, d):
@@ -131,7 +137,7 @@ async def ack(req):
 COLS = [("id", "№"), ("ts", "Дата"), ("name", "ФИО"), ("phone", "Телефон"), ("email", "Email"),
         ("education", "Образование"), ("certEligible", "Право на удостоверение"), ("comment", "Комментарий"),
         ("source", "Источник"), ("course", "Курс"), ("track", "Трек"),
-        ("company", "Компания"), ("inn", "ИНН"), ("sum", "Сумма"), ("event", "Событие")]
+        ("company", "Компания"), ("inn", "ИНН"), ("sum", "Сумма"), ("event", "Событие"), ("status", "Статус")]
 
 def admin_ok(req):
     h = req.headers.get("Authorization", "")
@@ -145,11 +151,12 @@ def admin_ok(req):
 
 def rows_all():
     c = db()
-    rows = c.execute("select id, ts, data from leads order by id desc").fetchall()
+    rows = c.execute("select id, ts, data, status, status_ts from leads order by id desc").fetchall()
     c.close()
     out = []
-    for i, ts, data in rows:
+    for i, ts, data, st, st_ts in rows:
         d = json.loads(data); d["id"] = i; d["ts"] = ts
+        d["status"] = st if st in ST_LABEL else "new"; d["status_ts"] = st_ts or ""
         out.append(d)
     return out
 
@@ -171,53 +178,88 @@ def lab(label, value):
 
 def row_html(r):
     e = lambda k: html.escape(str(r.get(k, "")))
+    i = int(r["id"]); st = r.get("status", "new")
     contacts = lab("", r.get("phone", "")) + lab("", r.get("email", ""))
     course = lab("Курс:", r.get("course", "")) + lab("Трек:", r.get("track", "")) + lab("Источник:", r.get("source", ""))
     study = lab("Образование:", r.get("education", "")) + lab("Документ:", r.get("certEligible", ""))
     extra = (lab("Событие:", r.get("event", "")) + lab("Компания:", r.get("company", "")) +
              lab("ИНН:", r.get("inn", "")) + lab("Сумма:", r.get("sum", "")))
     note = (f'<div>{e("comment")}</div>' if r.get("comment") else "") + extra
-    return (f'<tr><td class="n">{int(r["id"])}</td><td class="d">{html.escape(short_ts(r["ts"]))}</td>'
+    opts = "".join(f'<option value="{k}"{" selected" if k == st else ""}>{t}</option>' for k, t, _ in STATUSES)
+    since = f'<div class="since">с {html.escape(short_ts(r["status_ts"]))}</div>' if r.get("status_ts") else ""
+    return (f'<tr data-st="{st}"><td class="n">{i}</td><td class="d">{html.escape(short_ts(r["ts"]))}</td>'
             f'<td class="nm">{e("name")}</td><td>{contacts}</td><td>{course}</td><td>{study}</td><td>{note}</td>'
-            f'<td><button class="x" title="Удалить" onclick="del({int(r["id"])})">×</button></td></tr>')
+            f'<td><span class="st st-{st}"><select onchange="setSt({i},this)" aria-label="Статус">{opts}</select></span>{since}</td>'
+            f'<td><button class="x" title="Удалить" onclick="del({i})">×</button></td></tr>')
+
+ICON_DOWN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>'
+ICON_UP = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12V3M4 6.5 8 2.5l4 4M3 14h10"/></svg>'
 
 async def admin(req):
     if not admin_ok(req):
         return await deny()
     rows = rows_all()
     body = "".join(row_html(r) for r in rows)
+    cnt = {k: 0 for k, _, _ in STATUSES}
+    for r in rows:
+        cnt[r["status"]] += 1
+    chips = f'<button class="chip on" data-f="">Все <b>{len(rows)}</b></button>' + "".join(
+        f'<button class="chip" data-f="{k}"><i style="background:{c}"></i>{t} <b>{cnt[k]}</b></button>' for k, t, c in STATUSES)
+    st_css = "".join(f".st-{k} select{{color:{c}}}.st-{k}::before{{background:{c}}}" for k, _, c in STATUSES)
     page = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Заявки ai2arch.ru</title>
+<meta name="robots" content="noindex"><title>Заявки · AI2ARCH</title>
+<link rel="icon" type="image/png" href="https://ai2arch.ru/favicon-32x32.png">
 <link rel="stylesheet" href="https://ai2arch.ru/assets/fonts.css">
 <style>
-:root{{--ink:#0A0F1A;--muted:#5A6070;--gray:#848A9A;--line:#E1DDD5;--paper:#F6F4F0;--navy:#13234B}}
+:root{{--ink:#0A0F1A;--muted:#5A6070;--gray:#848A9A;--line:#E1DDD5;--paper:#F6F4F0;--navy:#13234B;--cobalt:#2B4FD8}}
 *{{box-sizing:border-box}}
-body{{font:300 12.5px/1.4 'Inter Tight','Helvetica Neue',Arial,sans-serif;margin:0;padding:18px 22px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}}
-h1{{font-size:18px;font-weight:300;letter-spacing:-.01em;margin:0 0 12px}}h1 small{{color:var(--gray);font-size:13px}}
-.bar{{display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap}}
-.bar a,.bar label{{font:400 11.5px 'Inter Tight',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);border:1px solid var(--navy);padding:6px 12px;text-decoration:none;cursor:pointer;background:transparent}}
-.bar a:hover,.bar label:hover{{background:var(--navy);color:#fff}}
-input[type=text]{{font:300 12.5px 'Inter Tight',Arial,sans-serif;padding:6px 10px;border:1px solid var(--line);background:#fff;width:220px;outline:0}}
+body{{font:300 12.5px/1.4 'Inter Tight','Helvetica Neue',Arial,sans-serif;margin:0;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}}
+header{{display:flex;align-items:center;gap:16px;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}}
+.brand{{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}}
+.brand img{{width:26px;height:26px;padding:5px;background:#0A0F1A;box-sizing:content-box;display:block}}
+.brand b{{display:block;font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1}}
+.brand small{{display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.1}}
+.tools{{margin-left:auto;display:flex;align-items:center;gap:8px}}
+.ib{{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;text-decoration:none}}
+.ib:hover{{border-color:var(--navy)}}.ib svg{{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}}
+input[type=text]{{font:300 12.5px 'Inter Tight',Arial,sans-serif;padding:6px 10px;height:30px;border:1px solid var(--line);background:#fff;width:200px;outline:0}}
+input[type=text]:focus{{border-color:var(--navy)}}
+main{{padding:14px 22px 30px}}
+.chips{{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}}
+.chip{{font:400 11.5px 'Inter Tight',Arial,sans-serif;border:1px solid var(--line);background:transparent;padding:4px 10px;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:6px}}
+.chip i{{width:7px;height:7px;border-radius:50%;display:inline-block}}.chip b{{font-weight:500;color:var(--ink)}}
+.chip.on{{border-color:var(--navy);color:var(--ink);background:#fff}}
 table{{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}}
-th{{font:500 10.5px 'Inter Tight',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 8px;border-bottom:1px solid var(--navy);position:sticky;top:0;background:#fff}}
-td{{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-wrap:break-word;overflow-wrap:anywhere}}
+th{{font:500 10px 'Inter Tight',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--navy);position:sticky;top:61px;background:#fff;z-index:2}}
+td{{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}}
 td i{{font-style:normal;color:var(--gray);font-size:10.5px}}
 td.n,td.d{{color:var(--gray);font-size:11.5px}}td.nm{{font-weight:400}}
 tbody tr:hover td{{background:#faf8f5}}
-.x{{border:0;background:transparent;color:var(--gray);font-size:17px;line-height:1;cursor:pointer;padding:0 4px}}.x:hover{{color:#c0392b}}
+tr[data-st=lost] td{{color:var(--gray)}}
+.st{{display:inline-flex;align-items:center;gap:6px}}.st::before{{content:"";width:7px;height:7px;border-radius:50%;flex:none}}
+.st select{{font:400 12px 'Inter Tight',Arial,sans-serif;border:0;background:transparent;padding:0;cursor:pointer;outline:0;max-width:100%}}
+{st_css}
+.since{{color:var(--gray);font-size:10.5px;margin:2px 0 0 13px}}
+.x{{border:0;background:transparent;color:#C9C5BD;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}}.x:hover{{color:#c0392b}}
 .empty{{color:var(--gray);padding:30px 0}}
 </style></head><body>
-<h1>Заявки ai2arch.ru <small>{len(rows)}</small></h1>
-<div class="bar"><a href="/lead/admin.csv">Скачать CSV</a>
-<label>Загрузить CSV<input type="file" id="imp" accept=".csv,text/csv" hidden onchange="up(this)"></label>
-<input type="text" id="q" placeholder="Поиск" oninput="f()"></div>
-<table id="t"><colgroup><col style="width:3%"><col style="width:7%"><col style="width:13%"><col style="width:16%"><col style="width:16%"><col style="width:17%"><col style="width:25%"><col style="width:3%"></colgroup>
-<thead><tr><th>№</th><th>Дата</th><th>ФИО</th><th>Контакты</th><th>Курс</th><th>Обучение</th><th>Комментарий</th><th></th></tr></thead>
+<header><a class="brand" href="https://ai2arch.ru/" target="_blank" rel="noopener"><img src="https://ai2arch.ru/images/ai2arch-sign.png" alt="" width="26" height="26"><span><b>AI2ARCH</b><small>Заявки · ai2arch.ru</small></span></a>
+<div class="tools"><input type="text" id="q" placeholder="Поиск" oninput="f()">
+<a class="ib" href="/lead/admin.csv" title="Выгрузить таблицу (CSV для Excel и Google Таблиц)" aria-label="Выгрузить">{ICON_DOWN}</a>
+<label class="ib" title="Загрузить заявки из CSV" aria-label="Загрузить">{ICON_UP}<input type="file" accept=".csv,text/csv" hidden onchange="up(this)"></label></div></header>
+<main><div class="chips" id="chips">{chips}</div>
+<table id="t"><colgroup><col style="width:3%"><col style="width:7%"><col style="width:12%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:22%"><col style="width:9%"><col style="width:2%"></colgroup>
+<thead><tr><th>№</th><th>Дата</th><th>ФИО</th><th>Контакты</th><th>Курс</th><th>Обучение</th><th>Комментарий</th><th>Статус</th><th></th></tr></thead>
 <tbody>{body}</tbody></table>
-{"" if rows else '<div class="empty">Заявок пока нет</div>'}
+{"" if rows else '<div class="empty">Заявок пока нет</div>'}</main>
 <script>
+var cur='';
 function f(){{var q=document.getElementById('q').value.toLowerCase();
-document.querySelectorAll('#t tbody tr').forEach(function(r){{r.style.display=r.textContent.toLowerCase().indexOf(q)<0?'none':''}})}}
+document.querySelectorAll('#t tbody tr').forEach(function(r){{var ok=(!cur||r.dataset.st===cur)&&r.textContent.toLowerCase().indexOf(q)>=0;r.style.display=ok?'':'none'}})}}
+document.getElementById('chips').addEventListener('click',function(e){{var b=e.target.closest('.chip');if(!b)return;
+cur=b.dataset.f;document.querySelectorAll('.chip').forEach(function(c){{c.classList.toggle('on',c===b)}});f()}});
+function setSt(id,s){{var v=s.value;fetch('/lead/status',{{method:'POST',body:JSON.stringify({{id:id,status:v}}),credentials:'same-origin'}})
+.then(function(r){{if(!r.ok)throw 0;location.reload()}}).catch(function(){{alert('Не получилось сменить статус')}})}}
 function up(i){{var x=i.files[0];if(!x)return;fetch('/lead/import',{{method:'POST',body:x,credentials:'same-origin'}})
 .then(function(r){{return r.json()}}).then(function(j){{alert('Добавлено: '+j.added+', пропущено повторов: '+j.skipped);location.reload()}})
 .catch(function(){{alert('Не получилось загрузить файл')}})}}
@@ -235,6 +277,7 @@ async def admin_csv(req):
     w = csv.writer(buf, delimiter=";")
     w.writerow([t for _, t in COLS])
     for r in rows_all():
+        r = dict(r, status=ST_LABEL.get(r.get("status"), ""))
         w.writerow([str(r.get(k, "")).replace("\n", " ") for k, _ in COLS])
     data = ("\ufeff" + buf.getvalue()).encode("utf-8")
     return web.Response(body=data, content_type="text/csv", charset="utf-8",
@@ -258,12 +301,14 @@ async def admin_import(req):
     have = {(r[0], json.loads(r[1]).get("email", "")) for r in c.execute("select ts, data from leads")}
     added = skipped = 0
     for row in rd:
-        d, ts = {}, ""
+        d, ts, st = {}, "", "new"
         for h, v in row.items():
             k = by_label.get((h or "").strip())
             v = (v or "").strip()
             if k == "ts":
                 ts = norm_ts(v)
+            elif k == "status":
+                st = ST_CODE.get(v, "new")
             elif k and v:
                 d[k] = v[:1000]
         if not d:
@@ -272,7 +317,7 @@ async def admin_import(req):
         if (ts, d.get("email", "")) in have:
             skipped += 1
             continue
-        c.execute("insert into leads(ts,ip,data,notified) values(?,?,?,1)", (ts, "import", json.dumps(d, ensure_ascii=False)))
+        c.execute("insert into leads(ts,ip,data,notified,status) values(?,?,?,1,?)", (ts, "import", json.dumps(d, ensure_ascii=False), st))
         have.add((ts, d.get("email", "")))
         added += 1
     c.commit(); c.close()
@@ -290,6 +335,20 @@ async def admin_delete(req):
     c.commit(); c.close()
     return web.json_response({"ok": True, "deleted": len(ids)})
 
+async def admin_status(req):
+    if not admin_ok(req):
+        return await deny()
+    try:
+        j = json.loads(await req.text()); i = int(j.get("id")); st = str(j.get("status"))
+    except Exception:
+        return web.json_response({"ok": False}, status=400)
+    if st not in ST_LABEL:
+        return web.json_response({"ok": False}, status=400)
+    c = db()
+    c.execute("update leads set status=?, status_ts=? where id=?", (st, time.strftime("%Y-%m-%d %H:%M:%S"), i))
+    c.commit(); c.close()
+    return web.json_response({"ok": True})
+
 app = web.Application(client_max_size=2 * 1024 * 1024)
 app.router.add_route("*", "/lead", lead)
 app.router.add_get("/lead/pending", pending)
@@ -298,5 +357,6 @@ app.router.add_get("/lead/admin", admin)
 app.router.add_get("/lead/admin.csv", admin_csv)
 app.router.add_post("/lead/import", admin_import)
 app.router.add_post("/lead/delete", admin_delete)
+app.router.add_post("/lead/status", admin_status)
 if __name__ == "__main__":
     web.run_app(app, host=os.environ.get("LEADS_HOST", "127.0.0.1"), port=PORT)
