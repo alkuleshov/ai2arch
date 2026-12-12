@@ -167,12 +167,16 @@ async def admin(req):
 .bar{{display:flex;gap:12px;align-items:center;margin:8px 0 14px;flex-wrap:wrap}}a.btn{{background:#13234B;color:#fff;padding:8px 14px;text-decoration:none;font-weight:600}}
 input{{padding:8px;border:1px solid #bbb;min-width:220px}}.wrap{{overflow:auto}}table{{border-collapse:collapse;background:#fff;min-width:900px}}
 th,td{{border:1px solid #ddd;padding:6px 9px;text-align:left;vertical-align:top;max-width:360px}}th{{background:#13234B;color:#fff;position:sticky;top:0}}
-tr:nth-child(even) td{{background:#faf8f5}}</style></head><body>
+tr:nth-child(even) td{{background:#faf8f5}}.btn2{{border:1px solid #13234B;color:#13234B;padding:7px 14px;font-weight:600;cursor:pointer}}</style></head><body>
 <h1>Заявки ai2arch.ru <small>({len(rows)})</small></h1>
 <div class="bar"><a class="btn" href="/lead/admin.csv">Скачать CSV (Excel, Google Таблицы)</a>
-<input id="q" placeholder="Поиск по таблице" oninput="f()"></div>
+<input id="q" placeholder="Поиск по таблице" oninput="f()">
+<label class="btn2">Загрузить CSV <input type="file" id="imp" accept=".csv,text/csv" hidden onchange="up(this)"></label></div>
 <div class="wrap"><table id="t"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>
-<script>function f(){{var q=document.getElementById('q').value.toLowerCase();
+<script>function up(i){{var x=i.files[0];if(!x)return;fetch('/lead/import',{{method:'POST',body:x,credentials:'same-origin'}})
+.then(function(r){{return r.json()}}).then(function(j){{alert('Добавлено: '+j.added+', пропущено повторов: '+j.skipped);location.reload()}})
+.catch(function(){{alert('Не получилось загрузить файл')}})}}
+function f(){{var q=document.getElementById('q').value.toLowerCase();
 document.querySelectorAll('#t tbody tr').forEach(function(r){{r.style.display=r.textContent.toLowerCase().indexOf(q)<0?'none':''}})}}</script>
 </body></html>"""
     return web.Response(text=page, content_type="text/html", headers={"Cache-Control": "no-store"})
@@ -189,11 +193,50 @@ async def admin_csv(req):
     return web.Response(body=data, content_type="text/csv", charset="utf-8",
                         headers={"Content-Disposition": 'attachment; filename="leads.csv"', "Cache-Control": "no-store"})
 
-app = web.Application(client_max_size=64 * 1024)
+def norm_ts(v):
+    v = (v or "").strip().replace("T", " ").replace("Z", "")
+    return v.split(".")[0] if v else time.strftime("%Y-%m-%d %H:%M:%S")
+
+async def admin_import(req):
+    """Загрузка CSV (например, выгрузки из старой Google-таблицы): колонки опознаются по названиям шапки."""
+    if not admin_ok(req):
+        return await deny()
+    raw = (await req.read()).decode("utf-8-sig", "replace")
+    sep = ";" if raw.split("\n", 1)[0].count(";") > raw.split("\n", 1)[0].count(",") else ","
+    rd = csv.DictReader(io.StringIO(raw), delimiter=sep)
+    by_label = {t: k for k, t in COLS if k != "id"}
+    by_label.update({"Дата (сервер, UTC)": "ts", "Имя": "name", "Контакт": "phone", "Документ": "certEligible",
+                     "Откуда": "source", "Продукт": "course"})
+    c = db()
+    have = {(r[0], json.loads(r[1]).get("email", "")) for r in c.execute("select ts, data from leads")}
+    added = skipped = 0
+    for row in rd:
+        d, ts = {}, ""
+        for h, v in row.items():
+            k = by_label.get((h or "").strip())
+            v = (v or "").strip()
+            if k == "ts":
+                ts = norm_ts(v)
+            elif k and v:
+                d[k] = v[:1000]
+        if not d:
+            continue
+        ts = ts or norm_ts("")
+        if (ts, d.get("email", "")) in have:
+            skipped += 1
+            continue
+        c.execute("insert into leads(ts,ip,data,notified) values(?,?,?,1)", (ts, "import", json.dumps(d, ensure_ascii=False)))
+        have.add((ts, d.get("email", "")))
+        added += 1
+    c.commit(); c.close()
+    return web.json_response({"ok": True, "added": added, "skipped": skipped})
+
+app = web.Application(client_max_size=2 * 1024 * 1024)
 app.router.add_route("*", "/lead", lead)
 app.router.add_get("/lead/pending", pending)
 app.router.add_post("/lead/ack", ack)
 app.router.add_get("/lead/admin", admin)
 app.router.add_get("/lead/admin.csv", admin_csv)
+app.router.add_post("/lead/import", admin_import)
 if __name__ == "__main__":
     web.run_app(app, host=os.environ.get("LEADS_HOST", "127.0.0.1"), port=PORT)
