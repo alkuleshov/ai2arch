@@ -194,6 +194,7 @@ footer .ft-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px 32px;ali
     <div class="pr-row main"><h3>Рабочая среда бюро</h3><p>Пособие бюро, пять инструментов под ваши стандарты, главная страница с информацией о бюро (если нужна), размещение на сервере бюро. Сервер и домен в цену не входят. Срок — 1–2 недели после последнего занятия. Добавляется в программу в конструкторе обучения и входит в тот же счёт-договор.</p><div class="sum" data-price="env">90 000 ₽</div></div>
     <div class="pr-row"><h3>Инструмент под задачу бюро</h3><p>Простой: форма, расчёт, печать и архив. Сложный: разбор PDF и сканов прямо на компьютерах бюро, своя база данных или связь с другими программами.</p><div class="sum"><span data-price="tool0">45 000 ₽</span><small>сложный — <span data-price="tool1">95 000 ₽</span></small></div></div>
     <div class="pr-row"><h3>Кабинет сотрудников</h3><p>Вход по логинам и роли вместо общего пароля, база на сервере в России (сервер оплачивает бюро).</p><div class="sum" data-price="cabinet">60 000 ₽</div></div>
+    <div class="pr-row"><h3>Агент под процесс бюро</h3><p>ИИ-агент на один процесс бюро: использует инструменты среды, правила и базу знаний бюро. <a href="/corp/agent">Как это работает</a></p><div class="sum">от <span data-price="agent">150 000 ₽</span></div></div>
     <div class="pr-row"><h3>Сопровождение среды</h3><p>Правки, обновления инструментов и промптов.</p><div class="sum"><span data-price="esup">15 000 ₽</span><small>в месяц</small></div></div>
   </div>
   <p class="note">В цену не входят сервер (хостинг) и домен: бюро заказывает и оплачивает их напрямую у провайдера. Мы подскажем, что выбрать, и разместим среду. Входит главная страница с информацией о бюро, если она нужна.</p>
@@ -228,7 +229,7 @@ footer .ft-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px 32px;ali
   var D = window.CORP_DATA || {}, E = D.env, R = window.CORP_REQ;
   var rub = function(v){ return Math.round(v).toLocaleString('ru-RU') + ' ₽'; };
   if (E) {
-    var map = { env: E.price, tool0: E.tool && E.tool[0], tool1: E.tool && E.tool[1], cabinet: E.cabinet, esup: E.support };
+    var map = { env: E.price, tool0: E.tool && E.tool[0], tool1: E.tool && E.tool[1], cabinet: E.cabinet, esup: E.support, agent: D.agent && D.agent.price };
     document.querySelectorAll('[data-price]').forEach(function(el){ var v = map[el.dataset.price]; if (typeof v === 'number') el.textContent = rub(v); });
   }
   if (R && R.name) document.getElementById('reqLine').textContent = R.name + ' · ИНН ' + R.inn + (R.ogrnip ? ' · ОГРНИП ' + R.ogrnip : '');
