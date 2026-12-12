@@ -50,7 +50,9 @@ def send_mail(lead_id, d):
     m["Subject"] = f"Заявка ai2arch.ru № {lead_id}: {title}"
     m["From"] = SMTP_USER
     m["To"] = NOTIFY_TO
-    m.set_content("\n".join(f"{label}: {d[k]}" for k, label in LABELS.items() if d.get(k)))
+    lines = [f"{label}: {d[k]}" for k, label in LABELS.items() if d.get(k)]
+    lines += ["", "Все заявки: https://leads.ai2arch.ru/admin"]
+    m.set_content("\n".join(lines))
     if SMTP_PORT == 587:
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as srv:
             srv.starttls(context=ssl.create_default_context()); srv.login(SMTP_USER, SMTP_PASS); srv.send_message(m)
