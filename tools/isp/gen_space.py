@@ -224,7 +224,7 @@ def make_slots(secs, intro, timing_md):
         md += "\n\n<<HINT>>" + hints + "<</HINT>>"
         slots.append(("Шаги на станции", tm, ends[tm], names[sn], md))
         if tm == "10:55" and nat:
-            slots.append(("Шаги на станции", "10:58", "11:00", "Наталья Павловна: 2 минуты наедине", nat))
+            slots.append(("Шаги на станции", "10:58", "11:00", "Наталья: 2 минуты наедине", nat))
     # Итог
     _, en = split_h3(secs["11:45–12:00 · Итог"])
     for title, body in en:
@@ -345,7 +345,7 @@ def build():
             print("НЕТ раздела:", title, file=sys.stderr); continue
         body.append('<section class="band sp-sec" id="%s"><div class="sp-in"><h2>%s <span style="color:var(--gray)">архив</span></h2>%s</div></section>' % (sid, html.escape(title), conv(secs[title])))
     nav = ('<a href="#prog"><b>14 дек · понедельник</b><small>сценарий занятий 5–6: Codex, презентации, тексты</small></a>'
-           '<a href="#w16"><b>16 дек · среда</b><small>черновик занятия 7: итоги блока, чек-лист, рабочая среда, регламент</small></a>'
+           '<a href="#w16"><b>16 дек · среда</b><small>черновик занятия 7: итоги блока, чек-лист, рабочая среда, агенты бюро, регламент</small></a>'
            '<a href="#d-thu"><b>10 дек · четверг</b><small>архив занятия 4, визуализации</small></a>'
            '<a href="#d-wed"><b>9 дек · среда</b><small>архив занятия 3, образы</small></a>'
            '<a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2, ниже эталон, сбои, вопросы, запросы</small></a>')
