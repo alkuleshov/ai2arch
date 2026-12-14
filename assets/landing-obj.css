@@ -156,6 +156,5 @@ html body .ai-legend-sub{font-size:11.5px !important;color:var(--ai-muted) !impo
 html body .sec.dark .grid3,html body .sec.dark .grid4,html body .sec.dark .tracks,html body .sec.dark .aud-grid{background:transparent !important;border-color:rgba(246,244,240,.28) !important}
 html body .sec.dark .grid-cell{background:transparent !important;border-color:rgba(246,244,240,.18) !important}
 
-/* официальное название программы — самая верхняя строка первого экрана */
-html body .lhero .lh-name{font-size:clamp(13px,min(1.15vw,2.1vh),16px) !important;font-weight:700;line-height:1.35;color:var(--lo-paper) !important;max-width:640px;margin:0 0 12px !important;padding-bottom:12px;border-bottom:1px solid rgba(246,244,240,.25)}
-@media (max-height:760px) and (min-width:961px){html body .lhero .lh-name{margin-bottom:8px !important;padding-bottom:8px}}
+/* официальное название программы — верхняя строка первого экрана, в стиле строки-кикера */
+html body .lhero .lh-name{font-size:12px !important;font-weight:700 !important;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;color:#AEB8D3 !important;max-width:640px;margin:0 0 6px !important;padding:0;border:0}
