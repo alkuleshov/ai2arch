@@ -13,7 +13,8 @@
   LEADS_PORT       порт, по умолчанию 8710
 Зависимость: pip install aiohttp
 """
-import os, io, csv, json, time, sqlite3, hmac, html, base64, asyncio, smtplib, ssl
+import os, io, re, csv, json, time, sqlite3, hmac, html, base64, asyncio, smtplib, ssl
+from urllib.parse import quote
 from email.message import EmailMessage
 from aiohttp import web
 
@@ -176,10 +177,38 @@ def short_ts(ts):
 def lab(label, value):
     return f'<div><i>{html.escape(label)}</i> {html.escape(value)}</div>' if value else ""
 
+COURSE_NAMES = {"Архитектура": "ИИ в архитектуре", "Редевелопмент": "ИИ в редевелопменте"}
+
+def a(href, text):
+    return f'<div><a href="{html.escape(href)}" target="_blank" rel="noopener">{html.escape(text)}</a></div>'
+
+def contact_html(r):
+    """Телефон → WhatsApp, @ник → Telegram, почта → новое письмо в Яндекс Почте."""
+    out = ""
+    ph = str(r.get("phone", "")).strip()
+    if ph.startswith("@") and re.fullmatch(r"@[A-Za-z0-9_]{4,32}", ph):
+        out += a("https://t.me/" + ph[1:], ph)
+    elif ph:
+        dg = re.sub(r"\D", "", ph)
+        if len(dg) == 11 and dg[0] == "8":
+            dg = "7" + dg[1:]
+        elif len(dg) == 10:
+            dg = "7" + dg
+        out += a("https://wa.me/" + dg, ph) if 11 <= len(dg) <= 15 else lab("", ph)
+    em = str(r.get("email", "")).strip()
+    if re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", em):
+        course = r.get("course") or COURSE_NAMES.get(r.get("source", ""), "")
+        subj = f"AI2ARCH: ваша заявка на курс «{course}»" if course else "AI2ARCH: ваша заявка"
+        mailto = f"mailto:{em}?subject={quote(subj)}&body={quote('Здравствуйте!' + chr(10) + chr(10))}"
+        out += a("https://mail.yandex.ru/compose?mailto=" + quote(mailto, safe=""), em)
+    elif em:
+        out += lab("", em)
+    return out
+
 def row_html(r):
     e = lambda k: html.escape(str(r.get(k, "")))
     i = int(r["id"]); st = r.get("status", "new")
-    contacts = lab("", r.get("phone", "")) + lab("", r.get("email", ""))
+    contacts = contact_html(r)
     course = lab("Курс:", r.get("course", "")) + lab("Трек:", r.get("track", "")) + lab("Источник:", r.get("source", ""))
     study = lab("Образование:", r.get("education", "")) + lab("Документ:", r.get("certEligible", ""))
     extra = (lab("Событие:", r.get("event", "")) + lab("Компания:", r.get("company", "")) +
@@ -233,7 +262,7 @@ table{{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}}
 th{{font:500 10px 'Inter Tight',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--navy);position:sticky;top:61px;background:#fff;z-index:2}}
 td{{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}}
 td i{{font-style:normal;color:var(--gray);font-size:10.5px}}
-td.n,td.d{{color:var(--gray);font-size:11.5px}}td.nm{{font-weight:400}}
+td.n,td.d{{color:var(--gray);font-size:11.5px}}td a{{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}}td a:hover{{color:var(--cobalt);border-color:var(--cobalt)}}td.nm{{font-weight:400}}
 tbody tr:hover td{{background:#faf8f5}}
 tr[data-st=lost] td{{color:var(--gray)}}
 .st{{display:inline-flex;align-items:center;gap:6px}}.st::before{{content:"";width:7px;height:7px;border-radius:50%;flex:none}}
