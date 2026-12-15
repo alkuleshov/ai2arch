@@ -204,6 +204,9 @@ GROUPS = [
         ("totalUp", "в т. ч. выше отм. 0,000", "text", {}),
         ("totalDown", "в т. ч. ниже отм. 0,000", "text", {}),
         ("rooms", "Количество помещений в здании / секции, шт.", "text", {"ph": "число или по секциям: секция 1 — 120; секция 2 — 98"}),
+        ("secOn", "Показатели по секциям (колонки секций в таблице ТЭП; снимите, если секция одна)", "chk", {}),
+        ("secN", "Количество секций", "sel", {"vis": "secOn", "def": "3", "opts": [["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"], ["7", "7"], ["8", "8"]]}),
+        ("secData", "Значения по секциям", "sec", {"vis": "secOn"}),
         ("mop", "Площадь МОП, м²", "num", {"vis": "res", "arc": "mop"}),
         ("commerce", "Площадь офисов / коммерции, м²", "text", {"ph": "общая площадь встроенных нежилых помещений"}),
         ("offUse", "Полезная площадь офисов, м²", "text", {"vis": "off"}),
@@ -368,7 +371,7 @@ function lc(k){var n=nn(k+'N');return isFinite(n)&&n>0?Math.round(n):(has(k)?1:0
 function nw(n){return {2:'два',3:'три',4:'четыре'}[n]||String(n);}
 function liftTotal(){return lc('liftFire')+lc('liftPass');}
 function visOk(c){if(!c)return true;return c.split('|').some(function(x){
-  return {off:isOff(),pub:isPub(),res:isRes(),tpp:on('tpp'),styl:on('styl'),bsm:on('bsm'),techRoof:on('techRoof'),heatRoof:raw('heat')==='roof',aeroYes:raw('aero')==='yes',rmix:raw('roof')==='mix',noiseHigh:raw('noise')==='high',lifts:lifts()}[x]||(x.indexOf('own:')===0&&raw(x.slice(4))==='own'&&!!F[x.slice(4)]&&visOk(F[x.slice(4)].o.vis));});}
+  return {off:isOff(),pub:isPub(),res:isRes(),tpp:on('tpp'),styl:on('styl'),secOn:on('secOn'),bsm:on('bsm'),techRoof:on('techRoof'),heatRoof:raw('heat')==='roof',aeroYes:raw('aero')==='yes',rmix:raw('roof')==='mix',noiseHigh:raw('noise')==='high',lifts:lifts()}[x]||(x.indexOf('own:')===0&&raw(x.slice(4))==='own'&&!!F[x.slice(4)]&&visOk(F[x.slice(4)].o.vis));});}
 function ow(k){return has(k+'Own')?own(k+'Own'):need(k+'Own');}
 function ows(k){if(!has(k+'Own'))return need(k+'Own');var x=raw(k+'Own');x=x.charAt(0).toUpperCase()+x.slice(1);return /[.!?…]$/.test(x)?x:x+'.';}
 function so(k){return raw(k)==='own'?ows(k):'';}
@@ -421,6 +424,10 @@ var APTF=['Студии','Однокомнатные','Евродвушки (2Е
 var APTADD=['Студии','Однокомнатные','Евродвушки (2Е)','Двухкомнатные','Евротрёшки (3Е)','Трёхкомнатные','Евро-четырёхкомнатные (4Е)','Четырёхкомнатные','Пятикомнатные и более','Пентхаусы','Двухуровневые','Свой тип'];
 function aptRows(){try{var r=JSON.parse(VAL.apt||'null');if(Array.isArray(r)&&r.length)return r;}catch(e){}return APT0.map(function(nm,i){return {nm:nm,n:VAL[APTK[i]]||''};});}
 function aptSet(r){VAL.apt=JSON.stringify(r);}
+function secN(){var n=parseInt(raw('secN'),10);return n>=2&&n<=8?n:3;}
+function secD(){try{var d=JSON.parse(VAL.secData||'{}');return d&&typeof d==='object'?d:{};}catch(e){return {};}}
+function secCells(k){if(!on('secOn'))return [];var d=secD(),a=(k&&d[k])||[],o=[],n=secN();for(var j=0;j<n;j++)o.push(a[j]==null?'':String(a[j]).trim());return o;}
+var SECR=[['foot','Площадь застройки секций, м²'],['totalUp','Общая площадь здания выше отм. 0,000, м²'],['mop','Площадь МОП, м²'],['com','Офисы / коммерция, м²'],['flats','Общая площадь квартир с коэфф. 0,3 и 0,5, м²'],['flats1','Общая площадь квартир с коэфф. 1, м²'],['flatsNo','Площадь квартир без летних помещений, м²'],['living','Жилая площадь квартир, м²'],['cnt','Количество квартир, шт']];
 function lowN(s){s=String(s||'').trim();return /^[А-ЯЁA-Z][а-яёa-z]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s;}
 function mix(){var a=[];aptRows().forEach(function(r){var x=num(r.n);if(isFinite(x)&&x>0)a.push(lowN(r.nm||'другие')+' — '+fmt(x,0)+' '+pl(x,'квартира','квартиры','квартир'));});return a;}
 function heatName(){return {roof:'автоматизированная крышная модульная котельная',itp:'индивидуальный тепловой пункт от городских тепловых сетей',apt:'поквартирные газовые котлы'}[raw('heat')]||fo('heat');}
@@ -646,26 +653,26 @@ var SECS=[
    o.push(raw('waste')==='own'?ows('waste'):raw('waste')==='chute'?R.p(['Удаление мусора предусмотрено через мусоропровод с мусорокамерой на первом этаже; вывоз выполняется специализированными службами по договору.','Мусор удаляется по мусоропроводу в мусорокамеру первого этажа и вывозится специализированными службами по договору.']):R.p(['Твёрдые коммунальные отходы удаляются в контейнеры на специально выделенной площадке прилегающей территории; вывоз выполняется специализированными службами по договору.','Мусоропровод не предусмотрен: отходы собираются в контейнеры на выделенной площадке прилегающей территории и вывозятся специализированными службами по договору.']));
    if(X.ext)o.push('Номенклатура и площади помещений приняты по заданию на проектирование и минимально необходимы для эксплуатации здания: технические помещения сгруппированы в подземной части, вспомогательные — у входной группы, что сокращает протяжённость коммуникаций и путей движения.');
    return o;}},
- {id:'tep',h:'Технико-экономические показатели',b:function(R){var o=[],r=[['№ п.п.','Наименование показателей','Ед. изм.','Показатели','Примечание']],i=0;
+ {id:'tep',h:'Технико-экономические показатели',b:function(R){var o=[],r=[['№ п.п.','Наименование показателей','Ед. изм.','Показатели'].concat(on('secOn')?Array.apply(null,Array(secN())).map(function(_,q){return 'Секция '+(q+1);}):[],['Примечание'])],i=0;
    function cell(k){if(has(k))return raw(k);need(k);return '⟦'+k+'⟧';}
    function opt(k){return has(k)?raw(k):'';}
-   function row(name,unit,val,note){i++;r.push([String(i),name,unit,val,note||'']);}
-   function sub(name,val){r.push(['','  '+name,'',val,'']);}
+   function row(name,unit,val,note,sk){i++;r.push([String(i),name,unit,val].concat(secCells(sk),[note||'']));}
+   function sub(name,val,sk){r.push(['','  '+name,'',val].concat(secCells(sk),['']));}
    if(on('styl'))row('Площадь застройки стилобата','м²',opt('styFoot'));
-   row('Площадь застройки'+(isPub()?'':' жилого дома'),'м²',cell('foot'));row('Этажность','эт.',cell('floors'));row('Количество этажей','эт.',opt('storeys'));
+   row('Площадь застройки'+(isPub()?'':' жилого дома'),'м²',cell('foot'),'','foot');row('Этажность','эт.',cell('floors'));row('Количество этажей','эт.',opt('storeys'));
    row('Высота здания:','м','');sub('архитектурная',cell('height'));sub('пожарно-техническая',cell('fireh'));
    row('Строительный объём','м³',cell('vol'));sub('в том числе выше отм. 0,000',opt('volUp'));sub('в том числе ниже отм. 0,000',opt('volDown'));
-   row('Общая площадь здания'+(isRes()?' (по СП 54.13330.2022)':''),'м²',cell('total'));sub('в том числе выше отм. 0,000',opt('totalUp'));sub('в том числе ниже отм. 0,000',opt('totalDown'));
+   row('Общая площадь здания'+(isRes()?' (по СП 54.13330.2022)':''),'м²',cell('total'));sub('в том числе выше отм. 0,000',opt('totalUp'),'totalUp');sub('в том числе ниже отм. 0,000',opt('totalDown'));
    if(on('styl'))sub('в том числе площадь эксплуатируемой кровли стилобата',opt('styRoof'));
    if(has('rooms'))row('Количество помещений в здании'+(/секц/i.test(raw('rooms'))?'':' (секции)'),'шт.',raw('rooms'));
-   if(isRes())row('Площадь помещений (МОП)','м²',opt('mop'));
+   if(isRes())row('Площадь помещений (МОП)','м²',opt('mop'),'','mop');
    if(on('styl')){if(isRes())sub('Площадь МОП в стилобатной части',opt('styMop'));row('Площадь кладовых в стилобате','м²',opt('styStor'));row('Общая площадь помещения автостоянки','м²',opt('styParkArea'));}
-   if(has('commerce'))row('Площадь офисов / коммерции','м²',raw('commerce'));
+   if(has('commerce'))row('Площадь офисов / коммерции','м²',raw('commerce'),'','com');
    if(on('styl'))sub('Площадь офисов / коммерции в стилобатной части',opt('styOff'));
    if(isOff()){row('Общая площадь офисов (арендуемых помещений)','м²',cell('office'));row('Полезная площадь офисов (арендуемых помещений)','м²',opt('offUse'));row('Расчётная площадь офисов (арендуемых помещений)','м²',opt('offCalc'));}
-   if(isRes()){row('Общая площадь квартир (с учётом летних помещений с коэфф. 0,3 и 0,5)','м²',cell('flats'));row('Общая площадь квартир (с учётом летних помещений с коэфф. 1)','м²',opt('flats1'));row('Площадь квартир (без учёта летних помещений)','м²',opt('flatsNo'));row('Жилая площадь квартир','м²',opt('living'));
-     row('Количество квартир','шт.',cell('cnt'));aptRows().forEach(function(r){var x=num(r.n);if(isFinite(x)&&x>0)sub(lowN(r.nm||'другие'),String(r.n).trim());});
-     row('Количество проживающих','чел.',opt('residents'));var ob=has('obesp')?raw('obesp'):(has('residents')&&has('flatsNo')?f1(nn('flatsNo')/nn('residents'),1):'');row('Жилищная обеспеченность','м²/чел.',ob,(!has('obesp')&&ob)?'расчёт: площадь без летних помещений / проживающие':'');}
+   if(isRes()){row('Общая площадь квартир (с учётом летних помещений с коэфф. 0,3 и 0,5)','м²',cell('flats'),'','flats');row('Общая площадь квартир (с учётом летних помещений с коэфф. 1)','м²',opt('flats1'),'','flats1');row('Площадь квартир (без учёта летних помещений)','м²',opt('flatsNo'),'','flatsNo');row('Жилая площадь квартир','м²',opt('living'),'','living');
+     row('Количество квартир','шт.',cell('cnt'),'','cnt');aptRows().forEach(function(r,qi){var x=num(r.n);if(isFinite(x)&&x>0)sub(lowN(r.nm||'другие'),String(r.n).trim(),'a'+qi);});
+     row('Количество проживающих','чел.',opt('residents'),'','res');var ob=has('obesp')?raw('obesp'):(has('residents')&&has('flatsNo')?f1(nn('flatsNo')/nn('residents'),1):'');row('Жилищная обеспеченность','м²/чел.',ob,(!has('obesp')&&ob)?'расчёт: площадь без летних помещений / проживающие':'');}
    if(isPub()&&has('cap'))row('Вместимость (пропускная способность)','',raw('cap'));
    if(isOff()||isPub()||has('workers'))row('Количество работников (рабочих мест)'+(isOff()?' офисов':''),'чел.',opt('workers'),'по заданию на проектирование');
    row('Количество машино-мест в границах участка','м/мест',opt('park'));
@@ -729,28 +736,36 @@ function form(){var host=$('groups');host.innerHTML='';
       if(f[2]==='sel')ctl='<select class="t-in" id="f_'+k+'">'+o.opts.map(function(x){return '<option value="'+x[0]+'">'+esc(x[1])+'</option>';}).join('')+'</select>';
       else if(f[2]==='area')ctl='<textarea class="t-ta" id="f_'+k+'" style="min-height:70px" placeholder="'+esc(o.ph||'')+'"></textarea>';
       else if(f[2]==='chk')ctl='<label class="ck"><input type="checkbox" id="f_'+k+'"> да</label>';
-      else if(f[2]==='apt')ctl='<div class="za" id="f_'+k+'"></div>';
+      else if(f[2]==='apt'||f[2]==='sec')ctl='<div class="za" id="f_'+k+'"></div>';
       else ctl='<input class="t-in l" id="f_'+k+'" autocomplete="off"'+(f[2]==='num'?' inputmode="decimal"':'')+' placeholder="'+esc(o.ph||'')+'">';
       r.innerHTML=(f[2]==='chk'?'<label for="f_'+k+'">'+esc(f[1])+'</label>':'<label for="f_'+k+'"'+(o.req?' class="rq"':'')+'>'+esc(f[1])+'</label>')+ctl;b.appendChild(r);
       var e=r.querySelector('#f_'+k);
-      if(f[2]==='apt')aptForm(e);
+      if(f[2]==='apt')aptForm(e);else if(f[2]==='sec')secForm(e);
       else if(f[2]==='chk'){e.checked=raw(k)==='1';e.addEventListener('change',function(){VAL[k]=e.checked?'1':'';vis();render();});}
-      else{e.value=VAL[k]!=null?VAL[k]:'';e.addEventListener(f[2]==='sel'?'change':'input',function(){VAL[k]=e.value;if(f[2]==='sel')vis();render();});}});
+      else{e.value=VAL[k]!=null?VAL[k]:'';e.addEventListener(f[2]==='sel'?'change':'input',function(){VAL[k]=e.value;if(f[2]==='sel')vis();if(k==='secN')secForm();render();});}});
     host.appendChild(d);});vis();}
+
+/* ---------- показатели по секциям ---------- */
+function secForm(el){var h=el||$('f_secData');if(!h)return;var n=secN(),d=secD(),rows=SECR.concat(aptRows().map(function(r,i){return ['a'+i,'Квартир: '+(r.nm||'тип')+', шт'];}),[['res','Количество проживающих, чел.']]);
+  h.innerHTML='<div class="t-sc"><table class="t-tbl"><thead><tr><th></th>'+Array.apply(null,Array(n)).map(function(_,q){return '<th>Секция '+(q+1)+'</th>';}).join('')+'<th>Σ</th></tr></thead><tbody>'+rows.map(function(r){var a=d[r[0]]||[],t=0,any=false;
+    var tds=Array.apply(null,Array(n)).map(function(_,q){var x=num(a[q]);if(isFinite(x)){t+=x;any=true;}return '<td><input class="t-in" data-r="'+r[0]+'" data-c="'+q+'" inputmode="decimal" value="'+esc(a[q]||'')+'"></td>';}).join('');
+    return '<tr><td class="l">'+esc(r[1])+'</td>'+tds+'<td class="out" data-s="'+r[0]+'">'+(any?fmt(t,2):'')+'</td></tr>';}).join('')+'</tbody></table></div><p class="t-hint" style="margin:6px 0 0">Σ — сумма по секциям для сверки с общим значением выше. Пустые строки в таблицу не попадают.</p>';
+  h.querySelectorAll('input').forEach(function(e){e.addEventListener('input',function(){var dd=secD(),k=e.dataset.r,a=dd[k]||[];a[+e.dataset.c]=e.value;dd[k]=a;VAL.secData=JSON.stringify(dd);
+    var t=0,any=false;for(var q=0;q<n;q++){var x=num(a[q]);if(isFinite(x)){t+=x;any=true;}}var sc=h.querySelector('[data-s="'+k+'"]');if(sc)sc.textContent=any?fmt(t,2):'';render();});});}
 
 /* ---------- квартиры по типам ---------- */
 function aptForm(el){var h=el||$('f_apt');if(!h)return;var R=aptRows();
   h.innerHTML='<div class="t-sc"><table class="t-tbl"><tbody>'+R.map(function(r,i){return '<tr><td><input class="t-in nm" data-i="'+i+'" data-k="nm" value="'+esc(r.nm||'')+'"></td><td class="n"><input class="t-in" data-i="'+i+'" data-k="n" inputmode="decimal" placeholder="шт" value="'+esc(r.n||'')+'"></td><td><button type="button" class="t-btn bx" data-i="'+i+'" title="Удалить тип">×</button></td></tr>';}).join('')+'</tbody></table></div>'+
    '<div class="t-row"><select class="t-in l" data-a="add"><option value="">＋ Добавить тип…</option>'+APTADD.map(function(t){return '<option>'+t+'</option>';}).join('')+'</select><select class="t-in l" data-a="set"><option value="">Набор типов…</option><option value="base">Как в калькуляторе ТЭП</option><option value="full">Подробный, как в балансе квартир</option></select><button type="button" class="t-btn" data-a="bal">Взять из баланса квартир</button></div><p class="t-hint" id="aptNote" style="margin:6px 0 0"></p>';
   h.querySelectorAll('input').forEach(function(e){e.addEventListener('input',function(){var r=aptRows();r[+e.dataset.i][e.dataset.k]=e.value;aptSet(r);render();});});
-  h.querySelectorAll('.bx').forEach(function(b){b.onclick=function(){var r=aptRows();if(r.length<2)return;r.splice(+b.dataset.i,1);aptSet(r);aptForm();render();};});
-  h.querySelector('[data-a=add]').onchange=function(){var x=this.value;if(!x)return;var r=aptRows();r.push({nm:x==='Свой тип'?'Новый тип':x,n:''});aptSet(r);aptForm();render();};
-  h.querySelector('[data-a=set]').onchange=function(){var x=this.value;if(!x)return;var r=aptRows();if(r.some(function(q){return q.n;})&&!confirm('Заменить список типов? Числа по текущим типам будут сброшены.')){this.value='';return;}aptSet((x==='base'?APT0:APTF).map(function(nm){return {nm:nm,n:''};}));aptForm();render();};
+  h.querySelectorAll('.bx').forEach(function(b){b.onclick=function(){var r=aptRows();if(r.length<2)return;r.splice(+b.dataset.i,1);aptSet(r);aptForm();secForm();render();};});
+  h.querySelector('[data-a=add]').onchange=function(){var x=this.value;if(!x)return;var r=aptRows();r.push({nm:x==='Свой тип'?'Новый тип':x,n:''});aptSet(r);aptForm();secForm();render();};
+  h.querySelector('[data-a=set]').onchange=function(){var x=this.value;if(!x)return;var r=aptRows();if(r.some(function(q){return q.n;})&&!confirm('Заменить список типов? Числа по текущим типам будут сброшены.')){this.value='';return;}aptSet((x==='base'?APT0:APTF).map(function(nm){return {nm:nm,n:''};}));aptForm();secForm();render();};
   h.querySelector('[data-a=bal]').onclick=function(){var b=lsGet('isp_balance_v3',null),rows=b&&b.rows?b.rows.filter(function(q){return num(q.n)>0;}):[];
     if(!rows.length){alert('В балансе квартир (Мини-инструменты) нет штук по типам. Если считали в режиме «Подобрать по структуре», нажмите там «Перенести штуки в проверку».');return;}
     aptSet(rows.map(function(q){return {nm:q.nm,n:String(q.n)};}));var s=0;rows.forEach(function(q){s+=num(q.n);});
     if(!has('cnt')){VAL.cnt=String(s);var c=$('f_cnt');if(c)c.value=VAL.cnt;}
-    aptForm();render();h.querySelector('#aptNote')&&(h=$('f_apt'));$('aptNote').textContent='Взято из баланса квартир: '+rows.length+' '+pl(rows.length,'тип','типа','типов')+', '+fmt(s,0)+' '+pl(s,'квартира','квартиры','квартир')+'.';};
+    aptForm();secForm();render();h.querySelector('#aptNote')&&(h=$('f_apt'));$('aptNote').textContent='Взято из баланса квартир: '+rows.length+' '+pl(rows.length,'тип','типа','типов')+', '+fmt(s,0)+' '+pl(s,'квартира','квартиры','квартир')+'.';};
 }
 
 /* ---------- архив калькулятора ---------- */
