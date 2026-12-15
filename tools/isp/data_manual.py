@@ -125,3 +125,5 @@ MANUALS = [
 
 from data_manual_viz import VIZ
 MANUALS.append(VIZ)
+from data_manual_14 import PRES, TEXTS
+MANUALS.extend([PRES, TEXTS])
