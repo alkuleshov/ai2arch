@@ -1052,7 +1052,8 @@ body{padding-bottom:96px}
 <li>Лист у ТВ: сводная таблица замеров (заготовка ниже), колонка «замечания к инструментам», колонка «ответственные».</li>
 <li>Ответ Ивана про сервер: от него зависит текст блока 4 (оба варианта там есть).</li>
 <li>Файл AGENTS.md из набора <code>nabor-16-12.zip</code> положить в папку ТВ-машины рядом с <code>tz_vyderzhka.txt</code> и <code>teap_obekt.csv</code> (набор понедельника). Запросы Р1 и Б1 подготовлены для общего чата, АГ1 — для Codex на ТВ.</li>
-<li>Codex в понедельник работал только в облаке. До среды получить ответ ИТ: стоит ли на машинах приложение ChatGPT с входом в аккаунт, есть ли Python, можно ли создать папку C:\ISP_AI. От ответа зависит блок 5 и «Агенты бюро»: если локального Codex нет, пилот строим как проект ChatGPT с инструкцией и файлами, а показ мини-агента на ТВ пропускаем.</li>
+<li>Codex в понедельник работал только в облаке; у бюро winget закрыт. Показ делаем на твоей машине: настрой её накануне по разделу «Справка» → «Настройка одной машины для Codex» (15–20 минут, без winget). Проверка перед занятием: в приложении новый чат в режиме «Локально», папка <code>C:\ISP_AI</code>, запрос К2 отвечает «Python есть». Если не вышло, показ мини-агента пропускаем, пилот строим как проект ChatGPT с инструкцией и файлами.</li>
+<li>Ответ ИТ бюро по Python и приложению (если пришёл): что разрешено ставить и кто ставит. Если ответ «нет», блок 5 говорим как «Codex у вас локально пока не работает, вот что нужно ИТ», без показа.</li>
 </ul>
 <p><strong>Сводная таблица замеров (на ТВ).</strong> Задача | вручную (оценка бюро) | с ИИ и проверкой (факт) | экономия на объект. Строки: сверка ТЗ и ТЭП, вопросы заказчику (7.12); серия из 5 ракурсов (10.12); пункт СП с цитатой и проверкой редакции (14.12); вариант раскладки этажа (14.12); проверка одной группы чек-листа АР (14.12).</p></div></div><p class="grp">Блок 1 · Завершение активной работы</p><div class="slot arch" id="sl2001" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">0–6 мин</span><span class="tt">Преамбула</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><div class="say"><p class="say-k">Читаю вслух <span>≈ 1 мин</span></p><p>Доброе утро. Сегодня седьмое, последнее занятие декабрьского блока. Тема по договору — «Нормы и проверка документации».</p>
 <p>Активную работу мы с вами завершили. В понедельник с Екатериной вы прошли основную практику: собрали базу норм бюро в ChatGPT, проверили раздел АР по чек-листу и завели реестр замечаний, собрали записку АР в рабочей среде и научились отвечать экспертизе строго по фактам.</p>
@@ -1209,7 +1210,22 @@ body{padding-bottom:96px}
 <li>Версия Revit.</li>
 <li>Утверждённые правки чек-листа и регламента.</li>
 <li>Замечания к инструментам (фото листа).</li>
-</ul></div></div><p class="grp">Справка</p><div class="slot arch" id="sl2022" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Python: закрыть хвосты (только если ИТ поставит Python; в основной ход не входит)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><div class="say"><p class="say-k">Читаю вслух <span>≈ 1 мин</span></p><p>В понедельник Python встал не на всех машинах. Сейчас закрываем хвосты. Кто его уже ставил, проверьте одним запросом К2, он ничего не меняет. У кого он не встал, повторите У1, я отправляю его в чат.</p>
+</ul></div></div><p class="grp">Справка</p><div class="slot arch" id="sl2022" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Настройка одной машины для Codex (без winget, 15–20 минут)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><p><strong>Порядок.</strong> Делать накануне, не на занятии. Нужны права установки на этой машине. Данных заказчика на машине не держим.</p>
+<ol>
+<li><strong>Python.</strong> python.org → Downloads → Windows → Python 3 (64-bit installer). Запустить, если есть выбор, ставить «для меня» (Install for me only), галочка «Add python.exe to PATH». Проверить в PowerShell: <code>py --version</code>.</li>
+<li><strong>Библиотеки.</strong> В PowerShell: <code>py -m pip install ezdxf openpyxl python-pptx python-docx</code>. Если ошибка сети: ИТ должны открыть pypi.org и files.pythonhosted.org.</li>
+<li><strong>Приложение Codex.</strong> Microsoft Store → поиск «Codex» (издатель OpenAI) → «Получить». Ссылка: apps.microsoft.com/detail/9plm9xgg6vks. Запустить и войти в аккаунт.</li>
+<li><strong>Папка.</strong> Создать <code>C:\ISP_AI</code>, распаковать туда набор понедельника (<code>teap_obekt.csv</code>, <code>tz_vyderzhka.txt</code>, <code>usloviya.md</code>, <code>chek_list_AR.txt</code>) и <code>AGENTS.md</code> из набора среды.</li>
+<li><strong>Режим.</strong> В приложении: добавить проект → папка <code>C:\ISP_AI</code> → новый чат → режим «Локально» (не «Облако»).</li>
+<li><strong>Проверка.</strong> Запрос К2 (проверка Python и Git). Ответ «Python есть» значит, всё работает. Затем один маленький запрос на файл, например «прочитай teap_obekt.csv и назови общую площадь».</li>
+</ol>
+<p><strong>Если не получается.</strong></p>
+<ul>
+<li>Установщик .exe блокируется: просить ИТ запустить его от администратора или разрешить; запасной вариант — переносной zip Python с python.org (без установщика, но pip придётся донастраивать).</li>
+<li>Microsoft Store закрыт: просить ИТ развернуть приложение Codex корпоративным способом (в документации OpenAI это «Deploy the Windows app»).</li>
+<li>В приложении нет режима «Локально» или есть только «Облако»: проверить, не веб-версия ли это; если приложение, то у владельца аккаунта проверить в настройках пространства пункт «Allow members to use Codex Local» (только для тарифов Business и Enterprise).</li>
+<li>Запрос У1 из набора использует winget, у бюро он закрыт: Python ставим вручную по пункту 1.</li>
+</ul></div></div><div class="slot arch" id="sl2023" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Python: закрыть хвосты (только если ИТ поставит Python; в основной ход не входит)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><div class="say"><p class="say-k">Читаю вслух <span>≈ 1 мин</span></p><p>В понедельник Python встал не на всех машинах. Сейчас закрываем хвосты. Кто его уже ставил, проверьте одним запросом К2, он ничего не меняет. У кого он не встал, повторите У1, я отправляю его в чат.</p>
 <p>Если у вас нет прав администратора, не настаиваем: назовём номера этих машин, и после занятия ИТ поставят Python сами. Ничего страшного, пока Codex справляется и через PowerShell.</p></div><p><strong>Запрос У1 · Установка Python и библиотек</strong></p>
 <div class="cp"><pre>Установи на этот компьютер Python 3 через winget (официальный пакет Python Software Foundation), затем библиотеки ezdxf, openpyxl, python-pptx, python-docx через pip.
 Сначала покажи команды и спроси подтверждение. После установки проверь, что python и библиотеки работают, и коротко ответь. Больше ничего не устанавливай и не меняй.</pre><button type="button" class="cp-b">Скопировать</button></div>
@@ -1219,7 +1235,7 @@ body{padding-bottom:96px}
 <li>Windows спрашивает права администратора, а их нет: не настаивать, записать номер машины для ИТ.</li>
 <li>winget не найден: вручную — python.org → Downloads → Windows, галочка «Add python.exe to PATH», «Install Now»; затем в PowerShell <code>py -m pip install ezdxf openpyxl python-pptx python-docx</code>.</li>
 <li>Долго качается: идём дальше, установка закончится сама; проверить запросом К2 после занятия.</li>
-</ul></div></div><div class="slot arch" id="sl2023" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Файл правил AGENTS.md (содержимое для папки ТВ)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><div class="cp"><pre># Агент «Приёмщик ТЗ» (учебный пилот)
+</ul></div></div><div class="slot arch" id="sl2024" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Файл правил AGENTS.md (содержимое для папки ТВ)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><div class="cp"><pre># Агент «Приёмщик ТЗ» (учебный пилот)
 Роль: исполнитель с регламентом. Работаешь только в этой папке. Исходные файлы не меняешь.
 Вход: tz_vyderzhka.txt (требования ТЗ) и teap_obekt.csv (ТЭП объекта). Других данных не придумываешь.
 Шаг 1. Выпиши все требования ТЗ в trebovaniya.csv: № ; требование ; цитата из ТЗ.
@@ -1229,7 +1245,7 @@ body{padding-bottom:96px}
 Шаг 5. Веди zhurnal.txt: что прочитал, какие файлы создал, какие скрипты запускал.
 Правила: нет данных, пиши «нет данных». Не округляй. Нормы не цитируй по памяти, помечай «проверить по своду».
 Перед созданием файлов спрашивай подтверждение. Ничего не устанавливай.
-Результат только предложение: принимает и подписывает человек, ГАП.</pre><button type="button" class="cp-b">Скопировать</button></div></div></div><div class="slot arch" id="sl2024" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Черновик регламента (содержимое reglament_chernovik.txt)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><div class="cp"><pre>РЕГЛАМЕНТ БЮРО ПО РАБОТЕ С ИИ (черновик для обсуждения)
+Результат только предложение: принимает и подписывает человек, ГАП.</pre><button type="button" class="cp-b">Скопировать</button></div></div></div><div class="slot arch" id="sl2025" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Черновик регламента (содержимое reglament_chernovik.txt)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><div class="cp"><pre>РЕГЛАМЕНТ БЮРО ПО РАБОТЕ С ИИ (черновик для обсуждения)
 
 1. Данные
 - В ChatGPT, Codex, Gamma и другие облачные сервисы не загружаем данные заказчика: наименование, реквизиты, ФИО, телефоны.
@@ -1268,7 +1284,7 @@ body{padding-bottom:96px}
 - [дополняется по опыту бюро]
 
 8. Копилка
-- Удачный запрос и время «до» и «после» — в банк промптов рабочей среды и в общую папку бюро.</pre><button type="button" class="cp-b">Скопировать</button></div></div></div><div class="slot arch" id="sl2025" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Запросы для показа и на будущее</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><p><strong>Запрос Р2 · Совет директоров для архитектурных решений</strong></p>
+- Удачный запрос и время «до» и «после» — в банк промптов рабочей среды и в общую папку бюро.</pre><button type="button" class="cp-b">Скопировать</button></div></div></div><div class="slot arch" id="sl2026" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Запросы для показа и на будущее</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><p><strong>Запрос Р2 · Совет директоров для архитектурных решений</strong></p>
 <div class="cp"><pre>Ты ведёшь «Совет директоров» для архитектурного бюро. На любую мою идею, решение, планировку, текст или вариант отвечаешь от пяти ролей, строго по протоколу.
 
 РОЛИ
@@ -1319,7 +1335,7 @@ body{padding-bottom:96px}
 Сохрани это в README.txt рядом со скриптом.</pre><button type="button" class="cp-b">Скопировать</button></div>
 <p><strong>Запрос Г3 · Вопросы заказчику по находкам калькулятора</strong></p>
 <div class="cp"><pre>Ниже находки калькулятора ТЭП. Составь письмо заказчику с вопросами: по одному вопросу на находку, с цифрами и ссылкой на пункт ТЗ или строку ТЭП.
-Деловой тон, без оценок и без предположений о причинах.</pre><button type="button" class="cp-b">Скопировать</button></div></div></div><div class="slot arch" id="sl2026" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Вопросы из зала (развернуть, если спросят)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><p><strong>Рабочая среда</strong></p>
+Деловой тон, без оценок и без предположений о причинах.</pre><button type="button" class="cp-b">Скопировать</button></div></div></div><div class="slot arch" id="sl2027" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Вопросы из зала (развернуть, если спросят)</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><p><strong>Рабочая среда</strong></p>
 <ul>
 <li><em>Где хранятся данные?</em> В браузере компьютера, на котором вы работали. На сервер ничего не уходит. Для общей папки — выгрузка в файл (калькулятор: JSON; замечания: CSV и JSON; промпты: JSON).</li>
 <li><em>Почему на другом компьютере нет моего расчёта?</em> Данные в браузере. Выгрузить файл на первой машине и загрузить на второй.</li>
@@ -1345,7 +1361,7 @@ body{padding-bottom:96px}
 <li><em>Кто отвечает за результат?</em> Специалист, который проверил, и ГАП, который принял.</li>
 <li><em>Нужен ли платный тариф?</em> Для занятий хватает текущего. Если общий лимит мешает работе: ChatGPT Business, место Standard 25 долларов в месяц при оплате помесячно, минимум 2 места; у каждого свой вход и лимиты, полный доступ к коннекторам.</li>
 <li><em>Что будет в феврале?</em> Анализ участка, Revit и AutoCAD с ИИ, ИИ для ГИПа, инженерные разделы, итоговая сессия с регламентом и библиотекой промптов.</li>
-</ul></div></div><div class="slot arch" id="sl2027" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Если что-то пошло не так</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><ul>
+</ul></div></div><div class="slot arch" id="sl2028" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">справка</span><span class="tt">Если что-то пошло не так</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><ul>
 <li>Нет интернета: блоки 1, 2 (кроме контрольного вопроса), 4 и 6 идут без чата; чек-лист — по <code>chek_list_AR.txt</code>.</li>
 <li>Лист замеров с понедельника не пришёл: собрать «до» и «после» по памяти пар, так и записать.</li>
 <li>Кончился лимит аккаунта: Ч1 и Ч2 не запускать, утверждать чек-лист по базовому из рабочей среды.</li>
