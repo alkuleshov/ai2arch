@@ -127,6 +127,8 @@ from data_manual_viz import VIZ
 MANUALS.append(VIZ)
 from data_manual_14 import PRES, TEXTS
 MANUALS.extend([PRES, TEXTS])
+from data_manual_zamery import ZAMERY
+MANUALS.append(ZAMERY)
 
 from data_manual_chat import apply as _apply_chat
 _apply_chat(MANUALS)
