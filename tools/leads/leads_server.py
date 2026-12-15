@@ -13,7 +13,8 @@
   LEADS_PORT       порт, по умолчанию 8710
 Зависимость: pip install aiohttp
 """
-import os, io, csv, json, time, sqlite3, hmac, html, base64, asyncio, smtplib, ssl
+import os, io, re, csv, calendar, json, time, sqlite3, hmac, html, base64, asyncio, smtplib, ssl
+from urllib.parse import quote
 from email.message import EmailMessage
 from aiohttp import web
 
@@ -42,7 +43,7 @@ def db():
     os.makedirs(os.path.dirname(DB), exist_ok=True)
     c = sqlite3.connect(DB)
     c.execute("create table if not exists leads(id integer primary key, ts text, ip text, data text)")
-    for col in ("notified integer default 0", "status text default 'new'", "status_ts text"):
+    for col in ("notified integer default 0", "status text default 'new'", "status_ts text", "answered_ts text"):
         try:
             c.execute("alter table leads add column " + col)
         except sqlite3.OperationalError:
@@ -104,7 +105,7 @@ async def lead(req):
         return web.json_response({"ok": False}, status=400, headers=h)
     c = db()
     cur = c.execute("insert into leads(ts,ip,data) values(?,?,?)",
-                    (time.strftime("%Y-%m-%d %H:%M:%S"), ip, json.dumps(d, ensure_ascii=False)))
+                    (time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()), ip, json.dumps(d, ensure_ascii=False)))
     lead_id = cur.lastrowid
     c.commit(); c.close()
     asyncio.create_task(notify_mail(lead_id, d))
@@ -137,7 +138,7 @@ async def ack(req):
 COLS = [("id", "№"), ("ts", "Дата"), ("name", "ФИО"), ("phone", "Телефон"), ("email", "Email"),
         ("education", "Образование"), ("certEligible", "Право на удостоверение"), ("comment", "Комментарий"),
         ("source", "Источник"), ("course", "Курс"), ("track", "Трек"),
-        ("company", "Компания"), ("inn", "ИНН"), ("sum", "Сумма"), ("event", "Событие"), ("status", "Статус")]
+        ("company", "Компания"), ("inn", "ИНН"), ("sum", "Сумма"), ("event", "Событие"), ("status", "Статус"), ("answered_ts", "Отвечено")]
 
 def admin_ok(req):
     h = req.headers.get("Authorization", "")
@@ -151,12 +152,12 @@ def admin_ok(req):
 
 def rows_all():
     c = db()
-    rows = c.execute("select id, ts, data, status, status_ts from leads order by id desc").fetchall()
+    rows = c.execute("select id, ts, data, status, status_ts, answered_ts from leads order by id desc").fetchall()
     c.close()
     out = []
-    for i, ts, data, st, st_ts in rows:
+    for i, ts, data, st, st_ts, ans in rows:
         d = json.loads(data); d["id"] = i; d["ts"] = ts
-        d["status"] = st if st in ST_LABEL else "new"; d["status_ts"] = st_ts or ""
+        d["status"] = st if st in ST_LABEL else "new"; d["status_ts"] = st_ts or ""; d["answered_ts"] = ans or ""
         out.append(d)
     return out
 
@@ -165,21 +166,53 @@ async def deny():
     return web.Response(status=401, headers={"WWW-Authenticate": 'Basic realm="ai2arch leads"'}, text="Нужен пароль")
 
 def short_ts(ts):
-    # 2026-12-12 15:44:26 -> 12.12.26 15:44
+    """Время в базе — по Гринвичу (UTC); на странице показываем московское: 2026-12-12 15:44:26 → 12.12.26 18:44"""
     try:
-        d, t = ts.split(" ")
-        y, m, dd = d.split("-")
-        return f"{dd}.{m}.{y[2:]} {t[:5]}"
+        t = time.strptime(ts[:19], "%Y-%m-%d %H:%M:%S")
+        return time.strftime("%d.%m.%y %H:%M", time.gmtime(calendar.timegm(t) + 3 * 3600))
     except Exception:
         return ts
 
 def lab(label, value):
     return f'<div><i>{html.escape(label)}</i> {html.escape(value)}</div>' if value else ""
 
+COURSE_NAMES = {"Архитектура": "ИИ в архитектуре", "Редевелопмент": "ИИ в редевелопменте"}
+
+def a(href, text):
+    return f'<div><a href="{html.escape(href)}" target="_blank" rel="noopener">{html.escape(text)}</a></div>'
+
+def contact_html(r):
+    """Телефон → WhatsApp, @ник → Telegram, почта → новое письмо в Яндекс Почте."""
+    out = ""
+    ph = str(r.get("phone", "")).strip()
+    if ph.startswith("@") and re.fullmatch(r"@[A-Za-z0-9_]{4,32}", ph):
+        out += a("https://t.me/" + ph[1:], ph)
+    elif ph:
+        dg = re.sub(r"\D", "", ph)
+        if len(dg) == 11 and dg[0] == "8":
+            dg = "7" + dg[1:]
+        elif len(dg) == 10:
+            dg = "7" + dg
+        if 11 <= len(dg) <= 15:
+            out += (f'<div>{html.escape(ph)}<span class="cl">'
+                    f'<a href="https://t.me/+{dg}" target="_blank" rel="noopener" title="Открыть чат в Telegram по номеру">Telegram</a>'
+                    f'<a href="https://wa.me/{dg}" target="_blank" rel="noopener" title="Открыть чат в WhatsApp">WhatsApp</a></span></div>')
+        else:
+            out += lab("", ph)
+    em = str(r.get("email", "")).strip()
+    if re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", em):
+        course = r.get("course") or COURSE_NAMES.get(r.get("source", ""), "")
+        subj = f"AI2ARCH: ваша заявка на курс «{course}»" if course else "AI2ARCH: ваша заявка"
+        mailto = f"mailto:{em}?subject={quote(subj)}&body={quote('Здравствуйте!' + chr(10) + chr(10))}"
+        out += a("https://mail.yandex.ru/compose?mailto=" + quote(mailto, safe=""), em)
+    elif em:
+        out += lab("", em)
+    return out
+
 def row_html(r):
     e = lambda k: html.escape(str(r.get(k, "")))
     i = int(r["id"]); st = r.get("status", "new")
-    contacts = lab("", r.get("phone", "")) + lab("", r.get("email", ""))
+    contacts = contact_html(r)
     course = lab("Курс:", r.get("course", "")) + lab("Трек:", r.get("track", "")) + lab("Источник:", r.get("source", ""))
     study = lab("Образование:", r.get("education", "")) + lab("Документ:", r.get("certEligible", ""))
     extra = (lab("Событие:", r.get("event", "")) + lab("Компания:", r.get("company", "")) +
@@ -187,9 +220,14 @@ def row_html(r):
     note = (f'<div>{e("comment")}</div>' if r.get("comment") else "") + extra
     opts = "".join(f'<option value="{k}"{" selected" if k == st else ""}>{t}</option>' for k, t, _ in STATUSES)
     since = f'<div class="since">с {html.escape(short_ts(r["status_ts"]))}</div>' if r.get("status_ts") else ""
+    if r.get("answered_ts"):
+        ans = (f'<button class="ans on" onclick="ans({i},0)" title="Снять отметку">✓ Отвечено '
+               f'{html.escape(short_ts(r["answered_ts"])[:5])}</button>')
+    else:
+        ans = f'<button class="ans" onclick="ans({i},1)" title="Отметить, что вы ответили на заявку">○ Не отвечено</button>'
     return (f'<tr data-st="{st}"><td class="n">{i}</td><td class="d">{html.escape(short_ts(r["ts"]))}</td>'
             f'<td class="nm">{e("name")}</td><td>{contacts}</td><td>{course}</td><td>{study}</td><td>{note}</td>'
-            f'<td><span class="st st-{st}"><select onchange="setSt({i},this)" aria-label="Статус">{opts}</select></span>{since}</td>'
+            f'<td><span class="st st-{st}"><select onchange="setSt({i},this)" aria-label="Статус">{opts}</select></span>{since}{ans}</td>'
             f'<td><button class="x" title="Удалить" onclick="del({i})">×</button></td></tr>')
 
 ICON_DOWN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>'
@@ -233,13 +271,16 @@ table{{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}}
 th{{font:500 10px 'Inter Tight',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--navy);position:sticky;top:61px;background:#fff;z-index:2}}
 td{{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}}
 td i{{font-style:normal;color:var(--gray);font-size:10.5px}}
-td.n,td.d{{color:var(--gray);font-size:11.5px}}td.nm{{font-weight:400}}
+td.n,td.d{{color:var(--gray);font-size:11.5px}}td a{{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}}td a:hover{{color:var(--cobalt);border-color:var(--cobalt)}}td.nm{{font-weight:400}}
 tbody tr:hover td{{background:#faf8f5}}
 tr[data-st=lost] td{{color:var(--gray)}}
 .st{{display:inline-flex;align-items:center;gap:6px}}.st::before{{content:"";width:7px;height:7px;border-radius:50%;flex:none}}
 .st select{{font:400 12px 'Inter Tight',Arial,sans-serif;border:0;background:transparent;padding:0;cursor:pointer;outline:0;max-width:100%}}
 {st_css}
 .since{{color:var(--gray);font-size:10.5px;margin:2px 0 0 13px}}
+.ans{{display:block;margin:6px 0 0 13px;padding:0;border:0;background:transparent;font:400 10.5px 'Inter Tight',Arial,sans-serif;color:var(--cobalt);cursor:pointer;text-align:left;white-space:nowrap}}.ans:hover{{text-decoration:underline}}
+.ans.on{{color:#2E8B57;border-bottom-color:transparent}}.ans.on:hover{{color:var(--gray)}}
+.cl{{display:flex;gap:10px;margin-top:1px}}.cl a{{font-size:10.5px;color:var(--gray)!important;border-bottom-color:transparent!important}}.cl a:hover{{color:var(--cobalt)!important}}
 .x{{border:0;background:transparent;color:#C9C5BD;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}}.x:hover{{color:#c0392b}}
 .empty{{color:var(--gray);padding:30px 0}}
 </style></head><body>
@@ -248,7 +289,7 @@ tr[data-st=lost] td{{color:var(--gray)}}
 <a class="ib" href="/lead/admin.csv" title="Выгрузить таблицу (CSV для Excel и Google Таблиц)" aria-label="Выгрузить">{ICON_DOWN}</a>
 <label class="ib" title="Загрузить заявки из CSV" aria-label="Загрузить">{ICON_UP}<input type="file" accept=".csv,text/csv" hidden onchange="up(this)"></label></div></header>
 <main><div class="chips" id="chips">{chips}</div>
-<table id="t"><colgroup><col style="width:3%"><col style="width:7%"><col style="width:12%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:22%"><col style="width:9%"><col style="width:2%"></colgroup>
+<table id="t"><colgroup><col style="width:3%"><col style="width:7%"><col style="width:12%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:20%"><col style="width:11%"><col style="width:2%"></colgroup>
 <thead><tr><th>№</th><th>Дата</th><th>ФИО</th><th>Контакты</th><th>Курс</th><th>Обучение</th><th>Комментарий</th><th>Статус</th><th></th></tr></thead>
 <tbody>{body}</tbody></table>
 {"" if rows else '<div class="empty">Заявок пока нет</div>'}</main>
@@ -260,6 +301,8 @@ document.getElementById('chips').addEventListener('click',function(e){{var b=e.t
 cur=b.dataset.f;document.querySelectorAll('.chip').forEach(function(c){{c.classList.toggle('on',c===b)}});f()}});
 function setSt(id,s){{var v=s.value;fetch('/lead/status',{{method:'POST',body:JSON.stringify({{id:id,status:v}}),credentials:'same-origin'}})
 .then(function(r){{if(!r.ok)throw 0;location.reload()}}).catch(function(){{alert('Не получилось сменить статус')}})}}
+function ans(id,on){{fetch('/lead/answered',{{method:'POST',body:JSON.stringify({{id:id,on:on}}),credentials:'same-origin'}})
+.then(function(r){{if(!r.ok)throw 0;location.reload()}}).catch(function(){{alert('Не получилось поставить отметку')}})}}
 function up(i){{var x=i.files[0];if(!x)return;fetch('/lead/import',{{method:'POST',body:x,credentials:'same-origin'}})
 .then(function(r){{return r.json()}}).then(function(j){{alert('Добавлено: '+j.added+', пропущено повторов: '+j.skipped);location.reload()}})
 .catch(function(){{alert('Не получилось загрузить файл')}})}}
@@ -285,7 +328,7 @@ async def admin_csv(req):
 
 def norm_ts(v):
     v = (v or "").strip().replace("T", " ").replace("Z", "")
-    return v.split(".")[0] if v else time.strftime("%Y-%m-%d %H:%M:%S")
+    return v.split(".")[0] if v else time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
 
 async def admin_import(req):
     """Загрузка CSV (например, выгрузки из старой Google-таблицы): колонки опознаются по названиям шапки."""
@@ -301,12 +344,14 @@ async def admin_import(req):
     have = {(r[0], json.loads(r[1]).get("email", "")) for r in c.execute("select ts, data from leads")}
     added = skipped = 0
     for row in rd:
-        d, ts, st = {}, "", "new"
+        d, ts, st, ans = {}, "", "new", None
         for h, v in row.items():
             k = by_label.get((h or "").strip())
             v = (v or "").strip()
             if k == "ts":
                 ts = norm_ts(v)
+            elif k == "answered_ts":
+                ans = norm_ts(v) if v else None
             elif k == "status":
                 st = ST_CODE.get(v, "new")
             elif k and v:
@@ -317,7 +362,7 @@ async def admin_import(req):
         if (ts, d.get("email", "")) in have:
             skipped += 1
             continue
-        c.execute("insert into leads(ts,ip,data,notified,status) values(?,?,?,1,?)", (ts, "import", json.dumps(d, ensure_ascii=False), st))
+        c.execute("insert into leads(ts,ip,data,notified,status,answered_ts) values(?,?,?,1,?,?)", (ts, "import", json.dumps(d, ensure_ascii=False), st, ans))
         have.add((ts, d.get("email", "")))
         added += 1
     c.commit(); c.close()
@@ -345,7 +390,23 @@ async def admin_status(req):
     if st not in ST_LABEL:
         return web.json_response({"ok": False}, status=400)
     c = db()
-    c.execute("update leads set status=?, status_ts=? where id=?", (st, time.strftime("%Y-%m-%d %H:%M:%S"), i))
+    c.execute("update leads set status=?, status_ts=? where id=?", (st, time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()), i))
+    c.commit(); c.close()
+    return web.json_response({"ok": True})
+
+async def admin_answered(req):
+    """Отметка «отвечено». Новая заявка при этом сама переходит в «На связи»."""
+    if not admin_ok(req):
+        return await deny()
+    try:
+        j = json.loads(await req.text()); i = int(j.get("id")); on = bool(j.get("on"))
+    except Exception:
+        return web.json_response({"ok": False}, status=400)
+    now = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
+    c = db()
+    c.execute("update leads set answered_ts=? where id=?", (now if on else None, i))
+    if on:
+        c.execute("update leads set status='contact', status_ts=? where id=? and (status='new' or status is null)", (now, i))
     c.commit(); c.close()
     return web.json_response({"ok": True})
 
@@ -358,5 +419,6 @@ app.router.add_get("/lead/admin.csv", admin_csv)
 app.router.add_post("/lead/import", admin_import)
 app.router.add_post("/lead/delete", admin_delete)
 app.router.add_post("/lead/status", admin_status)
+app.router.add_post("/lead/answered", admin_answered)
 if __name__ == "__main__":
     web.run_app(app, host=os.environ.get("LEADS_HOST", "127.0.0.1"), port=PORT)
