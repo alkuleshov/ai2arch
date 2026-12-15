@@ -345,8 +345,8 @@ def build():
         if title not in secs:
             print("НЕТ раздела:", title, file=sys.stderr); continue
         body.append('<section class="band sp-sec" id="%s"><div class="sp-in"><h2>%s <span style="color:var(--gray)">архив</span></h2>%s</div></section>' % (sid, html.escape(title), conv(secs[title])))
-    nav = ('<a href="#prog"><b>14 дек · понедельник</b><small>сценарий занятий 5–6: Codex, презентации, тексты</small></a>'
-           '<a href="#w16"><b>16 дек · среда</b><small>черновик занятия 7: итоги блока, чек-лист, рабочая среда, агенты бюро, регламент</small></a>'
+    nav = ('<a href="#w16"><b>16 дек · среда</b><small>занятие 7: итоги блока, чек-лист, рабочая среда, агенты бюро, регламент</small></a>'
+           '<a href="#prog"><b>14 дек · понедельник</b><small>сценарий занятий 5–6: Codex, презентации, тексты</small></a>'
            '<a href="#d-thu"><b>10 дек · четверг</b><small>архив занятия 4, визуализации</small></a>'
            '<a href="#d-wed"><b>9 дек · среда</b><small>архив занятия 3, образы</small></a>'
            '<a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2, ниже эталон, сбои, вопросы, запросы</small></a>')
@@ -434,6 +434,7 @@ html,body,button,a,summary,input,select,label{{touch-action:manipulation;-webkit
   }}
   document.getElementById('jump').onclick=function(){{ var t=curEl||slots[0]; openSlot(t,true); }};
   tick(); openSlot(curEl||slots[0],false); setInterval(tick, 20000);
+  if(!location.hash){{ setTimeout(function(){{ var o=document.querySelector('.slot.on'); if(o) o.scrollIntoView({{block:'start'}}); }},60); }}
 }})();
 </script>
 <script>/* фиксированный масштаб на iPad: без зума двойным касанием и щипком */
