@@ -76,7 +76,7 @@ BODY = r"""
 <div class="t-pane on" id="p1" data-m="fact"><section class="t-sec"><h2>Баланс <span style="color:var(--gray)">типов квартир</span></h2>
 <div class="b-seg"><button type="button" data-m="fact" class="on">Проверить квартирографию</button><button type="button" data-m="plan">Подобрать по структуре</button></div>
 <p class="t-hint b-fact">Введите по каждому типу число квартир и среднюю площадь одной квартиры (например, студии 29 м²). Доли и общая площадь считаются сами. «Цель» — доля типа по ТЗ в процентах по числу квартир, поле можно оставить пустым.</p>
-<p class="t-hint b-plan">Задайте целевую структуру в процентах и общее число квартир или общую площадь квартир. Калькулятор посчитает, сколько квартир каждого типа нужно в штуках, и какая выйдет площадь. Штуки округляются до целых так, чтобы сумма сошлась с итогом.</p>
+<p class="t-hint b-plan">Если в ТЗ площадь типа дана диапазоном, впишите «от» и «до»: расчёт идёт по среднему, а рядом показывается диапазон. В колонке «Группа» можно объединить типы (например, «студии и однокомнатные») и задать долю группы по ТЗ. Задайте целевую структуру в процентах и общее число квартир или общую площадь квартир. Калькулятор посчитает, сколько квартир каждого типа нужно в штуках, и какая выйдет площадь. Штуки округляются до целых так, чтобы сумма сошлась с итогом.</p>
 <div class="b-plan b-grid">
 <div class="f"><label for="bScope">Считаем на</label><select class="t-in l" id="bScope"><option value="здание">здание</option><option value="этаж">этаж</option><option value="секцию">секцию</option></select></div>
 <div class="f"><label for="bKnown">Известно</label><select class="t-in l" id="bKnown"><option value="n">общее число квартир</option><option value="s">общая площадь квартир</option><option value="ns">и число, и площадь</option></select></div>
@@ -86,6 +86,7 @@ BODY = r"""
 </div>
 <p class="t-hint b-plan" id="bNeed" style="margin-top:8px"></p>
 <div class="t-sc"><table class="t-tbl" id="bal"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="b-plan" id="bGrp"></div>
 <div class="b-warn" id="bWarn" hidden></div>
 <p class="t-hint" id="balNote" style="margin-top:10px"></p>
 <div class="t-row"><select class="t-in l" id="bAdd" style="width:auto;height:34px"></select><select class="t-in l" id="bSet" style="width:auto;height:34px"><option value="">Набор типов…</option><option value="base">Как в калькуляторе ТЭП: 4 типа</option><option value="full">Подробный: евро отдельно, 4-комнатные, пентхаусы</option></select></div>
@@ -125,10 +126,11 @@ var BK='isp_balance_v3';
 var PRESET={base:['Студии','Однокомнатные','Двухкомнатные и евро','Трёхкомнатные и более'],
   full:['Студии','Однокомнатные','Евродвушки (2Е)','Двухкомнатные','Евротрёшки (3Е)','Трёхкомнатные','Четырёхкомнатные и более','Пентхаусы']};
 var ADDT=['Студии','Однокомнатные','Евродвушки (2Е)','Двухкомнатные','Евротрёшки (3Е)','Трёхкомнатные','Евро-четырёхкомнатные (4Е)','Четырёхкомнатные','Пятикомнатные и более','Пентхаусы','Двухуровневые','Свой тип'];
-function brow(nm){return {nm:nm,n:'',a:'',t:'',q:''};}
+function brow(nm){return {nm:nm,n:'',a:'',t:'',q:'',lo:'',hi:'',g:''};}
 var B=lsGet(BK,null);
 if(!B||!B.rows||!B.rows.length){B={m:'fact',sc:'здание',kn:'n',by:'cnt',N:'',A:'',rows:PRESET.base.map(brow)};
   var o2=lsGet('isp_balance_v2',null);if(o2&&o2.length)B.rows.forEach(function(r,i){r.n=o2[i*3]||'';r.a=o2[i*3+1]||'';r.t=o2[i*3+2]||'';});}
+if(!B.gt)B.gt={};
 function bsave(){lsSet(BK,B);}
 function sum(v){var s=0;v.forEach(function(x){if(isFinite(x))s+=x;});return s;}
 function low(s){s=String(s||'').trim()||'тип без названия';return s.charAt(0).toLowerCase()+s.slice(1);}
@@ -141,7 +143,7 @@ var p1=$('p1'),bt=document.querySelector('#bal thead'),bb=document.querySelector
 $('bAdd').innerHTML='<option value="">＋ Добавить тип…</option>'+ADDT.map(function(t){return '<option>'+t+'</option>';}).join('');
 function flags(){var P=B.by!=='area',Q=B.by!=='cnt';return {P:P,Q:Q,kN:B.kn!=='s',kS:B.kn!=='n',
   needA:!P||B.kn==='s',showA:!(P&&Q&&B.kn==='ns'),calcAvg:Q&&B.kn!=='n'};}
-function inp(i,k,cls){return '<input class="t-in'+(cls?' '+cls:'')+'" data-i="'+i+'" data-k="'+k+'" value="'+esc(B.rows[i][k]||'')+'"'+(k==='nm'?'':' inputmode="decimal"')+'>';}
+function inp(i,k,cls){return '<input class="t-in'+(cls?' '+cls:'')+'" data-i="'+i+'" data-k="'+k+'" value="'+esc(B.rows[i][k]||'')+'"'+(k==='nm'||k==='g'?'':' inputmode="decimal"')+'>';}
 function cell(id){return '<td id="'+id+'"></td>';}
 function brender(){
   p1.dataset.m=B.m;document.querySelectorAll('.b-seg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===B.m);});
@@ -153,18 +155,23 @@ function brender(){
     bb.innerHTML=B.rows.map(function(r,i){return '<tr><td>'+inp(i,'nm','nm l')+'</td><td>'+inp(i,'n')+'</td><td>'+inp(i,'a')+'</td><td>'+inp(i,'t')+'</td>'+cell('bs'+i)+cell('bp'+i)+cell('bv'+i)+cell('bd'+i)+'<td><button type="button" class="t-btn bx" data-i="'+i+'" title="Удалить тип">×</button></td></tr>';}).join('');
     bf.innerHTML='<tr><td>Итого</td>'+cell('fn')+cell('fa')+cell('ft')+cell('fs')+cell('fp')+cell('fv')+'<td></td><td></td></tr>';
   }else{
-    h='<th>Тип</th>'+(F.P?'<th>Цель, % по числу</th>':'')+(F.Q?'<th>Цель, % по площади</th>':'')+(F.showA?'<th>Средняя площадь одной квартиры, м²</th>':'')+
-      '<th>Квартир, шт</th><th>Общая площадь типа, м²</th>'+(F.calcAvg?'<th>Средняя площадь по расчёту, м²</th>':'')+'<th>Доля по числу</th><th>Доля по площади</th>'+x;
-    bb.innerHTML=B.rows.map(function(r,i){return '<tr><td>'+inp(i,'nm','nm l')+'</td>'+(F.P?'<td>'+inp(i,'t')+'</td>':'')+(F.Q?'<td>'+inp(i,'q')+'</td>':'')+(F.showA?'<td>'+inp(i,'a')+'</td>':'')+
-      '<td id="rn'+i+'" class="out"></td>'+cell('rv'+i)+(F.calcAvg?cell('ra'+i):'')+cell('rs'+i)+cell('rp'+i)+'<td><button type="button" class="t-btn bx" data-i="'+i+'" title="Удалить тип">×</button></td></tr>';}).join('');
-    bf.innerHTML='<tr><td>Итого</td>'+(F.P?cell('gt'):'')+(F.Q?cell('gq'):'')+(F.showA?'<td></td>':'')+'<td id="gn" class="out"></td>'+cell('gv')+(F.calcAvg?cell('ga'):'')+cell('gs')+cell('gp')+'<td></td></tr>';
+    h='<th>Тип</th><th>Группа</th>'+(F.P?'<th>Цель, % по числу</th>':'')+(F.Q?'<th>Цель, % по площади</th>':'')+(F.showA?'<th>Средняя площадь одной квартиры, м²</th><th>Диапазон площади: от, м²</th><th>до, м²</th>':'')+
+      '<th>Квартир, шт</th><th class="b-rg">Диапазон, шт</th><th>Общая площадь типа, м²</th>'+(F.calcAvg?'<th>Средняя площадь по расчёту, м²</th>':'')+'<th>Доля по числу</th><th>Доля по площади</th>'+x;
+    bb.innerHTML=B.rows.map(function(r,i){return '<tr><td>'+inp(i,'nm','nm l')+'</td><td>'+inp(i,'g','nm l')+'</td>'+(F.P?'<td>'+inp(i,'t')+'</td>':'')+(F.Q?'<td>'+inp(i,'q')+'</td>':'')+(F.showA?'<td>'+inp(i,'a')+'</td><td>'+inp(i,'lo')+'</td><td>'+inp(i,'hi')+'</td>':'')+
+      '<td id="rn'+i+'" class="out"></td><td id="rg'+i+'" class="b-rg"></td>'+cell('rv'+i)+(F.calcAvg?cell('ra'+i):'')+cell('rs'+i)+cell('rp'+i)+'<td><button type="button" class="t-btn bx" data-i="'+i+'" title="Удалить тип">×</button></td></tr>';}).join('');
+    bf.innerHTML='<tr><td>Итого</td><td></td>'+(F.P?cell('gt'):'')+(F.Q?cell('gq'):'')+(F.showA?'<td></td><td></td><td></td>':'')+'<td id="gn" class="out"></td><td id="gg" class="b-rg"></td>'+cell('gv')+(F.calcAvg?cell('ga'):'')+cell('gs')+cell('gp')+'<td></td></tr>';
     $('bNeed').textContent=F.showA?(F.needA?'Средняя площадь одной квартиры нужна по каждому типу: без неё площадь не перевести в штуки.':'Средняя площадь типов необязательна: с ней посчитается площадь квартир по типам.'+(F.Q?' Тогда же сверятся доли по площади.':(F.kS?' Тогда же сверится общая площадь.':''))):'Средняя площадь каждого типа считается сама: из общей площади и долей по площади.';
   }
   bt.innerHTML='<tr>'+h+'</tr>';
+  var gl=groupList();
+  $('bGrp').innerHTML=gl.length?'<p class="t-hint" style="margin:12px 0 6px">Группы типов (по ТЗ): впишите целевую долю группы, и калькулятор проверит, что доли типов в ней сходятся с группой.</p><div class="t-sc"><table class="t-tbl" id="bGt"><thead><tr><th>Группа</th><th>Цель, %</th><th>Сумма долей типов, %</th><th>Квартир, шт</th><th>Доля по числу, %</th><th>Доля по площади, %</th></tr></thead><tbody>'+gl.map(function(g,k){return '<tr><td class="l">'+esc(g)+'</td><td><input class="t-in" data-g="'+esc(g)+'" inputmode="decimal" value="'+esc(B.gt[g]||'')+'"></td><td id="gq'+k+'"></td><td id="gn'+k+'"></td><td id="gs'+k+'"></td><td id="gp'+k+'"></td></tr>';}).join('')+'</tbody></table></div>':'';
+  $('bGrp').querySelectorAll('input').forEach(function(el){el.addEventListener('input',function(){B.gt[el.dataset.g]=el.value;bsave();bcalc();});});
+  bb.querySelectorAll('input[data-k=g]').forEach(function(el){el.addEventListener('change',brender);});
   bb.querySelectorAll('input').forEach(function(el){el.addEventListener('input',function(){B.rows[+el.dataset.i][el.dataset.k]=el.value;bsave();bcalc();});});
   bb.querySelectorAll('.bx').forEach(function(b){b.onclick=function(){if(B.rows.length<2)return;B.rows.splice(+b.dataset.i,1);bsave();brender();};});
   bcalc();
 }
+function groupList(){var o=[];B.rows.forEach(function(r){var g=String(r.g||'').trim();if(g&&o.indexOf(g)<0)o.push(g);});return o;}
 function wrow(k,s,label){return '<div>Сумма долей '+label+' — '+fmt(s,1)+' %, а должна быть 100 %.<button type="button" class="t-btn bnorm" data-k="'+k+'">Нормализовать до 100 %</button></div>';}
 function showWarn(err,warn){var w=$('bWarn'),h=err.map(function(e){return '<div>'+e+'</div>';}).join('')+warn.map(function(x){return wrow(x[0],x[1],x[0]==='t'?'по числу':'по площади');}).join('');
   w.innerHTML=h;w.hidden=!h;w.querySelectorAll('.bnorm').forEach(function(b){b.onclick=function(){norm(b.dataset.k);};});}
@@ -190,9 +197,23 @@ function factCalc(){
   LAST={head:['Тип','Квартир, шт','Средняя площадь одной квартиры, м²','Цель, % по числу','Доля по числу, %','Доля по площади, %','Общая площадь типа, м²','Δ к цели, п.п.'],rows:rows,
     foot:['Итого',cut(N,0),N>0&&A>0?cut(A/N,1):'',anyT?cut(tg,1):'',N>0?'100':'',A>0?'100':'',A>0?cut(A,1):'',''],text:$('balNote').textContent};
 }
+function core(a){var n,A;var R=B.rows,F=flags(),N=num(B.N),S=num(B.A);
+  var p=R.map(function(r){var v=num(r.t);return isFinite(v)&&v>0?v:0;}),q=R.map(function(r){var v=num(r.q);return isFinite(v)&&v>0?v:0;});
+  if(F.P){
+      var Nt=F.kN?Math.round(N):Math.round(S/sum(p.map(function(x,j){return x>0?x/100*a[j]:0;})));
+      n=lr(Nt,p);
+      A=(F.Q&&F.kS)?q.map(function(x){return S*x/100;}):n.map(function(k,j){return isFinite(a[j])?k*a[j]:NaN;});
+    }else if(F.kS){
+      A=q.map(function(x){return S*x/100;});var raw=A.map(function(x,j){return x>0?x/a[j]:0;});n=lr(Math.round(sum(raw)),raw);
+    }else{
+      n=lr(Math.round(N),q.map(function(x,j){return x>0?x/a[j]:0;}));A=n.map(function(k,j){return k*a[j];});
+    }
+  return {n:n,A:A};}
 function planCalc(){
   var R=B.rows,F=flags(),L=R.length,i;
-  var p=R.map(function(r){var v=num(r.t);return isFinite(v)&&v>0?v:0;}),q=R.map(function(r){var v=num(r.q);return isFinite(v)&&v>0?v:0;}),a=R.map(function(r){var v=num(r.a);return isFinite(v)&&v>0?v:NaN;});
+  var p=R.map(function(r){var v=num(r.t);return isFinite(v)&&v>0?v:0;}),q=R.map(function(r){var v=num(r.q);return isFinite(v)&&v>0?v:0;}),a=R.map(function(r){var v=num(r.a),lo=num(r.lo),hi=num(r.hi);if(isFinite(v)&&v>0)return v;if(lo>0&&hi>0)return (lo+hi)/2;if(lo>0)return lo;if(hi>0)return hi;return NaN;});
+  var aLo=R.map(function(r,j){var v=num(r.lo);return v>0?v:a[j];}),aHi=R.map(function(r,j){var v=num(r.hi);return v>0?v:a[j];}),hasRg=R.some(function(r){return num(r.lo)>0||num(r.hi)>0;});
+  p1.dataset.rg=hasRg&&F.showA?'1':'';
   var N=num(B.N),S=num(B.A),err=[],warn=[],sp=sum(p),sq=sum(q);
   if(F.P){if(!(sp>0))err.push('Впишите целевые доли по числу квартир.');else if(Math.abs(sp-100)>0.05)warn.push(['t',sp]);}
   if(F.Q){if(!(sq>0))err.push('Впишите целевые доли по площади.');else if(Math.abs(sq-100)>0.05)warn.push(['q',sq]);}
@@ -202,15 +223,7 @@ function planCalc(){
   if(F.needA&&miss.length)err.push('Нужна средняя площадь одной квартиры: '+miss.join(', ')+'.');
   var n=R.map(function(){return NaN;}),A=n.slice(),avg=n.slice(),note=[],ok=!err.length&&!warn.length;
   if(ok){
-    if(F.P){
-      var Nt=F.kN?Math.round(N):Math.round(S/sum(p.map(function(x,j){return x>0?x/100*a[j]:0;})));
-      n=lr(Nt,p);
-      A=(F.Q&&F.kS)?q.map(function(x){return S*x/100;}):n.map(function(k,j){return isFinite(a[j])?k*a[j]:NaN;});
-    }else if(F.kS){
-      A=q.map(function(x){return S*x/100;});var raw=A.map(function(x,j){return x>0?x/a[j]:0;});n=lr(Math.round(sum(raw)),raw);
-    }else{
-      n=lr(Math.round(N),q.map(function(x,j){return x>0?x/a[j]:0;}));A=n.map(function(k,j){return k*a[j];});
-    }
+    var c0=core(a);n=c0.n;A=c0.A;
     avg=n.map(function(k,j){return k>0&&isFinite(A[j])?A[j]/k:NaN;});
   }
   var Ns=ok?sum(n):NaN,As=ok?sum(A):NaN,aAll=ok&&R.every(function(r,j){return !(n[j]>0)||isFinite(A[j]);}),dP=0,dQ=0,rows=[];
@@ -226,6 +239,25 @@ function planCalc(){
   if(F.P)$('gt').textContent=fmt(sp,1);if(F.Q)$('gq').textContent=fmt(sq,1);
   $('gn').textContent=ok?fmt(Ns,0):'—';$('gv').textContent=ok&&aAll?fmt(As,1):'';if(F.calcAvg)$('ga').textContent=ok&&aAll&&Ns>0?fmt(As/Ns,1):'';
   $('gs').textContent=ok?'100':'';$('gp').textContent=ok&&aAll?'100':'';
+  var rgTxt='';
+  if(ok&&hasRg&&F.showA){
+    var cl=core(aLo),ch=core(aHi),nl=[],nh=[],tl=[],th=[];
+    function rg(x,y,d){var u=Math.min(x,y),v=Math.max(x,y);return Math.abs(u-v)<(d?0.05:0.5)?fmt(u,d):fmt(u,d)+'–'+fmt(v,d);}
+    var Nl=sum(cl.n),Nh=sum(ch.n),Al=sum(cl.A),Ah=sum(ch.A);
+    for(i=0;i<L;i++){$('rg'+i).textContent=n[i]>0||cl.n[i]>0||ch.n[i]>0?rg(cl.n[i],ch.n[i],0):'';}
+    $('gg').textContent=rg(Nl,Nh,0);
+    rgTxt=' С учётом диапазонов площадей: квартир '+rg(Nl,Nh,0)+(isFinite(Al)&&isFinite(Ah)?', площадь квартир '+rg(Al,Ah,1)+' м²':'')+' (крайние значения: все типы с наименьшей или с наибольшей площадью). В таблице расчёт по средним значениям.';
+  }else{for(i=0;i<L;i++){var cg=$('rg'+i);if(cg)cg.textContent='';}var gg=$('gg');if(gg)gg.textContent='';}
+  var GL=groupList(),gTxt=[];
+  GL.forEach(function(g,k){
+    if(!$('gq'+k))return;
+    var idx=[];R.forEach(function(r,j){if(String(r.g||'').trim()===g)idx.push(j);});
+    var sh=sum(idx.map(function(j){return F.P?p[j]:q[j];})),tg=num(B.gt[g]);
+    var c1=$('gq'+k);c1.textContent=fmt(sh,1);c1.className=isFinite(tg)&&Math.abs(sh-tg)>0.05?'bad':'';
+    var gn=ok?sum(idx.map(function(j){return n[j];})):NaN,ga=ok&&aAll?sum(idx.map(function(j){return A[j];})):NaN;
+    $('gn'+k).textContent=ok?fmt(gn,0):'';$('gs'+k).textContent=ok&&Ns>0?fmt(gn/Ns*100,1):'';$('gp'+k).textContent=ok&&aAll&&As>0?fmt(ga/As*100,1):'';
+    if(isFinite(tg)&&Math.abs(sh-tg)>0.05)gTxt.push('группа «'+g+'»: сумма долей типов '+fmt(sh,1)+' %, цель '+fmt(tg,1)+' %');
+  });
   var blank=!(sp>0)&&!(sq>0)&&!(N>0)&&!(S>0);showWarn(blank?[]:err,warn);
   var txt='';
   if(ok){
@@ -239,6 +271,8 @@ function planCalc(){
     if(F.calcAvg&&F.showA)txt+=' Средняя площадь по расчёту — та, при которой площадь типа разложится ровно на целое число квартир.';
     if(F.kS&&!(F.Q)&&aAll){var dS=As-S;txt+=' По средним площадям выходит '+fmt(As,1)+' м² из '+fmt(S,1)+' м²'+(Math.abs(dS)>=0.05?' ('+(dS>0?'+':'−')+fmt(Math.abs(dS),1)+' м²).':'.');}
     if(!F.P&&F.kN){var dN=Ns-N;if(dN)txt+=' Из площади и средних площадей выходит '+fmt(Ns,0)+' квартир, а задано '+fmt(N,0)+' ('+(dN>0?'+':'−')+fmt(Math.abs(dN),0)+'): проверьте средние площади.';}
+    if(rgTxt)txt+=rgTxt;
+    if(gTxt.length)txt+=' Расхождение с целями групп: '+gTxt.join('; ')+'.';
     if(note.length)txt+=' '+note.join('; ')+'.';
   }else txt='Результат появится, когда будут заполнены поля выше.';
   $('balNote').textContent=txt;
@@ -347,6 +381,8 @@ BAL_CSS = r"""
 #bal tfoot td{font-weight:700;border-top:1px solid #d9d3c6}
 #bal .bx{width:30px;padding:0;font-size:16px}
 #p1 .t-row select{max-width:100%}
+#p1:not([data-rg="1"]) .b-rg{display:none}
+#bGt td.l{text-align:left}#bGt .t-in{min-width:70px;max-width:110px}
 #p1[data-m="fact"] .b-plan,#p1[data-m="plan"] .b-fact{display:none!important}
 """
 
