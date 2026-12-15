@@ -350,13 +350,14 @@ def build():
            '<a href="#d-wed"><b>9 дек · среда</b><small>архив занятия 3, образы</small></a>'
            '<a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2, ниже эталон, сбои, вопросы, запросы</small></a>')
     return f'''<!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">
 <title>ИСП · ведущий</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>{CSS}
-{EXTRA}</style></head><body>
+{EXTRA}
+html,body,button,a,summary,input,select,label{{touch-action:manipulation;-webkit-text-size-adjust:100%}}</style></head><body>
 <div class="sp-bar" id="top"><span class="brand-s">ИСП · ведущий</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><button type="button" class="jump" id="start">Старт занятия</button><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnu">Материалы ▾</button><span class="now" id="now"></span></div>
 <nav class="mnu" id="mnu" aria-label="Материалы по датам">{nav}</nav>
 <header class="band sp-head"><h1 class="display">Ведущий <span class="g">ИСП</span></h1>
@@ -434,7 +435,10 @@ def build():
   tick(); openSlot(curEl||slots[0],false); setInterval(tick, 20000);
 }})();
 </script>
-</body></html>
+<script>/* фиксированный масштаб на iPad: без зума двойным касанием и щипком */
+(function(){{var l=0;document.addEventListener("touchend",function(e){{var n=Date.now();if(n-l<350&&e.cancelable)e.preventDefault();l=n;}},{{passive:false}});
+["gesturestart","gesturechange","gestureend"].forEach(function(t){{document.addEventListener(t,function(e){{e.preventDefault();}});}});
+document.addEventListener("dblclick",function(e){{e.preventDefault();}});}})();</script></body></html>
 '''
 
 if __name__ == "__main__":

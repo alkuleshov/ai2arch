@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F4F0">
 <title>ИСП · ведущий</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -584,7 +584,8 @@ body{padding-bottom:96px}
 .sp-bar .jump{background:var(--cobalt);border-color:var(--cobalt);color:#fff;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:520px){.slot-h{grid-template-columns:78px minmax(0,1fr) auto 22px}.slot-h .tm{font-size:15px}.slot-h .tt{font-size:16px}}
 @media print{.sp-bar,.ov{display:none!important}}
-</style></head><body>
+
+html,body,button,a,summary,input,select,label{touch-action:manipulation;-webkit-text-size-adjust:100%}</style></head><body>
 <div class="sp-bar" id="top"><span class="brand-s">ИСП · ведущий</span><button class="tep" type="button" id="tepBtn">ТЭП</button><button type="button" class="jump" id="jump">Сейчас</button><button type="button" class="jump" id="start">Старт занятия</button><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnu">Материалы ▾</button><span class="now" id="now"></span></div>
 <nav class="mnu" id="mnu" aria-label="Материалы по датам"><a href="#prog"><b>14 дек · понедельник</b><small>сценарий занятий 5–6: Codex, презентации, тексты</small></a><a href="#w16"><b>16 дек · среда</b><small>черновик занятия 7: итоги блока, чек-лист, рабочая среда, агенты бюро, регламент</small></a><a href="#d-thu"><b>10 дек · четверг</b><small>архив занятия 4, визуализации</small></a><a href="#d-wed"><b>9 дек · среда</b><small>архив занятия 3, образы</small></a><a href="#d-mon"><b>7 дек · понедельник</b><small>сценарий занятий 1–2, ниже эталон, сбои, вопросы, запросы</small></a></nav>
 <header class="band sp-head"><h1 class="display">Ведущий <span class="g">ИСП</span></h1>
@@ -1053,7 +1054,7 @@ body{padding-bottom:96px}
 <li>Ответ Ивана про сервер: от него зависит текст блока 4 (оба варианта там есть).</li>
 <li>Файл AGENTS.md из набора <code>nabor-16-12.zip</code> положить в папку ТВ-машины рядом с <code>tz_vyderzhka.txt</code> и <code>teap_obekt.csv</code> (набор понедельника). Запросы Р1 и Б1 подготовлены для общего чата, АГ1 — для Codex на ТВ.</li>
 <li>Codex в понедельник работал только в облаке; у бюро winget закрыт. Показ делаем на твоей машине: настрой её накануне по разделу «Справка» → «Настройка одной машины для Codex» (15–20 минут, без winget). Проверка перед занятием: в приложении новый чат в режиме «Локально», папка <code>C:\ISP_AI</code>, запрос К2 отвечает «Python есть». Если не вышло, показ мини-агента пропускаем, пилот строим как проект ChatGPT с инструкцией и файлами.</li>
-<li><strong>Приезжаешь к 9:00</strong> и до занятия пробуешь настроить одну машину бюро по «Справке» → «Настройка одной машины для Codex»: Python с python.org, библиотеки, приложение Codex из Microsoft Store, папка <code>C:\\ISP_AI</code>, режим «Локально». Сообщение архитекторам в общий чат не отправляем. Остановка по времени: в 9:50 заканчиваешь, как бы ни шло. Получилось (К2 отвечает «Python есть») — показываешь блок 5 на этой машине. Не получилось — записываешь шаг и текст ошибки, показываешь на своём ноутбуке (настроенном накануне) и в блоке 5 говоришь «на машинах бюро пока не работает, вот шаг, на котором остановились». Дальше без сожалений: прогоны блока 7 идут в чате.</li>
+<li><strong>Приезжаешь к 9:50</strong> и пробуешь настроить одну машину бюро по «Справке» → «Настройка одной машины для Codex»: Python с python.org, библиотеки, приложение Codex из Microsoft Store, папка <code>C:\\ISP_AI</code>, режим «Локально». Сообщение архитекторам в общий чат не отправляем. Решение на 10:00: если К2 отвечает «Python есть», блок 5 показываешь на этой машине. Если не готово, <strong>пропускаешь первый блок</strong> (0–18: преамбула, карта встреч, КВ8) и продолжаешь настройку, пока пары сами делают квартирографию КВ8 в чате; на 10:18 решаешь окончательно. Не вышло: записываешь шаг и текст ошибки, блок 5 показываешь на своём ноутбуке (настроенном накануне) и говоришь «на машинах бюро пока не работает, вот шаг, на котором остановились». Прогоны блока 7 идут в чате и от Codex не зависят.</li>
 </ul>
 <p><strong>Сводная таблица замеров (на ТВ).</strong> Задача | вручную (оценка бюро) | с ИИ и проверкой (факт) | экономия на объект. Строки: сверка ТЗ и ТЭП, вопросы заказчику (7.12); серия из 5 ракурсов (10.12); пункт СП с цитатой и проверкой редакции (14.12); вариант раскладки этажа (14.12); проверка одной группы чек-листа АР (14.12).</p></div></div><p class="grp">Блок 1 · Завершение активной работы</p><div class="slot arch" id="sl2001" data-s="-1" data-e="-1"><button type="button" class="slot-h" aria-expanded="false"><span class="tm">0–6 мин</span><span class="tt">Преамбула</span><span class="tg">СЕЙЧАС</span><span class="ch">›</span></button><div class="slot-b"><div class="say"><p class="say-k">Читаю вслух <span>≈ 1 мин</span></p><p>Доброе утро. Сегодня седьмое, последнее занятие декабрьского блока. Тема по договору — «Нормы и проверка документации».</p>
 <p>Активную работу мы с вами завершили. В понедельник с Екатериной вы прошли основную практику: собрали базу норм бюро в ChatGPT, проверили раздел АР по чек-листу и завели реестр замечаний, собрали записку АР в рабочей среде и научились отвечать экспертизе строго по фактам.</p>
@@ -2911,4 +2912,7 @@ body{padding-bottom:96px}
   tick(); openSlot(curEl||slots[0],false); setInterval(tick, 20000);
 })();
 </script>
-</body></html>
+<script>/* фиксированный масштаб на iPad: без зума двойным касанием и щипком */
+(function(){var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<350&&e.cancelable)e.preventDefault();l=n;},{passive:false});
+["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();});});
+document.addEventListener("dblclick",function(e){e.preventDefault();});})();</script></body></html>
