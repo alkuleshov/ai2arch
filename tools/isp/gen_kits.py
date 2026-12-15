@@ -146,6 +146,7 @@ def main():
     files = {
         "ZAPROSY_16_12.txt": prompts_txt("Запросы занятия 16 декабря: чек-лист бюро, Codex на каждый день, агенты бюро", pw),
         "reglament_chernovik.txt": fence_after(wed, "### Черновик регламента"),
+        "usloviya.md": fence_after(mon, "### Условия раскладки"),
         "AGENTS.md": fence_after(wed, "### Файл правил AGENTS.md"),
         "chek_list_AR.txt": check_list(),
     }
