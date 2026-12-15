@@ -188,6 +188,14 @@ GROUPS = [
     ("Таблица ТЭП", [
         ("plot", "Площадь участка, м²", "num", {"arc": "plot"}),
         ("foot", "Площадь застройки, м²", "num", {"req": 1, "arc": "foot"}),
+        ("styl", "Здание со стилобатной частью (включает строки про стилобат)", "chk", {}),
+        ("styFoot", "Площадь застройки стилобата, м²", "text", {"vis": "styl"}),
+        ("styRoof", "Площадь эксплуатируемой кровли стилобата, м²", "text", {"vis": "styl"}),
+        ("styMop", "Площадь МОП в стилобатной части, м²", "text", {"vis": "styl"}),
+        ("styStor", "Площадь кладовых в стилобате, м²", "text", {"vis": "styl"}),
+        ("styParkArea", "Общая площадь помещения автостоянки, м²", "text", {"vis": "styl"}),
+        ("styOff", "Площадь офисов / коммерции в стилобатной части, м²", "text", {"vis": "styl"}),
+        ("styPark", "Количество машино-мест в стилобате", "text", {"vis": "styl"}),
         ("gfa", "Суммарная поэтажная площадь надземных этажей, м²", "num", {"arc": "gfa"}),
         ("vol", "Строительный объём, м³", "text", {"req": 1}),
         ("volUp", "в т. ч. выше отм. 0,000", "text", {}),
@@ -197,6 +205,7 @@ GROUPS = [
         ("totalDown", "в т. ч. ниже отм. 0,000", "text", {}),
         ("rooms", "Количество помещений в здании / секции, шт.", "text", {"ph": "число или по секциям: секция 1 — 120; секция 2 — 98"}),
         ("mop", "Площадь МОП, м²", "num", {"vis": "res", "arc": "mop"}),
+        ("commerce", "Площадь офисов / коммерции, м²", "text", {"ph": "общая площадь встроенных нежилых помещений"}),
         ("offUse", "Полезная площадь офисов, м²", "text", {"vis": "off"}),
         ("offCalc", "Расчётная площадь офисов, м²", "text", {"vis": "off"}),
         ("flats", "Общая площадь квартир с коэфф. 0,3 и 0,5, м²", "num", {"req": 1, "vis": "res", "arc": "flats"}),
@@ -359,7 +368,7 @@ function lc(k){var n=nn(k+'N');return isFinite(n)&&n>0?Math.round(n):(has(k)?1:0
 function nw(n){return {2:'два',3:'три',4:'четыре'}[n]||String(n);}
 function liftTotal(){return lc('liftFire')+lc('liftPass');}
 function visOk(c){if(!c)return true;return c.split('|').some(function(x){
-  return {off:isOff(),pub:isPub(),res:isRes(),tpp:on('tpp'),bsm:on('bsm'),techRoof:on('techRoof'),heatRoof:raw('heat')==='roof',aeroYes:raw('aero')==='yes',rmix:raw('roof')==='mix',noiseHigh:raw('noise')==='high',lifts:lifts()}[x]||(x.indexOf('own:')===0&&raw(x.slice(4))==='own'&&!!F[x.slice(4)]&&visOk(F[x.slice(4)].o.vis));});}
+  return {off:isOff(),pub:isPub(),res:isRes(),tpp:on('tpp'),styl:on('styl'),bsm:on('bsm'),techRoof:on('techRoof'),heatRoof:raw('heat')==='roof',aeroYes:raw('aero')==='yes',rmix:raw('roof')==='mix',noiseHigh:raw('noise')==='high',lifts:lifts()}[x]||(x.indexOf('own:')===0&&raw(x.slice(4))==='own'&&!!F[x.slice(4)]&&visOk(F[x.slice(4)].o.vis));});}
 function ow(k){return has(k+'Own')?own(k+'Own'):need(k+'Own');}
 function ows(k){if(!has(k+'Own'))return need(k+'Own');var x=raw(k+'Own');x=x.charAt(0).toUpperCase()+x.slice(1);return /[.!?…]$/.test(x)?x:x+'.';}
 function so(k){return raw(k)==='own'?ows(k):'';}
@@ -642,12 +651,17 @@ var SECS=[
    function opt(k){return has(k)?raw(k):'';}
    function row(name,unit,val,note){i++;r.push([String(i),name,unit,val,note||'']);}
    function sub(name,val){r.push(['','  '+name,'',val,'']);}
+   if(on('styl'))row('Площадь застройки стилобата','м²',opt('styFoot'));
    row('Площадь застройки'+(isPub()?'':' жилого дома'),'м²',cell('foot'));row('Этажность','эт.',cell('floors'));row('Количество этажей','эт.',opt('storeys'));
    row('Высота здания:','м','');sub('архитектурная',cell('height'));sub('пожарно-техническая',cell('fireh'));
    row('Строительный объём','м³',cell('vol'));sub('в том числе выше отм. 0,000',opt('volUp'));sub('в том числе ниже отм. 0,000',opt('volDown'));
    row('Общая площадь здания'+(isRes()?' (по СП 54.13330.2022)':''),'м²',cell('total'));sub('в том числе выше отм. 0,000',opt('totalUp'));sub('в том числе ниже отм. 0,000',opt('totalDown'));
+   if(on('styl'))sub('в том числе площадь эксплуатируемой кровли стилобата',opt('styRoof'));
    if(has('rooms'))row('Количество помещений в здании'+(/секц/i.test(raw('rooms'))?'':' (секции)'),'шт.',raw('rooms'));
    if(isRes())row('Площадь помещений (МОП)','м²',opt('mop'));
+   if(on('styl')){if(isRes())sub('Площадь МОП в стилобатной части',opt('styMop'));row('Площадь кладовых в стилобате','м²',opt('styStor'));row('Общая площадь помещения автостоянки','м²',opt('styParkArea'));}
+   if(has('commerce'))row('Площадь офисов / коммерции','м²',raw('commerce'));
+   if(on('styl'))sub('Площадь офисов / коммерции в стилобатной части',opt('styOff'));
    if(isOff()){row('Общая площадь офисов (арендуемых помещений)','м²',cell('office'));row('Полезная площадь офисов (арендуемых помещений)','м²',opt('offUse'));row('Расчётная площадь офисов (арендуемых помещений)','м²',opt('offCalc'));}
    if(isRes()){row('Общая площадь квартир (с учётом летних помещений с коэфф. 0,3 и 0,5)','м²',cell('flats'));row('Общая площадь квартир (с учётом летних помещений с коэфф. 1)','м²',opt('flats1'));row('Площадь квартир (без учёта летних помещений)','м²',opt('flatsNo'));row('Жилая площадь квартир','м²',opt('living'));
      row('Количество квартир','шт.',cell('cnt'));aptRows().forEach(function(r){var x=num(r.n);if(isFinite(x)&&x>0)sub(lowN(r.nm||'другие'),String(r.n).trim());});
@@ -655,6 +669,7 @@ var SECS=[
    if(isPub()&&has('cap'))row('Вместимость (пропускная способность)','',raw('cap'));
    if(isOff()||isPub()||has('workers'))row('Количество работников (рабочих мест)'+(isOff()?' офисов':''),'чел.',opt('workers'),'по заданию на проектирование');
    row('Количество машино-мест в границах участка','м/мест',opt('park'));
+   if(on('styl'))sub('в том числе в стилобате',opt('styPark'));
    o.push({tbl:r});
    if(has('plot')&&has('foot')){var fp=nn('foot')/nn('plot')*100;o.push('Справочно: площадь участка '+raw('plot')+' м², процент застройки '+fmt(fp,1)+' %'+(has('gfa')?', плотность застройки '+fmt(nn('gfa')/nn('plot'),2)+' ('+fmt(nn('gfa')/nn('plot')*10,1)+' тыс. м²/га)':'')+'.');}
    if(has('org')||has('gap'))o.push('ГАП '+(has('org')?raw('org')+' ':'')+'__________ '+raw('gap'));
