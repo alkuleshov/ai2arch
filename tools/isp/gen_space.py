@@ -310,7 +310,7 @@ def build():
             prog.append(slot_html(i, len(wed), (g, "справка" if g == "Справка" else "перенос", "", title, md), arch=True))
         else:
             prog.append(slot_html(i, len(wed), (g, "", "", title, md), rel=(rs, re_)))
-    body.append('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятия 5–6 <span style="color:var(--gray)">понедельник, 14 декабря, 10:00–13:00</span></h2>'
+    prog_sec = ('<section class="band sp-sec" id="prog"><div class="sp-in"><h2>Занятия 5–6 <span style="color:var(--gray)">понедельник, 14 декабря, 10:00–13:00</span></h2>'
                 '<p class="small" style="margin-bottom:6px">Весь день ведёт Екатерина: Codex → «Презентации» (с вариантами квартирографии) → «Тексты» (с базой норм и самопроверкой АР). Нажми «Старт занятия»: текущий шаг подсветится по времени от начала. Запросы ведущая отправляет в общий чат в Телеграме, все повторяют на своих машинах; Codex — одна машина на пару, во время занятия ничего не устанавливаем.</p>'
                 '<div class="prog">' + "".join(prog) + '</div></div></section>')
 
@@ -325,9 +325,10 @@ def build():
             out.append(slot_html(base + j, len(items), (g, lab, "", title, md), arch=True))
         return out
 
-    body.append('<section class="band sp-sec" id="w16"><div class="sp-in"><h2>Занятие 7 <span style="color:var(--gray)">среда, 16 декабря · черновик</span></h2>'
+    body.append('<section class="band sp-sec" id="w16"><div class="sp-in"><h2>Занятие 7 <span style="color:var(--gray)">среда, 16 декабря</span></h2>'
                 '<p class="small" style="margin-bottom:6px">«Нормы и проверка документации», ведёт Александр. Итоговое занятие блока: рефлексия и замеры, чек-лист и порядок проверки, разговор по инструментам, прогон по запросам, регламент. Подсветки по часам пока нет: во вторник сценарий станет текущим.</p>'
                 '<div class="prog">' + "".join(plain(w16, 2000)) + '</div></div></section>')
+    body.append(prog_sec)
     arch, last = [], None
     arch += plain(thu, 3000, "d-thu", "Занятие 4 · четверг, 10 декабря")
     arch += plain(wedd, 4000, "d-wed", "Занятие 3 · среда, 9 декабря")
