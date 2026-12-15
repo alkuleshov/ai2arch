@@ -131,6 +131,8 @@ from data_manual_zamery import ZAMERY
 MANUALS.append(ZAMERY)
 from data_manual_agent import AGENTY
 MANUALS.append(AGENTY)
+from data_manual_codex import CODEX
+MANUALS.append(CODEX)
 
 from data_manual_chat import apply as _apply_chat
 _apply_chat(MANUALS)
