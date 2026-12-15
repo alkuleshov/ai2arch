@@ -271,7 +271,11 @@ def manuals_section():
                 b.append(copy_box(px))
             if S.get("note"):
                 b.append('<p class="mn-note">%s</p>' % tp(S["note"]))
-            body.append('<div class="mn-s">%s</div>' % "".join(b))
+            if S.get("fold"):
+                head, rest = b[0], b[1:]
+                body.append('<details class="mn-s mn-fold"><summary>%s</summary>%s</details>' % (t(S["h"]), "".join(rest)))
+            else:
+                body.append('<div class="mn-s">%s</div>' % "".join(b))
         cards.append('<article class="mn" id="%s"><p class="small mn-k">Пособие %s · %s</p><h3>%s</h3><p class="mn-lead">%s</p>%s</article>' % (
             M["id"], M["n"], t(M["who"]), t(M["title"]), t(M["lead"]), "".join(body)))
     return '''
@@ -719,6 +723,9 @@ h4{{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; 
 .mn-lead{{ font-size:16px; font-weight:500; line-height:1.4; margin:0 0 18px; max-width:62ch; }}
 .mn-s{{ margin:0 0 20px; }}
 .mn-s h4{{ margin:0 0 8px; font-size:18px; letter-spacing:-0.02em; }}
+.mn-fold{{ border:1px solid var(--line,#ccc); border-radius:8px; padding:10px 14px; }}
+.mn-fold summary{{ cursor:pointer; font-weight:600; font-size:17px; padding:4px 0; }}
+.mn-fold[open] summary{{ margin-bottom:10px; }}
 .mn-s p{{ font-size:15px; line-height:1.45; margin:0 0 9px; max-width:66ch; }}
 .mn-note{{ font-size:14px; padding:8px 12px; background:var(--powder,#E6EEF5); border-radius:8px; }}
 .mn-s .sq{{ margin:8px 0 10px; }}
