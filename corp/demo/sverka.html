@@ -76,6 +76,8 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .sd-nav .sd-blk.is-on{ border-radius:5px; }
 .sd-nav .sd-pz{ border-top:1px dashed var(--gray); border-radius:0; }
 .sd-nav .sd-pz.is-on{ border-radius:5px; }
+.sd-nav .sd-tl{ height:calc(var(--rh) * .92); font-size:clamp(11.5px, calc(var(--rh) * .44), 13px); font-weight:600; }
+.sd-nav .sd-tl.is-on{ font-weight:800; }
 .sd-tg{ margin-top:auto; padding-top:10px; font-size:11.5px; font-weight:700; color:var(--muted); text-decoration:none; }
 .sd-tg:hover{ color:var(--ink); text-decoration:underline; }
 [id]{ scroll-margin-top:66px; }
@@ -273,11 +275,15 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .mn-lead{ font-size:16px; font-weight:500; line-height:1.4; margin:0 0 18px; max-width:62ch; }
 .mn-s{ margin:0 0 20px; }
 .mn-s h4{ margin:0 0 8px; font-size:18px; letter-spacing:-0.02em; }
+.mn-fold{ border:1px solid var(--line,#ccc); border-radius:8px; padding:10px 14px; }
+.mn-fold summary{ cursor:pointer; font-weight:600; font-size:17px; padding:4px 0; }
+.mn-fold[open] summary{ margin-bottom:10px; }
 .mn-s p{ font-size:15px; line-height:1.45; margin:0 0 9px; max-width:66ch; }
 .mn-note{ font-size:14px; padding:8px 12px; background:var(--powder,#E6EEF5); border-radius:8px; }
 .mn-s .sq{ margin:8px 0 10px; }
 .mn-s .sq li{ font-size:15px; line-height:1.4; }
 .mn-toc{ margin-bottom:6px; }
+.mn-pt{ margin:12px 0 2px; font-size:14px; }
 .mn-s .cp{ margin:10px 0; }
 .tls{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:22px 28px; }
 .tl{ border-top:1.5px solid var(--ink); padding-top:12px; }
@@ -548,15 +554,47 @@ pre.t-pre{white-space:pre-wrap;margin:0;padding:12px;background:#F6F4F0;border:1
 .t-r.w2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
 @media(max-width:640px){.t-two.c2{grid-template-columns:1fr}.t-r.w3,.t-r.w2{grid-template-columns:1fr}}
 
+.t-bar .how-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.t-bar .how-btn i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 10.5px/1 var(--sans);font-style:normal}
+@media (max-width:700px){.t-bar .how-btn{order:-1;margin-left:0;padding:0 8px}.t-bar .how-btn .how-t{display:none}}
+.t-bar .how-btn:hover i{background:#fff;color:var(--cobalt)}
+dialog.how-d{width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 60px);margin:auto;padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 60px rgba(10,15,26,.28);font:400 13.5px/1.5 var(--sans)}
+dialog.how-d::backdrop{background:rgba(10,15,26,.42)}
+.how-d .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 10px;border-bottom:1px solid #eee9dc}
+.how-d .hd b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.how-d .hd button{flex:none;width:30px;height:30px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--ink);font:600 16px/1 var(--sans);cursor:pointer}
+.how-d .hd button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.how-d ol{margin:0;padding:12px 18px 16px 36px;overflow:auto}
+.how-d li{margin:0 0 7px}
+.how-d li:last-child{margin:0}
+@media print{.how-btn,.how-d{display:none!important}}
+
 .t-bar{top:46px;z-index:60}
 .t-bar .t-tabs{display:flex;gap:6px;margin:0;flex-wrap:nowrap}
 .t-bar .t-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.ch{margin-top:4px;min-height:4px}</style></head><body><nav class="env" id="env" aria-label="Разделы рабочей среды бюро"><a class="env-b" href="/corp/sreda"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22"><b>Демо</b><small>Рабочая среда бюро</small><em class="env-beta" title="Демо на вымышленном объекте">демо</em></a><a class="env-t" href="/corp/sreda#demo">О среде</a><span class="env-s" aria-hidden="true"></span><a class="env-t" href="/corp/demo/tep">Калькулятор ТЭП</a><a class="env-t on" aria-current="page" href="/corp/demo/sverka">Сверка ТЗ и ТЭП</a><a class="env-t" href="/corp/demo/econ">Экономика</a><a class="env-t" href="/corp/demo/zapiska">Записка</a><a class="env-t" href="/corp/demo/mini">Мини-инструменты</a></nav><div style="background:#1A82FF;color:#fff;font:600 13px/1.4 'Inter',system-ui,sans-serif;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span>Демо на вымышленном объекте. Всё, что вы введёте, хранится только в этом браузере.</span><a href="/corp/sreda" style="color:#fff;font-weight:800;text-decoration:underline">Рабочая среда бюро и цены →</a></div><script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-80;})();</script>
-<div class="t-bar"><button type="button" id="bSend" class="pri">В калькулятор</button><button type="button" id="bJson">Скачать JSON</button><button type="button" id="bClear">Очистить</button></div>
+.topbar{display:none}
+[id]{scroll-margin-top:112px}
+@media (max-width:1099px){.side{top:46px;z-index:65}.scrim{z-index:64}}
+@media (min-width:1100px){.side{top:46px;height:calc(100vh - 46px)}[id]{scroll-margin-top:112px}}
+.env-burger{display:none;flex:none;position:sticky;left:0;z-index:3;align-items:center;gap:8px;height:32px;margin:0 8px 0 0;padding:0 12px 0 10px;border:0;border-radius:8px;background:#F6F4F0;color:#0A0F1A;font:700 12.5px/1 var(--sans,"Inter",system-ui,sans-serif);cursor:pointer}
+.env-burger svg{width:14px;height:14px}
+@media (max-width:1099px){.env-burger{display:inline-flex}}
+/* подписи колонок ТЗ / ТЭП остаются на виду при прокрутке длинной таблицы */
+.t-hd{position:sticky;top:95px;z-index:45;background:#fff;padding-top:8px;margin-top:0}
+@media (max-width:640px){
+ .t-hd{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px!important}
+ .t-hd span:first-child{display:none}
+ .t-hd.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .t-r.w3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:4px}
+ .t-r.w3>label{grid-column:1/-1}
+}
+@media print{.side,.scrim,.env-burger{display:none!important}.app{display:block!important}}
+.ch{margin-top:4px;min-height:4px}</style></head><body><nav class="env" id="env" aria-label="Разделы рабочей среды бюро"><a class="env-b" href="/corp/sreda"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22"><b>Демо</b><small>Рабочая среда бюро</small><em class="env-beta" title="Демо на вымышленном объекте">демо</em></a><a class="env-t" href="/corp/sreda#demo">О среде</a><span class="env-s" aria-hidden="true"></span><a class="env-t" href="/corp/demo/tep">Калькулятор ТЭП</a><a class="env-t on" aria-current="page" href="/corp/demo/sverka">Сверка ТЗ и ТЭП</a><a class="env-t" href="/corp/demo/econ">Экономика</a><a class="env-t" href="/corp/demo/zapiska">Записка</a><a class="env-t" href="/corp/demo/mini">Мини-инструменты</a></nav><div style="background:#1A82FF;color:#fff;font:600 13px/1.4 'Inter',system-ui,sans-serif;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span>Демо на вымышленном объекте. Всё, что вы введёте, хранится только в этом браузере.</span><a href="/corp/sreda" style="color:#fff;font-weight:800;text-decoration:underline">Рабочая среда бюро и цены →</a></div><script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");var g=n&&n.querySelector(".env-burger");if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(g&&g.offsetWidth?g.offsetWidth+16:80);})();</script>
+<div class="t-bar"><button type="button" id="bSend" class="pri">В калькулятор</button><button type="button" id="bJson">Скачать JSON</button><button type="button" id="bClear">Очистить</button><button type="button" class="how-btn" id="howB" aria-haspopup="dialog" aria-label="Инструкция" title="Инструкция"><i>?</i><span class="how-t">Инструкция</span></button></div>
 <main class="t-wrap band">
 <h1 class="display">Сверка <span class="g">ТЗ и ТЭП</span></h1>
 <p class="t-hint">Загрузите документы или вставьте их текст. Страница найдёт в тексте числа рядом с названиями показателей и предложит их кнопками; вы выбираете нужное и проверяете по документу. Затем нажмите «В калькулятор»: данные попадут в архив калькулятора ТЭП на этом компьютере. Документы остаются в браузере, на сервер ничего не уходит. Данные заказчика в ИИ не загружаем, но в эту страницу можно: она не отправляет их никуда.</p>
-<div class="t-note">Форматы: .txt, .md, .csv и .docx. Для PDF откройте файл, выделите весь текст (Ctrl+A), скопируйте и вставьте в поле. Для сканов и изображений есть вкладка «Данные из PDF».</div>
+<div class="t-note">Форматы: .txt, .md, .csv и .docx. Для PDF откройте файл, выделите весь текст (Ctrl+A), скопируйте и вставьте в поле. Для сканов, фото и сложных PDF есть страница «Данные из PDF» с готовым запросом для ИИ-чата.</div>
 
 <section class="t-sec"><h2>Документы</h2>
 <div class="t-two c2">
@@ -571,12 +609,16 @@ pre.t-pre{white-space:pre-wrap;margin:0;padding:12px;background:#F6F4F0;border:1
 
 <section class="t-sec"><h2>Разметка <span style="color:var(--gray)">показателей</span></h2>
 <p class="t-hint">Кнопки под полем — числа, найденные рядом с названием показателя (наведите курсор: виден фрагмент документа). Нажмите нужную или впишите число сами. Пустое поле — показателя в документе нет или не найден.</p>
+<div class="t-hd" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.5fr)"><span>Показатель</span><span style="text-align:left">По ТЗ</span><span style="text-align:left">По ТЭП</span></div>
 <div id="map"></div></section>
 
-<section class="t-sec"><h2>Нормы <span style="color:var(--gray)">из ТЗ</span></h2>
+<section class="t-sec"><h2>Нормы <span style="color:var(--gray)">из ТЗ, ПЗЗ или ГПЗУ</span></h2>
 <div class="t-two"><div class="f"><label for="kNorm">Норма коэффициента эффективности</label><input class="t-in" id="kNorm" inputmode="decimal"></div>
 <div class="f"><label for="kMode">Формулировка</label><select class="t-in" id="kMode"><option value="max">не более</option><option value="min">не менее</option></select></div>
-<div class="f"><label for="resNorm">Обеспеченность, м²/чел</label><input class="t-in" id="resNorm" inputmode="decimal"></div></div>
+<div class="f"><label for="resNorm">Обеспеченность, м²/чел</label><input class="t-in" id="resNorm" inputmode="decimal"></div>
+<div class="f"><label for="dNorm">Плотность застройки, не более</label><input class="t-in" id="dNorm" inputmode="decimal"></div>
+<div class="f"><label for="dUnit">Единица плотности</label><select class="t-in" id="dUnit"><option value="k">коэффициент (м²/м²)</option><option value="ha">тыс. м²/га</option></select></div>
+<div class="f"><label for="fpNorm">Процент застройки, не более, %</label><input class="t-in" id="fpNorm" inputmode="decimal"></div></div>
 <div class="t-name" style="margin-top:12px"><div class="f"><label class="t-hint" for="oName" style="margin:0 0 4px">Название объекта</label><input class="t-in l" id="oName"></div>
 <div class="f"><label class="t-hint" for="oStage" style="margin:0 0 4px">Стадия / заметка</label><input class="t-in l" id="oStage"></div></div></section>
 
@@ -584,7 +626,7 @@ pre.t-pre{white-space:pre-wrap;margin:0;padding:12px;background:#F6F4F0;border:1
 <p class="t-hint">Строки ТЗ с формулировками «не более», «не менее», «должен», «необходимо». Это заготовка для списка требований: проверьте и дополните вручную или запросом в ИИ.</p>
 <ol class="t-out" id="reqs"></ol></section>
 </main>
-<script>
+<dialog class="how-d" id="howD" aria-label="Как заполнять"><div class="hd"><b>Как заполнять · Сверка ТЗ и ТЭП</b><button type="button" aria-label="Закрыть">×</button></div><ol><li>В&nbsp;«Документы» вставьте текст ТЗ&nbsp;слева и&nbsp;ТЭП справа или загрузите файл (txt, docx). Из&nbsp;PDF скопируйте текст.</li><li>В&nbsp;«Разметке показателей» под каждым полем появятся найденные числа: нажмите нужное, оно запишется в&nbsp;поле. Нет подходящего&nbsp;— впишите сами.</li><li>Нормы страница находит сама: проверьте и&nbsp;поправьте.</li><li>«В&nbsp;калькулятор» отправляет данные в&nbsp;архив калькулятора ТЭП.</li></ol></dialog><script>(function(){var d=document.getElementById("howD"),b=document.getElementById("howB");if(!d||!b)return;b.addEventListener("click",function(){if(d.showModal)d.showModal();else d.setAttribute("open","");});d.querySelector(".hd button").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script><script>
 function $(i){return document.getElementById(i);}
 function num(s){if(s==null)return NaN;s=String(s).replace(/\s| /g,'').replace(',','.');if(s==='')return NaN;var v=parseFloat(s);return isFinite(v)?v:NaN;}
 function fmt(v,d){if(!isFinite(v))return '—';return v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});}
@@ -596,8 +638,8 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}c
 function tabs(){var bs=document.querySelectorAll('.t-tabs button');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on');});b.classList.add('on');document.querySelectorAll('.t-pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p);});};});}
 
 (function(){
-var FIELDS=[["plot", "Площадь участка", "м²", "площад[а-яё]*\\s+(?:земельного\\s+)?участка"], ["foot", "Площадь застройки", "м²", "площад[а-яё]*\\s+застройки"], ["total", "Общая площадь здания", "м²", "общ[а-яё]*\\s+площад[а-яё]*(?!\\s+(?:квартир|помещени|участк))(?:\\s+(?:здания|дома|зданий))?"], ["flats", "Квартиры: приведённая площадь", "м²", "приведенн[а-яё]*\\s+площад[а-яё]*(?:\\s+квартир)?|площад[а-яё]*\\s+квартир"], ["flats1", "Квартиры: площадь с коэффициентом 1", "м²", "с\\s+коэффициентом\\s+1\\b|без\\s+понижающ[а-яё]*\\s+коэффициент[а-яё]*"], ["rooms", "Сумма площадей всех помещений", "м²", "сумм[а-яё]*\\s+площад[а-яё]*\\s+(?:всех\\s+)?помещени[а-яё]*"], ["office", "Встроенные помещения (офисы)", "м²", "встроенн[а-яё]*\\s+(?:нежил[а-яё]*\\s+)?помещени[а-яё]*|офис[а-яё]*|нежил[а-яё]*\\s+помещени[а-яё]*"], ["mop", "Места общего пользования (МОП)", "м²", "МОП|мест[а-яё]*\\s+общего\\s+пользования"], ["floors", "Этажность", "эт.", "этажност[а-яё]*|количеств[а-яё]*\\s+этаж[а-яё]*"], ["height", "Высота здания", "м", "высот[а-яё]*\\s+здания"], ["sect", "Секций", "шт", "(?:количеств[а-яё]*\\s+)?секци[а-яё]*"], ["cnt", "Квартир всего", "шт", "количеств[а-яё]*\\s+квартир|квартир\\s+всего|всего\\s+квартир"], ["c_s", "из них студии", "шт", "студи[а-яё]*"], ["c_1", "из них однокомнатные", "шт", "однокомнатн[а-яё]*|1-комн[а-яё]*"], ["c_2", "из них двухкомнатные и евро", "шт", "двухкомнатн[а-яё]*|2-комн[а-яё]*|евро[а-яё]*"], ["c_3", "из них трёхкомнатные и более", "шт", "тр[её]хкомнатн[а-яё]*|3-комн[а-яё]*"], ["park", "Машино-места", "шт", "машино-?мест[а-яё]*|машиноместа"], ["fireh", "Пожарно-техническая высота", "м", "пожарно-техническ[а-яё]*\\s+высот[а-яё]*"]];
-var KNORM=new RegExp("коэффициент[а-яё]*\\s+эффективност[а-яё]*[^.\\n]{0,160}?(не\\s+более|не\\s+менее)\\s*(\\d+[.,]\\d+)",'i'),RESN=new RegExp("обеспеченност[а-яё]*[^.\\n]{0,80}?(\\d+(?:[.,]\\d+)?)\\s*м",'i');
+var FIELDS=[["plot", "Площадь участка", "м²", "площад[а-яё]*\\s+(?:земельного\\s+)?участка"], ["foot", "Площадь застройки", "м²", "площад[а-яё]*\\s+застройки"], ["total", "Общая площадь здания", "м²", "общ[а-яё]*\\s+площад[а-яё]*(?!\\s+(?:квартир|помещени|участк))(?:\\s+(?:здания|дома|зданий))?"], ["gfa", "Суммарная поэтажная площадь надземных этажей", "м²", "(?:суммарн[а-яё]*\\s+)?поэтажн[а-яё]*\\s+площад[а-яё]*|площад[а-яё]*\\s+(?:всех\\s+)?надземн[а-яё]*\\s+этаж[а-яё]*"], ["flats", "Квартиры: приведённая площадь", "м²", "приведенн[а-яё]*\\s+площад[а-яё]*(?:\\s+квартир)?|площад[а-яё]*\\s+квартир"], ["flats1", "Квартиры: площадь с коэффициентом 1", "м²", "с\\s+коэффициентом\\s+1\\b|без\\s+понижающ[а-яё]*\\s+коэффициент[а-яё]*"], ["rooms", "Сумма площадей всех помещений", "м²", "сумм[а-яё]*\\s+площад[а-яё]*\\s+(?:всех\\s+)?помещени[а-яё]*"], ["office", "Встроенные помещения (офисы)", "м²", "встроенн[а-яё]*\\s+(?:нежил[а-яё]*\\s+)?помещени[а-яё]*|офис[а-яё]*|нежил[а-яё]*\\s+помещени[а-яё]*"], ["mop", "Места общего пользования (МОП)", "м²", "МОП|мест[а-яё]*\\s+общего\\s+пользования"], ["floors", "Этажность", "эт.", "этажност[а-яё]*|количеств[а-яё]*\\s+этаж[а-яё]*"], ["height", "Высота здания", "м", "высот[а-яё]*\\s+здания"], ["sect", "Секций", "шт", "(?:количеств[а-яё]*\\s+)?секци[а-яё]*"], ["cnt", "Квартир всего", "шт", "количеств[а-яё]*\\s+квартир|квартир\\s+всего|всего\\s+квартир"], ["c_s", "из них студии", "шт", "студи[а-яё]*"], ["c_1", "из них однокомнатные", "шт", "однокомнатн[а-яё]*|1-комн[а-яё]*"], ["c_2", "из них двухкомнатные и евро", "шт", "двухкомнатн[а-яё]*|2-комн[а-яё]*|евро[а-яё]*"], ["c_3", "из них трёхкомнатные и более", "шт", "тр[её]хкомнатн[а-яё]*|3-комн[а-яё]*"], ["park", "Машино-места", "шт", "машино-?мест[а-яё]*|машиноместа"], ["fireh", "Пожарно-техническая высота", "м", "пожарно-техническ[а-яё]*\\s+высот[а-яё]*"]];
+var KNORM=new RegExp("коэффициент[а-яё]*\\s+эффективност[а-яё]*[^\\n]{0,220}?(не\\s+более|не\\s+менее|не\\s+должен\\s+превышать|не\\s+должна\\s+превышать|не\\s+превыша[а-яё]*|не\\s+должен\\s+быть\\s+(?:более|менее|ниже|выше)|не\\s+ниже|не\\s+выше|не\\s+меньше|не\\s+больше|максимальн[а-яё]*|предельн[а-яё]*)[^\\d\\n]{0,40}?(\\d+[.,]\\d+)",'i'),RESN=new RegExp("обеспеченност[а-яё]*[^.\\n]{0,80}?(\\d+(?:[.,]\\d+)?)\\s*м",'i'),DENSN=new RegExp("плотност[а-яё]*\\s+застройки[^\\n]{0,160}?(\\d+(?:[.,]\\d+)?)\\s*(тыс)?",'i'),FPN=new RegExp("(?:процент[а-яё]*|коэффициент[а-яё]*)\\s+застройки[^\\n]{0,160}?(\\d+(?:[.,]\\d+)?)\\s*(%|процент)?",'i');
 var KEY='demo_tep_archive_v1';
 var NUM=/(?:\d{1,3}(?:[\s ]\d{3})+|\d+)(?:[.,]\d+)?/g;
 var mapEl=$('map'),selF=$('selF');
@@ -644,7 +686,9 @@ function analyze(col){
   var text=$(col==='tz'?'txTZ':'txTP').value;
   FIELDS.forEach(function(f){chips(col,f[0],text?findCand(text,f[3]):[]);});
   if(col==='tz'){
-    var m=KNORM.exec(text);if(m){$('kMode').value=/более/i.test(m[1])?'max':'min';$('kNorm').value=m[2];}
+    var m=KNORM.exec(text);if(m){$('kMode').value=/менее|меньше|ниже/i.test(m[1])?'min':'max';$('kNorm').value=m[2];}
+    var dn=DENSN.exec(text);if(dn){$('dNorm').value=dn[1];$('dUnit').value=dn[2]?'ha':'k';}
+    var fq=FPN.exec(text);if(fq){var fv=num(fq[1]);$('fpNorm').value=(fq[2]||fv>1)?fq[1]:fmt(fv*100,0);}
     var r=RESN.exec(text);if(r)$('resNorm').value=r[1];
     reqs(text);
   }
@@ -697,7 +741,7 @@ function pickNum(s){NUM.lastIndex=0;var m=NUM.exec(s);return m?m[0].replace(/[\s
 $('bSelTZ').onclick=function(){var v=pickNum(selText('txTZ'));if(v)$('tz_'+selF.value).value=v;else alert('Выделите число в тексте ТЗ');};
 $('bSelTP').onclick=function(){var v=pickNum(selText('txTP'));if(v)$('tp_'+selF.value).value=v;else alert('Выделите число в тексте ТЭП');};
 function data(){var o={};FIELDS.forEach(function(f){['tz_','tp_'].forEach(function(p){var v=$(p+f[0]).value.trim();if(v)o[p+f[0]]=v;});});
-  ['kNorm','kMode','resNorm','oName','oStage'].forEach(function(i){var v=$(i).value;if(v)o[i]=v;});if(!o.tol)o.tol='5';return o;}
+  ['kNorm','kMode','resNorm','dNorm','dUnit','fpNorm','oName','oStage'].forEach(function(i){var v=$(i).value;if(v)o[i]=v;});if(!o.tol)o.tol='5';return o;}
 $('bSend').onclick=function(){
   var d=data();if(Object.keys(d).length<3){alert('Заполните хотя бы несколько показателей');return;}
   var it={name:($('oName').value||'Сверка без названия'),date:new Date().toLocaleString('ru-RU')+' · из сверки',data:d};
@@ -706,7 +750,7 @@ $('bSend').onclick=function(){
   if(!ok)dlText('sverka.json',JSON.stringify({name:it.name,data:d},null,1),'application/json');
 };
 $('bJson').onclick=function(){dlText(($('oName').value||'sverka').replace(/[^\wА-Яа-яЁё.-]+/g,'_')+'.json',JSON.stringify({name:$('oName').value||'Сверка',data:data()},null,1),'application/json');};
-$('bClear').onclick=function(){if(!confirm('Очистить тексты и поля?'))return;document.querySelectorAll('#map input,#txTZ,#txTP,#kNorm,#resNorm,#oName,#oStage').forEach(function(e){e.value='';});$('kMode').value='max';$('nTZ').textContent='';$('nTP').textContent='';analyze('tz');analyze('tp');};
+$('bClear').onclick=function(){if(!confirm('Очистить тексты и поля?'))return;document.querySelectorAll('#map input,#txTZ,#txTP,#kNorm,#resNorm,#dNorm,#fpNorm,#oName,#oStage').forEach(function(e){e.value='';});$('kMode').value='max';$('dUnit').value='k';$('nTZ').textContent='';$('nTP').textContent='';analyze('tz');analyze('tp');};
 analyze('tz');analyze('tp');
 window.__sverka={analyze:analyze,data:data};
 })();

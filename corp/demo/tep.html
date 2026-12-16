@@ -76,6 +76,8 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .sd-nav .sd-blk.is-on{ border-radius:5px; }
 .sd-nav .sd-pz{ border-top:1px dashed var(--gray); border-radius:0; }
 .sd-nav .sd-pz.is-on{ border-radius:5px; }
+.sd-nav .sd-tl{ height:calc(var(--rh) * .92); font-size:clamp(11.5px, calc(var(--rh) * .44), 13px); font-weight:600; }
+.sd-nav .sd-tl.is-on{ font-weight:800; }
 .sd-tg{ margin-top:auto; padding-top:10px; font-size:11.5px; font-weight:700; color:var(--muted); text-decoration:none; }
 .sd-tg:hover{ color:var(--ink); text-decoration:underline; }
 [id]{ scroll-margin-top:66px; }
@@ -273,11 +275,15 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .mn-lead{ font-size:16px; font-weight:500; line-height:1.4; margin:0 0 18px; max-width:62ch; }
 .mn-s{ margin:0 0 20px; }
 .mn-s h4{ margin:0 0 8px; font-size:18px; letter-spacing:-0.02em; }
+.mn-fold{ border:1px solid var(--line,#ccc); border-radius:8px; padding:10px 14px; }
+.mn-fold summary{ cursor:pointer; font-weight:600; font-size:17px; padding:4px 0; }
+.mn-fold[open] summary{ margin-bottom:10px; }
 .mn-s p{ font-size:15px; line-height:1.45; margin:0 0 9px; max-width:66ch; }
 .mn-note{ font-size:14px; padding:8px 12px; background:var(--powder,#E6EEF5); border-radius:8px; }
 .mn-s .sq{ margin:8px 0 10px; }
 .mn-s .sq li{ font-size:15px; line-height:1.4; }
 .mn-toc{ margin-bottom:6px; }
+.mn-pt{ margin:12px 0 2px; font-size:14px; }
 .mn-s .cp{ margin:10px 0; }
 .tls{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:22px 28px; }
 .tl{ border-top:1.5px solid var(--ink); padding-top:12px; }
@@ -522,11 +528,43 @@ select.t-in{text-align:left}
 }
 @media print{.t-bar,.no-print{display:none!important}.t-in{background:#fff;border-color:#999}.t-sec{border:0;box-shadow:0;padding:0}body{padding:0}}
 
+.t-bar .how-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.t-bar .how-btn i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 10.5px/1 var(--sans);font-style:normal}
+@media (max-width:700px){.t-bar .how-btn{order:-1;margin-left:0;padding:0 8px}.t-bar .how-btn .how-t{display:none}}
+.t-bar .how-btn:hover i{background:#fff;color:var(--cobalt)}
+dialog.how-d{width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 60px);margin:auto;padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 60px rgba(10,15,26,.28);font:400 13.5px/1.5 var(--sans)}
+dialog.how-d::backdrop{background:rgba(10,15,26,.42)}
+.how-d .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 10px;border-bottom:1px solid #eee9dc}
+.how-d .hd b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.how-d .hd button{flex:none;width:30px;height:30px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--ink);font:600 16px/1 var(--sans);cursor:pointer}
+.how-d .hd button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.how-d ol{margin:0;padding:12px 18px 16px 36px;overflow:auto}
+.how-d li{margin:0 0 7px}
+.how-d li:last-child{margin:0}
+@media print{.how-btn,.how-d{display:none!important}}
+
 .t-bar{top:46px;z-index:60}
 .t-bar .t-tabs{display:flex;gap:6px;margin:0;flex-wrap:nowrap}
 .t-bar .t-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-</style></head><body><nav class="env" id="env" aria-label="Разделы рабочей среды бюро"><a class="env-b" href="/corp/sreda"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22"><b>Демо</b><small>Рабочая среда бюро</small><em class="env-beta" title="Демо на вымышленном объекте">демо</em></a><a class="env-t" href="/corp/sreda#demo">О среде</a><span class="env-s" aria-hidden="true"></span><a class="env-t on" aria-current="page" href="/corp/demo/tep">Калькулятор ТЭП</a><a class="env-t" href="/corp/demo/sverka">Сверка ТЗ и ТЭП</a><a class="env-t" href="/corp/demo/econ">Экономика</a><a class="env-t" href="/corp/demo/zapiska">Записка</a><a class="env-t" href="/corp/demo/mini">Мини-инструменты</a></nav><div style="background:#1A82FF;color:#fff;font:600 13px/1.4 'Inter',system-ui,sans-serif;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span>Демо на вымышленном объекте. Всё, что вы введёте, хранится только в этом браузере.</span><a href="/corp/sreda" style="color:#fff;font-weight:800;text-decoration:underline">Рабочая среда бюро и цены →</a></div><script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-80;})();</script>
-<div class="t-bar"><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bArch">Архив</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bPrint">Печать</button></div>
+.topbar{display:none}
+[id]{scroll-margin-top:112px}
+@media (max-width:1099px){.side{top:46px;z-index:65}.scrim{z-index:64}}
+@media (min-width:1100px){.side{top:46px;height:calc(100vh - 46px)}[id]{scroll-margin-top:112px}}
+.env-burger{display:none;flex:none;position:sticky;left:0;z-index:3;align-items:center;gap:8px;height:32px;margin:0 8px 0 0;padding:0 12px 0 10px;border:0;border-radius:8px;background:#F6F4F0;color:#0A0F1A;font:700 12.5px/1 var(--sans,"Inter",system-ui,sans-serif);cursor:pointer}
+.env-burger svg{width:14px;height:14px}
+@media (max-width:1099px){.env-burger{display:inline-flex}}
+/* подписи колонок ТЗ / ТЭП остаются на виду при прокрутке длинной таблицы */
+.t-hd{position:sticky;top:95px;z-index:45;background:#fff;padding-top:8px;margin-top:0}
+@media (max-width:640px){
+ .t-hd{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px!important}
+ .t-hd span:first-child{display:none}
+ .t-hd.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .t-r.w3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:4px}
+ .t-r.w3>label{grid-column:1/-1}
+}
+@media print{.side,.scrim,.env-burger{display:none!important}.app{display:block!important}}
+</style></head><body><nav class="env" id="env" aria-label="Разделы рабочей среды бюро"><a class="env-b" href="/corp/sreda"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22"><b>Демо</b><small>Рабочая среда бюро</small><em class="env-beta" title="Демо на вымышленном объекте">демо</em></a><a class="env-t" href="/corp/sreda#demo">О среде</a><span class="env-s" aria-hidden="true"></span><a class="env-t on" aria-current="page" href="/corp/demo/tep">Калькулятор ТЭП</a><a class="env-t" href="/corp/demo/sverka">Сверка ТЗ и ТЭП</a><a class="env-t" href="/corp/demo/econ">Экономика</a><a class="env-t" href="/corp/demo/zapiska">Записка</a><a class="env-t" href="/corp/demo/mini">Мини-инструменты</a></nav><div style="background:#1A82FF;color:#fff;font:600 13px/1.4 'Inter',system-ui,sans-serif;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span>Демо на вымышленном объекте. Всё, что вы введёте, хранится только в этом браузере.</span><a href="/corp/sreda" style="color:#fff;font-weight:800;text-decoration:underline">Рабочая среда бюро и цены →</a></div><script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");var g=n&&n.querySelector(".env-burger");if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(g&&g.offsetWidth?g.offsetWidth+16:80);})();</script>
+<div class="t-bar"><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bArch">Архив</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bPrint">Печать</button><button type="button" class="how-btn" id="howB" aria-haspopup="dialog" aria-label="Инструкция" title="Инструкция"><i>?</i><span class="how-t">Инструкция</span></button></div>
 <main class="t-wrap band">
 <h1 class="display">Калькулятор <span class="g">ТЭП</span></h1>
 <p class="t-hint"><b>Сейчас открыт пример: ТЗ и ТЭП вымышленного объекта.</b> Кнопка «Новый» очищает поля для своего объекта, «Пример» возвращает этот. Введите показатели из ТЗ и из ТЭП. Всё считается сразу: коэффициенты, баланс, расхождения и список вопросов заказчику. Данные остаются в вашем браузере, на сервер ничего не уходит. Чтобы не потерять, нажмите «Сохранить» (архив в этом браузере) или скачайте файл JSON.</p>
@@ -545,10 +583,14 @@ select.t-in{text-align:left}
 <div id="rows"></div></section>
 
 <section class="t-sec"><h2>Нормы <span style="color:var(--gray)">и допуски</span></h2>
+<p class="t-hint">Предельные плотность и процент застройки участка берутся из ГПЗУ (градостроительного регламента ПЗЗ). Значения СП 42.13330 даны для квартала целиком и для участка не подходят. Если поле пустое, превышение не проверяется.</p>
 <div class="t-two">
 <div class="f"><label for="kNorm">Норма К эффективности из ТЗ</label><input class="t-in" id="kNorm" inputmode="decimal" placeholder="0,8"></div>
 <div class="f"><label for="kMode">Формулировка</label><select class="t-in" id="kMode"><option value="max">не более</option><option value="min">не менее</option></select></div>
 <div class="f"><label for="kDen">Знаменатель коэффициента эффективности</label><select class="t-in" id="kDen"><option value="total">общая площадь здания</option><option value="rooms">сумма площадей всех помещений</option></select></div>
+<div class="f"><label for="dNorm">Плотность застройки по ПЗЗ или ГПЗУ, не более</label><input class="t-in" id="dNorm" inputmode="decimal" placeholder="из ГПЗУ"></div>
+<div class="f"><label for="dUnit">Единица плотности в документе</label><select class="t-in" id="dUnit"><option value="k">коэффициент (м²/м²)</option><option value="ha">тыс. м²/га</option></select></div>
+<div class="f"><label for="fpNorm">Процент застройки по ПЗЗ или ГПЗУ, не более, %</label><input class="t-in" id="fpNorm" inputmode="decimal" placeholder="из ГПЗУ"></div>
 <div class="f"><label for="resNorm">Обеспеченность, м²/чел</label><input class="t-in" id="resNorm" inputmode="decimal" placeholder="33"></div>
 <div class="f"><label for="tol">Допуск расхождения, %</label><input class="t-in" id="tol" inputmode="decimal" placeholder="5"></div>
 <div class="f"><label for="mop1">МОП секция 1, м²</label><input class="t-in" id="mop1" inputmode="decimal"></div>
@@ -564,10 +606,10 @@ select.t-in{text-align:left}
 <ol class="t-out" id="out"></ol>
 <p style="margin-top:10px" class="no-print"><button type="button" class="t-btn pri" id="bCopy">Скопировать список</button></p></section>
 </main>
-<script>
+<dialog class="how-d" id="howD" aria-label="Как заполнять"><div class="hd"><b>Как заполнять · Калькулятор ТЭП</b><button type="button" aria-label="Закрыть">×</button></div><ol><li>Жёлтые поля&nbsp;— ваш ввод, белые считаются сами, розовые&nbsp;— на&nbsp;что смотреть.</li><li>В&nbsp;«Показатели» числа из&nbsp;задания вносите в&nbsp;колонку «По&nbsp;ТЗ», числа из&nbsp;ТЭП&nbsp;— в&nbsp;«По&nbsp;ТЭП». Разница считается сама. Нет показателя в&nbsp;ТЗ&nbsp;— оставьте поле пустым.</li><li>Название и&nbsp;стадию объекта впишите в&nbsp;блок «Объект»: так расчёт легко найти в&nbsp;архиве.</li><li>Предельные плотность и&nbsp;процент застройки берите из&nbsp;ГПЗУ и&nbsp;вносите в&nbsp;«Нормы и&nbsp;допуски».</li><li>«Сохранить» кладёт расчёт в&nbsp;архив этого браузера, для общей папки есть выгрузка в&nbsp;файл.</li></ol></dialog><script>(function(){var d=document.getElementById("howD"),b=document.getElementById("howB");if(!d||!b)return;b.addEventListener("click",function(){if(d.showModal)d.showModal();else d.setAttribute("open","");});d.querySelector(".hd button").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script><script>
 (function(){
 var F=[
- ['plot','Площадь участка','м²',2],['foot','Площадь застройки','м²',2],['total','Общая площадь здания','м²',2],
+ ['plot','Площадь участка','м²',2],['foot','Площадь застройки','м²',2],['total','Общая площадь здания','м²',2],['gfa','Суммарная поэтажная площадь надземных этажей','м²',2,'по внешним размерам здания, без подземных этажей; нужна для плотности застройки'],
  ['flats','Квартиры: приведённая площадь','м²',2,'с понижающими коэффициентами'],['flats1','Квартиры: площадь с коэффициентом 1','м²',2,'если считали отдельно'],
  ['rooms','Сумма площадей всех помещений','м²',2,'знаменатель коэффициента эффективности, если считают так'],['office','Встроенные помещения (офисы)','м²',2],['mop','Места общего пользования (МОП)','м²',2],
  ['floors','Этажность','эт.',0],['height','Высота здания','м',2],['sect','Секций','шт',0],
@@ -575,7 +617,7 @@ var F=[
  ['park','Машино-места','шт',0],['fireh','Пожарно-техническая высота','м',2]
 ];
 var D=[
- ['dens','Плотность застройки (общая площадь / участок)','',2],['fp','Процент застройки','%',1],
+ ['dens','Плотность застройки, коэффициент','суммарная поэтажная площадь надземных этажей / площадь участка (СП 42.13330, приложение Б). Знак ≈: поэтажная площадь не введена, посчитано по общей площади здания',2],['densHa','Плотность застройки, тыс. м²/га','так её часто задают ПЗЗ и ГПЗУ: коэффициент × 10',1],['fp','Процент застройки','%',1],
  ['kEff','Коэффициент эффективности по ТЗ','(общая приведённая площадь квартир + нежилые помещения коммерческого назначения) / сумма площадей всех помещений дома (знаменатель выбирается в блоке «Нормы»); норма в ТЗ — не более 0,8',3],['kEff1','То же при площади квартир с коэффициентом 1','',3],
  ['mopS','Доля МОП в общей площади','%',1],['avg','Средняя площадь квартиры','м²',1],['res','Расчётное число жителей','чел.',0],['bal','Прочие площади (общая − квартиры − офисы − МОП)','м²',2]
 ];
@@ -598,15 +640,15 @@ D.forEach(function(d){
   r.innerHTML='<label>'+d[1]+(d[2]?(d[2].length>20?'<small>'+d[2]+'</small>':', '+d[2]):'')+'</label><div class="t-c" id="z_'+d[0]+'"></div><div class="t-c" id="p_'+d[0]+'"></div><div class="t-d" id="dd_'+d[0]+'"></div>';
   drows.appendChild(r);
 });
-var IDS=[];F.forEach(function(f){IDS.push('tz_'+f[0],'tp_'+f[0]);});IDS.push('kNorm','kMode','kDen','resNorm','tol','mop1','mop2','oName','oStage');
+var IDS=[];F.forEach(function(f){IDS.push('tz_'+f[0],'tp_'+f[0]);});IDS.push('kNorm','kMode','kDen','dNorm','dUnit','fpNorm','resNorm','tol','mop1','mop2','oName','oStage');
 function get(col,k){return num($((col==='z'?'tz_':'tp_')+k).value);}
 function derive(col){
   var g=function(k){return get(col,k);},o={};
-  o.dens=g('total')/g('plot');o.fp=g('foot')/g('plot')*100;
+  var fa=isFinite(g('gfa'))?g('gfa'):g('total');o.densApprox=!isFinite(g('gfa'));o.dens=fa/g('plot');o.densHa=o.dens*10;o.fp=g('foot')/g('plot')*100;
   var off=isFinite(g('office'))?g('office'):0;
   var den=($('kDen').value==='rooms'&&isFinite(g('rooms')))?g('rooms'):g('total');
   o.kEff=(g('flats')+off)/den;o.kEff1=(g('flats1')+off)/den;
-  o.mopS=g('mop')/g('total')*100;o.avg=g('flats')/g('cnt');
+  o.mopS=g('mop')/g('total')*100;var cn=g('cnt'),tl=isFinite(num($('tol').value))?num($('tol').value):5,zc=get('z','cnt'),sn=secN();if(col==='p'&&sn>1&&isFinite(zc)&&cn>0&&Math.abs(pct(zc,cn))>tl&&Math.abs(pct(zc,cn*sn))<=tl)cn*=sn;o.avg=g('flats')/cn;
   var rn=num($('resNorm').value);var base=isFinite(g('flats1'))?g('flats1'):g('flats');
   o.res=base/rn;
   o.bal=g('total')-g('flats')-off-(isFinite(g('mop'))?g('mop'):0);
@@ -614,35 +656,45 @@ function derive(col){
   return o;
 }
 function pct(a,b){return (isFinite(a)&&isFinite(b)&&a!==0)?(b-a)/a*100:NaN;}
+var SECF={foot:1,total:1,gfa:1,flats:1,flats1:1,rooms:1,office:1,mop:1,cnt:1,c_s:1,c_1:1,c_2:1,c_3:1,park:1};
+function secN(){var s=get('p','sect'),z=get('z','sect');var n=isFinite(s)&&s>1?s:(isFinite(z)&&z>1?z:NaN);return n;}
+function secMatch(f,a,b,tol){var n=secN();if(!SECF[f[0]]||!isFinite(n)||!isFinite(a)||!isFinite(b)||a===0||b===0)return false;var p=pct(a,b);if(!isFinite(p)||Math.abs(p)<=tol)return false;return Math.abs(pct(a,b*n))<=tol;}
 function render(){
   var tol=isFinite(num($('tol').value))?num($('tol').value):5;
   F.forEach(function(f){
     var a=get('z',f[0]),b=get('p',f[0]),d=$('d_'+f[0]),p=pct(a,b);
     if(isFinite(p)){d.textContent=(p>0?'+':'')+fmt(p,1)+' %';d.className='t-d'+(Math.abs(p)>tol?' up':' ok');}else{d.textContent='';d.className='t-d';}
+    if(secMatch(f,a,b,tol)){d.textContent='= ×'+fmt(secN(),0)+' секц.';d.className='t-d ok';d.title='ТЭП дан на одну секцию: при умножении на число секций совпадает с ТЗ';}else d.title='';
   });
-  var Z=derive('z'),P=derive('p'),kn=num($('kNorm').value),mode=$('kMode').value;
+  var Z=derive('z'),P=derive('p'),kn=num($('kNorm').value),mode=$('kMode').value,fpn=num($('fpNorm').value);
+  var dk=num($('dNorm').value);if(isFinite(dk)&&$('dUnit').value==='ha')dk=dk/10;
   D.forEach(function(d){
     var z=Z[d[0]],p=P[d[0]],ez=$('z_'+d[0]),ep=$('p_'+d[0]),dd=$('dd_'+d[0]);
     ez.textContent=isFinite(z)?fmt(z,d[3]):'—';ep.textContent=isFinite(p)?fmt(p,d[3]):'—';
     ez.className='t-c'+(isFinite(z)?'':' na');ep.className='t-c'+(isFinite(p)?'':' na');
     var q=pct(z,p);dd.textContent=isFinite(q)?((q>0?'+':'')+fmt(q,1)+' %'):'';dd.className='t-d '+(isFinite(q)&&Math.abs(q)>tol?'up':'ok');
     if(d[0]==='bal'){dd.textContent='';}
+    if((d[0]==='dens'||d[0]==='densHa')){if(Z.densApprox&&isFinite(z))ez.textContent='≈ '+ez.textContent;if(P.densApprox&&isFinite(p))ep.textContent='≈ '+ep.textContent;}
+    if(d[0]==='dens'&&isFinite(dk)){if(isFinite(z)&&z>dk)ez.className='t-c bad';if(isFinite(p)&&p>dk)ep.className='t-c bad';}
+    if(d[0]==='densHa'&&isFinite(dk)){if(isFinite(z)&&z>dk*10)ez.className='t-c bad';if(isFinite(p)&&p>dk*10)ep.className='t-c bad';}
+    if(d[0]==='fp'&&isFinite(fpn)){if(isFinite(z)&&z>fpn)ez.className='t-c bad';if(isFinite(p)&&p>fpn)ep.className='t-c bad';}
     if(d[0]==='kEff'&&isFinite(kn)&&isFinite(p)){var viol=(mode==='max'&&p>kn)||(mode==='min'&&p<kn);ep.className='t-c'+(viol?' bad':'');}
   });
-  findings(Z,P,tol,kn,mode);
+  findings(Z,P,tol,kn,mode,dk,fpn);
 }
 var LAST=[];
-function findings(Z,P,tol,kn,mode){
+function findings(Z,P,tol,kn,mode,dk,fpn){
   var L=[];
+  var perSec=[];
   F.forEach(function(f){
     var a=get('z',f[0]),b=get('p',f[0]),p=pct(a,b);
+    if(secMatch(f,a,b,tol)){perSec.push(f[1].toLowerCase());return;}
     if(isFinite(p)&&Math.abs(p)>tol){
       var t=['«'+f[1]+'»: по ТЗ '+fmt(a,f[3])+' '+f[2]+', по ТЭП '+fmt(b,f[3])+' '+f[2]+' ('+(p>0?'+':'')+fmt(p,1)+' %). Чем объясняется расхождение?','w'];
       L.push(t);
     }
   });
-  var cz=get('z','cnt'),cp=get('p','cnt'),sec=get('p','sect');
-  if(isFinite(cz)&&isFinite(cp)&&isFinite(sec)&&sec>1&&cp>0){var r=cz/cp;if(Math.abs(r-sec)/sec<0.1)L.push(['Квартир по ТЗ '+fmt(cz,0)+', по ТЭП '+fmt(cp,0)+': отношение близко к числу секций ('+fmt(sec,0)+'). Возможно, ТЭП дан на одну секцию, а не на дом. Уточнить, на что дан показатель.','w']);}
+  if(perSec.length)L.push(['Секций '+fmt(secN(),0)+': по показателям «'+perSec.join('», «')+'» ТЭП совпадает с ТЗ при умножении на число секций. Похоже, эти значения в ТЭП даны на одну секцию, а не на дом. Уточнить, на что дан ТЭП, и привести к дому целиком (или к одной секции в ТЗ).','w']);
   var kp=P.kEff;
   if(isFinite(kn)&&isFinite(kp)){
     var ok=(mode==='max')?kp<=kn:kp>=kn;
@@ -654,6 +706,11 @@ function findings(Z,P,tol,kn,mode){
   if(isFinite(P.kEff1)&&isFinite(P.kEff)&&Math.abs(P.kEff1-P.kEff)>0.005)L.push(['Коэффициент эффективности зависит от способа учёта квартир: '+fmt(P.kEff,3)+' с понижающими коэффициентами и '+fmt(P.kEff1,3)+' с коэффициентом 1. Уточнить, как считать по ТЗ.','n']);
   var rm=get('p','rooms'),tt=get('p','total');
   if(isFinite(rm)&&isFinite(tt)&&tt>0&&Math.abs(rm-tt)/tt>0.005){var f0=(get('p','flats')+(isFinite(get('p','office'))?get('p','office'):0));L.push(['Знаменатель коэффициента эффективности: общая площадь здания по ТЭП '+fmt(tt,2)+' м², сумма площадей всех помещений '+fmt(rm,2)+' м². Коэффициент получается '+fmt(f0/tt,3)+' и '+fmt(f0/rm,3)+' соответственно. Уточнить у заказчика, что считать знаменателем.','w']);}
+  ['p','z'].forEach(function(c){var X=c==='p'?P:Z,src=c==='p'?'ТЭП':'ТЗ';
+    if(isFinite(dk)&&isFinite(X.dens)&&X.dens>dk)L.push(['Плотность застройки по '+src+' '+(X.densApprox?'≈ ':'')+fmt(X.dens,2)+' ('+fmt(X.densHa,1)+' тыс. м²/га) больше предельной '+fmt(dk,2)+' ('+fmt(dk*10,1)+' тыс. м²/га). Подтвердить предельное значение по ГПЗУ и как ПЗЗ считают площадь (по внешним размерам, только надземные этажи); при превышении нужно отклонение от предельных параметров или изменение решения.','w']);
+    if(isFinite(fpn)&&isFinite(X.fp)&&X.fp>fpn)L.push(['Процент застройки по '+src+' '+fmt(X.fp,1)+' % больше предельного '+fmt(fpn,1)+' %. Проверить площадь застройки и предельный процент по ГПЗУ.','w']);
+  });
+  if(P.densApprox&&isFinite(P.dens))L.push(['Плотность застройки посчитана по общей площади здания ('+fmt(P.dens,2)+'). По СП 42.13330 нужна суммарная поэтажная площадь надземных этажей по внешним размерам, она обычно больше общей площади. Внести её в ТЭП или запросить у автора ТЭП; предельное значение взять из ГПЗУ.','n']);
   var m1=num($('mop1').value),m2=num($('mop2').value);
   if(isFinite(m1)&&isFinite(m2)&&m1>0&&Math.abs(m2-m1)/m1>tol/100)L.push(['МОП по секциям различается: секция 1 — '+fmt(m1,2)+' м², секция 2 — '+fmt(m2,2)+' м² (разница '+fmt(Math.abs(m2-m1),2)+' м²). Объяснить различие.','w']);
   [['park','Машино-места'],['fireh','Пожарно-техническая высота']].forEach(function(x){
@@ -666,7 +723,7 @@ function findings(Z,P,tol,kn,mode){
   L.forEach(function(x){var li=document.createElement('li');li.className=x[1];li.textContent=x[0];out.appendChild(li);});
 }
 function snapshot(){var o={};IDS.forEach(function(i){o[i]=$(i).value;});return o;}
-function apply(o){IDS.forEach(function(i){$(i).value=(o&&o[i]!=null)?o[i]:(i==='kMode'?'max':(i==='kDen'?'total':''));});render();}
+function apply(o){IDS.forEach(function(i){$(i).value=(o&&o[i]!=null)?o[i]:(i==='kMode'?'max':(i==='kDen'?'total':(i==='dUnit'?'k':'')));});render();}
 var EX={oName:'Демо: жилой дом, 2 секции, 17 этажей',oStage:'Стадия П, ТЭП предварительный',kNorm:'0,8',kMode:'max',resNorm:'30',tol:'5',mop1:'1498,60',mop2:'1606,60',
  tz_total:'18500',tp_total:'19960,40',tz_flats:'',tp_flats:'13842,10',tp_flats1:'14310,55',tp_office:'412,30',tp_mop:'3105,20',tp_plot:'4200',tp_foot:'1512,00',tp_floors:'17',tz_floors:'17',tp_height:'53,60',tp_sect:'2',tz_sect:'2',tz_cnt:'368',tp_cnt:'364',tz_c_s:'112',tz_c_1:'104',tz_c_2:'120',tz_c_3:'32',tp_c_s:'112',tp_c_1:'100',tp_c_2:'120',tp_c_3:'32'};
 IDS.forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render);});

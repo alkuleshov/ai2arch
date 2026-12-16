@@ -157,7 +157,7 @@ function derive(col){
   var off=isFinite(g('office'))?g('office'):0;
   var den=($('kDen').value==='rooms'&&isFinite(g('rooms')))?g('rooms'):g('total');
   o.kEff=(g('flats')+off)/den;o.kEff1=(g('flats1')+off)/den;
-  o.mopS=g('mop')/g('total')*100;o.avg=g('flats')/g('cnt');
+  o.mopS=g('mop')/g('total')*100;var cn=g('cnt'),tl=isFinite(num($('tol').value))?num($('tol').value):5,zc=get('z','cnt'),sn=secN();if(col==='p'&&sn>1&&isFinite(zc)&&cn>0&&Math.abs(pct(zc,cn))>tl&&Math.abs(pct(zc,cn*sn))<=tl)cn*=sn;o.avg=g('flats')/cn;
   var rn=num($('resNorm').value);var base=isFinite(g('flats1'))?g('flats1'):g('flats');
   o.res=base/rn;
   o.bal=g('total')-g('flats')-off-(isFinite(g('mop'))?g('mop'):0);
@@ -165,11 +165,15 @@ function derive(col){
   return o;
 }
 function pct(a,b){return (isFinite(a)&&isFinite(b)&&a!==0)?(b-a)/a*100:NaN;}
+var SECF={foot:1,total:1,gfa:1,flats:1,flats1:1,rooms:1,office:1,mop:1,cnt:1,c_s:1,c_1:1,c_2:1,c_3:1,park:1};
+function secN(){var s=get('p','sect'),z=get('z','sect');var n=isFinite(s)&&s>1?s:(isFinite(z)&&z>1?z:NaN);return n;}
+function secMatch(f,a,b,tol){var n=secN();if(!SECF[f[0]]||!isFinite(n)||!isFinite(a)||!isFinite(b)||a===0||b===0)return false;var p=pct(a,b);if(!isFinite(p)||Math.abs(p)<=tol)return false;return Math.abs(pct(a,b*n))<=tol;}
 function render(){
   var tol=isFinite(num($('tol').value))?num($('tol').value):5;
   F.forEach(function(f){
     var a=get('z',f[0]),b=get('p',f[0]),d=$('d_'+f[0]),p=pct(a,b);
     if(isFinite(p)){d.textContent=(p>0?'+':'')+fmt(p,1)+' %';d.className='t-d'+(Math.abs(p)>tol?' up':' ok');}else{d.textContent='';d.className='t-d';}
+    if(secMatch(f,a,b,tol)){d.textContent='= ×'+fmt(secN(),0)+' секц.';d.className='t-d ok';d.title='ТЭП дан на одну секцию: при умножении на число секций совпадает с ТЗ';}else d.title='';
   });
   var Z=derive('z'),P=derive('p'),kn=num($('kNorm').value),mode=$('kMode').value,fpn=num($('fpNorm').value);
   var dk=num($('dNorm').value);if(isFinite(dk)&&$('dUnit').value==='ha')dk=dk/10;
@@ -190,15 +194,16 @@ function render(){
 var LAST=[];
 function findings(Z,P,tol,kn,mode,dk,fpn){
   var L=[];
+  var perSec=[];
   F.forEach(function(f){
     var a=get('z',f[0]),b=get('p',f[0]),p=pct(a,b);
+    if(secMatch(f,a,b,tol)){perSec.push(f[1].toLowerCase());return;}
     if(isFinite(p)&&Math.abs(p)>tol){
       var t=['«'+f[1]+'»: по ТЗ '+fmt(a,f[3])+' '+f[2]+', по ТЭП '+fmt(b,f[3])+' '+f[2]+' ('+(p>0?'+':'')+fmt(p,1)+' %). Чем объясняется расхождение?','w'];
       L.push(t);
     }
   });
-  var cz=get('z','cnt'),cp=get('p','cnt'),sec=get('p','sect');
-  if(isFinite(cz)&&isFinite(cp)&&isFinite(sec)&&sec>1&&cp>0){var r=cz/cp;if(Math.abs(r-sec)/sec<0.1)L.push(['Квартир по ТЗ '+fmt(cz,0)+', по ТЭП '+fmt(cp,0)+': отношение близко к числу секций ('+fmt(sec,0)+'). Возможно, ТЭП дан на одну секцию, а не на дом. Уточнить, на что дан показатель.','w']);}
+  if(perSec.length)L.push(['Секций '+fmt(secN(),0)+': по показателям «'+perSec.join('», «')+'» ТЭП совпадает с ТЗ при умножении на число секций. Похоже, эти значения в ТЭП даны на одну секцию, а не на дом. Уточнить, на что дан ТЭП, и привести к дому целиком (или к одной секции в ТЗ).','w']);
   var kp=P.kEff;
   if(isFinite(kn)&&isFinite(kp)){
     var ok=(mode==='max')?kp<=kn:kp>=kn;
