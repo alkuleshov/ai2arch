@@ -194,7 +194,7 @@ def bar(active):
     return ('<nav class="env" id="env" aria-label="Разделы рабочей среды ИСП">'
             +
             '<a class="env-b" href="/corp/isp"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22">'
-            '<b>ИСП</b><small>Рабочая среда</small><em class="env-beta" title="Бета-версия: инструмент в тестировании">бета</em></a>' + "".join(tabs) + '</nav>'
+            '<b>ИСП</b><small>Рабочая среда</small></a>' + "".join(tabs) + '</nav>'
             '<script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");'
             'var g=n&&n.querySelector(".env-burger");if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(g&&g.offsetWidth?g.offsetWidth+16:80);})();</script>')
 

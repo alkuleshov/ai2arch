@@ -69,7 +69,7 @@ def transform(slug, s):
     s = s.replace("· Рабочая среда ИСП</title>", "· Демо рабочей среды бюро</title>")
     # строка разделов: бренд, плашка, ссылки
     s = sub1(s, "<b>ИСП</b><small>Рабочая среда</small>", "<b>Демо</b><small>Рабочая среда бюро</small>", slug)
-    s = re.sub(r'(<em class="env-beta")[^>]*>бета</em>', r'\1 title="Демо на вымышленном объекте">демо</em>', s)
+    s = sub1(s, "<small>Рабочая среда бюро</small></a>", '<small>Рабочая среда бюро</small><em class="env-beta" title="Демо на вымышленном объекте">демо</em></a>', slug)
     s = re.sub(r'<a class="env-t[^"]*" href="/corp/extract">[^<]*</a>', "", s)
     s = re.sub(r'(<a class="env-t[^"]*" href=")/corp/isp(">)Главная(</a>)', r"\1/corp/sreda#demo\2О среде\3", s)
     s = s.replace('href="/corp/isp"', 'href="/corp/sreda"')
