@@ -66,12 +66,119 @@ def build():
     steps = "".join(f'<li><span class="st-n">{k}</span><b>{t(a)}</b><p>{t(d)}</p></li>'
                     for k, (a, d) in enumerate(STEPS, 1))
 
+    def rub(v): return f"{v:,.0f}".replace(",", "\u00a0") + "\u00a0₽"
+    st = CFG["start"]
+    rows = [f'''<li class="cf-r cf-r--fix"><label class="cf-c"><input type="checkbox" checked disabled><span><b><i>00</i>{t(st["name"])}</b><small>{t(st["who"])}, 30&nbsp;минут, входит всегда</small></span></label><span class="cf-d"></span><span class="cf-n"></span><output class="cf-p">{rub(st["price"])}</output></li>''']
+    opts = "".join(f'<option value="{n}">{n}</option>' for n in range(1, 21))
+    for m in CFG["mods"]:
+        ov = 'disabled' if m["price"][0] is None else ''
+        rows.append(f'''<li class="cf-r" data-id="{m["id"]}"><label class="cf-c"><input type="checkbox" class="cf-on"><span><b><i>{m["id"]}</i>{t(m["name"])}</b><small>{t(m["who"])}</small></span></label><span class="cf-d" role="group" aria-label="Глубина"><button type="button" data-l="0" {ov}>Обзор</button><button type="button" data-l="1">Практика</button></span><label class="cf-n"><select aria-label="Человек в группе">{opts}</select><span>чел.</span></label><output class="cf-p">—</output></li>''')
+    cfrows = "".join(rows)
+    cfx = "".join(f'''<li><label><input type="checkbox" value="{x["id"]}"><span><b>{t(x["name"])}</b><small>{t(x["note"])}</small></span><em>{t(x["from"])}</em></label></li>''' for x in CFG["extras"])
+    cfst = "".join(f'<option>{t(o)}</option>' for o in CFG["starts"])
     css = CSS
     return PAGE.replace("__CSS__", css).replace("__LEAD__", t(HERO_LEAD)).replace("__NOTE__", t(HERO_NOTE)) \
         .replace("__GAINS__", gains).replace("__MODS__", mods).replace("__PRINC__", princ) \
         .replace("__RULES__", rules).replace("__NRULES__", str(len(DATA_RULES))) \
         .replace("__EXPS__", exps).replace("__TOC__", toc).replace("__ABOUT__", t(ABOUT)) \
+        .replace("__STAMP1__", t(STAMP[0])).replace("__STAMP2__", t(STAMP[1])) \
+        .replace("__CFROWS__", cfrows).replace("__CFX__", cfx).replace("__CFST__", cfst) \
+        .replace("__CFG__", json.dumps(CFG, ensure_ascii=False)).replace("__CFGJS__", CFGJS) \
         .replace("__PACKS__", packs).replace("__PNOTE__", t(PRICE_NOTE)).replace("__STEPS__", steps)
+
+
+CFGJS = r"""
+(function(){
+  var C = window.CFG, d = document, list = d.getElementById('cfList');
+  if(!list) return;
+  var rows = [].slice.call(list.querySelectorAll('.cf-r[data-id]'));
+  var byId = {}; C.mods.forEach(function(m){ byId[m.id] = m; });
+  function k(n){ for(var i=0;i<C.tiers.length;i++) if(n<=C.tiers[i][0]) return C.tiers[i][1]; return C.tiers[C.tiers.length-1][1]; }
+  function rub(v){ return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0') + '\u00a0₽'; }
+  function hrs(h){ return (Math.round(h*10)/10).toString().replace('.',','); }
+  function lvl(r){ var b=r.querySelector('.cf-d button.on'); return b ? +b.dataset.l : 1; }
+  function setLvl(r, l){ var m=byId[r.dataset.id]; if(m.price[l]==null) l=1; [].forEach.call(r.querySelectorAll('.cf-d button'), function(b){ b.classList.toggle('on', +b.dataset.l===l); b.setAttribute('aria-pressed', +b.dataset.l===l); }); }
+  function apply(p){
+    rows.forEach(function(r){ var v=p.m[r.dataset.id]; r.querySelector('.cf-on').checked=!!v; setLvl(r, v?v[0]:1); r.querySelector('select').value = v ? v[1] : 6; });
+    [].forEach.call(d.querySelectorAll('#cfX input'), function(x){ x.checked = p.x.indexOf(x.value)>=0; });
+    if(p.s!=null) d.getElementById('cfSup').value = String(p.s);
+    calc();
+  }
+  function state(){
+    var out=[], tot=C.start.price, h=C.start.hours;
+    rows.forEach(function(r){
+      var m=byId[r.dataset.id], on=r.querySelector('.cf-on').checked, l=lvl(r), n=+r.querySelector('select').value;
+      r.classList.toggle('off', !on);
+      var pr = m.price[l]*k(n);
+      r.querySelector('.cf-p').textContent = on ? rub(pr) : rub(pr);
+      if(on){ tot+=pr; h+=m.hours[l]; out.push({m:m, l:l, n:n, p:pr}); }
+    });
+    var sup=+d.getElementById('cfSup').value, xs=[].filter.call(d.querySelectorAll('#cfX input'), function(x){ return x.checked; }).map(function(x){ return x.value; });
+    return {mods:out, tot:tot + sup*C.support, base:tot, h:h, sup:sup, xs:xs};
+  }
+  function code(S){
+    return S.mods.map(function(o){ return o.m.id + (o.l ? 'p' : 'o') + o.n; }).join('.') + '~' + S.xs.join('.') + '~' + S.sup;
+  }
+  function decode(c){
+    try{
+      var a=c.split('~'), m={};
+      (a[0]||'').split('.').forEach(function(t){ var r=/^(\d\d)([op])(\d{1,2})$/.exec(t); if(r && byId[r[1]]) m[r[1]]=[r[2]==='p'?1:0, Math.min(20, Math.max(1, +r[3]))]; });
+      return {m:m, x:(a[1]||'').split('.').filter(Boolean), s:Math.min(12, Math.max(0, +(a[2]||0)))};
+    }catch(e){ return null; }
+  }
+  function link(S){ return C.url + '?c=' + encodeURIComponent(code(S)) + '#build'; }
+  function text(S){
+    var L=['Duplex · программа обучения с ai2arch.ru/corp/duplex', ''];
+    L.push('Программа:');
+    L.push('• Старт, все участники — ' + rub(C.start.price));
+    S.mods.forEach(function(o){ L.push('• ' + o.m.id + ' ' + o.m.name + ', ' + (o.l ? 'практика' : 'обзор') + ', ' + o.n + ' чел. — ' + rub(o.p)); });
+    if(S.sup) L.push('• Сопровождение ' + S.sup + ' мес. — ' + rub(S.sup*C.support));
+    L.push('Ориентир по прайсу: ' + rub(S.tot) + ', около ' + hrs(S.h) + ' ч занятий');
+    if(S.xs.length){ L.push(''); L.push('Отдельным КП:'); S.xs.forEach(function(id){ C.extras.forEach(function(x){ if(x.id===id) L.push('• ' + x.name + ' (' + x.from + ')'); }); }); }
+    var q1=d.getElementById('q1').value.trim(), q2=d.getElementById('q2').value, q3=d.getElementById('q3').value.trim(), q4=d.getElementById('q4').value.trim();
+    L.push(''); L.push('Внутренний ИИ и облачные сервисы: ' + (q1 || '—'));
+    L.push('Старт: ' + q2);
+    if(q3) L.push('Комментарий: ' + q3);
+    if(q4) L.push('Заполнил(а): ' + q4);
+    L.push(''); L.push('Выбор на странице: ' + link(S));
+    return L.join('\n');
+  }
+  function calc(){
+    var S=state();
+    d.getElementById('cfTot').textContent = rub(S.tot); d.getElementById('cfBarTot').textContent = rub(S.tot);
+    d.getElementById('cfMeta').textContent = 'Старт и ' + S.mods.length + ' ' + (S.mods.length===1 ? 'модуль' : (S.mods.length>=2 && S.mods.length<=4 ? 'модуля' : 'модулей')) + ', около ' + hrs(S.h) + ' ч занятий' + (S.sup ? ', сопровождение ' + S.sup + ' мес.' : '');
+    d.getElementById('cfXs').textContent = S.xs.length ? 'Плюс отдельным КП: ' + S.xs.length + ' ' + (S.xs.length===1 ? 'задача' : (S.xs.length<=4 ? 'задачи' : 'задач')) : '';
+    return S;
+  }
+  function copy(s){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(s).then(function(){ return true; }, function(){ return legacy(s); }); }
+    return Promise.resolve(legacy(s));
+  }
+  function legacy(s){ var t=d.createElement('textarea'); t.value=s; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0'; d.body.appendChild(t); t.select(); var ok=false; try{ ok=d.execCommand('copy'); }catch(e){} d.body.removeChild(t); return ok; }
+  var st=d.getElementById('cfSt');
+  list.addEventListener('click', function(e){ var b=e.target.closest('.cf-d button'); if(!b || b.disabled) return; var r=b.closest('.cf-r'); r.querySelector('.cf-on').checked=true; setLvl(r, +b.dataset.l); calc(); });
+  d.querySelector('.cf').addEventListener('change', calc);
+  [].forEach.call(d.querySelectorAll('.cf-pre button'), function(b){ b.addEventListener('click', function(){ var p=C.presets[b.dataset.p]; apply({m:p.m, x:p.x, s:0}); }); });
+  d.getElementById('cfSend').addEventListener('click', function(){
+    var S=calc(), msg=text(S), url='https://t.me/' + C.tg + '?text=' + encodeURIComponent(msg);
+    copy(msg).then(function(ok){ st.textContent = ok ? 'Текст скопирован. Если поле в Telegram пустое, вставьте его и отправьте.' : 'Если поле в Telegram пустое, скопируйте выбор кнопкой ссылки и отправьте её.'; });
+    window.open(url.length < 3800 ? url : 'https://t.me/' + C.tg, '_blank', 'noopener');
+  });
+  d.getElementById('cfLink').addEventListener('click', function(){
+    var u=link(calc());
+    copy(u).then(function(ok){ st.textContent = ok ? 'Ссылка скопирована. Страница по ней откроется после ввода пароля, выбор уже будет отмечен.' : u; });
+  });
+  d.getElementById('cfBarSend').addEventListener('click', function(){ d.getElementById('cfSend').click(); });
+  var bar=d.getElementById('cfBar'), sum=d.querySelector('.cf-sum'), inB=false, sumV=false;
+  function bv(){ bar.hidden = !(inB && !sumV); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ inB=e[0].isIntersecting; bv(); }).observe(d.querySelector('.cf-main'));
+    new IntersectionObserver(function(e){ sumV=e[0].isIntersecting; bv(); }).observe(sum);
+  }
+  var q = new URLSearchParams(location.search).get('c'), p = q && decode(q);
+  apply(p && Object.keys(p.m).length ? p : {m:C.presets.B.m, x:[], s:0});
+})();
+"""
 
 
 CSS = r"""
@@ -181,6 +288,62 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 @media (min-width:900px){ .dk-k{ grid-column:span 2; } .dk-title{ grid-column:3 / span 6; } .dk-list{ grid-column:3 / span 6; } }
 
 /* опыт */
+.stamp{ grid-column:1/-1; margin:22px 0 0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; padding:12px 16px 13px; background:var(--blush); border:1.5px solid var(--ink); font-size:clamp(20px, 4.4vw, 34px); line-height:1.05; letter-spacing:-0.035em; }
+.stamp b{ font-weight:800; }
+.stamp span{ font-weight:700; color:var(--midnight); opacity:.72; }
+.cf{ display:grid; grid-template-columns:1fr; gap:24px; }
+.cf-pre{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; }
+.cf-pre span{ font-size:12.5px; font-weight:700; color:var(--muted); margin-right:4px; }
+.cf-pre button, .cf-d button{ font:inherit; font-size:12.5px; font-weight:700; padding:7px 12px; border:1.5px solid var(--ink); background:transparent; color:var(--ink); border-radius:999px; cursor:pointer; }
+.cf-pre button:hover{ background:var(--powder); }
+.cf-l{ list-style:none; margin:0; padding:0; border-top:1.5px solid var(--ink); }
+.cf-r{ display:grid; grid-template-columns:1fr auto; grid-template-areas:"c p" "d n"; gap:8px 12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--grid); }
+.cf-c{ grid-area:c; display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+.cf-c input, .cf-x input{ width:18px; height:18px; margin:2px 0 0; accent-color:var(--cobalt); flex:none; }
+.cf-c b{ display:block; font-size:15px; font-weight:800; letter-spacing:-0.02em; }
+.cf-c i{ font-style:normal; color:var(--gray); font-size:11px; font-weight:700; margin-right:8px; }
+.cf-c small, .cf-x small{ display:block; font-size:12.5px; color:var(--muted); font-weight:500; margin-top:2px; }
+.cf-d{ grid-area:d; display:flex; gap:6px; padding-left:28px; }
+.cf-d button[disabled]{ opacity:.3; cursor:default; }
+.cf-d button.on{ background:var(--ink); color:var(--paper); }
+.cf-n{ grid-area:n; display:flex; align-items:center; gap:6px; justify-self:end; font-size:12.5px; font-weight:700; color:var(--muted); }
+.cf select, .cf textarea, .cf input[type=text]{ font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1.5px solid var(--ink); border-radius:0; padding:6px 8px; }
+.cf-p{ grid-area:p; justify-self:end; font-size:15px; font-weight:800; white-space:nowrap; }
+.cf-r.off .cf-d, .cf-r.off .cf-n{ opacity:.35; pointer-events:none; }
+.cf-r.off .cf-p{ color:var(--gray); font-weight:600; }
+.cf-more{ margin:8px 0 0; font-size:12.5px; color:var(--muted); }
+.cf-sup{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:18px 0 0; padding:12px 0; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--grid); font-size:14px; font-weight:700; }
+.cf-h{ margin:30px 0 6px; font-size:clamp(22px, 5vw, 28px); font-weight:800; letter-spacing:-0.04em; line-height:1; }
+.cf-h span{ color:var(--gray); }
+.cf-p2{ margin:0 0 10px; font-size:13.5px; color:var(--muted); font-weight:500; }
+.cf-x{ list-style:none; margin:0; padding:0; border-top:1.5px solid var(--ink); }
+.cf-x label{ display:grid; grid-template-columns:auto 1fr; grid-template-areas:"i t" "i e"; gap:2px 10px; padding:11px 0; border-bottom:1px solid var(--grid); cursor:pointer; }
+.cf-x input{ grid-area:i; }
+.cf-x span{ grid-area:t; }
+.cf-x b{ font-size:14.5px; font-weight:800; letter-spacing:-0.015em; }
+.cf-x em{ grid-area:e; font-style:normal; font-size:12.5px; font-weight:700; color:var(--cobalt); }
+.cf-q{ display:block; margin:14px 0 0; }
+.cf-q b{ display:block; margin:0 0 6px; font-size:14px; font-weight:700; line-height:1.3; }
+.cf-q textarea, .cf-q input, .cf-q select{ width:100%; }
+.cf-sum{ align-self:start; padding:18px; background:var(--midnight); color:var(--on-dark); }
+.cf-sk{ margin:0; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--powder); }
+.cf-tot{ margin:6px 0 0; font-size:clamp(34px, 8vw, 44px); font-weight:800; letter-spacing:-0.045em; line-height:1; }
+.cf-meta{ margin:8px 0 0; font-size:13px; color:var(--powder); font-weight:500; }
+.cf-xs{ margin:10px 0 0; font-size:12.5px; color:var(--on-dark-2); font-weight:600; }
+.cf-xs:empty{ display:none; }
+.cf-sum .btn{ display:block; width:100%; margin:14px 0 0; text-align:center; cursor:pointer; font:inherit; }
+.cf-send{ background:var(--blush) !important; color:var(--ink) !important; border-color:var(--blush) !important; }
+.cf-link{ color:var(--on-dark) !important; border-color:var(--on-dark) !important; background:transparent !important; }
+.cf-st{ margin:12px 0 0; font-size:12px; line-height:1.35; color:var(--powder); }
+@media (min-width:700px){ .cf-r{ grid-template-columns:1fr auto auto 104px; grid-template-areas:"c d n p"; } .cf-d{ padding-left:0; } .cf-x label{ grid-template-columns:auto 1fr auto; grid-template-areas:"i t e"; } }
+@media (min-width:1000px){ .cf{ grid-template-columns:5fr 2fr; gap:32px; } .cf-sum{ position:sticky; top:68px; } }
+.cf-bar{ position:fixed; left:0; right:0; bottom:0; z-index:45; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px var(--pad-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--pad); background:var(--midnight); color:var(--on-dark); }
+.cf-bar[hidden]{ display:none; }
+.cf-bar small{ display:block; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--powder); }
+.cf-bar b{ font-size:22px; font-weight:800; letter-spacing:-0.04em; }
+.cf-bar .btn{ background:var(--blush); color:var(--ink); border-color:var(--blush); cursor:pointer; font:inherit; font-weight:700; }
+@media (min-width:1000px){ .cf-bar{ display:none !important; } }
+@media print{ .cf-sum .btn, .cf-st, .cf-bar{ display:none !important; } }
 .exps{ display:grid; gap:28px; }
 .toc{ padding-top:22px; padding-bottom:22px; }
 .toc-h{ margin:0 0 10px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); }
@@ -256,19 +419,20 @@ PAGE = """<!DOCTYPE html>
 <div class="topbar">
   <a class="tb-brand" href="#top">Duplex × AI2ARCH</a>
   <nav class="tb-nav" aria-label="Разделы">
-    <a href="#gains">Что получит студия</a><a href="#program">Программа</a><a href="#data">Данные</a><a href="#exp">Опыт</a><a class="tb-cta" href="#price">Варианты и стоимость</a>
+    <a href="#gains">Что получит студия</a><a href="#program">Программа</a><a href="#data">Данные</a><a href="#exp">Опыт</a><a href="#price">Стоимость</a><a class="tb-cta" href="#build">Собрать программу</a>
   </nav>
 </div>
 
 <header class="band head" id="top">
   <div class="grid">
+    <p class="stamp"><b>__STAMP1__</b> <span>__STAMP2__</span></p>
     <h1 class="display brand">Duplex × AI2ARCH <span class="g">Обучение команды работе с&nbsp;ИИ</span></h1>
     <p class="head-text">__LEAD__</p>
     <p class="head-text head-text--2">__NOTE__</p>
     <div class="kpis">
       <div class="kpi"><b>8</b><span>занятий онлайн, включая Старт</span></div>
       <div class="kpi"><b>5</b><span>ролей студии: от дизайнера до руководства</span></div>
-      <div class="kpi"><b>≈19&nbsp;ч</b><span>практики на задачах студии</span></div>
+      <div class="kpi"><b>19,5&nbsp;ч</b><span>практики на задачах студии</span></div>
       <div class="kpi"><b>3</b><span>варианта программы: от обзора до практикума</span></div>
     </div>
   </div>
@@ -333,6 +497,42 @@ __MODS__
   </div></div>
 </section>
 
+<section id="build" aria-labelledby="build-h">
+  <div class="band sec-head"><div class="grid">
+    <h2 class="display sec-title" id="build-h">Соберите <span class="g">программу</span></h2>
+    <p class="small sec-note"><b>Ориентир по&nbsp;прайсу ai2arch.ru/corp.</b> Отметьте модули и&nbsp;число людей, ответьте на&nbsp;два вопроса и&nbsp;отправьте выбор мне в&nbsp;Telegram.</p>
+  </div></div>
+  <div class="band"><div class="grid wrap">
+    <div class="cf">
+      <div class="cf-main">
+        <div class="cf-pre"><span>Начать с&nbsp;варианта</span><button type="button" data-p="A">A · Обзор</button><button type="button" data-p="B">B · Практикум</button><button type="button" data-p="C">C · Практикум и&nbsp;инструмент</button></div>
+        <ol class="cf-l" id="cfList">__CFROWS__</ol>
+        <p class="cf-more">Больше 20&nbsp;человек в&nbsp;группе — второй поток, считаем на&nbsp;созвоне.</p>
+        <label class="cf-sup">Сопровождение после обучения, 30&nbsp;000&nbsp;₽ в&nbsp;месяц
+          <select id="cfSup"><option value="0">не нужно</option><option value="1">1 месяц</option><option value="3">3 месяца</option><option value="6">6 месяцев</option></select></label>
+        <h3 class="cf-h">Дополнительно <span>отдельным коммерческим предложением</span></h3>
+        <p class="cf-p2">Этих задач нет в&nbsp;прайсе обучения. Отметьте, что интересно: объём и&nbsp;цену обсудим отдельно, в&nbsp;итог ниже они не&nbsp;входят.</p>
+        <ul class="cf-x" id="cfX">__CFX__</ul>
+        <h3 class="cf-h">Два вопроса <span>для созвона</span></h3>
+        <label class="cf-q"><b>1. Какая модель работает во&nbsp;внутреннем ИИ студии и&nbsp;какими облачными сервисами команде можно пользоваться?</b><textarea id="q1" rows="3" placeholder="Например: Qwen на сервере студии; ChatGPT разрешён без данных клиентов"></textarea></label>
+        <label class="cf-q"><b>2. Когда удобно начать?</b><select id="q2">__CFST__</select></label>
+        <label class="cf-q"><b>Другая задача или комментарий</b><textarea id="q3" rows="2" placeholder="Необязательно"></textarea></label>
+        <label class="cf-q"><b>Имя и&nbsp;роль в&nbsp;студии</b><input id="q4" type="text" placeholder="Необязательно" autocomplete="name"></label>
+      </div>
+      <aside class="cf-sum" aria-live="polite">
+        <p class="cf-sk">Ориентир по&nbsp;прайсу</p>
+        <p class="cf-tot" id="cfTot">—</p>
+        <p class="cf-meta" id="cfMeta"></p>
+        <p class="cf-xs" id="cfXs"></p>
+        <button type="button" class="btn cf-send" id="cfSend">Отправить Александру в&nbsp;Telegram</button>
+        <button type="button" class="btn btn-o cf-link" id="cfLink">Скопировать ссылку на&nbsp;этот выбор</button>
+        <p class="cf-st" id="cfSt">Кнопка откроет Telegram с&nbsp;готовым текстом. Текст также копируется: если поле в&nbsp;Telegram пустое, вставьте его.</p>
+      </aside>
+    </div>
+  </div></div>
+  <div class="cf-bar" id="cfBar" hidden><span><small>Ориентир</small><b id="cfBarTot">—</b></span><button type="button" class="btn" id="cfBarSend">Отправить в&nbsp;Telegram</button></div>
+</section>
+
 <section id="start" aria-labelledby="start-h">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="start-h">Как <span class="g">начинаем</span></h2>
@@ -346,6 +546,8 @@ __MODS__
     <div class="foot-b"><a class="btn" href="https://t.me/alkuleshov">Написать в&nbsp;Telegram</a><a class="btn btn-o" href="https://ai2arch.ru/corp">Конструктор программ</a></div>
   </div>
 </footer>
+<script>window.CFG=__CFG__;</script>
+<script>__CFGJS__</script>
 </body>
 </html>
 """
@@ -398,7 +600,7 @@ body.leave .prev{opacity:0}
 <div class="prev" aria-hidden="true"><img class="d" alt="" src="__PREV_D__"><img class="m" alt="" src="__PREV_M__"></div>
 <main class="gate">
   <div class="card">
-    <p class="k"><img src="/images/ai2arch-sign.png" alt="">Предложение для студии</p>
+    <p class="k"><img src="/images/ai2arch-sign.png" alt="">Концепция обучения после первого знакомства</p>
     <h1>Duplex × AI2ARCH <span class="g" id="g">Обучение команды</span></h1>
     <form id="f" autocomplete="on">
       <div class="pill"><input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" enterkeyhint="go" required><button id="b" type="submit" aria-label="Войти">→</button></div>
