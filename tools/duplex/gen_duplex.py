@@ -596,7 +596,7 @@ body.leave .prev{opacity:0}
 <div class="prev" aria-hidden="true"><img class="d" alt="" src="__PREV_D__"><img class="m" alt="" src="__PREV_M__"></div>
 <main class="gate">
   <div class="card">
-    <p class="k"><img src="/images/ai2arch-sign.png" alt="">Концепция обучения после первого знакомства</p>
+    <p class="k"><img src="/images/ai2arch-sign.png" alt="">Концепция обучения</p>
     <h1>DЮПЛЕКС × AI2ARCH <span class="g" id="g">Обучение команды</span></h1>
     <form id="f" autocomplete="on">
       <div class="pill"><input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" enterkeyhint="go" required><button id="b" type="submit" aria-label="Войти">→</button></div>
