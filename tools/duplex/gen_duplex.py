@@ -128,7 +128,7 @@ CFGJS = r"""
   }
   function link(S){ return C.url + '?c=' + encodeURIComponent(code(S)) + '#build'; }
   function text(S){
-    var L=['ДЮПЛЕКС · программа обучения с ai2arch.ru/corp/duplex', ''];
+    var L=['DЮПЛЕКС · программа обучения с ai2arch.ru/corp/duplex', ''];
     L.push('Программа:');
     L.push('• Старт, все участники — ' + rub(C.start.price));
     S.mods.forEach(function(o){ L.push('• ' + o.m.id + ' ' + o.m.name + ', ' + (o.l ? 'практика' : 'обзор') + ', ' + o.n + ' чел. — ' + rub(o.p)); });
@@ -408,7 +408,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6F4F0">
-<title>ДЮПЛЕКС × AI2ARCH — обучение команды работе с ИИ</title>
+<title>DЮПЛЕКС × AI2ARCH — обучение команды работе с ИИ</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -417,7 +417,7 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <div class="topbar">
-  <a class="tb-brand" href="#top">ДЮПЛЕКС × AI2ARCH</a>
+  <a class="tb-brand" href="#top">DЮПЛЕКС × AI2ARCH</a>
   <nav class="tb-nav" aria-label="Разделы">
     <a href="#gains">Что получит студия</a><a href="#program">Программа</a><a href="#data">Данные</a><a href="#exp">Опыт</a><a href="#price">Стоимость</a><a class="tb-cta" href="#build">Собрать программу</a>
   </nav>
@@ -426,7 +426,7 @@ PAGE = """<!DOCTYPE html>
 <header class="band head" id="top">
   <div class="grid">
     <p class="stamp"><b>__STAMP1__</b> <span>__STAMP2__</span></p>
-    <h1 class="display brand">ДЮПЛЕКС × AI2ARCH <span class="g">Обучение команды работе с&nbsp;ИИ</span></h1>
+    <h1 class="display brand">DЮПЛЕКС × AI2ARCH <span class="g">Обучение команды работе с&nbsp;ИИ</span></h1>
     <p class="head-text">__LEAD__</p>
     <p class="head-text head-text--2">__NOTE__</p>
     <div class="kpis">
@@ -555,7 +555,7 @@ __MODS__
 SHELL = """<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F6F4F0">
-<title>ДЮПЛЕКС × AI2ARCH — обучение команды</title>
+<title>DЮПЛЕКС × AI2ARCH — обучение команды</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
@@ -601,7 +601,7 @@ body.leave .prev{opacity:0}
 <main class="gate">
   <div class="card">
     <p class="k"><img src="/images/ai2arch-sign.png" alt="">Концепция обучения после первого знакомства</p>
-    <h1>ДЮПЛЕКС × AI2ARCH <span class="g" id="g">Обучение команды</span></h1>
+    <h1>DЮПЛЕКС × AI2ARCH <span class="g" id="g">Обучение команды</span></h1>
     <form id="f" autocomplete="on">
       <div class="pill"><input id="p" name="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" enterkeyhint="go" required><button id="b" type="submit" aria-label="Войти">→</button></div>
       <p class="err" id="e" role="alert"></p>
