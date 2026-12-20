@@ -34,7 +34,7 @@ def build():
       <div class="mod-n"><span class="nn">{n}</span></div>
       <div class="mod-main">
         <h3 class="display mod-title">{t(title)}{g}</h3>
-        <p class="mod-meta"><span class="chip">{t(who)}</span><span class="chip chip-o">{t(dur)}</span></p>
+        <p class="mod-meta"><b>{t(who)}</b><span>{t(dur)}</span></p>
         <ul class="sq">{li}</ul>
       </div>
       <div class="mod-side"><div class="box"><h4>Остаётся у студии</h4><p>{t(res)}</p></div></div>
@@ -74,15 +74,20 @@ def build():
         ov = 'disabled' if m["price"][0] is None else ''
         rows.append(f'''<li class="cf-r" data-id="{m["id"]}"><label class="cf-c"><input type="checkbox" class="cf-on"><span><b><i>{m["id"]}</i>{t(m["name"])}</b><small>{t(m["who"])}</small></span></label><span class="cf-d" role="group" aria-label="Глубина"><button type="button" data-l="0" {ov}>Обзор</button><button type="button" data-l="1">Практика</button></span><label class="cf-n"><select aria-label="Человек в группе">{opts}</select><span>чел.</span></label><output class="cf-p">—</output></li>''')
     cfrows = "".join(rows)
-    cfx = "".join(f'''<li><label><input type="checkbox" value="{x["id"]}"><span><b>{t(x["name"])}</b><small>{t(x["note"])}</small></span><em>{t(x["from"])}</em></label></li>''' for x in CFG["extras"])
-    cfst = "".join(f'<option>{t(o)}</option>' for o in CFG["starts"])
+    cfx, g0 = [], None
+    for x in CFG["extras"]:
+        if x["g"] != g0:
+            g0 = x["g"]; cfx.append(f'<li class="cf-g">{t(g0)}</li>')
+        cfx.append(f'''<li><label><input type="checkbox" value="{x["id"]}"><span><b>{t(x["name"])}</b><small>{t(x["note"])}</small></span><em>{t(x["from"])}</em></label></li>''')
+    cfx = "".join(cfx) + f'<li class="cf-xn">{t(CFG["extras_note"])}</li>'
+    reco = "".join(f'<li><b>{t(a)}</b><span>{t(b)}</span></li>' for a, b in RECO)
     css = CSS
     return PAGE.replace("__CSS__", css).replace("__LEAD__", t(HERO_LEAD)).replace("__NOTE__", t(HERO_NOTE)) \
         .replace("__GAINS__", gains).replace("__MODS__", mods).replace("__PRINC__", princ) \
         .replace("__RULES__", rules).replace("__NRULES__", str(len(DATA_RULES))) \
         .replace("__EXPS__", exps).replace("__TOC__", toc).replace("__ABOUT__", t(ABOUT)) \
         .replace("__STAMP1__", t(STAMP[0])).replace("__STAMP2__", t(STAMP[1])) \
-        .replace("__CFROWS__", cfrows).replace("__CFX__", cfx).replace("__CFST__", cfst) \
+        .replace("__CFROWS__", cfrows).replace("__CFX__", cfx).replace("__RECO__", reco).replace("__TEACH1__", t(TEACH[0])).replace("__TEACH2__", t(TEACH[1])) \
         .replace("__CFG__", json.dumps(CFG, ensure_ascii=False)).replace("__CFGJS__", CFGJS) \
         .replace("__PACKS__", packs).replace("__PNOTE__", t(PRICE_NOTE)).replace("__STEPS__", steps)
 
@@ -127,22 +132,6 @@ CFGJS = r"""
     }catch(e){ return null; }
   }
   function link(S){ return C.url + '?c=' + encodeURIComponent(code(S)) + '#build'; }
-  function text(S){
-    var L=['DЮПЛЕКС · программа обучения с ai2arch.ru/corp/duplex', ''];
-    L.push('Программа:');
-    L.push('• Старт, все участники — ' + rub(C.start.price));
-    S.mods.forEach(function(o){ L.push('• ' + o.m.id + ' ' + o.m.name + ', ' + (o.l ? 'практика' : 'обзор') + ', ' + o.n + ' чел. — ' + rub(o.p)); });
-    if(S.sup) L.push('• Сопровождение ' + S.sup + ' мес. — ' + rub(S.sup*C.support));
-    L.push('Ориентир по прайсу: ' + rub(S.tot) + ', около ' + hrs(S.h) + ' ч занятий');
-    if(S.xs.length){ L.push(''); L.push('Отдельным КП:'); S.xs.forEach(function(id){ C.extras.forEach(function(x){ if(x.id===id) L.push('• ' + x.name + ' (' + x.from + ')'); }); }); }
-    var q1=d.getElementById('q1').value.trim(), q2=d.getElementById('q2').value, q3=d.getElementById('q3').value.trim(), q4=d.getElementById('q4').value.trim();
-    L.push(''); L.push('Внутренний ИИ и облачные сервисы: ' + (q1 || '—'));
-    L.push('Старт: ' + q2);
-    if(q3) L.push('Комментарий: ' + q3);
-    if(q4) L.push('Заполнил(а): ' + q4);
-    L.push(''); L.push('Выбор на странице: ' + link(S));
-    return L.join('\n');
-  }
   function calc(){
     var S=state();
     d.getElementById('cfTot').textContent = rub(S.tot); d.getElementById('cfBarTot').textContent = rub(S.tot);
@@ -159,16 +148,11 @@ CFGJS = r"""
   list.addEventListener('click', function(e){ var b=e.target.closest('.cf-d button'); if(!b || b.disabled) return; var r=b.closest('.cf-r'); r.querySelector('.cf-on').checked=true; setLvl(r, +b.dataset.l); calc(); });
   d.querySelector('.cf').addEventListener('change', calc);
   [].forEach.call(d.querySelectorAll('.cf-pre button'), function(b){ b.addEventListener('click', function(){ var p=C.presets[b.dataset.p]; apply({m:p.m, x:p.x, s:0}); }); });
-  d.getElementById('cfSend').addEventListener('click', function(){
-    var S=calc(), msg=text(S), url='https://t.me/' + C.tg + '?text=' + encodeURIComponent(msg);
-    copy(msg).then(function(ok){ st.textContent = ok ? 'Текст скопирован. Если поле в Telegram пустое, вставьте его и отправьте.' : 'Если поле в Telegram пустое, скопируйте выбор кнопкой ссылки и отправьте её.'; });
-    window.open(url.length < 3800 ? url : 'https://t.me/' + C.tg, '_blank', 'noopener');
-  });
   d.getElementById('cfLink').addEventListener('click', function(){
     var u=link(calc());
-    copy(u).then(function(ok){ st.textContent = ok ? 'Ссылка скопирована. Страница по ней откроется после ввода пароля, выбор уже будет отмечен.' : u; });
+    copy(u).then(function(ok){ st.textContent = ok ? 'Ссылка скопирована. Страница откроется с этим выбором после ввода пароля.' : u; });
   });
-  d.getElementById('cfBarSend').addEventListener('click', function(){ d.getElementById('cfSend').click(); });
+  d.getElementById('cfBarSend').addEventListener('click', function(){ d.getElementById('cfLink').click(); });
   var bar=d.getElementById('cfBar'), sum=d.querySelector('.cf-sum'), inB=false, sumV=false;
   function bv(){ bar.hidden = !(inB && !sumV); }
   if('IntersectionObserver' in window){
@@ -209,7 +193,7 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 /* верхняя строка */
 .topbar{ position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:14px; height:52px; padding:0 var(--pad-r) 0 var(--pad); background:rgba(246,244,240,.95); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1.5px solid var(--ink); }
 .tb-brand{ font-size:15px; font-weight:800; letter-spacing:-0.035em; text-decoration:none; white-space:nowrap; }
-.tb-nav{ flex:1; display:flex; justify-content:flex-end; gap:16px; overflow-x:auto; scrollbar-width:none; }
+.tb-nav{ flex:1; display:flex; align-items:center; justify-content:flex-end; gap:16px; overflow-x:auto; scrollbar-width:none; }
 .tb-nav::-webkit-scrollbar{ display:none; }
 .tb-nav a{ font-size:12.5px; font-weight:700; text-decoration:none; color:var(--muted); white-space:nowrap; }
 .tb-nav a:hover{ color:var(--ink); }
@@ -226,7 +210,7 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 @media (min-width:900px){ .brand{ grid-column:span 5; font-size:52px; padding-right:20px; } .head-text{ grid-column:6 / span 3; padding-top:6px; } .head-text--2{ grid-column:6 / span 3; padding-top:0; } }
 .kpis{ grid-column:1/-1; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border-top:1.5px solid var(--ink); }
 .kpi{ padding:12px 12px 14px 0; border-bottom:1px solid var(--grid); }
-.kpi b{ display:block; font-size:clamp(24px, 6vw, 30px); font-weight:800; letter-spacing:-0.06em; line-height:.9; }
+.kpi b{ display:block; font-size:clamp(24px, 6vw, 30px); font-weight:800; letter-spacing:-0.02em; line-height:.9; }
 .kpi span{ display:block; margin-top:6px; font-size:12.5px; font-weight:600; color:var(--muted); line-height:1.15; }
 @media (min-width:900px){ .kpis{ grid-template-columns:repeat(4, minmax(0,1fr)); } .kpi{ border-bottom:0; padding-block:16px 18px; } .kpi + .kpi{ border-left:1px solid var(--grid); padding-left:16px; } }
 
@@ -244,29 +228,35 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .tasks li:last-child{ border-bottom:1px solid var(--grid); }
 .tk{ font-size:18px; font-weight:800; letter-spacing:-0.035em; line-height:1.05; }
 .tz{ font-size:14px; font-weight:500; line-height:1.3; }
-.td{ justify-self:start; margin-top:4px; padding:3px 9px 4px; border-radius:999px; background:var(--blush); font-size:12px; font-weight:700; line-height:1.15; }
+.td{ justify-self:start; margin-top:4px; font-size:13px; font-weight:700; line-height:1.25; color:var(--cobalt); }
+.td::before{ content:"→ "; }
 @media (min-width:900px){ .tasks li{ grid-template-columns:2fr 4fr 2fr; align-items:baseline; gap:16px; } .tk{ font-size:20px; } .td{ justify-self:end; margin-top:0; text-align:right; } }
 
 /* модули */
 .mod-g{ padding-block:18px 20px; row-gap:12px; }
 .mod-n{ grid-column:span 4; }
-.nn{ font-size:36px; font-weight:800; letter-spacing:-0.07em; line-height:.8; }
+.nn{ font-size:36px; font-weight:800; letter-spacing:-0.02em; line-height:.8; }
 .mod-main{ grid-column:span 4; display:flex; flex-direction:column; gap:10px; }
 .mod-side{ grid-column:span 4; }
 @media (min-width:900px){ .mod-n{ grid-column:span 1; } .mod-main{ grid-column:2 / span 4; padding-right:24px; } .mod-side{ grid-column:6 / span 3; } .nn{ font-size:44px; } }
 .mod-title{ font-size:clamp(22px, 5.6vw, 28px); line-height:1; }
 .mod-title .g{ display:block; margin-top:4px; font-size:.62em; letter-spacing:-0.035em; line-height:1; }
-.mod-meta{ display:flex; flex-wrap:wrap; gap:6px; margin:0; }
-.chip{ display:inline-block; padding:4px 10px 5px; border-radius:999px; background:var(--blush); color:var(--midnight); font-size:12px; font-weight:700; line-height:1.1; }
-.chip-o{ background:var(--powder); color:var(--ink); }
+.mod-meta{ display:flex; flex-wrap:wrap; gap:2px 14px; margin:0; font-size:13px; line-height:1.3; }
+.mod-meta b{ font-weight:700; color:var(--ink); }
+.mod-meta span{ font-weight:600; color:var(--muted); }
 .sq{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
 .sq li{ display:grid; grid-template-columns:16px minmax(0,1fr); gap:8px; font-size:14px; line-height:1.3; font-weight:500; }
 .sq li::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--cobalt); margin-top:6px; }
-.box{ padding:14px; border-radius:10px; background:var(--powder); }
+.box{ padding:14px 16px 16px; border-radius:10px; background:var(--midnight); color:var(--on-dark); }
+.box h4{ font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--blush); margin-bottom:8px; }
+.box .sq li::before{ background:var(--blush); }
 .box p{ margin:0; font-size:14px; line-height:1.3; font-weight:600; letter-spacing:-0.01em; }
-.mod:nth-of-type(odd) .box{ background:var(--sand); }
+
 
 /* принципы */
+.teach{ display:grid; grid-template-columns:1fr; gap:4px; padding:0 0 16px; }
+.teach-t{ margin:0; font-size:clamp(16px, 4vw, 18px); font-weight:600; letter-spacing:-0.02em; line-height:1.3; max-width:58ch; }
+@media (min-width:900px){ .teach{ grid-template-columns:2fr 6fr; gap:16px; align-items:baseline; } }
 .prs{ display:grid; grid-template-columns:1fr; border-top:1px solid var(--grid); }
 .pr{ padding:14px 0 16px; border-bottom:1px solid var(--grid); }
 .pr small{ font-size:11px; font-weight:700; color:var(--gray); }
@@ -279,7 +269,7 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .dk{ padding-block:22px 26px; row-gap:14px; }
 .dk-k{ grid-column:span 4; }
 .dk-k .small{ color:rgba(246,244,240,.75); }
-.dk-mark{ display:block; font-size:clamp(44px, 12vw, 64px); font-weight:800; letter-spacing:-0.07em; line-height:.8; margin-top:10px; }
+.dk-mark{ display:block; font-size:clamp(44px, 12vw, 64px); font-weight:800; letter-spacing:-0.02em; line-height:.8; margin-top:10px; }
 .dk-title{ grid-column:span 4; font-size:clamp(26px, 6.8vw, 38px); }
 .dk-title .g{ color:var(--on-dark-2); }
 .dk-list{ grid-column:span 4; list-style:none; margin:0; padding:0; counter-reset:r; }
@@ -288,16 +278,16 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 @media (min-width:900px){ .dk-k{ grid-column:span 2; } .dk-title{ grid-column:3 / span 6; } .dk-list{ grid-column:3 / span 6; } }
 
 /* опыт */
-.stamp{ grid-column:1/-1; margin:0 0 12px; display:flex; flex-wrap:wrap; gap:6px; }
-.stamp b, .stamp span{ padding:5px 12px 6px; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:-0.01em; line-height:1.1; color:var(--midnight); }
-.stamp b{ background:var(--blush); }
-.stamp span{ background:var(--powder); }
+.stamp{ grid-column:1/-1; justify-self:start; margin:0 0 14px; display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 8px; padding:7px 14px 8px; border-radius:999px; background:var(--midnight); color:var(--on-dark); font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; line-height:1.15; }
+.stamp i{ width:8px; height:8px; border-radius:50%; background:var(--blush); flex:none; }
+.stamp b{ font-weight:800; color:var(--blush); }
+.stamp span{ color:var(--on-dark); }
 .cf{ display:grid; grid-template-columns:1fr; gap:24px; }
 .cf-pre{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; }
 .cf-pre span{ font-size:12.5px; font-weight:700; color:var(--muted); margin-right:4px; }
-.cf-pre button, .cf-d button{ font:inherit; font-size:12.5px; font-weight:700; padding:6px 12px; border:0; background:var(--powder); color:var(--midnight); border-radius:999px; cursor:pointer; }
-.cf-pre button:hover{ background:var(--blush); }
-.cf-d button{ background:#fff; box-shadow:inset 0 0 0 1px var(--grid); }
+.cf-pre button, .cf-d button{ font:inherit; font-size:12.5px; font-weight:700; padding:6px 12px; border:0; background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); border-radius:999px; cursor:pointer; }
+.cf-pre button:hover, .cf-pre button.on{ background:var(--midnight); color:var(--paper); box-shadow:none; }
+.cf-d button{ box-shadow:inset 0 0 0 1px var(--grid); }
 .cf-l{ list-style:none; margin:0; padding:0; border-top:1px solid var(--grid); }
 .cf-r{ display:grid; grid-template-columns:1fr auto; grid-template-areas:"c p" "d n"; gap:8px 12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--grid); }
 .cf-c{ grid-area:c; display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
@@ -321,15 +311,19 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .cf-x{ list-style:none; margin:0; padding:0; border-top:1px solid var(--grid); }
 .cf-x label{ display:grid; grid-template-columns:auto 1fr; grid-template-areas:"i t" "i e"; gap:2px 10px; padding:11px 0; border-bottom:1px solid var(--grid); cursor:pointer; }
 .cf-x input{ grid-area:i; }
+.cf-g{ padding:16px 0 6px; border-bottom:1px solid var(--grid); font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); }
+.cf-xn{ padding:10px 0 0; font-size:12.5px; color:var(--muted); }
 .cf-x span{ grid-area:t; }
 .cf-x b{ font-size:14px; font-weight:800; letter-spacing:-0.015em; }
 .cf-x em{ grid-area:e; font-style:normal; font-size:12.5px; font-weight:700; color:var(--cobalt); }
-.cf-q{ display:block; margin:14px 0 0; }
-.cf-q b{ display:block; margin:0 0 6px; font-size:14px; font-weight:700; line-height:1.3; }
-.cf-q textarea, .cf-q input, .cf-q select{ width:100%; }
+.cf-r2{ list-style:none; margin:0; padding:0; counter-reset:rc; border-top:1px solid var(--grid); }
+.cf-r2 li{ counter-increment:rc; display:grid; grid-template-columns:30px minmax(0,1fr); column-gap:10px; padding:10px 0; border-bottom:1px solid var(--grid); }
+.cf-r2 li::before{ content:counter(rc); grid-row:span 2; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--midnight); color:var(--blush); font-size:11.5px; font-weight:800; }
+.cf-r2 b{ font-size:14px; font-weight:800; letter-spacing:-0.015em; }
+.cf-r2 span{ font-size:13px; line-height:1.35; color:var(--muted); font-weight:500; }
 .cf-sum{ align-self:start; padding:18px; border-radius:12px; background:var(--midnight); color:var(--on-dark); }
 .cf-sk{ margin:0; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--powder); }
-.cf-tot{ margin:6px 0 0; font-size:clamp(28px, 7vw, 34px); font-weight:800; letter-spacing:-0.045em; line-height:1; }
+.cf-tot{ margin:6px 0 0; font-size:clamp(28px, 7vw, 34px); font-weight:800; letter-spacing:-0.02em; line-height:1; }
 .cf-meta{ margin:8px 0 0; font-size:13px; color:var(--powder); font-weight:500; }
 .cf-xs{ margin:10px 0 0; font-size:12.5px; color:var(--on-dark-2); font-weight:600; }
 .cf-xs:empty{ display:none; }
@@ -342,7 +336,7 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .cf-bar{ position:fixed; left:0; right:0; bottom:0; z-index:45; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px var(--pad-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--pad); background:var(--midnight); color:var(--on-dark); }
 .cf-bar[hidden]{ display:none; }
 .cf-bar small{ display:block; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--powder); }
-.cf-bar b{ font-size:19px; font-weight:800; letter-spacing:-0.04em; }
+.cf-bar b{ font-size:19px; font-weight:800; letter-spacing:-0.01em; }
 .cf-bar .btn{ background:var(--blush); color:var(--ink); border-color:var(--blush); cursor:pointer; font:inherit; font-weight:700; }
 @media (min-width:1000px){ .cf-bar{ display:none !important; } }
 @media print{ .cf-sum .btn, .cf-st, .cf-bar{ display:none !important; } }
@@ -359,23 +353,26 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .exp{ display:grid; grid-template-columns:1fr; gap:18px; }
 .exp-k{ margin:0 0 8px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); }
 .exp h3{ margin:0; font-size:clamp(19px, 4.8vw, 23px); line-height:1.05; font-weight:800; letter-spacing:-0.04em; line-height:1; }
-.tags{ display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:14px 0 0; padding:0; }
-.tags li{ padding:4px 10px 5px; border-radius:999px; background:var(--powder); font-size:12.5px; font-weight:700; }
+.tags{ display:flex; flex-wrap:wrap; gap:4px 0; list-style:none; margin:12px 0 0; padding:0; }
+.tags li{ font-size:13.5px; font-weight:600; color:var(--ink); }
+.tags li + li::before{ content:"·"; margin:0 8px; color:var(--gray); }
 .about{ margin:22px 0 0; padding-top:14px; border-top:1px solid var(--grid); font-size:13.5px; line-height:1.35; font-weight:500; color:var(--muted); }
 .note{ margin:14px 0 0; padding:10px 12px; border-left:3px solid var(--azure); background:rgba(26,130,255,.06); font-size:13.5px; line-height:1.35; font-weight:500; }
 @media (min-width:900px){ .exp{ grid-template-columns:5fr 3fr; gap:32px; } }
 
 /* варианты */
 .pks{ display:grid; grid-template-columns:1fr; gap:12px; }
-.pk{ display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:12px; background:var(--powder); }
-.pk:nth-child(3){ background:var(--sand); }
-.pk-rec{ background:var(--cobalt); border-color:var(--cobalt); color:var(--on-dark); }
+.pk{ display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:12px; background:#fff; box-shadow:inset 0 0 0 1px var(--grid); }
+.pk:nth-child(3){ background:var(--cobalt); color:var(--on-dark); box-shadow:none; }
+.pk:nth-child(3) .pk-w{ color:rgba(246,244,240,.85); }
+.pk:nth-child(3) .pk-id{ background:var(--paper); color:var(--cobalt); }
+.pk-rec{ background:var(--midnight); color:var(--on-dark); box-shadow:none; }
 .pk-k{ display:flex; justify-content:space-between; align-items:center; margin:0; }
 .pk-id{ display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:800; font-size:13px; }
-.pk-rec .pk-id{ background:var(--paper); color:var(--cobalt); }
+.pk-rec .pk-id{ background:var(--blush); color:var(--midnight); }
 .pk-tag{ padding:4px 10px 5px; border-radius:999px; background:var(--blush); color:var(--midnight); font-size:11.5px; font-weight:800; }
 .pk h3{ margin:0; font-size:19px; font-weight:800; letter-spacing:-0.04em; line-height:1; }
-.pk-price{ margin:0; font-size:clamp(26px, 6.5vw, 32px); font-weight:800; letter-spacing:-0.06em; line-height:.95; }
+.pk-price{ margin:0; font-size:clamp(26px, 6.5vw, 32px); font-weight:800; letter-spacing:-0.02em; line-height:.95; }
 .pk-h{ margin:0; font-size:13px; font-weight:700; line-height:1.3; }
 .pk-w{ margin:0; font-size:13.5px; font-weight:500; line-height:1.35; color:var(--muted); }
 .pk-rec .pk-w{ color:rgba(246,244,240,.85); }
@@ -383,8 +380,8 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 
 /* как начинаем */
 .steps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; border-top:1px solid var(--grid); }
-.steps li{ display:grid; grid-template-columns:30px minmax(0,1fr); column-gap:10px; padding:14px 0; border-bottom:1px solid var(--grid); }
-.st-n{ grid-row:span 2; font-size:22px; font-weight:800; letter-spacing:-0.06em; line-height:.9; }
+.steps li{ display:grid; align-content:start; grid-template-columns:30px minmax(0,1fr); column-gap:10px; padding:14px 0; border-bottom:1px solid var(--grid); }
+.st-n{ grid-row:span 2; font-size:22px; font-weight:800; letter-spacing:-0.02em; line-height:.9; }
 .steps b{ font-size:16px; font-weight:800; letter-spacing:-0.03em; line-height:1.05; }
 .steps p{ margin:4px 0 0; font-size:13.5px; line-height:1.32; color:var(--muted); font-weight:500; }
 @media (min-width:900px){ .steps{ grid-template-columns:repeat(4, minmax(0,1fr)); } .steps li{ border-bottom:0; padding-right:16px; } .steps li + li{ border-left:1px solid var(--grid); padding-left:16px; } }
@@ -428,7 +425,7 @@ PAGE = """<!DOCTYPE html>
 
 <header class="band head" id="top">
   <div class="grid">
-    <p class="stamp"><b>__STAMP1__</b> <span>__STAMP2__</span></p>
+    <p class="stamp"><i></i><b>__STAMP1__</b><span>__STAMP2__</span></p>
     <h1 class="display brand">DЮПЛЕКС × AI2ARCH <span class="g">Обучение команды работе с&nbsp;ИИ</span></h1>
     <p class="head-text">__LEAD__</p>
     <p class="head-text head-text--2">__NOTE__</p>
@@ -449,7 +446,7 @@ PAGE = """<!DOCTYPE html>
 <section id="gains" aria-labelledby="gains-h">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="gains-h">Что получит <span class="g">студия</span></h2>
-    <p class="small sec-note"><b>По ролям.</b> Цветной плашкой отмечено то, что остаётся у&nbsp;команды и&nbsp;передаётся новым сотрудникам.</p>
+    <p class="small sec-note"><b>По ролям.</b> Синим отмечено то, что остаётся у&nbsp;команды и&nbsp;передаётся новым сотрудникам.</p>
   </div></div>
   <div class="band"><div class="grid wrap"><ul class="tasks">__GAINS__</ul></div></div>
 </section>
@@ -465,9 +462,9 @@ __MODS__
 <section id="how" aria-labelledby="how-h">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="how-h">Как проходят <span class="g">занятия</span></h2>
-    <p class="small sec-note">Показываю приём, команда сразу делает на&nbsp;своей задаче, вместе проверяем результат.</p>
+    <p class="small sec-note">Показываем приём, команда сразу делает на&nbsp;своей задаче, вместе проверяем результат.</p>
   </div></div>
-  <div class="band"><div class="grid wrap"><div class="prs">__PRINC__</div></div></div>
+  <div class="band"><div class="grid wrap"><div class="teach"><p class="exp-k">__TEACH1__</p><p class="teach-t">__TEACH2__</p></div><div class="prs">__PRINC__</div></div></div>
 </section>
 
 <section class="band dark" id="data" aria-labelledby="data-h">
@@ -503,7 +500,7 @@ __MODS__
 <section id="build" aria-labelledby="build-h">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="build-h">Соберите <span class="g">программу</span></h2>
-    <p class="small sec-note"><b>Ориентир по&nbsp;прайсу ai2arch.ru/corp.</b> Отметьте модули и&nbsp;число людей, ответьте на&nbsp;два вопроса и&nbsp;отправьте выбор мне в&nbsp;Telegram.</p>
+    <p class="small sec-note"><b>Ориентир по&nbsp;прайсу ai2arch.ru/corp.</b> Отметьте модули и&nbsp;число людей, затем скопируйте ссылку на&nbsp;выбор.</p>
   </div></div>
   <div class="band"><div class="grid wrap">
     <div class="cf">
@@ -516,24 +513,20 @@ __MODS__
         <h3 class="cf-h">Дополнительно <span>отдельным коммерческим предложением</span></h3>
         <p class="cf-p2">Этих задач нет в&nbsp;прайсе обучения. Отметьте, что интересно: объём и&nbsp;цену обсудим отдельно, в&nbsp;итог ниже они не&nbsp;входят.</p>
         <ul class="cf-x" id="cfX">__CFX__</ul>
-        <h3 class="cf-h">Два вопроса <span>для созвона</span></h3>
-        <label class="cf-q"><b>1. Какая модель работает во&nbsp;внутреннем ИИ студии и&nbsp;какими облачными сервисами команде можно пользоваться?</b><textarea id="q1" rows="3" placeholder="Например: Qwen на сервере студии; ChatGPT разрешён без данных клиентов"></textarea></label>
-        <label class="cf-q"><b>2. Когда удобно начать?</b><select id="q2">__CFST__</select></label>
-        <label class="cf-q"><b>Другая задача или комментарий</b><textarea id="q3" rows="2" placeholder="Необязательно"></textarea></label>
-        <label class="cf-q"><b>Имя и&nbsp;роль в&nbsp;студии</b><input id="q4" type="text" placeholder="Необязательно" autocomplete="name"></label>
+        <h3 class="cf-h">Рекомендуем</h3>
+        <ol class="cf-r2">__RECO__</ol>
       </div>
       <aside class="cf-sum" aria-live="polite">
         <p class="cf-sk">Ориентир по&nbsp;прайсу</p>
         <p class="cf-tot" id="cfTot">—</p>
         <p class="cf-meta" id="cfMeta"></p>
         <p class="cf-xs" id="cfXs"></p>
-        <button type="button" class="btn cf-send" id="cfSend">Отправить Александру в&nbsp;Telegram</button>
-        <button type="button" class="btn btn-o cf-link" id="cfLink">Скопировать ссылку на&nbsp;этот выбор</button>
-        <p class="cf-st" id="cfSt">Кнопка откроет Telegram с&nbsp;готовым текстом. Текст также копируется: если поле в&nbsp;Telegram пустое, вставьте его.</p>
+        <button type="button" class="btn cf-send" id="cfLink">Скопировать ссылку на&nbsp;этот выбор</button>
+        <p class="cf-st" id="cfSt">По&nbsp;ссылке страница откроется с&nbsp;этим выбором после ввода пароля. Её можно переслать руководителю студии.</p>
       </aside>
     </div>
   </div></div>
-  <div class="cf-bar" id="cfBar" hidden><span><small>Ориентир</small><b id="cfBarTot">—</b></span><button type="button" class="btn" id="cfBarSend">Отправить в&nbsp;Telegram</button></div>
+  <div class="cf-bar" id="cfBar" hidden><span><small>Ориентир</small><b id="cfBarTot">—</b></span><button type="button" class="btn" id="cfBarSend">Скопировать ссылку</button></div>
 </section>
 
 <section id="start" aria-labelledby="start-h">
