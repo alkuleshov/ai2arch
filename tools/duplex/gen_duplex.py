@@ -613,8 +613,8 @@ body.leave .prev{opacity:0}
   var D = __PAYLOAD__;
   var d=document, f=d.getElementById('f'), er=d.getElementById('e'), bt=d.getElementById('b'), inp=d.getElementById('p');
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* пароль без учёта регистра и пробелов; «дюплекс» и «duplex» равнозначны */
-  function norm(s){ return s.toLowerCase().replace(/\\s+/g,'').replace(/дюплекс/g,'duplex').replace(/н[еэ]в?ро/g,'neuro').replace(/неуро/g,'neuro'); }
+  /* пароль без учёта регистра и пробелов */
+  function norm(s){ return s.toLowerCase().replace(/\\s+/g,''); }
   function b64(s){ var r=atob(s), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
   async function keyFrom(pass){
     var base=await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(pass)), 'PBKDF2', false, ['deriveKey']);
@@ -672,7 +672,7 @@ body.leave .prev{opacity:0}
 
 
 def norm(pw):
-    return re.sub(r'\s+', '', pw.lower()).replace('дюплекс', 'duplex').replace('неуро', 'neuro').replace('невро', 'neuro')
+    return re.sub(r'\s+', '', pw.lower())
 
 
 def previews(plain):
