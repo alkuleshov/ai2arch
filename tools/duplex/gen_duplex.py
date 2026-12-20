@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Страница предложения для студии Duplex → /home/claude/ai2arch/duplex.html (ai2arch.ru/duplex).
+"""Страница предложения для студии Duplex → /home/claude/ai2arch/corp/duplex.html (ai2arch.ru/corp/duplex).
 Стиль страницы ИСП (corp/isp): швейцарская сетка, видимые линии, двухцветные заголовки.
 Страница шифруется паролем (AES-GCM, PBKDF2). Пароль в репозиторий не кладём: переменная DPX_PASS при сборке.
 Без DPX_PASS или с --plain открытая версия пишется только в /tmp/duplex_plain.html."""
@@ -7,7 +7,7 @@ import re, html, sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data_duplex import *
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "duplex.html")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "corp", "duplex.html")
 
 
 def t(s):
