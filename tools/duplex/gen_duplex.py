@@ -44,9 +44,17 @@ def build():
     princ = "".join(f'<div class="pr"><small>{k:02d}</small><b>{t(a)}</b><p>{t(d)}</p></div>'
                     for k, (a, d) in enumerate(PRINCIPLES, 1))
     rules = "".join(f'<li>{t(r)}</li>' for r in DATA_RULES)
-    E = EXPERIENCE
-    etop = "".join(f'<li>{t(x)}</li>' for x in E["topics"])
-    eleft = "".join(f'<li>{t(x)}</li>' for x in E["left"])
+    exps = "".join(f'''
+    <div class="exp">
+      <div>
+        <p class="exp-k">{t(E["k"])}</p>
+        <h3>{t(E["t"])}</h3>
+        <ul class="tags">{"".join(f"<li>{t(x)}</li>" for x in E["topics"])}</ul>
+      </div>
+      <div class="box"><h4>{t(E["box"])}</h4><ul class="sq">{"".join(f"<li>{t(x)}</li>" for x in E["left"])}</ul></div>
+    </div>''' for E in EXPERIENCE)
+    toc = "".join(f'<li><a href="#{i}"><span class="toc-n">{k:02d}</span><b>{t(n)}</b><span>{t(d)}</span></a></li>'
+                  for k, (i, n, d) in enumerate(TOC, 1))
     packs = "".join(f'''
       <div class="pk{" pk-rec" if p["rec"] else ""}">
         <p class="pk-k"><span class="pk-id">{p["id"]}</span>{"<span class=\"pk-tag\">Рекомендуем</span>" if p["rec"] else ""}</p>
@@ -62,8 +70,7 @@ def build():
     return PAGE.replace("__CSS__", css).replace("__LEAD__", t(HERO_LEAD)).replace("__NOTE__", t(HERO_NOTE)) \
         .replace("__GAINS__", gains).replace("__MODS__", mods).replace("__PRINC__", princ) \
         .replace("__RULES__", rules).replace("__NRULES__", str(len(DATA_RULES))) \
-        .replace("__EK__", t(E["k"])).replace("__ET__", t(E["t"])).replace("__ETOP__", etop) \
-        .replace("__ELEFT__", eleft).replace("__ENOTE__", t(E["note"])).replace("__ABOUT__", t(ABOUT)) \
+        .replace("__EXPS__", exps).replace("__TOC__", toc).replace("__ABOUT__", t(ABOUT)) \
         .replace("__PACKS__", packs).replace("__PNOTE__", t(PRICE_NOTE)).replace("__STEPS__", steps)
 
 
@@ -174,12 +181,22 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 @media (min-width:900px){ .dk-k{ grid-column:span 2; } .dk-title{ grid-column:3 / span 6; } .dk-list{ grid-column:3 / span 6; } }
 
 /* опыт */
+.exps{ display:grid; gap:28px; }
+.toc{ padding-top:22px; padding-bottom:22px; }
+.toc-h{ margin:0 0 10px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); }
+.toc-l{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; border-top:1.5px solid var(--ink); }
+.toc-l a{ display:grid; grid-template-columns:34px 1fr; column-gap:8px; padding:10px 0; border-bottom:1px solid var(--grid); text-decoration:none; }
+.toc-l a:hover b{ color:var(--azure); }
+.toc-n{ font-size:11px; font-weight:700; color:var(--gray); padding-top:2px; }
+.toc-l b{ font-size:15px; font-weight:800; letter-spacing:-0.02em; }
+.toc-l a > span:last-child{ grid-column:2; font-size:12.5px; color:var(--muted); font-weight:500; }
+@media (min-width:900px){ .toc-l{ grid-template-columns:1fr 1fr; column-gap:32px; } }
 .exp{ display:grid; grid-template-columns:1fr; gap:18px; }
 .exp-k{ margin:0 0 8px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); }
 .exp h3{ margin:0; font-size:clamp(24px, 6vw, 34px); font-weight:800; letter-spacing:-0.04em; line-height:1; }
 .tags{ display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:14px 0 0; padding:0; }
 .tags li{ padding:4px 10px 5px; border-radius:999px; background:var(--powder); font-size:12.5px; font-weight:700; }
-.about{ margin:18px 0 0; padding-top:14px; border-top:1px solid var(--grid); font-size:13.5px; line-height:1.35; font-weight:500; color:var(--muted); }
+.about{ margin:22px 0 0; padding-top:14px; border-top:1px solid var(--grid); font-size:13.5px; line-height:1.35; font-weight:500; color:var(--muted); }
 .note{ margin:14px 0 0; padding:10px 12px; border-left:3px solid var(--azure); background:rgba(26,130,255,.06); font-size:13.5px; line-height:1.35; font-weight:500; }
 @media (min-width:900px){ .exp{ grid-template-columns:5fr 3fr; gap:32px; } }
 
@@ -257,6 +274,11 @@ PAGE = """<!DOCTYPE html>
   </div>
 </header>
 
+<nav class="band toc" aria-label="Содержание"><div class="grid wrap">
+  <h2 class="toc-h">Содержание</h2>
+  <ol class="toc-l">__TOC__</ol>
+</div></nav>
+
 <section id="gains" aria-labelledby="gains-h">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="gains-h">Что получит <span class="g">студия</span></h2>
@@ -295,15 +317,8 @@ __MODS__
     <p class="small sec-note">Название бюро не&nbsp;указываем: конфиденциальность в&nbsp;договоре обоюдная.</p>
   </div></div>
   <div class="band"><div class="grid wrap">
-    <div class="exp">
-      <div>
-        <p class="exp-k">__EK__</p>
-        <h3>__ET__</h3>
-        <ul class="tags">__ETOP__</ul>
-        <p class="about">__ABOUT__</p>
-      </div>
-      <div class="box"><h4>Что осталось у&nbsp;бюро</h4><ul class="sq">__ELEFT__</ul><p class="note">__ENOTE__</p></div>
-    </div>
+    <div class="exps">__EXPS__</div>
+    <p class="about">__ABOUT__</p>
   </div></div>
 </section>
 
@@ -397,7 +412,7 @@ body.leave .prev{opacity:0}
   var d=document, f=d.getElementById('f'), er=d.getElementById('e'), bt=d.getElementById('b'), inp=d.getElementById('p');
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* пароль без учёта регистра и пробелов; «дюплекс» и «duplex» равнозначны */
-  function norm(s){ return s.toLowerCase().replace(/\\s+/g,'').replace(/дюплекс/g,'duplex'); }
+  function norm(s){ return s.toLowerCase().replace(/\\s+/g,'').replace(/дюплекс/g,'duplex').replace(/н[еэ]в?ро/g,'neuro').replace(/неуро/g,'neuro'); }
   function b64(s){ var r=atob(s), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
   async function keyFrom(pass){
     var base=await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(pass)), 'PBKDF2', false, ['deriveKey']);
@@ -455,7 +470,7 @@ body.leave .prev{opacity:0}
 
 
 def norm(pw):
-    return re.sub(r'\s+', '', pw.lower()).replace('дюплекс', 'duplex')
+    return re.sub(r'\s+', '', pw.lower()).replace('дюплекс', 'duplex').replace('неуро', 'neuro').replace('невро', 'neuro')
 
 
 def previews(plain):
