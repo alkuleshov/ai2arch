@@ -6,6 +6,9 @@
   const LV = ['Обзор', 'Практика', 'Внедрение'], FMT = ['Онлайн', 'Очно'];
   const byId = Object.fromEntries(D.modules.map(m => [m.id, m]));
   const CAT = D.modules.filter(m => !m.locked);
+  // порядок по умолчанию — как в каталоге, итоговая сессия последняя
+  const ORDER = D.groups.flatMap(g => g.ids);
+  const XT = D.extras || [];
   const PRESET_KEYS = ['own', ...Object.keys(D.presets)];
   const isNum = v => typeof v === 'number';
   const rub = v => Math.round(v).toLocaleString('ru-RU') + ' ₽';
@@ -20,10 +23,10 @@
   /* ---------- состояние и расчёт ---------- */
   function blank() {
     const m = {}; CAT.forEach(x => m[x.id] = { lvl: -1, own: false, fmt: 1, n: 6 });
-    return { order: CAT.map(x => x.id), m, fmt: 1, n: 6, sup: 0, env: false, preset: 'own' };
+    return { order: ORDER.slice(), m, fmt: 1, n: 6, sup: 0, env: false, audit: false, ext: [], preset: 'own' };
   }
   function presetState(key) {
-    const s = blank(); s.preset = key;
+    const s = blank(); s.preset = key; if (D.presets[key].fmt === 0) s.fmt = 0;
     Object.entries(D.presets[key].sel).forEach(([id, [l, f, n]]) => {
       const fi = FMT.indexOf(f);
       s.m[id] = { lvl: LV.indexOf(l), own: fi !== s.fmt || n !== s.n, fmt: fi, n };
@@ -46,11 +49,14 @@
     });
     t += st.sup * D.support;
     if (st.env && D.env) t += D.env.price;
+    if (st.audit && D.audit) t += D.audit.price;
     return { t, off, on, mods, req, maxN, minN };
   }
   /* строки программы для документов */
   function rows(st) {
-    const R = [{ name: D.start.name, depth: 'Обязательно', fmt: 'Онлайн', n: '', hours: D.start.hours, price: D.start.price, result: byId.M0 ? byId.M0.result : '' }];
+    const R = [];
+    if (st.audit && D.audit) R.push({ name: D.audit.name, depth: 'Этап 1', fmt: 'Онлайн', n: '', hours: null, price: D.audit.price, result: D.audit.result });
+    R.push({ name: D.start.name, depth: 'Обязательно', fmt: 'Онлайн', n: '', hours: D.start.hours, price: D.start.price, result: byId.M0 ? byId.M0.result : '' });
     st.order.forEach(id => {
       const r = cost(st, id); if (!r.on) return; const x = byId[id];
       R.push({ name: x.name, depth: LV[st.m[id].lvl], fmt: FMT[r.fmt], n: r.n, hours: r.req ? null : r.hours, price: r.req ? null : r.price, result: x.result });
@@ -60,16 +66,22 @@
     return R;
   }
 
+  /* отмеченные задачи вне прайса обучения: в сумму и счёт не входят */
+  const extras = st => XT.filter(x => st.ext.includes(x.id));
+
   /* ---------- короткий код программы (для ссылки, PDF и Telegram) ----------
      Только символы A–Z a–z 0–9 - _, не длиннее 30 знаков. */
   const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   function encode(st) {
     let bits = '';
     const put = (v, w) => { bits += v.toString(2).padStart(w, '0'); };
-    put(st.env ? 2 : 1, 3); put(st.fmt, 1); put(st.n - 1, 5); put(st.sup, 4); put(Math.max(0, PRESET_KEYS.indexOf(st.preset)), 2);
-    const on = st.order.filter(id => st.m[id].lvl >= 0);
-    put(on.length, 4);
-    on.forEach(id => { const c = st.m[id]; put(CAT.findIndex(x => x.id === id), 4); put(c.lvl, 2); put(c.own ? 1 : 0, 1); put(c.fmt, 1); put(c.n - 1, 5); });
+    const on = st.order.filter(id => st.m[id].lvl >= 0), ix = id => CAT.findIndex(x => x.id === id);
+    // версия 3 — только когда нужна (модули с 16-го, больше 15 модулей или аналитика): номера старых программ не меняются
+    const v3 = st.audit || st.ext.length > 0 || PRESET_KEYS.indexOf(st.preset) > 3 || on.length > 15 || on.some(id => ix(id) > 14), w = v3 ? 5 : 4;
+    if (v3) { put(3, 3); put(st.env ? 1 : 0, 1); put(st.audit ? 1 : 0, 1); put(XT.reduce((a, x, i) => a | (st.ext.includes(x.id) ? 1 << i : 0), 0), 8); } else put(st.env ? 2 : 1, 3);
+    put(st.fmt, 1); put(st.n - 1, 5); put(st.sup, 4); put(Math.max(0, PRESET_KEYS.indexOf(st.preset)), v3 ? 3 : 2);
+    put(on.length, w);
+    on.forEach(id => { const c = st.m[id]; put(ix(id), w); put(c.lvl, 2); put(c.own ? 1 : 0, 1); put(c.fmt, 1); put(c.n - 1, 5); });
     while (bits.length % 6) bits += '0';
     let s = ''; for (let i = 0; i < bits.length; i += 6) s += B64[parseInt(bits.slice(i, i + 6), 2)];
     return s;
@@ -79,15 +91,15 @@
       if (!/^[A-Za-z0-9_-]{3,64}$/.test(code)) return null;
       let bits = ''; for (const ch of code) bits += B64.indexOf(ch).toString(2).padStart(6, '0');
       let p = 0; const get = w => { if (p + w > bits.length) throw 0; const v = parseInt(bits.slice(p, p + w), 2); p += w; return v; };
-      const ver = get(3); if (ver !== 1 && ver !== 2) return null;
-      const s = blank(); s.env = ver === 2; s.fmt = get(1); s.n = clampN(get(5) + 1); s.sup = Math.min(12, get(4)); s.preset = PRESET_KEYS[get(2)] || 'own';
-      const k = get(4), order = [];
+      const ver = get(3); if (ver < 1 || ver > 3) return null; const w = ver === 3 ? 5 : 4;
+      const s = blank(); s.env = ver === 3 ? !!get(1) : ver === 2; s.audit = ver === 3 && !!get(1); if (ver === 3) { const x = get(8); s.ext = XT.filter((_, i) => x >> i & 1).map(e => e.id); } s.fmt = get(1); s.n = clampN(get(5) + 1); s.sup = Math.min(12, get(4)); s.preset = PRESET_KEYS[get(ver === 3 ? 3 : 2)] || 'own';
+      const k = get(w), order = [];
       for (let i = 0; i < k; i++) {
-        const idx = get(4), lvl = get(2), own = get(1), f = get(1), n = get(5) + 1, x = CAT[idx];
+        const idx = get(w), lvl = get(2), own = get(1), f = get(1), n = get(5) + 1, x = CAT[idx];
         if (!x || lvl > 2 || order.includes(x.id) || x.price[lvl] === 'нет') continue;
         order.push(x.id); s.m[x.id] = { lvl, own: !!own, fmt: f, n: clampN(n) };
       }
-      CAT.forEach(x => { if (!order.includes(x.id)) order.push(x.id); }); s.order = order;
+      ORDER.forEach(id => { if (!order.includes(id)) order.push(id); }); s.order = order;
       return s;
     } catch (e) { return null; }
   }
@@ -100,7 +112,7 @@
       const order = [];
       mods.split('_').forEach(t => { const [i, l, o, ff, nn] = t.split('.'); const id = 'M' + i; if (!s.m[id]) return; order.push(id);
         const lvl = Math.min(2, Math.max(-1, (+l) - 1)); s.m[id] = { lvl: lvl >= 0 && byId[id].price[lvl] === 'нет' ? -1 : lvl, own: o === '1', fmt: +ff ? 1 : 0, n: clampN(+nn) }; });
-      CAT.forEach(x => { if (!order.includes(x.id)) order.push(x.id); }); s.order = order; return s;
+      ORDER.forEach(id => { if (!order.includes(id)) order.push(id); }); s.order = order; return s;
     } catch (e) { return null; }
   }
   function fromHash() {
@@ -187,6 +199,8 @@
       { text: 'Час занятия — астрономический, 60 минут. НДС не облагается (УСН). Стоимость, дни и время занятий фиксируются в счёте-договоре после встречи.', color: MUTED, fontSize: 8.5, margin: [0, 0, 0, 12] },
       { text: 'Что получит бюро', bold: true, fontSize: 11, margin: [0, 4, 0, 6] },
       { ul: R.filter(r => r.result).map(r => ({ text: [{ text: r.name + ' — ', bold: true }, r.result] })), margin: [0, 0, 0, 12] },
+      ...(extras(st).length ? [{ text: 'Отдельным коммерческим предложением, в итог не входит', bold: true, fontSize: 11, margin: [0, 4, 0, 6] },
+        { ul: extras(st).map(x => ({ text: [{ text: x.name + ' — ', bold: true }, x.from] })), margin: [0, 0, 0, 12] }] : []),
       { text: 'Как проходит работа', bold: true, fontSize: 11, margin: [0, 4, 0, 6] },
       { ol: [
         'Заявка: программа собрана в конструкторе, номер программы — ' + id + '.',
@@ -205,6 +219,7 @@
     const terms = [
       `Исполнитель оказывает Заказчику информационно-консультационные услуги в форме практических семинаров по применению искусственного интеллекта в проектной работе по программе, указанной в таблице.`,
       ...(st.env && D.env ? [`Исполнитель настраивает рабочую среду бюро (пособие и веб-инструменты по таблице), передаёт её Заказчику не позднее 10 рабочих дней после последнего занятия и размещает на сервере или хостинге Заказчика. Сервер или хостинг и домен Заказчик заказывает и оплачивает самостоятельно, в стоимость рабочей среды они не входят. Заказчик получает бессрочную неисключительную лицензию на использование среды внутри компании, права на программный код инструментов остаются у Исполнителя. Акт по рабочей среде направляется после её передачи.`] : []),
+      ...(st.audit && D.audit ? [`До начала занятий Исполнитель проводит аналитику: онлайн-созвоны с сотрудниками Заказчика и разбор предоставленных им шаблонов и стандартов. Результат — письменные рекомендации по применению ИИ и уточнённая программа занятий. Стоимость аналитики засчитывается в стоимость услуги «${D.agent.name}», если Заказчик её закажет.`] : []),
       `Занятия проводятся в дни и время: ${f.dates}. Час занятия — астрономический (60 минут). Формат и состав участников — по таблице. Изменение дат возможно по согласованию сторон.`,
       `Настоящий счёт является офертой. Оплата Заказчиком счёта означает акцепт оферты и заключение договора на изложенных условиях (п. 3 ст. 434, п. 3 ст. 438 ГК РФ).`,
       `Порядок оплаты: 100% (${rub(pre)}) — в течение 5 рабочих дней с даты счёта и до первого занятия. НДС не облагается.`,
@@ -242,6 +257,6 @@
     await doc.download(name);
   }
 
-  W.Corp = { D, REQ, LV, FMT, byId, CAT, isNum, rub, num, clampN, tierOf, blank, presetState, eff, cost, totals, rows,
+  W.Corp = { D, REQ, LV, FMT, byId, CAT, isNum, rub, num, clampN, tierOf, blank, presetState, eff, cost, totals, rows, extras,
     encode, decode, decodeLegacy, fromHash, programId, builderUrl, orderUrl, payString, qrSvg, downloadPdf, pdfLib };
 })(window);
