@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Страница предложения для студии Duplex → /home/claude/ai2arch/corp/duplex.html (ai2arch.ru/corp/duplex).
+"""Страница предложения для студии DЮПЛЕКС → /home/claude/ai2arch/corp/duplex.html (ai2arch.ru/corp/duplex).
 Стиль страницы ИСП (corp/isp): швейцарская сетка, видимые линии, двухцветные заголовки.
 Страница шифруется паролем (AES-GCM, PBKDF2). Пароль в репозиторий не кладём: переменная DPX_PASS при сборке.
 Без DPX_PASS или с --plain открытая версия пишется только в /tmp/duplex_plain.html."""
@@ -25,9 +25,10 @@ def build():
     gains = "".join(f'<li><span class="tk">{t(a)}</span><span class="tz">{t(b)}</span><span class="td">{t(c)}</span></li>'
                     for a, b, c in GAINS)
     mods = []
-    for n, title, sub, who, dur, what, res in MODULES:
+    for n, title, sub, who, dur, what, speed, res in MODULES:
         g = f' <span class="g">{t(sub)}</span>' if sub else ''
         li = "".join(f'<li>{t(x)}</li>' for x in what)
+        sp = f'\n        <p class="mod-sp"><b>Ускоряем</b>{t(speed)}</p>' if speed else ''
         mods.append(f'''
   <article class="band mod" id="m{n}">
     <div class="grid mod-g">
@@ -35,9 +36,9 @@ def build():
       <div class="mod-main">
         <h3 class="display mod-title">{t(title)}{g}</h3>
         <p class="mod-meta"><b>{t(who)}</b><span>{t(dur)}</span></p>
-        <ul class="sq">{li}</ul>
+        <ul class="sq">{li}</ul>{sp}
       </div>
-      <div class="mod-side"><div class="box"><h4>Остаётся у студии</h4><p>{t(res)}</p></div></div>
+      <div class="mod-side"><div class="box"><h4>Результат</h4><p>{t(res)}</p></div></div>
     </div>
   </article>''')
     mods = "".join(mods)
@@ -73,13 +74,28 @@ def build():
     for m in CFG["mods"]:
         ov = 'disabled' if m["price"][0] is None else ''
         rows.append(f'''<li class="cf-r" data-id="{m["id"]}"><label class="cf-c"><input type="checkbox" class="cf-on"><span><b><i>{m["id"]}</i>{t(m["name"])}</b><small>{t(m["who"])}</small></span></label><span class="cf-d" role="group" aria-label="Глубина"><button type="button" data-l="0" {ov}>Обзор</button><button type="button" data-l="1">Практика</button></span><label class="cf-n"><select aria-label="Человек в группе">{opts}</select><span>чел.</span></label><output class="cf-p">—</output></li>''')
-    cfrows = "".join(rows)
     cfx, g0 = [], None
     for x in CFG["extras"]:
         if x["g"] != g0:
             g0 = x["g"]; cfx.append(f'<li class="cf-g">{t(g0)}</li>')
         cfx.append(f'''<li><label><input type="checkbox" value="{x["id"]}"><span><b>{t(x["name"])}</b><small>{t(x["note"])}</small></span><em>{t(x["from"])}</em></label></li>''')
     cfx = "".join(cfx) + f'<li class="cf-xn">{t(CFG["extras_note"])}</li>'
+    stages = "".join(f'''
+      <div class="stg">
+        <p class="stg-k">{t(S["k"])}</p>
+        <h3>{t(S["t"])}</h3>
+        <p class="stg-p">{t(S["p"])}</p>
+        <p class="stg-d">{t(S["d"])}</p>
+        <ul class="sq">{"".join(f"<li>{t(x)}</li>" for x in S["l"])}</ul>
+      </div>''' for S in STAGES)
+    qup = "".join(f'<div class="pr"><small>{k:02d}</small><b>{t(a)}</b><p>{t(d)}</p></div>'
+                  for k, (a, d) in enumerate(QWEN_UP, 1))
+    agents = "".join(f'<li><span class="tk">{t(a)}</span><span class="tz">{t(b)}</span><span class="td">{t(c)}</span></li>'
+                     for a, b, c in AGENTS)
+    terms = "".join(f'<li><b>{t(a)}</b><span>{t(b)}</span></li>' for a, b in TERMS)
+    dg = CFG["diag"]
+    diagrow = f'''<li class="cf-r cf-r--fix cf-r--dg"><label class="cf-c"><input type="checkbox" id="cfDiag" checked><span><b>{t(dg["name"])}</b><small>{t(dg["who"])}</small></span></label><span class="cf-d"></span><span class="cf-n"></span><output class="cf-p">{rub(dg["price"])}</output></li>'''
+    cfrows = diagrow + "".join(rows)
     reco = "".join(f'<li><b>{t(a)}</b><span>{t(b)}</span></li>' for a, b in RECO)
     css = CSS
     return PAGE.replace("__CSS__", css).replace("__LEAD__", t(HERO_LEAD)).replace("__NOTE__", t(HERO_NOTE)) \
@@ -89,6 +105,8 @@ def build():
         .replace("__STAMP1__", t(STAMP[0])).replace("__STAMP2__", t(STAMP[1])) \
         .replace("__CFROWS__", cfrows).replace("__CFX__", cfx).replace("__RECO__", reco).replace("__TEACH1__", t(TEACH[0])).replace("__TEACH2__", t(TEACH[1])) \
         .replace("__CFG__", json.dumps(CFG, ensure_ascii=False)).replace("__CFGJS__", CFGJS) \
+        .replace("__STAGES__", stages).replace("__QUP__", qup).replace("__QLEAD__", t(QWEN_LEAD)) \
+        .replace("__AGENTS__", agents).replace("__ANOTE__", t(AGENTS_NOTE)).replace("__TERMS__", terms) \
         .replace("__PACKS__", packs).replace("__PNOTE__", t(PRICE_NOTE)).replace("__STEPS__", steps)
 
 
@@ -107,10 +125,11 @@ CFGJS = r"""
     rows.forEach(function(r){ var v=p.m[r.dataset.id]; r.querySelector('.cf-on').checked=!!v; setLvl(r, v?v[0]:1); r.querySelector('select').value = v ? v[1] : 6; });
     [].forEach.call(d.querySelectorAll('#cfX input'), function(x){ x.checked = p.x.indexOf(x.value)>=0; });
     if(p.s!=null) d.getElementById('cfSup').value = String(p.s);
+    d.getElementById('cfDiag').checked = p.a!==0;
     calc();
   }
   function state(){
-    var out=[], tot=C.start.price, h=C.start.hours;
+    var dg=d.getElementById('cfDiag').checked, out=[], tot=C.start.price + (dg ? C.diag.price : 0), h=C.start.hours;
     rows.forEach(function(r){
       var m=byId[r.dataset.id], on=r.querySelector('.cf-on').checked, l=lvl(r), n=+r.querySelector('select').value;
       r.classList.toggle('off', !on);
@@ -119,23 +138,23 @@ CFGJS = r"""
       if(on){ tot+=pr; h+=m.hours[l]; out.push({m:m, l:l, n:n, p:pr}); }
     });
     var sup=+d.getElementById('cfSup').value, xs=[].filter.call(d.querySelectorAll('#cfX input'), function(x){ return x.checked; }).map(function(x){ return x.value; });
-    return {mods:out, tot:tot + sup*C.support, base:tot, h:h, sup:sup, xs:xs};
+    return {mods:out, tot:tot + sup*C.support, base:tot, h:h, sup:sup, xs:xs, dg:dg};
   }
   function code(S){
-    return S.mods.map(function(o){ return o.m.id + (o.l ? 'p' : 'o') + o.n; }).join('.') + '~' + S.xs.join('.') + '~' + S.sup;
+    return S.mods.map(function(o){ return o.m.id + (o.l ? 'p' : 'o') + o.n; }).join('.') + '~' + S.xs.join('.') + '~' + S.sup + '~' + (S.dg ? 1 : 0);
   }
   function decode(c){
     try{
       var a=c.split('~'), m={};
       (a[0]||'').split('.').forEach(function(t){ var r=/^(\d\d)([op])(\d{1,2})$/.exec(t); if(r && byId[r[1]]) m[r[1]]=[r[2]==='p'?1:0, Math.min(20, Math.max(1, +r[3]))]; });
-      return {m:m, x:(a[1]||'').split('.').filter(Boolean), s:Math.min(12, Math.max(0, +(a[2]||0)))};
+      return {m:m, x:(a[1]||'').split('.').filter(Boolean), s:Math.min(12, Math.max(0, +(a[2]||0))), a:a[3]==='0' ? 0 : 1};
     }catch(e){ return null; }
   }
   function link(S){ return C.url + '?c=' + encodeURIComponent(code(S)) + '#build'; }
   function calc(){
     var S=state();
     d.getElementById('cfTot').textContent = rub(S.tot); d.getElementById('cfBarTot').textContent = rub(S.tot);
-    d.getElementById('cfMeta').textContent = 'Старт и ' + S.mods.length + ' ' + (S.mods.length===1 ? 'модуль' : (S.mods.length>=2 && S.mods.length<=4 ? 'модуля' : 'модулей')) + ', около ' + hrs(S.h) + ' ч занятий' + (S.sup ? ', сопровождение ' + S.sup + ' мес.' : '');
+    d.getElementById('cfMeta').textContent = (S.dg ? 'Аналитика, ' : '') + 'Старт и ' + S.mods.length + ' ' + (S.mods.length===1 ? 'модуль' : (S.mods.length>=2 && S.mods.length<=4 ? 'модуля' : 'модулей')) + ', около ' + hrs(S.h) + ' ч занятий' + (S.sup ? ', сопровождение ' + S.sup + ' мес.' : '');
     d.getElementById('cfXs').textContent = S.xs.length ? 'Плюс отдельным КП: ' + S.xs.length + ' ' + (S.xs.length===1 ? 'задача' : (S.xs.length<=4 ? 'задачи' : 'задач')) : '';
     return S;
   }
@@ -252,6 +271,31 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
 .box .sq li::before{ background:var(--blush); }
 .box p{ margin:0; font-size:14px; line-height:1.3; font-weight:600; letter-spacing:-0.01em; }
 
+.mod-sp{ margin:0; font-size:13.5px; line-height:1.3; font-weight:600; color:var(--cobalt); }
+.mod-sp b{ display:block; margin-bottom:3px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); }
+
+/* этапы */
+.stgs{ display:grid; grid-template-columns:1fr; gap:12px; }
+.stg{ display:flex; flex-direction:column; gap:8px; padding:16px 16px 18px; border-radius:12px; background:#fff; box-shadow:inset 0 0 0 1px var(--grid); }
+.stg:first-child{ background:var(--midnight); color:var(--on-dark); box-shadow:none; }
+.stg:first-child .stg-k{ color:var(--blush); }
+.stg:first-child .stg-d{ color:rgba(246,244,240,.85); }
+.stg:first-child .sq li::before{ background:var(--blush); }
+.stg-k{ margin:0; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); }
+.stg h3{ margin:0; font-size:19px; font-weight:800; letter-spacing:-0.04em; line-height:1; }
+.stg-p{ margin:0; font-size:clamp(22px, 5.6vw, 26px); font-weight:800; letter-spacing:-0.02em; line-height:.95; }
+.stg-d{ margin:0 0 4px; font-size:13.5px; font-weight:500; line-height:1.35; color:var(--muted); }
+.stg .sq li{ font-size:13.5px; }
+@media (min-width:900px){ .stgs{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+#qwen .ag-k{ margin-top:28px; }
+#qwen .prs{ margin-bottom:4px; }
+
+/* условия */
+.terms{ list-style:none; margin:0; padding:0; border-top:1px solid var(--grid); }
+.terms li{ display:grid; grid-template-columns:1fr; gap:4px; padding:12px 0 13px; border-bottom:1px solid var(--grid); }
+.terms b{ font-size:15px; font-weight:800; letter-spacing:-0.025em; line-height:1.1; }
+.terms span{ font-size:14px; font-weight:500; line-height:1.35; }
+@media (min-width:900px){ .terms li{ grid-template-columns:2fr 6fr; gap:16px; align-items:baseline; } }
 
 /* принципы */
 .teach{ display:grid; grid-template-columns:1fr; gap:4px; padding:0 0 16px; }
@@ -419,7 +463,7 @@ PAGE = """<!DOCTYPE html>
 <div class="topbar">
   <a class="tb-brand" href="#top">DЮПЛЕКС × AI2ARCH</a>
   <nav class="tb-nav" aria-label="Разделы">
-    <a href="#gains">Что получит студия</a><a href="#program">Программа</a><a href="#data">Данные</a><a href="#exp">Опыт</a><a href="#price">Стоимость</a><a class="tb-cta" href="#build">Собрать программу</a>
+    <a href="#plan">Этапы</a><a href="#program">Программа</a><a href="#qwen">Qwen и&nbsp;агенты</a><a href="#price">Стоимость</a><a href="#terms">Условия</a><a class="tb-cta" href="#build">Собрать программу</a>
   </nav>
 </div>
 
@@ -430,10 +474,10 @@ PAGE = """<!DOCTYPE html>
     <p class="head-text">__LEAD__</p>
     <p class="head-text head-text--2">__NOTE__</p>
     <div class="kpis">
-      <div class="kpi"><b>8</b><span>занятий онлайн, включая Старт</span></div>
+      <div class="kpi"><b>3</b><span>этапа: аналитика, практикум, агенты</span></div>
+      <div class="kpi"><b>13</b><span>встреч онлайн, без выезда</span></div>
+      <div class="kpi"><b>19,5&nbsp;ч</b><span>практики на текущих проектах студии</span></div>
       <div class="kpi"><b>5</b><span>ролей студии: от дизайнера до руководства</span></div>
-      <div class="kpi"><b>19,5&nbsp;ч</b><span>практики на задачах студии</span></div>
-      <div class="kpi"><b>3</b><span>варианта программы: от обзора до практикума</span></div>
     </div>
   </div>
 </header>
@@ -443,28 +487,50 @@ PAGE = """<!DOCTYPE html>
   <ol class="toc-l">__TOC__</ol>
 </div></nav>
 
+<section id="plan" aria-labelledby="plan-h">
+  <div class="band sec-head"><div class="grid">
+    <h2 class="display sec-title" id="plan-h">Три этапа <span class="g">от&nbsp;аналитики до&nbsp;агентов</span></h2>
+    <p class="small sec-note"><b>Каждый этап — отдельное решение студии.</b> Аналитика показывает, где ИИ ускоряет работу, и&nbsp;по&nbsp;ней собираем практикум и&nbsp;агентов.</p>
+  </div></div>
+  <div class="band"><div class="grid wrap"><div class="stgs">__STAGES__</div></div></div>
+</section>
+
 <section id="gains" aria-labelledby="gains-h">
   <div class="band sec-head"><div class="grid">
-    <h2 class="display sec-title" id="gains-h">Что получит <span class="g">студия</span></h2>
-    <p class="small sec-note"><b>По ролям.</b> Синим отмечено то, что остаётся у&nbsp;команды и&nbsp;передаётся новым сотрудникам.</p>
+    <h2 class="display sec-title" id="gains-h">Что <span class="g">ускоряем</span></h2>
+    <p class="small sec-note"><b>По ролям.</b> Ваши шаблоны и&nbsp;стандарты остаются как есть, ИИ встраиваем в&nbsp;них. Синим отмечено то, что остаётся у&nbsp;команды.</p>
   </div></div>
   <div class="band"><div class="grid wrap"><ul class="tasks">__GAINS__</ul></div></div>
 </section>
 
 <section id="program" aria-labelledby="program-h">
   <div class="band sec-head"><div class="grid">
-    <h2 class="display sec-title" id="program-h">Программа <span class="g">по&nbsp;этапам работы студии</span></h2>
-    <p class="small sec-note"><b>Онлайн, группами по&nbsp;ролям.</b> Порядок и&nbsp;состав модулей подстраиваем под студию, модули можно убрать или углубить.</p>
+    <h2 class="display sec-title" id="program-h">Программа <span class="g">практикума</span></h2>
+    <p class="small sec-note"><b>Онлайн, группами по&nbsp;ролям.</b> Модуль практики — две встречи по&nbsp;1,5&nbsp;часа, между ними задание на&nbsp;вашем текущем проекте. Состав уточняем по&nbsp;итогам аналитики.</p>
   </div></div>
 __MODS__
 </section>
 
 <section id="how" aria-labelledby="how-h">
   <div class="band sec-head"><div class="grid">
-    <h2 class="display sec-title" id="how-h">Как проходят <span class="g">занятия</span></h2>
-    <p class="small sec-note">Показываем приём, команда сразу делает на&nbsp;своей задаче, вместе проверяем результат.</p>
+    <h2 class="display sec-title" id="how-h">Как проходит <span class="g">онлайн</span></h2>
+    <p class="small sec-note"><b>Выезд не&nbsp;нужен.</b> Видеосвязь студии, демонстрация экрана и&nbsp;чат группы: показываем приём, команда делает на&nbsp;своём проекте, вместе проверяем результат.</p>
   </div></div>
   <div class="band"><div class="grid wrap"><div class="teach"><p class="exp-k">__TEACH1__</p><p class="teach-t">__TEACH2__</p></div><div class="prs">__PRINC__</div></div></div>
+</section>
+
+<section id="qwen" aria-labelledby="qwen-h">
+  <div class="band sec-head"><div class="grid">
+    <h2 class="display sec-title" id="qwen-h">Ваш Qwen <span class="g">и&nbsp;агенты</span></h2>
+    <p class="small sec-note">__QLEAD__</p>
+  </div></div>
+  <div class="band"><div class="grid wrap">
+    <p class="exp-k">Как усилить внутренний ИИ</p>
+    <div class="prs">__QUP__</div>
+    <p class="exp-k ag-k">Что можно отдать агентам</p>
+    <ul class="tasks">__AGENTS__</ul>
+    <p class="note">__ANOTE__</p>
+  </div></div>
 </section>
 
 <section class="band dark" id="data" aria-labelledby="data-h">
@@ -489,7 +555,7 @@ __MODS__
 <section id="price" aria-labelledby="price-h">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="price-h">Варианты <span class="g">и&nbsp;стоимость</span></h2>
-    <p class="small sec-note"><b>Онлайн, по&nbsp;конструктору ai2arch.ru/corp.</b> Модули и&nbsp;глубину можно собрать иначе.</p>
+    <p class="small sec-note"><b>Онлайн, по&nbsp;прайсу ai2arch.ru/corp, с&nbsp;аналитикой.</b> Модули и&nbsp;глубину можно собрать иначе.</p>
   </div></div>
   <div class="band"><div class="grid wrap">
     <div class="pks">__PACKS__</div>
@@ -500,12 +566,12 @@ __MODS__
 <section id="build" aria-labelledby="build-h">
   <div class="band sec-head"><div class="grid">
     <h2 class="display sec-title" id="build-h">Соберите <span class="g">программу</span></h2>
-    <p class="small sec-note"><b>Ориентир по&nbsp;прайсу ai2arch.ru/corp.</b> Отметьте модули и&nbsp;число людей, затем скопируйте ссылку на&nbsp;выбор.</p>
+    <p class="small sec-note"><b>Ориентир по&nbsp;прайсу ai2arch.ru/corp.</b> Отметьте этапы, модули и&nbsp;число людей, затем скопируйте ссылку на&nbsp;выбор.</p>
   </div></div>
   <div class="band"><div class="grid wrap">
     <div class="cf">
       <div class="cf-main">
-        <div class="cf-pre"><span>Начать с&nbsp;варианта</span><button type="button" data-p="A">A · Обзор</button><button type="button" data-p="B">B · Практикум</button><button type="button" data-p="C">C · Практикум и&nbsp;инструмент</button></div>
+        <div class="cf-pre"><span>Начать с&nbsp;варианта</span><button type="button" data-p="A">A · Обзор</button><button type="button" data-p="B">B · Практикум</button><button type="button" data-p="C">C · Практикум и&nbsp;агент</button></div>
         <ol class="cf-l" id="cfList">__CFROWS__</ol>
         <p class="cf-more">Больше 20&nbsp;человек в&nbsp;группе — второй поток, считаем на&nbsp;созвоне.</p>
         <label class="cf-sup">Сопровождение после обучения, 30&nbsp;000&nbsp;₽ в&nbsp;месяц
@@ -527,6 +593,14 @@ __MODS__
     </div>
   </div></div>
   <div class="cf-bar" id="cfBar" hidden><span><small>Ориентир</small><b id="cfBarTot">—</b></span><button type="button" class="btn" id="cfBarSend">Скопировать ссылку</button></div>
+</section>
+
+<section id="terms" aria-labelledby="terms-h">
+  <div class="band sec-head"><div class="grid">
+    <h2 class="display sec-title" id="terms-h">Условия <span class="g">работы</span></h2>
+    <p class="small sec-note"><b>Как мы работаем.</b> NDA, договор, оплата и&nbsp;документы по&nbsp;каждому этапу.</p>
+  </div></div>
+  <div class="band"><div class="grid wrap"><ul class="terms">__TERMS__</ul></div></div>
 </section>
 
 <section id="start" aria-labelledby="start-h">
