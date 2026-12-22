@@ -6,8 +6,9 @@
   const LV = ['Обзор', 'Практика', 'Внедрение'], FMT = ['Онлайн', 'Очно'];
   const byId = Object.fromEntries(D.modules.map(m => [m.id, m]));
   const CAT = D.modules.filter(m => !m.locked);
-  // порядок по умолчанию: итоговая сессия всегда последняя
-  const ORDER = [...CAT.filter(m => m.id !== 'M11'), ...CAT.filter(m => m.id === 'M11')].map(m => m.id);
+  // порядок по умолчанию — как в каталоге, итоговая сессия последняя
+  const ORDER = D.groups.flatMap(g => g.ids);
+  const XT = D.extras || [];
   const PRESET_KEYS = ['own', ...Object.keys(D.presets)];
   const isNum = v => typeof v === 'number';
   const rub = v => Math.round(v).toLocaleString('ru-RU') + ' ₽';
@@ -22,10 +23,10 @@
   /* ---------- состояние и расчёт ---------- */
   function blank() {
     const m = {}; CAT.forEach(x => m[x.id] = { lvl: -1, own: false, fmt: 1, n: 6 });
-    return { order: ORDER.slice(), m, fmt: 1, n: 6, sup: 0, env: false, audit: false, preset: 'own' };
+    return { order: ORDER.slice(), m, fmt: 1, n: 6, sup: 0, env: false, audit: false, ext: [], preset: 'own' };
   }
   function presetState(key) {
-    const s = blank(); s.preset = key;
+    const s = blank(); s.preset = key; if (D.presets[key].fmt === 0) s.fmt = 0;
     Object.entries(D.presets[key].sel).forEach(([id, [l, f, n]]) => {
       const fi = FMT.indexOf(f);
       s.m[id] = { lvl: LV.indexOf(l), own: fi !== s.fmt || n !== s.n, fmt: fi, n };
@@ -65,6 +66,9 @@
     return R;
   }
 
+  /* отмеченные задачи вне прайса обучения: в сумму и счёт не входят */
+  const extras = st => XT.filter(x => st.ext.includes(x.id));
+
   /* ---------- короткий код программы (для ссылки, PDF и Telegram) ----------
      Только символы A–Z a–z 0–9 - _, не длиннее 30 знаков. */
   const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -73,9 +77,9 @@
     const put = (v, w) => { bits += v.toString(2).padStart(w, '0'); };
     const on = st.order.filter(id => st.m[id].lvl >= 0), ix = id => CAT.findIndex(x => x.id === id);
     // версия 3 — только когда нужна (модули с 16-го, больше 15 модулей или аналитика): номера старых программ не меняются
-    const v3 = st.audit || on.length > 15 || on.some(id => ix(id) > 14), w = v3 ? 5 : 4;
-    if (v3) { put(3, 3); put(st.env ? 1 : 0, 1); put(st.audit ? 1 : 0, 1); } else put(st.env ? 2 : 1, 3);
-    put(st.fmt, 1); put(st.n - 1, 5); put(st.sup, 4); put(Math.max(0, PRESET_KEYS.indexOf(st.preset)), 2);
+    const v3 = st.audit || st.ext.length > 0 || PRESET_KEYS.indexOf(st.preset) > 3 || on.length > 15 || on.some(id => ix(id) > 14), w = v3 ? 5 : 4;
+    if (v3) { put(3, 3); put(st.env ? 1 : 0, 1); put(st.audit ? 1 : 0, 1); put(XT.reduce((a, x, i) => a | (st.ext.includes(x.id) ? 1 << i : 0), 0), 8); } else put(st.env ? 2 : 1, 3);
+    put(st.fmt, 1); put(st.n - 1, 5); put(st.sup, 4); put(Math.max(0, PRESET_KEYS.indexOf(st.preset)), v3 ? 3 : 2);
     put(on.length, w);
     on.forEach(id => { const c = st.m[id]; put(ix(id), w); put(c.lvl, 2); put(c.own ? 1 : 0, 1); put(c.fmt, 1); put(c.n - 1, 5); });
     while (bits.length % 6) bits += '0';
@@ -88,7 +92,7 @@
       let bits = ''; for (const ch of code) bits += B64.indexOf(ch).toString(2).padStart(6, '0');
       let p = 0; const get = w => { if (p + w > bits.length) throw 0; const v = parseInt(bits.slice(p, p + w), 2); p += w; return v; };
       const ver = get(3); if (ver < 1 || ver > 3) return null; const w = ver === 3 ? 5 : 4;
-      const s = blank(); s.env = ver === 3 ? !!get(1) : ver === 2; s.audit = ver === 3 && !!get(1); s.fmt = get(1); s.n = clampN(get(5) + 1); s.sup = Math.min(12, get(4)); s.preset = PRESET_KEYS[get(2)] || 'own';
+      const s = blank(); s.env = ver === 3 ? !!get(1) : ver === 2; s.audit = ver === 3 && !!get(1); if (ver === 3) { const x = get(8); s.ext = XT.filter((_, i) => x >> i & 1).map(e => e.id); } s.fmt = get(1); s.n = clampN(get(5) + 1); s.sup = Math.min(12, get(4)); s.preset = PRESET_KEYS[get(ver === 3 ? 3 : 2)] || 'own';
       const k = get(w), order = [];
       for (let i = 0; i < k; i++) {
         const idx = get(w), lvl = get(2), own = get(1), f = get(1), n = get(5) + 1, x = CAT[idx];
@@ -195,6 +199,8 @@
       { text: 'Час занятия — астрономический, 60 минут. НДС не облагается (УСН). Стоимость, дни и время занятий фиксируются в счёте-договоре после встречи.', color: MUTED, fontSize: 8.5, margin: [0, 0, 0, 12] },
       { text: 'Что получит бюро', bold: true, fontSize: 11, margin: [0, 4, 0, 6] },
       { ul: R.filter(r => r.result).map(r => ({ text: [{ text: r.name + ' — ', bold: true }, r.result] })), margin: [0, 0, 0, 12] },
+      ...(extras(st).length ? [{ text: 'Отдельным коммерческим предложением, в итог не входит', bold: true, fontSize: 11, margin: [0, 4, 0, 6] },
+        { ul: extras(st).map(x => ({ text: [{ text: x.name + ' — ', bold: true }, x.from] })), margin: [0, 0, 0, 12] }] : []),
       { text: 'Как проходит работа', bold: true, fontSize: 11, margin: [0, 4, 0, 6] },
       { ol: [
         'Заявка: программа собрана в конструкторе, номер программы — ' + id + '.',
@@ -251,6 +257,6 @@
     await doc.download(name);
   }
 
-  W.Corp = { D, REQ, LV, FMT, byId, CAT, isNum, rub, num, clampN, tierOf, blank, presetState, eff, cost, totals, rows,
+  W.Corp = { D, REQ, LV, FMT, byId, CAT, isNum, rub, num, clampN, tierOf, blank, presetState, eff, cost, totals, rows, extras,
     encode, decode, decodeLegacy, fromHash, programId, builderUrl, orderUrl, payString, qrSvg, downloadPdf, pdfLib };
 })(window);

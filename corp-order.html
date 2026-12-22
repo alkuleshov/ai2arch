@@ -212,7 +212,7 @@ if (!S || !totals(S).mods){
       <table><thead><tr><th>№</th><th>Услуга</th><th class="r hide">Часы</th><th class="r">Сумма</th></tr></thead>
         <tbody>${body}<tr class="tot"><td></td><td>Итого</td><td class="r hide">${num(T.off + T.on)} ч</td><td class="r big">${rub(T.t)}</td></tr></tbody></table>
       <p class="small">НДС не облагается (УСН). ${T.req ? `Модули с ценой по запросу (${T.req}) в итог не входят. ` : ''}Оплата ${Math.round(D.prepay*100)}% — ${rub(pre)} до первого занятия. Акт оказанных услуг — после последнего занятия.</p>
-      <div class="res"><h2>Что получит бюро</h2><ul>${R.filter(r => r.result).map(r => `<li><b>${esc(r.name)}</b> — ${esc(r.result)}</li>`).join('')}</ul></div>
+      <div class="res"><h2>Что получит бюро</h2><ul>${R.filter(r => r.result).map(r => `<li><b>${esc(r.name)}</b> — ${esc(r.result)}</li>`).join('')}</ul></div>${Corp.extras(S).length ? `<div class="res"><h2>Отдельным предложением</h2><p class="small">В итог и счёт не входит, объём и цену согласуем на встрече.</p><ul>${Corp.extras(S).map(x => `<li><b>${esc(x.name)}</b> — ${esc(x.from)}</li>`).join('')}</ul></div>` : ''}
     </div>
     <div class="side">
       <div class="card"><div class="kicker" style="margin:0">К оплате</div><div class="sum">${rub(T.t)}</div><p>100% до первого занятия · НДС не облагается (УСН)</p></div>
