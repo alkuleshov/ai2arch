@@ -727,5 +727,6 @@ if (Corp.REQ) $('#reqLine').textContent = `${Corp.REQ.name} · ИНН ${Corp.REQ
 renderFacts(); renderHero(); render();
 if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { threshold: 0.35 }).observe(document.querySelector('.hero')); else document.body.classList.add('past');
 </script>
+<script src="/assets/site-nav.js" defer></script>
 </body>
 </html>

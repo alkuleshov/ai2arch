@@ -26,7 +26,7 @@ ECON_EX = ("var EX={oName:'Условный пример: жилой дом со
            " vn_A:'Базовый',va_A:'13840',vt_A:'19960',vp_A:'185000',vc_A:'68000',\n"
            " vn_B:'С увеличенной долей студий',va_B:'14250',vt_B:'20400',vp_B:'188000',vc_B:'70000',vn_C:'',va_C:'',vt_C:'',vp_C:'',vc_C:''};")
 
-BANNER = ('<div style="background:#1A82FF;color:#fff;font:600 13px/1.4 \'Inter\',system-ui,sans-serif;padding:9px 16px;'
+BANNER = ('<div style="background:#2B4FD8;color:#fff;font:600 13px/1.4 \'Inter\',system-ui,sans-serif;padding:9px 16px;'
           'display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between">'
           '<span>Демо на вымышленном объекте. Всё, что вы введёте, хранится только в этом браузере.</span>'
           '<a href="/corp/sreda" style="color:#fff;font-weight:800;text-decoration:underline">Рабочая среда бюро и цены →</a></div>')

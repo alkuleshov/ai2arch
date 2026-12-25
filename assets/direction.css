@@ -99,3 +99,10 @@ html body[class*="dir-"] :is(.hd-btn,.head-apply,.btn,.submit,.tag,.pill,.seg la
 html body[class*="dir-"] .mod-dot{border-radius:4px !important}
 /* раскрывающиеся модули программы — отдельными карточками */
 html body:is(.dir-archi,.dir-redev) details.mod{border:1px solid #0A0F1A !important;margin-bottom:8px !important;overflow:hidden}
+
+/* белая карточка на тёмной обложке: текст внутри тёмный */
+html body.dir-corp .hero .hp{color:#0A0F1A !important}
+html body.dir-corp .hero .hp :is(h3,p,b,span,strong,div:not([class*="btn"])){color:#0A0F1A !important}
+html body.dir-corp .hero .hp .hp-row :is(span){color:#5A6070 !important}
+html body.dir-corp .hero .hp :is(a.hp-all,a.hp-ask){color:#13234B !important}
+html body.dir-corp .hero .hp .hp-row strong{color:#2B4FD8 !important}

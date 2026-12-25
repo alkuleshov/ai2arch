@@ -6,7 +6,7 @@
   color-scheme: light;
   --paper:#F6F4F0; --grid:#E1DDD5; --cell:#F1E1E7;
   --ink:#0A0F1A; --gray:#848A9A; --muted:#5A6070;
-  --azure:#1A82FF; --blush:#EDC3D2; --cobalt:#2B4FD8; --midnight:#13234B; --powder:#BED0EE; --sand:#E6D9BE;
+  --azure:#2B4FD8; --blush:#EDC3D2; --cobalt:#2B4FD8; --midnight:#13234B; --powder:#BED0EE; --sand:#E6D9BE;
   --on-dark:#F6F4F0; --on-dark-2:#EDC3D2; --panel:#E7E3DB; --ink-hover:#1E2636;
   --sans:'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --cols:4; --row:88px;
@@ -250,7 +250,7 @@ h4{ margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:-0.01em; }
   .prep td:nth-child(2){ color:var(--muted); font-size:13px; }
   .prep td:nth-child(3)::before{ content:'Готово к: '; font-weight:500; color:var(--muted); }
 }
-.note{ margin:14px 0 0; padding:10px 12px; border-left:3px solid var(--azure); background:rgba(26,130,255,.06); font-size:13.5px; line-height:1.35; font-weight:500; }
+.note{ margin:14px 0 0; padding:10px 12px; border-left:3px solid var(--azure); background:rgba(43,79,216,.06); font-size:13.5px; line-height:1.35; font-weight:500; }
 
 /* правила данных — полночная полоса */
 .dark{ background-color:var(--midnight); color:var(--on-dark); border-bottom:0; }
@@ -437,7 +437,7 @@ html.fx .main{ animation:fx-in .9s ease both; }
 html.fx .head .brand, html.fx .head .head-text, html.fx .toc-g{ animation:fx-up .8s cubic-bezier(.2,.7,.2,1) both; }
 html.fx .head .head-text{ animation-delay:.2s; } html.fx .toc-g{ animation-delay:.35s; }
 html.fx .sd-nav a{ animation:fx-nav .5s ease-out both; animation-delay:calc(var(--i, 0) * 30ms + .15s); }
-html.fx .head .brand .g{ background:linear-gradient(100deg,var(--gray) 30%,#2B4FD8 41%,#1A82FF 48%,#EDC3D2 56%,#BED0EE 62%,var(--gray) 72%); background-size:320% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; animation:fx-sweep 2.2s ease-in-out .3s forwards; }
+html.fx .head .brand .g{ background:linear-gradient(100deg,var(--gray) 30%,#2B4FD8 41%,#2B4FD8 48%,#EDC3D2 56%,#BED0EE 62%,var(--gray) 72%); background-size:320% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; animation:fx-sweep 2.2s ease-in-out .3s forwards; }
 html.fx .head .grid{ position:relative; }
 .fx-spark{ position:absolute; z-index:3; left:var(--x); top:var(--y); font-size:var(--s); line-height:1; color:var(--c); pointer-events:none; opacity:0; transform:translate(-50%,-50%) scale(.2); animation:fx-spark 1.4s cubic-bezier(.15,.7,.3,1) var(--d) forwards; }
 @keyframes fx-in{ from{ opacity:0; } to{ opacity:1; } }
@@ -461,12 +461,12 @@ html.fx .head .grid{ position:relative; }
 .env-b img{display:block;width:22px;height:22px}
 .env-b b{font-size:14px;font-weight:800;letter-spacing:-.03em}
 .env-b small{font-size:12px;font-weight:600;color:rgba(246,244,240,.6)}
-.env-beta{flex:none;margin-left:2px;padding:2px 7px;border-radius:999px;background:#1A82FF;color:#fff;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.env-beta{flex:none;margin-left:2px;padding:2px 7px;border-radius:999px;background:#2B4FD8;color:#fff;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
 .env-s{flex:none;width:1px;height:20px;margin:0 8px;background:rgba(246,244,240,.25)}
 .env a.env-t{flex:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;color:rgba(246,244,240,.82);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:background .15s,color .15s}
 .env a.env-t:hover{background:rgba(246,244,240,.12);color:#fff}
 .env a.env-t.on{background:#F6F4F0;color:#0A0F1A}
-.env a.env-t:focus-visible{outline:2px solid #1A82FF;outline-offset:2px}
+.env a.env-t:focus-visible{outline:2px solid #2B4FD8;outline-offset:2px}
 @media(max-width:700px){.env{padding:0 10px}.env-b{margin-right:8px}.env-b small{display:none}}
 @media print{.env{display:none!important}}
 
@@ -589,7 +589,7 @@ dialog.how-d::backdrop{background:rgba(10,15,26,.42)}
  .t-r.w3>label{grid-column:1/-1}
 }
 @media print{.side,.scrim,.env-burger{display:none!important}.app{display:block!important}}
-</style></head><body><nav class="env" id="env" aria-label="Разделы рабочей среды бюро"><a class="env-b" href="/corp/sreda"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22"><b>Демо</b><small>Рабочая среда бюро</small><em class="env-beta" title="Демо на вымышленном объекте">демо</em></a><a class="env-t" href="/corp/sreda#demo">О среде</a><span class="env-s" aria-hidden="true"></span><a class="env-t" href="/corp/demo/tep">Калькулятор ТЭП</a><a class="env-t" href="/corp/demo/sverka">Сверка ТЗ и ТЭП</a><a class="env-t on" aria-current="page" href="/corp/demo/econ">Экономика</a><a class="env-t" href="/corp/demo/zapiska">Записка</a><a class="env-t" href="/corp/demo/mini">Мини-инструменты</a></nav><div style="background:#1A82FF;color:#fff;font:600 13px/1.4 'Inter',system-ui,sans-serif;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span>Демо на вымышленном объекте. Всё, что вы введёте, хранится только в этом браузере.</span><a href="/corp/sreda" style="color:#fff;font-weight:800;text-decoration:underline">Рабочая среда бюро и цены →</a></div><script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");var g=n&&n.querySelector(".env-burger");if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(g&&g.offsetWidth?g.offsetWidth+16:80);})();</script>
+</style></head><body><nav class="env" id="env" aria-label="Разделы рабочей среды бюро"><a class="env-b" href="/corp/sreda"><img src="/images/ai2arch-sign.png" alt="" width="22" height="22"><b>Демо</b><small>Рабочая среда бюро</small><em class="env-beta" title="Демо на вымышленном объекте">демо</em></a><a class="env-t" href="/corp/sreda#demo">О среде</a><span class="env-s" aria-hidden="true"></span><a class="env-t" href="/corp/demo/tep">Калькулятор ТЭП</a><a class="env-t" href="/corp/demo/sverka">Сверка ТЗ и ТЭП</a><a class="env-t on" aria-current="page" href="/corp/demo/econ">Экономика</a><a class="env-t" href="/corp/demo/zapiska">Записка</a><a class="env-t" href="/corp/demo/mini">Мини-инструменты</a></nav><div style="background:#2B4FD8;color:#fff;font:600 13px/1.4 'Inter',system-ui,sans-serif;padding:9px 16px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span>Демо на вымышленном объекте. Всё, что вы введёте, хранится только в этом браузере.</span><a href="/corp/sreda" style="color:#fff;font-weight:800;text-decoration:underline">Рабочая среда бюро и цены →</a></div><script>(function(){var n=document.getElementById("env"),a=n&&n.querySelector("a.on");var g=n&&n.querySelector(".env-burger");if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(g&&g.offsetWidth?g.offsetWidth+16:80);})();</script>
 <div class="t-bar"><button type="button" id="bSave" class="pri">Сохранить</button><button type="button" id="bEx">Пример</button><button type="button" id="bNew">Новый</button><button type="button" id="bJson">Скачать JSON</button><button type="button" id="bImp">Загрузить JSON</button><input type="file" id="fImp" accept=".json,application/json" style="display:none"><button type="button" id="bPrint">Печать</button><button type="button" class="how-btn" id="howB" aria-haspopup="dialog" aria-label="Инструкция" title="Инструкция"><i>?</i><span class="how-t">Инструкция</span></button></div>
 <main class="t-wrap band">
 <h1 class="display">Экономическое <span class="g">обоснование</span></h1>
