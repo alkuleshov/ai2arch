@@ -82,8 +82,6 @@ html body.dir-redev .sec.dark .card li::before{background:#BED0EE !important}
 html body.dir-redev :is(.tag.b,.tag.sprint){background:#E4EBFB !important;color:#13234B !important}
 html body.dir-redev .track.b{border-top-color:#EDC3D2 !important}
 
-/* главная: прямые углы; овальными остаются только кнопки и метки */
-html body.sq :is(.panel,.panel-in,.tile,a.ix,.course,.enroll,.enroll :is(label,input:not([type=radio]):not([type=checkbox]),select,textarea),.note,.msg,.r1,.r2,.r3,.panel a){border-radius:0 !important}
 html body.dir-redev .lhero :is(.lh-fn b,.lh-fn span,.lh-price span,.hero-aud b,.hero-aud a){color:#F6F4F0 !important}
 html body.dir-redev .lhero .lh-fn{border-left-color:#BED0EE}
 html body.dir-redev .lhero .hero-aud{border-top:1px solid rgba(246,244,240,.4)}
@@ -91,3 +89,13 @@ html body.dir-redev .lhero .btn.light{background:#F6F4F0 !important;color:#0A0F1
 html body.dir-redev .lhero .btn.line{background:transparent !important;color:#F6F4F0 !important;border-color:#F6F4F0 !important}
 html body.dir-53 .sec.dark{background-image:none !important}
 html body.dir-53 .sec.dark::before,html body.dir-53 #read::before{display:none}
+
+/* ───── плавные углы по эталону главной: крупные блоки 16, карточки 12, поля 10, кнопки и метки — овалы ───── */
+html body[class*="dir-"]{--r-lg:16px;--r:12px;--r-sm:10px}
+html body[class*="dir-"] :is(a.verdict,.verdict,.hp,.stage,.course,.price,.price.main,.sum,.pay-sum,.mock,.who,.diag,.pass,.cells,.alt,.aud,.flow,.tracks,.aud-grid,.grid3,.grid4,.sec .grid3,.sec .grid4,.modal-box){border-radius:var(--r-lg) !important;overflow:hidden}
+html body[class*="dir-"] :is(.deduct,.note,p.note,.talk,.pc,.cn,.card.person,.card.track,.card.contact,.grid2 > .card,.wrap > .card,.work-card,.sec-card,.how,.fl,.hl,.exts,details.fl,details.mod,article.mod,.tot){border-radius:var(--r) !important}
+html body[class*="dir-"] :is(.param,.seg,.stats > div,.avatar,img.avatar,.work-media img,.reviews-nav a,.shot img,input:not([type=radio]):not([type=checkbox]),select,textarea,.burger,.mod-plus,.hd-back img,.brand-sign,.logo > img){border-radius:var(--r-sm) !important}
+html body[class*="dir-"] :is(.hd-btn,.head-apply,.btn,.submit,.tag,.pill,.seg label,.ctrl,.jump,.talk-btn){border-radius:999px !important}
+html body[class*="dir-"] .mod-dot{border-radius:4px !important}
+/* раскрывающиеся модули программы — отдельными карточками */
+html body:is(.dir-archi,.dir-redev) details.mod{border:1px solid #0A0F1A !important;margin-bottom:8px !important;overflow:hidden}

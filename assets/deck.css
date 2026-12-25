@@ -3,13 +3,12 @@
 @import url(/assets/fonts.css);
 :root{--navy:#0A0F1A;--graphite:#1E2636;--azure:#2B4FD8;--azure2:#DFE7F6;--azure3:#BED0EE;--soft:#EFECE6;--line:#D9D4CA;--muted:#5A6070;--faint:#6E7484}
 html,body{background:#F6F4F0;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif}
-.stage{background:#F6F4F0 linear-gradient(90deg,transparent calc(100% - 1px),#E9E5DD 0) 0 0/320px 100%;border:1px solid #0A0F1A;border-radius:0;box-shadow:none}
-.stage::after{content:"";position:absolute;right:24px;top:22px;width:36px;height:36px;background:#0A0F1A url(/images/ai2arch-sign.png) center/26px no-repeat;z-index:4}
+.stage{background:#F6F4F0 linear-gradient(90deg,transparent calc(100% - 1px),#E9E5DD 0) 0 0/320px 100%;border:1px solid #0A0F1A;box-shadow:none}
+.stage::after{content:"";position:absolute;right:24px;top:22px;width:36px;height:36px;background:#0A0F1A url(/images/ai2arch-sign.png) center/26px no-repeat;border-radius:10px;z-index:4}
 h1,h2{letter-spacing:-.045em;line-height:1}
 h1 em,h2 em{color:#848A9A}
 h3,h4{letter-spacing:-.02em}
 .kick{color:var(--muted);letter-spacing:.08em;font-size:13px;max-width:1080px}
-.stage :is(.bx,.pn,.st,.fl,.md,.band,.prompt,.pill,.card,.box,.cell,.note-box){border-radius:0}
 .pn,.fl,.md{background:#FBFAF7}
 .pn.hi{background:var(--azure2)}
 .fl.ai{background:var(--azure)}
