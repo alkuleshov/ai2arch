@@ -7,15 +7,15 @@
 <style>
 @import url(/assets/fonts.css);
 :root{
-  --navy:#0A0F1A; --graphite:#2A2F3E; --azure:#1A6BFF;
-  --azure2:#EAF1FF; --azure3:#BFD3FF; --soft:#F6F8FC; --line:#E1E5EE; --muted:#5B6475; --faint:#9AA4B8;
+  --navy:#0A0F1A; --graphite:#1E2636; --azure:#2B4FD8;
+  --azure2:#DFE7F6; --azure3:#BED0EE; --soft:#EFECE6; --line:#D9D4CA; --muted:#5A6070; --faint:#6E7484;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#fff;color:var(--navy);font-family:Manrope,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:#fff;color:var(--navy);font-family:'Inter Tight',"Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .deck{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px 0 10px}
 .viewport{position:relative;flex:1 1 auto;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}
-.stage{width:1280px;height:720px;position:relative;flex:none;transform-origin:center center;background:#fff;overflow:hidden;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(10,15,26,.06)}
+.stage{width:1280px;height:720px;position:relative;flex:none;transform-origin:center center;background:#fff;overflow:hidden;border:1px solid var(--line);border-radius:0;box-shadow:0 8px 30px rgba(10,15,26,.06)}
 .progress{position:absolute;left:0;top:0;height:5px;background:var(--azure);width:0;transition:width .35s ease;z-index:5}
 
 .slide{position:absolute;inset:0;padding:50px 72px 74px;display:none;flex-direction:column}
@@ -41,7 +41,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .note b{color:var(--navy)}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--azure2);color:var(--azure);font-weight:800;font-size:16px}
 .chip.g{background:var(--soft);color:var(--graphite);border:1px solid var(--line)}
-.pill{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--azure2);color:var(--azure);font-weight:800;font-size:15px;line-height:1.25}
+.pill{display:inline-block;padding:6px 12px;border-radius:0;background:var(--azure2);color:var(--azure);font-weight:800;font-size:15px;line-height:1.25}
 
 /* 1 титул */
 .s1{flex-direction:row;align-items:center;gap:30px}
@@ -63,19 +63,19 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 
 /* 3 жизненный цикл */
 .stages{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr;align-items:stretch;margin-top:10px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
-.st .ic{width:60px;height:60px;border-radius:14px;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:0;padding:24px 22px}
+.st .ic{width:60px;height:60px;border-radius:0;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:16px}
 .st:nth-child(7) .ic{background:var(--azure);color:#fff}
 .st h3{font-size:24px;font-weight:800;margin-bottom:8px;white-space:nowrap}
 .st p{font-size:17.5px;line-height:1.45;color:var(--muted)}
 .arr{display:flex;align-items:center;justify-content:center;color:var(--azure)}
 .arr svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.band{margin-top:6px;background:var(--azure2);border-radius:14px;padding:16px 26px;font-size:20px;color:var(--navy);display:flex;gap:14px;align-items:center}
+.band{margin-top:6px;background:var(--azure2);border-radius:0;padding:16px 26px;font-size:20px;color:var(--navy);display:flex;gap:14px;align-items:center}
 .band b{color:var(--azure)}
 
 /* 4 сравнение */
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:6px}
-.pn{border:1px solid var(--line);border-radius:18px;padding:24px 30px;background:#fff}
+.pn{border:1px solid var(--line);border-radius:0;padding:24px 30px;background:#fff}
 .pn.hi{border-color:var(--azure);background:linear-gradient(180deg,var(--azure2),#fff 60%)}
 .pn h3{font-size:28px;font-weight:800;margin-bottom:4px}
 .pn .sub{font-size:15px;color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
@@ -87,7 +87,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 
 /* 5 ИИ */
 .flow{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr 50px 1fr;align-items:stretch}
-.fl{border:2px solid var(--line);border-radius:16px;padding:22px 16px 20px;background:#fff;text-align:center}
+.fl{border:2px solid var(--line);border-radius:0;padding:22px 16px 20px;background:#fff;text-align:center}
 .fl .ic{width:60px;height:60px;border-radius:50%;margin:0 auto 12px;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:31px}
 .fl.you{border-color:var(--azure3)}
 .fl.ai{background:var(--azure);border-color:var(--azure);color:#fff}
@@ -97,7 +97,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .fl p{font-size:17.5px;line-height:1.35;color:var(--muted)}
 .back{display:block;width:100%;height:auto;margin:6px 0 16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:4px}
-.bx{background:var(--soft);border-radius:16px;padding:22px 28px}
+.bx{background:var(--soft);border-radius:0;padding:22px 28px}
 .bx h4{font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);margin-bottom:10px}
 .bx.you h4{color:var(--graphite)}
 .bx li{list-style:none;font-size:19.5px;line-height:1.4;padding-left:26px;position:relative;margin-bottom:7px;color:var(--graphite)}
@@ -105,12 +105,12 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .bx.you li:before{border-color:var(--graphite);background:#fff}
 
 /* 6 модули */
-.segbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:3px;margin:4px 0 18px}
+.segbar{display:flex;height:14px;border-radius:0;overflow:hidden;gap:3px;margin:4px 0 18px}
 .segbar i{display:block;background:var(--azure)}
 .segbar i:nth-child(odd){background:var(--azure)}
 .segbar i:nth-child(even){background:var(--azure3)}
 .mods{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.md{border:1px solid var(--line);border-radius:14px;padding:20px 17px 18px;background:#fff;display:flex;flex-direction:column}
+.md{border:1px solid var(--line);border-radius:0;padding:20px 17px 18px;background:#fff;display:flex;flex-direction:column}
 .md .tp{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .md .h{font-size:42px;font-weight:800;color:var(--azure);line-height:1;margin:6px 0 8px}
 .md .h small{font-size:16px;font-weight:700;color:var(--muted);margin-left:3px}
@@ -124,13 +124,13 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 
 /* 7 треки */
 .fork{display:grid;grid-template-columns:300px 80px 1fr;align-items:center;margin-top:6px}
-.trunk{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px}
+.trunk{background:var(--soft);border:1px solid var(--line);border-radius:0;padding:22px 22px 18px}
 .trunk h3{font-size:25px;font-weight:800;margin-bottom:12px}
-.trunk .it{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:18px;font-weight:700;margin-bottom:8px}
+.trunk .it{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:0;background:#fff;border:1px solid var(--line);font-size:18px;font-weight:700;margin-bottom:8px}
 .trunk .it svg{color:var(--azure);font-size:22px}
 .forkarr{width:80px;height:300px}
 .lanes{display:flex;flex-direction:column;gap:18px}
-.ln{border:2px solid var(--line);border-radius:18px;padding:18px 24px;display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center;background:#fff}
+.ln{border:2px solid var(--line);border-radius:0;padding:18px 24px;display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center;background:#fff}
 .ln.a{border-color:var(--azure3)}
 .ln.b{border-color:var(--azure);background:linear-gradient(90deg,var(--azure2),#fff 70%)}
 .ln .t{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azure)}
@@ -138,7 +138,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .ln .who{font-size:17px;color:var(--muted);line-height:1.35;margin-bottom:8px}
 .ln .fo{font-size:17px;color:var(--graphite);line-height:1.4}
 .ln .fo b{color:var(--navy)}
-.ln .doc{background:var(--azure);color:#fff;border-radius:14px;padding:16px 18px;text-align:center}
+.ln .doc{background:var(--azure);color:#fff;border-radius:0;padding:16px 18px;text-align:center}
 .ln.a .doc{background:var(--graphite)}
 .ln .doc svg{font-size:30px;margin-bottom:6px}
 .ln .doc small{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:700}
@@ -147,38 +147,38 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 /* 8 результат */
 .res8{display:grid;grid-template-columns:540px 1fr;gap:40px;align-items:center;margin-top:6px}
 .cert{margin:0}
-.cert img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,15,26,.12)}
+.cert img{width:100%;display:block;border-radius:0;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,15,26,.12)}
 .cert figcaption{margin-top:10px;font-size:14.5px;color:var(--faint);text-align:center}
 .outs{display:flex;flex-direction:column;gap:18px}
-.out{display:flex;gap:18px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
-.out .ic{width:54px;height:54px;border-radius:14px;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.out{display:flex;gap:18px;align-items:flex-start;padding:18px 20px;border-radius:0;background:var(--soft);border:1px solid var(--line)}
+.out .ic{width:54px;height:54px;border-radius:0;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
 .out h3{font-size:23px;font-weight:800;margin-bottom:4px}
 .out p{font-size:18px;line-height:1.42;color:var(--muted)}
 
 /* 9 примеры */
 .gal{display:grid;grid-template-columns:430px 1fr;grid-template-rows:1fr 1fr;gap:14px;height:412px;margin-top:4px}
-.gal figure{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.gal figure{position:relative;margin:0;border-radius:0;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
 .gal figure.big{grid-row:1/3}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);padding:7px 12px;border-radius:8px;font-size:14.5px;font-weight:800;color:var(--navy)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);padding:7px 12px;border-radius:0;font-size:14.5px;font-weight:800;color:var(--navy)}
 
 /* 10 формат */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
-.tl{border:1px solid var(--line);border-radius:18px;padding:28px 22px;background:#fff;display:flex;flex-direction:column}
-.tl .ic{width:66px;height:66px;border-radius:16px;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:18px}
+.tl{border:1px solid var(--line);border-radius:0;padding:28px 22px;background:#fff;display:flex;flex-direction:column}
+.tl .ic{width:66px;height:66px;border-radius:0;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:18px}
 .tl h3{font-size:24px;font-weight:800;margin-bottom:8px}
 .tl p{font-size:18px;line-height:1.45;color:var(--muted);flex:1}
 .tl a{margin-top:12px;color:var(--azure);font-weight:800;font-size:17px;text-decoration:none}
 .tl a:hover{text-decoration:underline}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
-.sb{background:var(--soft);border-radius:14px;padding:20px 22px;display:flex;align-items:baseline;gap:10px}
+.sb{background:var(--soft);border-radius:0;padding:20px 22px;display:flex;align-items:baseline;gap:10px}
 .sb b{font-size:42px;font-weight:800;color:var(--azure)}
 .sb span{font-size:17px;color:var(--muted);line-height:1.25}
 
 /* 11 инструменты */
 .tools{display:grid;grid-template-columns:390px 1fr;gap:34px;align-items:center;margin-top:4px}
 .tools svg.rings{width:390px;height:390px}
-.tc{border:1px solid var(--line);border-radius:16px;padding:18px 24px;margin-bottom:12px}
+.tc{border:1px solid var(--line);border-radius:0;padding:18px 24px;margin-bottom:12px}
 .tc.main{border-color:var(--azure);background:linear-gradient(90deg,var(--azure2),#fff 80%)}
 .tc h3{font-size:23px;font-weight:800;margin-bottom:4px}
 .tc .sub{font-size:17px;color:var(--muted);margin-bottom:10px;line-height:1.4}
@@ -187,11 +187,11 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 
 /* 12 проверка */
 .checks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
-.ck{border:1px solid var(--line);border-radius:18px;padding:32px 22px;background:#fff;text-align:center}
+.ck{border:1px solid var(--line);border-radius:0;padding:32px 22px;background:#fff;text-align:center}
 .ck .ic{width:78px;height:78px;border-radius:50%;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 18px}
 .ck h3{font-size:26px;font-weight:800;margin-bottom:8px}
 .ck p{font-size:19px;line-height:1.45;color:var(--muted)}
-.rule{margin-top:20px;background:var(--navy);color:#fff;border-radius:16px;padding:24px 30px;font-size:26px;font-weight:800;display:flex;gap:16px;align-items:center}
+.rule{margin-top:20px;background:var(--navy);color:#fff;border-radius:0;padding:24px 30px;font-size:26px;font-weight:800;display:flex;gap:16px;align-items:center}
 .rule svg{color:#6FA3FF;font-size:32px}
 
 /* 13 шаг */
@@ -200,14 +200,14 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .sp .n{font-size:76px;font-weight:800;color:var(--azure);line-height:1;margin-bottom:12px}
 .sp h3{font-size:28px;font-weight:800;margin-bottom:8px}
 .sp p{font-size:20.5px;line-height:1.45;color:var(--muted)}
-.sp a{display:inline-block;margin-top:14px;background:var(--azure);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:12px 18px;border-radius:10px}
+.sp a{display:inline-block;margin-top:14px;background:var(--azure);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:12px 18px;border-radius:0}
 .sp a:hover{background:#0f56d6}
 
 /* 14 ссылки */
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
-.lk{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:20px;padding:38px 32px;text-decoration:none;background:#fff;transition:.15s}
+.lk{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:0;padding:38px 32px;text-decoration:none;background:#fff;transition:.15s}
 .lk:hover{border-color:var(--azure);box-shadow:0 10px 30px rgba(26,107,255,.14);transform:translateY(-2px)}
-.lk .ic{width:76px;height:76px;border-radius:18px;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:22px}
+.lk .ic{width:76px;height:76px;border-radius:0;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:22px}
 .lk h3{font-size:30px;font-weight:800;margin-bottom:8px}
 .lk p{font-size:19.5px;line-height:1.45;color:var(--muted);flex:1}
 .lk .go{margin-top:16px;color:var(--azure);font-weight:800;font-size:19px}
@@ -228,7 +228,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 /* дополнительные раскладки для презентации 1.2 */
 .tiles.three{grid-template-columns:repeat(3,1fr)}
 .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
-.pl{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff}
+.pl{border:1px solid var(--line);border-radius:0;padding:20px 22px;background:#fff}
 .pl .n{font-size:34px;font-weight:800;color:var(--azure);line-height:1;margin-bottom:8px}
 .pl h3{font-size:20px;font-weight:800;margin-bottom:6px;line-height:1.2}
 .pl p{font-size:16.5px;line-height:1.4;color:var(--muted)}
@@ -245,7 +245,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .datatable td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--graphite)}
 .datatable td:first-child{font-weight:700;color:var(--navy)}
 .stack{display:flex;flex-direction:column;gap:12px}
-.stack .it{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.stack .it{background:#fff;border:1px solid var(--line);border-radius:0;padding:14px 18px}
 .stack .it b{display:block;font-size:17px;color:var(--azure);margin-bottom:3px}
 .stack .it p{font-size:16px;line-height:1.4;color:var(--muted)}
 .steps.six{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
@@ -261,23 +261,23 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .part-divider h1{font-size:54px;line-height:1.06;max-width:1050px}
 .part-divider .meta{font-size:22px;color:var(--muted);margin-top:18px;line-height:1.4}
 .part-divider .num{font-size:15px;font-weight:800;color:var(--azure);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-.img-ph{border:1.5px dashed #9DB8E8;border-radius:14px;padding:20px 22px;background:#F4F8FF;display:flex;gap:16px;align-items:flex-start;margin-top:12px}
+.img-ph{border:1.5px dashed #9DB8E8;border-radius:0;padding:20px 22px;background:#F4F8FF;display:flex;gap:16px;align-items:flex-start;margin-top:12px}
 .img-ph .ic{font-size:32px;flex-shrink:0}
 .img-ph b{display:block;font-size:18px;color:var(--navy);margin-bottom:6px}
 .img-ph p{font-size:15px;line-height:1.45;color:var(--muted)}
 .img-ph .src{font-size:12.5px;color:var(--faint);margin-top:6px}
 .fig{margin:8px 0 0}
-.fig img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;display:block;border:1px solid var(--line)}
+.fig img{width:100%;max-height:360px;object-fit:cover;border-radius:0;display:block;border:1px solid var(--line)}
 .fig svg{width:100%;display:block}
 .figcap{font-size:13px;color:var(--faint);margin-top:6px}
-.checkpoint{background:var(--azure2);border:1px solid var(--azure3);border-radius:16px;padding:22px 26px;margin-top:12px}
+.checkpoint{background:var(--azure2);border:1px solid var(--azure3);border-radius:0;padding:22px 26px;margin-top:12px}
 .checkpoint .lab{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azure);margin-bottom:8px}
 .checkpoint h3{font-size:24px;font-weight:800;margin-bottom:6px}
 .checkpoint p{font-size:18px;line-height:1.45;color:var(--graphite)}
 .qa{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .qa .q{font-size:19px;font-weight:800;color:var(--navy)}
 .qa .a{font-size:17px;line-height:1.45;color:var(--muted);margin-bottom:8px}
-.contour{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--soft);color:var(--graphite);border:1px solid var(--line);margin-left:6px}
+.contour{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:0;background:var(--soft);color:var(--graphite);border:1px solid var(--line);margin-left:6px}
 .contour.main{background:var(--azure2);color:var(--azure);border-color:var(--azure3)}
 .contour.ext{background:#F3F0FF;color:#6B3FD4;border-color:#DCD3FF}
 
@@ -295,16 +295,16 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
   .nav-seg.active{background:#E4EBF8}
   .counter{min-width:64px;text-align:center;font-size:14px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
   .toc-btn{font-size:20px}
-  .toc-menu{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));max-height:min(70vh,540px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(10,15,26,.18);padding:10px;z-index:1000;display:none}
+  .toc-menu{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));max-height:min(70vh,540px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:0 18px 50px rgba(10,15,26,.18);padding:10px;z-index:1000;display:none}
   .toc-menu.open{display:block}
   .toc-part{display:flex;align-items:baseline;gap:8px;width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;margin:2px 0;font:inherit;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);cursor:pointer;border-top:1px solid var(--line)}
   .toc-part:first-child{border-top:0}
   .toc-part:hover{background:var(--azure2)}
   .toc-part .range{font-size:10px;letter-spacing:.04em;color:var(--faint);font-weight:600;text-transform:none}
-  .toc-link{display:flex;gap:10px;align-items:baseline;width:100%;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:8px;font:inherit;font-size:15px;color:var(--graphite);cursor:pointer;line-height:1.3}
+  .toc-link{display:flex;gap:10px;align-items:baseline;width:100%;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:0;font:inherit;font-size:15px;color:var(--graphite);cursor:pointer;line-height:1.3}
   .toc-link:hover{background:var(--azure2);color:var(--navy)}
   .toc-link .n{font-size:12px;font-weight:800;color:var(--faint);min-width:28px;flex:none}
-  .controls .toc-link{width:100%;height:auto;min-width:0;border:0;border-radius:8px;background:transparent;color:var(--graphite);font-size:15px;font-weight:400;line-height:1.3;justify-content:flex-start;align-items:baseline;padding:7px 10px}
+  .controls .toc-link{width:100%;height:auto;min-width:0;border:0;border-radius:0;background:transparent;color:var(--graphite);font-size:15px;font-weight:400;line-height:1.3;justify-content:flex-start;align-items:baseline;padding:7px 10px}
   .controls .toc-part{width:100%;height:auto;min-width:0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;color:var(--azure);font-size:12px;font-weight:800;line-height:1.3;justify-content:flex-start;align-items:baseline;padding:8px 10px}
   .controls .toc-link:hover{background:var(--azure2);color:var(--navy)}
   .controls .toc-part:hover{background:var(--azure2)}
@@ -337,6 +337,7 @@ html:fullscreen .hint,:fullscreen .hint{color:#5A6070}
 </style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add('emb')}catch(e){document.documentElement.classList.add('emb')}</script>
 <style>html.emb,html.emb body{background:transparent!important}html.emb .controls button{background:transparent}html.emb .controls button:hover{background:rgba(10,15,26,.05)}</style>
+<link rel="stylesheet" href="/assets/deck.css">
 </head>
 <body>
 
@@ -396,7 +397,7 @@ html:fullscreen .hint,:fullscreen .hint{color:#5A6070}
 
 <section class="slide has-terms" data-foot="Тема 1.3 · Трек А"><div class="kick">Метафора</div><h2>Перевод смысла <em>в архитектурную метафору</em></h2><div class="body"><div class="bx"><h4>Что делаем</h4><ul><li>трансформируем идею в объём, материалы и свет;</li><li>готовим концепцию к защите перед городом в формате АГР;</li><li>ищем читаемые решения без прямых ассоциаций;</li><li>отказываемся от буквального цитирования исторических фактов через декорации.</li></ul></div><p class="note"><b>Пример:</b> геометрия кровли для сбора дождевой воды вместо круглого фонтана (учебный пример, не данные C52).</p><div class="band" style="margin-top:12px"><b>Вывод:</b> переход от текста к пространственной метафоре формирует долговечную архитектуру.</div></div><div class="terms"><span class="lab">Термины</span><span><b>АГР</b> — архитектурно-градостроительное решение.<br><span style="color:var(--muted)">Проще: официальный документ с чертежами и визуализациями.</span></span></div></section>
 
-<section class="slide has-terms" data-foot="Тема 1.3 · Трек А"><div class="kick">Алгоритм</div><h2>Четыре шага <em>построения метафоры</em></h2><div class="body"><div class="two"><div class="bx"><h4>Шаги</h4><ul><li>изолируем корневой смысл или короткое словосочетание;</li><li>ищем природный или физический аналог;</li><li>абстрагируем форму до геометрии и пропорций;</li><li>проецируем абстрактную графику на чертежи здания в САПР.</li></ul></div><figure class="fig"><svg viewBox="0 0 420 220" role="img" aria-label="Схема четырёх шагов метафоры: смысл, аналог, геометрия, проекция"><rect x="8" y="10" width="404" height="200" rx="16" fill="#F6F8FC" stroke="#E1E5EE" stroke-width="2"/><g font-family="inherit" font-size="13" font-weight="700" fill="#0A0F1A"><rect x="26" y="38" width="78" height="58" rx="10" fill="#fff" stroke="#BFD3FF" stroke-width="2"/><text x="65" y="72" text-anchor="middle">смысл</text><rect x="126" y="38" width="78" height="58" rx="10" fill="#fff" stroke="#BFD3FF" stroke-width="2"/><text x="165" y="72" text-anchor="middle">аналог</text><rect x="226" y="38" width="78" height="58" rx="10" fill="#EAF1FF" stroke="#1A6BFF" stroke-width="2"/><text x="265" y="72" text-anchor="middle">геометрия</text><rect x="326" y="38" width="68" height="58" rx="10" fill="#fff" stroke="#BFD3FF" stroke-width="2"/><text x="360" y="72" text-anchor="middle">проекция</text></g><g stroke="#1A6BFF" stroke-width="3" fill="none"><path d="M104 67h14"/><path d="M204 67h14"/><path d="M304 67h14"/></g><g fill="#1A6BFF"><path d="M118 62l8 5-8 5z"/><path d="M218 62l8 5-8 5z"/><path d="M318 62l8 5-8 5z"/></g><text x="210" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#5B6475" font-family="inherit">текст → форма → чертёж → объём</text></svg><figcaption class="figcap">Схема AI2ARCH</figcaption></figure></div><p class="note"><b>Пример:</b> смысл «пересечение транзитов» через речную дельту в рисунок несущих пандусов атриума (учебный пример, не данные C52).</p><div class="band" style="margin-top:12px"><b>Вывод:</b> четыре шага дают логичные объёмно-пространственные решения без декорирования.</div></div><div class="terms"><span class="lab">Термины</span><span><b>САПР</b> — система автоматизированного проектирования, AutoCAD и аналоги.<br><span style="color:var(--muted)">Проще: программы для чертежей и 3D-моделей.</span></span></div></section>
+<section class="slide has-terms" data-foot="Тема 1.3 · Трек А"><div class="kick">Алгоритм</div><h2>Четыре шага <em>построения метафоры</em></h2><div class="body"><div class="two"><div class="bx"><h4>Шаги</h4><ul><li>изолируем корневой смысл или короткое словосочетание;</li><li>ищем природный или физический аналог;</li><li>абстрагируем форму до геометрии и пропорций;</li><li>проецируем абстрактную графику на чертежи здания в САПР.</li></ul></div><figure class="fig"><svg viewBox="0 0 420 220" role="img" aria-label="Схема четырёх шагов метафоры: смысл, аналог, геометрия, проекция"><rect x="8" y="10" width="404" height="200" rx="16" fill="#EFECE6" stroke="#D9D4CA" stroke-width="2"/><g font-family="inherit" font-size="13" font-weight="700" fill="#0A0F1A"><rect x="26" y="38" width="78" height="58" rx="10" fill="#fff" stroke="#BED0EE" stroke-width="2"/><text x="65" y="72" text-anchor="middle">смысл</text><rect x="126" y="38" width="78" height="58" rx="10" fill="#fff" stroke="#BED0EE" stroke-width="2"/><text x="165" y="72" text-anchor="middle">аналог</text><rect x="226" y="38" width="78" height="58" rx="10" fill="#DFE7F6" stroke="#2B4FD8" stroke-width="2"/><text x="265" y="72" text-anchor="middle">геометрия</text><rect x="326" y="38" width="68" height="58" rx="10" fill="#fff" stroke="#BED0EE" stroke-width="2"/><text x="360" y="72" text-anchor="middle">проекция</text></g><g stroke="#2B4FD8" stroke-width="3" fill="none"><path d="M104 67h14"/><path d="M204 67h14"/><path d="M304 67h14"/></g><g fill="#2B4FD8"><path d="M118 62l8 5-8 5z"/><path d="M218 62l8 5-8 5z"/><path d="M318 62l8 5-8 5z"/></g><text x="210" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#5A6070" font-family="inherit">текст → форма → чертёж → объём</text></svg><figcaption class="figcap">Схема AI2ARCH</figcaption></figure></div><p class="note"><b>Пример:</b> смысл «пересечение транзитов» через речную дельту в рисунок несущих пандусов атриума (учебный пример, не данные C52).</p><div class="band" style="margin-top:12px"><b>Вывод:</b> четыре шага дают логичные объёмно-пространственные решения без декорирования.</div></div><div class="terms"><span class="lab">Термины</span><span><b>САПР</b> — система автоматизированного проектирования, AutoCAD и аналоги.<br><span style="color:var(--muted)">Проще: программы для чертежей и 3D-моделей.</span></span></div></section>
 
 <section class="slide has-terms" data-foot="Тема 1.3 · Трек А"><div class="kick">Гипотеза</div><h2>Формирование <em>архитектурной гипотезы</em></h2><div class="body"><div class="bx"><h4>Что связываем</h4><ul><li>форму, аудиторию и исторический смысл в единый манифест;</li><li>концепцию вокруг максимальной коммерческой пользы объекта;</li><li>формулу: форма X, для аудитории Y, с опорой на смысл Z;</li><li>обоснование первоначальных инвестиций через идентичность и спрос.</li></ul></div><p class="note"><b>Пример:</b> проницаемый первый этаж для фрилансеров на основе смысла открытой торговой площади (учебный пример, не данные C52).</p><div class="band" style="margin-top:12px"><b>Вывод:</b> формулировка гипотезы связывает форму, людей и историю для защиты перед заказчиком.</div></div><div class="terms"><span class="lab">Термины</span><span><b>HBU</b> — наилучшее и наиболее эффективное использование: функция, которая законна, физически возможна, финансово осуществима и даёт максимум пользы.<br><span style="color:var(--muted)">Проще: какая функция даст объекту максимум пользы и дохода, не нарушая закон.</span></span></div></section>
 

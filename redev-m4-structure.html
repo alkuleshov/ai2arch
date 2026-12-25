@@ -7,16 +7,16 @@
 <style>
 @import url(/assets/fonts.css);
 :root{
-  --navy:#0A0F1A; --graphite:#2A2F3E; --azure:#1A6BFF;
-  --azure2:#EAF1FF; --azure3:#BFD3FF; --soft:#F6F8FC; --line:#E1E5EE; --muted:#5B6475; --faint:#9AA4B8;
+  --navy:#0A0F1A; --graphite:#1E2636; --azure:#2B4FD8;
+  --azure2:#DFE7F6; --azure3:#BED0EE; --soft:#EFECE6; --line:#D9D4CA; --muted:#5A6070; --faint:#6E7484;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:#fff;color:var(--navy);font-family:Manrope,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow-x:hidden;overflow-y:auto;-webkit-font-smoothing:antialiased}
+html,body{min-height:100%;background:#fff;color:var(--navy);font-family:'Inter Tight',"Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow-x:hidden;overflow-y:auto;-webkit-font-smoothing:antialiased}
 html{scroll-behavior:smooth}
 a{color:inherit}
 .deck{position:relative;height:100vh;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px 0 10px;overflow:hidden}
 .viewport{position:relative;flex:1 1 auto;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}
-.stage{width:1280px;height:720px;position:relative;flex:none;transform-origin:center center;background:#fff;overflow:hidden;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(10,15,26,.06)}
+.stage{width:1280px;height:720px;position:relative;flex:none;transform-origin:center center;background:#fff;overflow:hidden;border:1px solid var(--line);border-radius:0;box-shadow:0 8px 30px rgba(10,15,26,.06)}
 .progress{position:absolute;left:0;top:0;height:5px;background:var(--azure);width:0;transition:width .35s ease;z-index:5}
 
 .slide{position:absolute;inset:0;padding:50px 72px 74px;display:none;flex-direction:column}
@@ -32,7 +32,7 @@ h1 em,h2 em{font-style:normal;color:var(--azure)}
 .foot a{color:var(--azure);font-weight:700;text-decoration:none}
 .foot a:hover{text-decoration:underline}
 .src{font-size:12.5px;color:var(--faint);margin-top:6px}
-.prompt{background:var(--soft);border-radius:14px;padding:14px 18px;font-size:16px;line-height:1.35;color:var(--graphite)}
+.prompt{background:var(--soft);border-radius:0;padding:14px 18px;font-size:16px;line-height:1.35;color:var(--graphite)}
 .src{font-size:12.5px;color:var(--faint);margin-top:6px}
 .slide .body .src{font-size:12.5px}
 .slide.has-terms{padding-bottom:118px}
@@ -46,7 +46,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .note b{color:var(--navy)}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--azure2);color:var(--azure);font-weight:800;font-size:16px}
 .chip.g{background:var(--soft);color:var(--graphite);border:1px solid var(--line)}
-.pill{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--azure2);color:var(--azure);font-weight:800;font-size:15px;line-height:1.25}
+.pill{display:inline-block;padding:6px 12px;border-radius:0;background:var(--azure2);color:var(--azure);font-weight:800;font-size:15px;line-height:1.25}
 
 /* 1 титул */
 .s1{flex-direction:row;align-items:center;gap:30px}
@@ -68,19 +68,19 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 
 /* 3 жизненный цикл */
 .stages{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr;align-items:stretch;margin-top:10px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
-.st .ic{width:60px;height:60px;border-radius:14px;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:0;padding:24px 22px}
+.st .ic{width:60px;height:60px;border-radius:0;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:16px}
 .st:nth-child(7) .ic{background:var(--azure);color:#fff}
 .st h3{font-size:24px;font-weight:800;margin-bottom:8px;white-space:nowrap}
 .st p{font-size:17.5px;line-height:1.45;color:var(--muted)}
 .arr{display:flex;align-items:center;justify-content:center;color:var(--azure)}
 .arr svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.band{margin-top:6px;background:var(--azure2);border-radius:14px;padding:16px 26px;font-size:20px;color:var(--navy);display:flex;gap:14px;align-items:center}
+.band{margin-top:6px;background:var(--azure2);border-radius:0;padding:16px 26px;font-size:20px;color:var(--navy);display:flex;gap:14px;align-items:center}
 .band b{color:var(--azure)}
 
 /* 4 сравнение */
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:6px}
-.pn{border:1px solid var(--line);border-radius:18px;padding:24px 30px;background:#fff}
+.pn{border:1px solid var(--line);border-radius:0;padding:24px 30px;background:#fff}
 .pn.hi{border-color:var(--azure);background:linear-gradient(180deg,var(--azure2),#fff 60%)}
 .pn h3{font-size:28px;font-weight:800;margin-bottom:4px}
 .pn .sub{font-size:15px;color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
@@ -92,7 +92,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 
 /* 5 ИИ */
 .flow{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr 50px 1fr;align-items:stretch}
-.fl{border:2px solid var(--line);border-radius:16px;padding:22px 16px 20px;background:#fff;text-align:center}
+.fl{border:2px solid var(--line);border-radius:0;padding:22px 16px 20px;background:#fff;text-align:center}
 .fl .ic{width:60px;height:60px;border-radius:50%;margin:0 auto 12px;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:31px}
 .fl.you{border-color:var(--azure3)}
 .fl.ai{background:var(--azure);border-color:var(--azure);color:#fff}
@@ -102,7 +102,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .fl p{font-size:17.5px;line-height:1.35;color:var(--muted)}
 .back{display:block;width:100%;height:auto;margin:6px 0 16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:4px}
-.bx{background:var(--soft);border-radius:16px;padding:22px 28px}
+.bx{background:var(--soft);border-radius:0;padding:22px 28px}
 .bx h4{font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);margin-bottom:10px}
 .bx.you h4{color:var(--graphite)}
 .bx li{list-style:none;font-size:19.5px;line-height:1.4;padding-left:26px;position:relative;margin-bottom:7px;color:var(--graphite)}
@@ -110,12 +110,12 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .bx.you li:before{border-color:var(--graphite);background:#fff}
 
 /* 6 модули */
-.segbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:3px;margin:4px 0 18px}
+.segbar{display:flex;height:14px;border-radius:0;overflow:hidden;gap:3px;margin:4px 0 18px}
 .segbar i{display:block;background:var(--azure)}
 .segbar i:nth-child(odd){background:var(--azure)}
 .segbar i:nth-child(even){background:var(--azure3)}
 .mods{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.md{border:1px solid var(--line);border-radius:14px;padding:20px 17px 18px;background:#fff;display:flex;flex-direction:column}
+.md{border:1px solid var(--line);border-radius:0;padding:20px 17px 18px;background:#fff;display:flex;flex-direction:column}
 .md .tp{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .md .h{font-size:42px;font-weight:800;color:var(--azure);line-height:1;margin:6px 0 8px}
 .md .h small{font-size:16px;font-weight:700;color:var(--muted);margin-left:3px}
@@ -129,13 +129,13 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 
 /* 7 треки */
 .fork{display:grid;grid-template-columns:300px 80px 1fr;align-items:center;margin-top:6px}
-.trunk{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px}
+.trunk{background:var(--soft);border:1px solid var(--line);border-radius:0;padding:22px 22px 18px}
 .trunk h3{font-size:25px;font-weight:800;margin-bottom:12px}
-.trunk .it{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:18px;font-weight:700;margin-bottom:8px}
+.trunk .it{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:0;background:#fff;border:1px solid var(--line);font-size:18px;font-weight:700;margin-bottom:8px}
 .trunk .it svg{color:var(--azure);font-size:22px}
 .forkarr{width:80px;height:300px}
 .lanes{display:flex;flex-direction:column;gap:18px}
-.ln{border:2px solid var(--line);border-radius:18px;padding:18px 24px;display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center;background:#fff}
+.ln{border:2px solid var(--line);border-radius:0;padding:18px 24px;display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center;background:#fff}
 .ln.a{border-color:var(--azure3)}
 .ln.b{border-color:var(--azure);background:linear-gradient(90deg,var(--azure2),#fff 70%)}
 .ln .t{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azure)}
@@ -143,7 +143,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .ln .who{font-size:17px;color:var(--muted);line-height:1.35;margin-bottom:8px}
 .ln .fo{font-size:17px;color:var(--graphite);line-height:1.4}
 .ln .fo b{color:var(--navy)}
-.ln .doc{background:var(--azure);color:#fff;border-radius:14px;padding:16px 18px;text-align:center}
+.ln .doc{background:var(--azure);color:#fff;border-radius:0;padding:16px 18px;text-align:center}
 .ln.a .doc{background:var(--graphite)}
 .ln .doc svg{font-size:30px;margin-bottom:6px}
 .ln .doc small{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:700}
@@ -152,38 +152,38 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 /* 8 результат */
 .res8{display:grid;grid-template-columns:540px 1fr;gap:40px;align-items:center;margin-top:6px}
 .cert{margin:0}
-.cert img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,15,26,.12)}
+.cert img{width:100%;display:block;border-radius:0;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,15,26,.12)}
 .cert figcaption{margin-top:10px;font-size:14.5px;color:var(--faint);text-align:center}
 .outs{display:flex;flex-direction:column;gap:18px}
-.out{display:flex;gap:18px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
-.out .ic{width:54px;height:54px;border-radius:14px;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.out{display:flex;gap:18px;align-items:flex-start;padding:18px 20px;border-radius:0;background:var(--soft);border:1px solid var(--line)}
+.out .ic{width:54px;height:54px;border-radius:0;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
 .out h3{font-size:23px;font-weight:800;margin-bottom:4px}
 .out p{font-size:18px;line-height:1.42;color:var(--muted)}
 
 /* 9 примеры */
 .gal{display:grid;grid-template-columns:430px 1fr;grid-template-rows:1fr 1fr;gap:14px;height:412px;margin-top:4px}
-.gal figure{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.gal figure{position:relative;margin:0;border-radius:0;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
 .gal figure.big{grid-row:1/3}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);padding:7px 12px;border-radius:8px;font-size:14.5px;font-weight:800;color:var(--navy)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);padding:7px 12px;border-radius:0;font-size:14.5px;font-weight:800;color:var(--navy)}
 
 /* 10 формат */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
-.tl{border:1px solid var(--line);border-radius:18px;padding:28px 22px;background:#fff;display:flex;flex-direction:column}
-.tl .ic{width:66px;height:66px;border-radius:16px;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:18px}
+.tl{border:1px solid var(--line);border-radius:0;padding:28px 22px;background:#fff;display:flex;flex-direction:column}
+.tl .ic{width:66px;height:66px;border-radius:0;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:18px}
 .tl h3{font-size:24px;font-weight:800;margin-bottom:8px}
 .tl p{font-size:18px;line-height:1.45;color:var(--muted);flex:1}
 .tl a{margin-top:12px;color:var(--azure);font-weight:800;font-size:17px;text-decoration:none}
 .tl a:hover{text-decoration:underline}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
-.sb{background:var(--soft);border-radius:14px;padding:20px 22px;display:flex;align-items:baseline;gap:10px}
+.sb{background:var(--soft);border-radius:0;padding:20px 22px;display:flex;align-items:baseline;gap:10px}
 .sb b{font-size:42px;font-weight:800;color:var(--azure)}
 .sb span{font-size:17px;color:var(--muted);line-height:1.25}
 
 /* 11 инструменты */
 .tools{display:grid;grid-template-columns:390px 1fr;gap:34px;align-items:center;margin-top:4px}
 .tools svg.rings{width:390px;height:390px}
-.tc{border:1px solid var(--line);border-radius:16px;padding:18px 24px;margin-bottom:12px}
+.tc{border:1px solid var(--line);border-radius:0;padding:18px 24px;margin-bottom:12px}
 .tc.main{border-color:var(--azure);background:linear-gradient(90deg,var(--azure2),#fff 80%)}
 .tc h3{font-size:23px;font-weight:800;margin-bottom:4px}
 .tc .sub{font-size:17px;color:var(--muted);margin-bottom:10px;line-height:1.4}
@@ -192,11 +192,11 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 
 /* 12 проверка */
 .checks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
-.ck{border:1px solid var(--line);border-radius:18px;padding:32px 22px;background:#fff;text-align:center}
+.ck{border:1px solid var(--line);border-radius:0;padding:32px 22px;background:#fff;text-align:center}
 .ck .ic{width:78px;height:78px;border-radius:50%;background:var(--azure2);color:var(--azure);display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 18px}
 .ck h3{font-size:26px;font-weight:800;margin-bottom:8px}
 .ck p{font-size:19px;line-height:1.45;color:var(--muted)}
-.rule{margin-top:20px;background:var(--navy);color:#fff;border-radius:16px;padding:24px 30px;font-size:26px;font-weight:800;display:flex;gap:16px;align-items:center}
+.rule{margin-top:20px;background:var(--navy);color:#fff;border-radius:0;padding:24px 30px;font-size:26px;font-weight:800;display:flex;gap:16px;align-items:center}
 .rule svg{color:#6FA3FF;font-size:32px}
 
 /* 13 шаг */
@@ -205,14 +205,14 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .sp .n{font-size:76px;font-weight:800;color:var(--azure);line-height:1;margin-bottom:12px}
 .sp h3{font-size:28px;font-weight:800;margin-bottom:8px}
 .sp p{font-size:20.5px;line-height:1.45;color:var(--muted)}
-.sp a{display:inline-block;margin-top:14px;background:var(--azure);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:12px 18px;border-radius:10px}
+.sp a{display:inline-block;margin-top:14px;background:var(--azure);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:12px 18px;border-radius:0}
 .sp a:hover{background:#0f56d6}
 
 /* 14 ссылки */
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
-.lk{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:20px;padding:38px 32px;text-decoration:none;background:#fff;transition:.15s}
+.lk{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:0;padding:38px 32px;text-decoration:none;background:#fff;transition:.15s}
 .lk:hover{border-color:var(--azure);box-shadow:0 10px 30px rgba(26,107,255,.14);transform:translateY(-2px)}
-.lk .ic{width:76px;height:76px;border-radius:18px;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:22px}
+.lk .ic{width:76px;height:76px;border-radius:0;background:var(--azure);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:22px}
 .lk h3{font-size:30px;font-weight:800;margin-bottom:8px}
 .lk p{font-size:19.5px;line-height:1.45;color:var(--muted);flex:1}
 .lk .go{margin-top:16px;color:var(--azure);font-weight:800;font-size:19px}
@@ -233,7 +233,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 /* дополнительные раскладки для презентации 1.2 */
 .tiles.three{grid-template-columns:repeat(3,1fr)}
 .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
-.pl{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff}
+.pl{border:1px solid var(--line);border-radius:0;padding:20px 22px;background:#fff}
 .pl .n{font-size:34px;font-weight:800;color:var(--azure);line-height:1;margin-bottom:8px}
 .pl h3{font-size:20px;font-weight:800;margin-bottom:6px;line-height:1.2}
 .pl p{font-size:16.5px;line-height:1.4;color:var(--muted)}
@@ -250,7 +250,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .datatable td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--graphite)}
 .datatable td:first-child{font-weight:700;color:var(--navy)}
 .stack{display:flex;flex-direction:column;gap:12px}
-.stack .it{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.stack .it{background:#fff;border:1px solid var(--line);border-radius:0;padding:14px 18px}
 .stack .it b{display:block;font-size:17px;color:var(--azure);margin-bottom:3px}
 .stack .it p{font-size:16px;line-height:1.4;color:var(--muted)}
 .steps.six{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
@@ -266,23 +266,23 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .part-divider h1{font-size:54px;line-height:1.06;max-width:1050px}
 .part-divider .meta{font-size:22px;color:var(--muted);margin-top:18px;line-height:1.4}
 .part-divider .num{font-size:15px;font-weight:800;color:var(--azure);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-.img-ph{border:1.5px dashed #9DB8E8;border-radius:14px;padding:20px 22px;background:#F4F8FF;display:flex;gap:16px;align-items:flex-start;margin-top:12px}
+.img-ph{border:1.5px dashed #9DB8E8;border-radius:0;padding:20px 22px;background:#F4F8FF;display:flex;gap:16px;align-items:flex-start;margin-top:12px}
 .img-ph .ic{font-size:32px;flex-shrink:0}
 .img-ph b{display:block;font-size:18px;color:var(--navy);margin-bottom:6px}
 .img-ph p{font-size:15px;line-height:1.45;color:var(--muted)}
 .img-ph .src{font-size:12.5px;color:var(--faint);margin-top:6px}
 .fig{margin:8px 0 0}
-.fig img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;display:block;border:1px solid var(--line)}
+.fig img{width:100%;max-height:360px;object-fit:cover;border-radius:0;display:block;border:1px solid var(--line)}
 .fig svg{width:100%;display:block}
 .figcap{font-size:13px;color:var(--faint);margin-top:6px}
-.checkpoint{background:var(--azure2);border:1px solid var(--azure3);border-radius:16px;padding:22px 26px;margin-top:12px}
+.checkpoint{background:var(--azure2);border:1px solid var(--azure3);border-radius:0;padding:22px 26px;margin-top:12px}
 .checkpoint .lab{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azure);margin-bottom:8px}
 .checkpoint h3{font-size:24px;font-weight:800;margin-bottom:6px}
 .checkpoint p{font-size:18px;line-height:1.45;color:var(--graphite)}
 .qa{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .qa .q{font-size:19px;font-weight:800;color:var(--navy)}
 .qa .a{font-size:17px;line-height:1.45;color:var(--muted);margin-bottom:8px}
-.contour{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--soft);color:var(--graphite);border:1px solid var(--line);margin-left:6px}
+.contour{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:0;background:var(--soft);color:var(--graphite);border:1px solid var(--line);margin-left:6px}
 .contour.main{background:var(--azure2);color:var(--azure);border-color:var(--azure3)}
 .contour.ext{background:#F3F0FF;color:#6B3FD4;border-color:#DCD3FF}
 
@@ -300,16 +300,16 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
   .nav-seg.active{background:#E4EBF8}
   .counter{min-width:64px;text-align:center;font-size:14px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
   .toc-btn{font-size:20px}
-  .toc-menu{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));max-height:min(70vh,540px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(10,15,26,.18);padding:10px;z-index:1000;display:none}
+  .toc-menu{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));max-height:min(70vh,540px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:0 18px 50px rgba(10,15,26,.18);padding:10px;z-index:1000;display:none}
   .toc-menu.open{display:block}
   .toc-part{display:flex;align-items:baseline;gap:8px;width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;margin:2px 0;font:inherit;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);cursor:pointer;border-top:1px solid var(--line)}
   .toc-part:first-child{border-top:0}
   .toc-part:hover{background:var(--azure2)}
   .toc-part .range{font-size:10px;letter-spacing:.04em;color:var(--faint);font-weight:600;text-transform:none}
-  .toc-link{display:flex;gap:10px;align-items:baseline;width:100%;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:8px;font:inherit;font-size:15px;color:var(--graphite);cursor:pointer;line-height:1.3}
+  .toc-link{display:flex;gap:10px;align-items:baseline;width:100%;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:0;font:inherit;font-size:15px;color:var(--graphite);cursor:pointer;line-height:1.3}
   .toc-link:hover{background:var(--azure2);color:var(--navy)}
   .toc-link .n{font-size:12px;font-weight:800;color:var(--faint);min-width:28px;flex:none}
-  .controls .toc-link{width:100%;height:auto;min-width:0;border:0;border-radius:8px;background:transparent;color:var(--graphite);font-size:15px;font-weight:400;line-height:1.3;justify-content:flex-start;align-items:baseline;padding:7px 10px}
+  .controls .toc-link{width:100%;height:auto;min-width:0;border:0;border-radius:0;background:transparent;color:var(--graphite);font-size:15px;font-weight:400;line-height:1.3;justify-content:flex-start;align-items:baseline;padding:7px 10px}
   .controls .toc-part{width:100%;height:auto;min-width:0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;color:var(--azure);font-size:12px;font-weight:800;line-height:1.3;justify-content:flex-start;align-items:baseline;padding:8px 10px}
   .controls .toc-link:hover{background:var(--azure2);color:var(--navy)}
   .controls .toc-part:hover{background:var(--azure2)}
@@ -343,14 +343,14 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
   .prompts-section h2{font-size:34px;line-height:1.12;letter-spacing:-.015em}
   .prompts-lead{font-size:15px;line-height:1.5;color:var(--muted);margin-top:10px;max-width:860px}
   .prompts-grid{display:flex;flex-direction:column;gap:18px;margin-top:24px}
-  .prompt-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:0}
+  .prompt-card{background:#fff;border:1px solid var(--line);border-radius:0;padding:20px 22px;min-width:0}
   .prompt-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
   .prompt-part{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azure);margin-bottom:3px}
   .prompt-card h3{font-size:22px;line-height:1.2}
-  .prompt-flagship{font-size:12px;font-weight:700;color:var(--graphite);background:var(--azure2);border:1px solid var(--azure3);border-radius:7px;padding:5px 9px;white-space:nowrap}
-  .prompt-text{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.5;color:var(--graphite);white-space:pre-wrap;overflow-wrap:anywhere}
+  .prompt-flagship{font-size:12px;font-weight:700;color:var(--graphite);background:var(--azure2);border:1px solid var(--azure3);border-radius:0;padding:5px 9px;white-space:nowrap}
+  .prompt-text{background:var(--soft);border:1px solid var(--line);border-radius:0;padding:14px 16px;font-size:15px;line-height:1.5;color:var(--graphite);white-space:pre-wrap;overflow-wrap:anywhere}
   .prompt-toolbar{display:flex;justify-content:flex-end;margin-bottom:8px}
-  .copy-btn{min-height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:700 12px var(--sans);padding:0 12px;cursor:pointer}
+  .copy-btn{min-height:36px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--navy);font:700 12px var(--sans);padding:0 12px;cursor:pointer}
   .copy-btn:hover{border-color:var(--azure);color:var(--azure)}
   .copy-btn:focus-visible{outline:2px solid var(--azure);outline-offset:3px}
   .copy-btn.copied{background:var(--azure);border-color:var(--azure);color:#fff}
@@ -372,16 +372,16 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
     .prompts-link{padding:0 7px;font-size:10.5px}
   }
   @media(prefers-color-scheme:dark){
-    .prompts-section{background:#101827;color:#F3F6FC;border-top-color:#2A3550}
-    .prompts-section h2,.prompt-fill b{color:#F3F6FC}
+    .prompts-section{background:#101827;color:#EFECE6;border-top-color:#2A3550}
+    .prompts-section h2,.prompt-fill b{color:#EFECE6}
     .prompts-lead,.prompt-fill{color:#B6C2D9}
     .prompt-card{background:#162033;border-color:#2A3550}
     .prompt-text{background:#0D1421;border-color:#2A3550;color:#E2E9F6}
     .prompt-flagship{background:#1B2A45;border-color:#355078;color:#D9E5FA}
-    .copy-btn{background:#162033;border-color:#355078;color:#F3F6FC}
-    .prompt-card h3{color:#F3F6FC}
+    .copy-btn{background:#162033;border-color:#355078;color:#EFECE6}
+    .prompt-card h3{color:#EFECE6}
   }
-  .scheme{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px 8px 2px;margin:6px 0 0}
+  .scheme{background:var(--soft);border:1px solid var(--line);border-radius:0;padding:4px 8px 2px;margin:6px 0 0}
   .scheme-label{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--azure);margin-bottom:2px}
   .scheme svg{width:auto;height:115px;max-width:100%;display:block;margin:0 auto}
   .scheme.compact svg{height:88px}
@@ -397,6 +397,7 @@ html:fullscreen .hint,:fullscreen .hint{color:#5A6070}
 </style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add('emb')}catch(e){document.documentElement.classList.add('emb')}</script>
 <style>html.emb,html.emb body{background:transparent!important}html.emb .controls button{background:transparent}html.emb .controls button:hover{background:rgba(10,15,26,.05)}</style>
+<link rel="stylesheet" href="/assets/deck.css">
 </head>
 <body>
 
@@ -440,17 +441,17 @@ html:fullscreen .hint,:fullscreen .hint{color:#5A6070}
 
 <section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Контекст</div><h2>Откуда <em>структура</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>структура идёт от карты сборки, а не от шаблона оформления;</li><li>у трека А — архитектурно-визуальное исследование;</li><li>у трека Б — инвестиционный паспорт;</li><li>на рынке документ проверяют по составу и источникам.</li></ul></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Структура показывает, что решение собрано, а не придумано.</div></div><div class="terms"><span class="lab">Термины</span><span><b>Трек А</b> — архитектурно-визуальное исследование: контекст места, смыслы, адаптация здания.<br><span style="color:var(--muted)">Проще: линия проектировщика.</span></span><span><b>Трек Б</b> — инвестиционный паспорт: решение, цифры, сценарии и пробелы.<br><span style="color:var(--muted)">Проще: линия инвестора.</span></span></div></section>
 
-<section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Схема</div><h2>Входы <em>документа</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>паспорт задаёт объект и исходные данные;</li><li>досье объясняет место и аудиторию;</li><li>HBU выбирает функцию;</li><li>финмодель даёт цифры и допущения.</li></ul></div><div class="scheme"><div class="scheme-label">Схема</div><svg viewBox="0 0 1100 150" role="img" aria-label="Входы документа: паспорт, досье, HBU, финмодель"><rect x="20" y="38" width="240" height="62" rx="9" fill="#EAF1FF" stroke="#BFD3FF" stroke-width="1.5"/><text x="140" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#0A0F1A">Паспорт</text><path d="M264 69.0 H290" stroke="#1A6BFF" stroke-width="2"/><path d="M282 65.0 L290 69.0 L282 73.0" stroke="#1A6BFF" stroke-width="2" fill="none"/><rect x="294" y="38" width="240" height="62" rx="9" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="413" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#2A2F3E">Досье</text><path d="M537 69.0 H563" stroke="#1A6BFF" stroke-width="2"/><path d="M556 65.0 L563 69.0 L556 73.0" stroke="#1A6BFF" stroke-width="2" fill="none"/><rect x="567" y="38" width="240" height="62" rx="9" fill="#EAF1FF" stroke="#BFD3FF" stroke-width="1.5"/><text x="687" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#0A0F1A">HBU</text><path d="M810 69.0 H836" stroke="#1A6BFF" stroke-width="2"/><path d="M830 65.0 L836 69.0 L830 73.0" stroke="#1A6BFF" stroke-width="2" fill="none"/><rect x="840" y="38" width="240" height="62" rx="9" fill="#1A6BFF" stroke="#1A6BFF" stroke-width="1.5"/><text x="960" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#fff">Финмодель</text></svg></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Без входа раздел документа остаётся общим текстом.</div></div><div class="terms"><span class="lab">Напоминаем</span><span><b>HBU (Highest and Best Use)</b> — наилучшее и наиболее эффективное использование.<br><span style="color:var(--muted)">Проще: какая функция даёт объекту максимум пользы.</span></span></div></section>
+<section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Схема</div><h2>Входы <em>документа</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>паспорт задаёт объект и исходные данные;</li><li>досье объясняет место и аудиторию;</li><li>HBU выбирает функцию;</li><li>финмодель даёт цифры и допущения.</li></ul></div><div class="scheme"><div class="scheme-label">Схема</div><svg viewBox="0 0 1100 150" role="img" aria-label="Входы документа: паспорт, досье, HBU, финмодель"><rect x="20" y="38" width="240" height="62" rx="9" fill="#DFE7F6" stroke="#BED0EE" stroke-width="1.5"/><text x="140" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#0A0F1A">Паспорт</text><path d="M264 69.0 H290" stroke="#2B4FD8" stroke-width="2"/><path d="M282 65.0 L290 69.0 L282 73.0" stroke="#2B4FD8" stroke-width="2" fill="none"/><rect x="294" y="38" width="240" height="62" rx="9" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="413" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#1E2636">Досье</text><path d="M537 69.0 H563" stroke="#2B4FD8" stroke-width="2"/><path d="M556 65.0 L563 69.0 L556 73.0" stroke="#2B4FD8" stroke-width="2" fill="none"/><rect x="567" y="38" width="240" height="62" rx="9" fill="#DFE7F6" stroke="#BED0EE" stroke-width="1.5"/><text x="687" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#0A0F1A">HBU</text><path d="M810 69.0 H836" stroke="#2B4FD8" stroke-width="2"/><path d="M830 65.0 L836 69.0 L830 73.0" stroke="#2B4FD8" stroke-width="2" fill="none"/><rect x="840" y="38" width="240" height="62" rx="9" fill="#2B4FD8" stroke="#2B4FD8" stroke-width="1.5"/><text x="960" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#fff">Финмодель</text></svg></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Без входа раздел документа остаётся общим текстом.</div></div><div class="terms"><span class="lab">Напоминаем</span><span><b>HBU (Highest and Best Use)</b> — наилучшее и наиболее эффективное использование.<br><span style="color:var(--muted)">Проще: какая функция даёт объекту максимум пользы.</span></span></div></section>
 
-<section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Схема</div><h2>Выходы <em>документа</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>задание №3 собирает расчёт;</li><li>задание №4 и сториборд дают визуальный слой;</li><li>документ сводит разделы;</li><li>питч и Demo Day завершают защиту.</li></ul></div><div class="scheme"><div class="scheme-label">Схема</div><svg viewBox="0 0 1100 150" role="img" aria-label="Выходы: задание №3, задание №4, документ, питч, Demo Day"><rect x="20" y="38" width="185" height="62" rx="9" fill="#EAF1FF" stroke="#BFD3FF" stroke-width="1.5"/><text x="112" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#0A0F1A">Задание №3</text><path d="M209 69.0 H235" stroke="#1A6BFF" stroke-width="2"/><path d="M228 65.0 L235 69.0 L228 73.0" stroke="#1A6BFF" stroke-width="2" fill="none"/><rect x="239" y="38" width="185" height="62" rx="9" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="331" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#2A2F3E">Задание №4</text><path d="M428 69.0 H454" stroke="#1A6BFF" stroke-width="2"/><path d="M447 65.0 L454 69.0 L447 73.0" stroke="#1A6BFF" stroke-width="2" fill="none"/><rect x="458" y="38" width="185" height="62" rx="9" fill="#EAF1FF" stroke="#BFD3FF" stroke-width="1.5"/><text x="550" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#0A0F1A">Документ</text><path d="M646 69.0 H672" stroke="#1A6BFF" stroke-width="2"/><path d="M665 65.0 L672 69.0 L665 73.0" stroke="#1A6BFF" stroke-width="2" fill="none"/><rect x="676" y="38" width="185" height="62" rx="9" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="769" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#2A2F3E">Питч</text><path d="M865 69.0 H891" stroke="#1A6BFF" stroke-width="2"/><path d="M884 65.0 L891 69.0 L884 73.0" stroke="#1A6BFF" stroke-width="2" fill="none"/><rect x="895" y="38" width="185" height="62" rx="9" fill="#1A6BFF" stroke="#1A6BFF" stroke-width="1.5"/><text x="988" y="74.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#fff">Demo Day</text></svg></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Выходы идут в том же порядке, что и карта сборки.</div></div><div class="terms"><span class="lab">Термины</span><span><b>Задание</b> — готовый проверяемый результат этапа работы.<br><span style="color:var(--muted)">Проще: результат, который можно проверить.</span></span></div></section>
+<section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Схема</div><h2>Выходы <em>документа</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>задание №3 собирает расчёт;</li><li>задание №4 и сториборд дают визуальный слой;</li><li>документ сводит разделы;</li><li>питч и Demo Day завершают защиту.</li></ul></div><div class="scheme"><div class="scheme-label">Схема</div><svg viewBox="0 0 1100 150" role="img" aria-label="Выходы: задание №3, задание №4, документ, питч, Demo Day"><rect x="20" y="38" width="185" height="62" rx="9" fill="#DFE7F6" stroke="#BED0EE" stroke-width="1.5"/><text x="112" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#0A0F1A">Задание №3</text><path d="M209 69.0 H235" stroke="#2B4FD8" stroke-width="2"/><path d="M228 65.0 L235 69.0 L228 73.0" stroke="#2B4FD8" stroke-width="2" fill="none"/><rect x="239" y="38" width="185" height="62" rx="9" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="331" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#1E2636">Задание №4</text><path d="M428 69.0 H454" stroke="#2B4FD8" stroke-width="2"/><path d="M447 65.0 L454 69.0 L447 73.0" stroke="#2B4FD8" stroke-width="2" fill="none"/><rect x="458" y="38" width="185" height="62" rx="9" fill="#DFE7F6" stroke="#BED0EE" stroke-width="1.5"/><text x="550" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#0A0F1A">Документ</text><path d="M646 69.0 H672" stroke="#2B4FD8" stroke-width="2"/><path d="M665 65.0 L672 69.0 L665 73.0" stroke="#2B4FD8" stroke-width="2" fill="none"/><rect x="676" y="38" width="185" height="62" rx="9" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="769" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#1E2636">Питч</text><path d="M865 69.0 H891" stroke="#2B4FD8" stroke-width="2"/><path d="M884 65.0 L891 69.0 L884 73.0" stroke="#2B4FD8" stroke-width="2" fill="none"/><rect x="895" y="38" width="185" height="62" rx="9" fill="#2B4FD8" stroke="#2B4FD8" stroke-width="1.5"/><text x="988" y="74.0" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="800" fill="#fff">Demo Day</text></svg></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Выходы идут в том же порядке, что и карта сборки.</div></div><div class="terms"><span class="lab">Термины</span><span><b>Задание</b> — готовый проверяемый результат этапа работы.<br><span style="color:var(--muted)">Проще: результат, который можно проверить.</span></span></div></section>
 
 <section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Пробелы</div><h2>Раздел <em>«Что не знаем»</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>перечисляем данные, которых нет;</li><li>у каждого пробела — нужный документ;</li><li>показываем, на какой раздел он влияет;</li><li>план закрытия важнее красивого текста.</li></ul></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Честный пробел усиливает документ, а не ослабляет.</div></div><div class="terms"><span class="lab">Напоминаем</span><span><b>Допущение</b> — предположение, принятое в модели без подтверждения данными.<br><span style="color:var(--muted)">Проще: число, взятое без документа.</span></span></div></section>
 
 <section class="slide part-divider" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="num">Часть 2</div><div class="kick">Модуль 4 · Синтез и защита</div><h1>Скелеты двух треков</h1><p class="meta">Скелет А и скелет Б</p></section>
 
-<section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Схема</div><h2>Скелет <em>трека А</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>контекст места и смыслы;</li><li>функция и сценарий;</li><li>адаптация здания с сохранением конструктива;</li><li>визуальный ряд и выводы.</li></ul></div><div class="scheme"><div class="scheme-label">Схема</div><svg viewBox="0 0 1100 150" role="img" aria-label="Скелет трека А: контекст, смыслы, адаптация, вывод"><rect x="30" y="20" width="230" height="110" rx="10" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="145" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#1A6BFF">Контекст</text><text x="145" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">место</text><text x="145" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">аудитория</text><rect x="300" y="20" width="230" height="110" rx="10" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="415" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#1A6BFF">Смыслы</text><text x="415" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">метафоры</text><text x="415" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">сценарий</text><rect x="570" y="20" width="230" height="110" rx="10" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="685" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#1A6BFF">Адаптация</text><text x="685" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">функция</text><text x="685" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">конструктив</text><rect x="840" y="20" width="230" height="110" rx="10" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="955" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#1A6BFF">Вывод</text><text x="955" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">решение</text><text x="955" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">визуал</text></svg></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Скелет А ведёт от места к проектному решению.</div></div><div class="terms"><span class="lab">Термины</span><span><b>Конструктив</b> — несущие элементы и геометрия здания.<br><span style="color:var(--muted)">Проще: каркас, который нельзя придумывать.</span></span></div></section>
+<section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Схема</div><h2>Скелет <em>трека А</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>контекст места и смыслы;</li><li>функция и сценарий;</li><li>адаптация здания с сохранением конструктива;</li><li>визуальный ряд и выводы.</li></ul></div><div class="scheme"><div class="scheme-label">Схема</div><svg viewBox="0 0 1100 150" role="img" aria-label="Скелет трека А: контекст, смыслы, адаптация, вывод"><rect x="30" y="20" width="230" height="110" rx="10" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="145" y="48" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="15" font-weight="800" fill="#2B4FD8">Контекст</text><text x="145" y="74" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">место</text><text x="145" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">аудитория</text><rect x="300" y="20" width="230" height="110" rx="10" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="415" y="48" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="15" font-weight="800" fill="#2B4FD8">Смыслы</text><text x="415" y="74" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">метафоры</text><text x="415" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">сценарий</text><rect x="570" y="20" width="230" height="110" rx="10" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="685" y="48" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="15" font-weight="800" fill="#2B4FD8">Адаптация</text><text x="685" y="74" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">функция</text><text x="685" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">конструктив</text><rect x="840" y="20" width="230" height="110" rx="10" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="955" y="48" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="15" font-weight="800" fill="#2B4FD8">Вывод</text><text x="955" y="74" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">решение</text><text x="955" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">визуал</text></svg></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Скелет А ведёт от места к проектному решению.</div></div><div class="terms"><span class="lab">Термины</span><span><b>Конструктив</b> — несущие элементы и геометрия здания.<br><span style="color:var(--muted)">Проще: каркас, который нельзя придумывать.</span></span></div></section>
 
-<section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Схема</div><h2>Скелет <em>трека Б</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>страница 1: решение Go / Go с условиями / No-Go;</li><li>шесть цифр и сценарии;</li><li>чувствительность и условия отказа;</li><li>пять пробелов и приложения.</li></ul></div><div class="scheme"><div class="scheme-label">Схема</div><svg viewBox="0 0 1100 150" role="img" aria-label="Скелет трека Б: страница 1, сценарии, пробелы, приложения"><rect x="30" y="20" width="230" height="110" rx="10" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="145" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#1A6BFF">Страница 1</text><text x="145" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">решение</text><text x="145" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">6 цифр</text><rect x="300" y="20" width="230" height="110" rx="10" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="415" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#1A6BFF">Сценарии</text><text x="415" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">2–4 строки</text><text x="415" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">чувствительность</text><rect x="570" y="20" width="230" height="110" rx="10" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="685" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#1A6BFF">Пробелы</text><text x="685" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">5 пунктов</text><text x="685" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">план закрытия</text><rect x="840" y="20" width="230" height="110" rx="10" fill="#F6F8FC" stroke="#BFD3FF" stroke-width="1.5"/><text x="955" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#1A6BFF">Приложения</text><text x="955" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">данные</text><text x="955" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#2A2F3E">нормы и расчёт</text></svg></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Скелет Б ведёт от решения к цифрам и пробелам.</div></div><div class="terms"><span class="lab">Термины</span><span><b>Страница 1</b> — первая страница инвестиционного паспорта с решением и шестью цифрами.<br><span style="color:var(--muted)">Проще: короткая выжимка для инвестора.</span></span></div></section>
+<section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Схема</div><h2>Скелет <em>трека Б</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>страница 1: решение Go / Go с условиями / No-Go;</li><li>шесть цифр и сценарии;</li><li>чувствительность и условия отказа;</li><li>пять пробелов и приложения.</li></ul></div><div class="scheme"><div class="scheme-label">Схема</div><svg viewBox="0 0 1100 150" role="img" aria-label="Скелет трека Б: страница 1, сценарии, пробелы, приложения"><rect x="30" y="20" width="230" height="110" rx="10" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="145" y="48" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="15" font-weight="800" fill="#2B4FD8">Страница 1</text><text x="145" y="74" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">решение</text><text x="145" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">6 цифр</text><rect x="300" y="20" width="230" height="110" rx="10" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="415" y="48" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="15" font-weight="800" fill="#2B4FD8">Сценарии</text><text x="415" y="74" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">2–4 строки</text><text x="415" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">чувствительность</text><rect x="570" y="20" width="230" height="110" rx="10" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="685" y="48" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="15" font-weight="800" fill="#2B4FD8">Пробелы</text><text x="685" y="74" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">5 пунктов</text><text x="685" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">план закрытия</text><rect x="840" y="20" width="230" height="110" rx="10" fill="#EFECE6" stroke="#BED0EE" stroke-width="1.5"/><text x="955" y="48" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="15" font-weight="800" fill="#2B4FD8">Приложения</text><text x="955" y="74" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">данные</text><text x="955" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" fill="#1E2636">нормы и расчёт</text></svg></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Скелет Б ведёт от решения к цифрам и пробелам.</div></div><div class="terms"><span class="lab">Термины</span><span><b>Страница 1</b> — первая страница инвестиционного паспорта с решением и шестью цифрами.<br><span style="color:var(--muted)">Проще: короткая выжимка для инвестора.</span></span></div></section>
 
 <section class="slide has-terms" data-foot="Модуль 4 · 4.1 Структура итогового документа"><div class="kick">Дыры</div><h2>Типичные <em>дыры</em></h2><div class="body"><div class="bx"><h4>Что важно</h4><ul><li>раздел есть, источника нет;</li><li>цифры не совпадают с таблицей;</li><li>визуал не связан с площадью;</li><li>пробелы спрятаны в приложении.</li></ul></div><div class="band" style="margin-top:12px"><b>Вывод:</b> Дыры видны при сверке разделов с картой сборки.</div></div><div class="terms"><span class="lab">Термины</span><span><b>Источник</b> — документ или расчёт, подтверждающий тезис.<br><span style="color:var(--muted)">Проще: чем можно проверить утверждение.</span></span></div></section>
 
