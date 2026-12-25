@@ -12,7 +12,7 @@ JS = r'''<script>
   var side=document.getElementById('iSide');
   var links=Array.prototype.slice.call(side.querySelectorAll('.sd-nav a[data-s]'));
   var map={}; links.forEach(function(a){ map[a.getAttribute('data-s')]=a; });
-  function offs(){ var t=document.querySelector('.i-topbar'); return (t && t.offsetParent!==null ? t.offsetHeight : 0)+12; }
+  function offs(){ var t=document.querySelector('.i-topbar'); return (t && t.offsetParent!==null ? t.offsetHeight : (window.eduH?eduH():0))+12; }
   function jumpTo(id){ var el=document.getElementById(id); if(!el) return; window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-offs()+6,behavior:'smooth'}); }
   var selS=document.getElementById('iSelL'), selP=document.getElementById('iSelM');
   if(selP) selP.addEventListener('change',function(){ if(selP.value) location.href=selP.value; });
@@ -64,6 +64,7 @@ def page(key, title, desc, sub, sections, main_html, head_extra='', script=''):
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html{{background:#F6F4F0}}body{{background:#F6F4F0;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;color:#0A0F1A}}a{{color:inherit}}{head_extra}</style>
 </head>
 <body>
+<script src="/assets/edu-nav.js"></script>
 <div class="i-app" id="iApp">
 <div class="i-topbar"><a class="i-home" href="index.html" aria-label="На главную" title="На главную"><img src="images/ai2arch-sign.png" alt="" width="26" height="26"></a><select class="i-sel" id="iSelM" aria-label="Страница">{opts_p}</select><select class="i-sel" id="iSelL" aria-label="Раздел">{opts_s}</select></div>
 <aside class="i-side" id="iSide"><div class="sd-top"><a class="sd-brand" href="index.html"><span class="sd-logo"><img src="images/ai2arch-sign.png" alt="" width="26" height="26"></span><span class="sd-bt"><b>AI2ARCH</b><small>{esc(sub)}</small></span></a></div>

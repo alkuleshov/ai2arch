@@ -34,6 +34,7 @@
 </style>
 </head>
 <body>
+<script src="/assets/edu-nav.js"></script>
 <div class="i-app" id="iApp">
 <div class="i-topbar"><a class="i-home" href="index.html" aria-label="На главную" title="На главную"><img src="images/ai2arch-sign.png" alt="" width="26" height="26"></a><select class="i-sel" id="iSelM" aria-label="Страница"><option value="redev-guide.html">Пособие</option><option value="redev-schedule.html">Расписание</option><option value="redev-glossary.html" selected>Словарь</option></select><select class="i-sel" id="iSelL" aria-label="Раздел"><option value="g-1">Данные и ГИС</option><option value="g-2">ИИ</option><option value="g-3">Экономика</option><option value="g-4">Синтез и защита</option><option value="g-5">Право и…</option><option value="g-6">Визуальный язык</option><option value="g-7">Контекст и…</option><option value="g-8">Из лекций</option><option value="g-9">Задания и…</option><option value="g-10">Планы и обмеры</option></select></div>
 <aside class="i-side" id="iSide"><div class="sd-top"><a class="sd-brand" href="index.html"><span class="sd-logo"><img src="images/ai2arch-sign.png" alt="" width="26" height="26"></span><span class="sd-bt"><b>AI2ARCH</b><small>ИИ в редевелопменте</small></span></a></div>
@@ -53,7 +54,7 @@
   var side=document.getElementById('iSide');
   var links=Array.prototype.slice.call(side.querySelectorAll('.sd-nav a[data-s]'));
   var map={}; links.forEach(function(a){ map[a.getAttribute('data-s')]=a; });
-  function offs(){ var t=document.querySelector('.i-topbar'); return (t && t.offsetParent!==null ? t.offsetHeight : 0)+12; }
+  function offs(){ var t=document.querySelector('.i-topbar'); return (t && t.offsetParent!==null ? t.offsetHeight : (window.eduH?eduH():0))+12; }
   function jumpTo(id){ var el=document.getElementById(id); if(!el) return; window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-offs()+6,behavior:'smooth'}); }
   var selS=document.getElementById('iSelL'), selP=document.getElementById('iSelM');
   if(selP) selP.addEventListener('change',function(){ if(selP.value) location.href=selP.value; });

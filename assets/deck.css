@@ -16,3 +16,7 @@ h3,h4{letter-spacing:-.02em}
 .terms span{flex:1 1 200px;min-width:0}
 /* Карточки плана: чуть меньше внутренний отступ, чтобы сетка из трёх рядов не касалась заголовка */
 .plan .pl{padding:14px 20px}
+/* «К пособию» во всех презентациях */
+.controls .back-link{height:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0 14px;border:1.5px solid #0A0F1A;border-radius:999px;background:transparent;color:#0A0F1A;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;margin-right:6px}
+.controls .back-link:hover{background:#0A0F1A;color:#F6F4F0}
+@media(max-width:720px){.controls .back-link{width:40px;padding:0;margin-right:0;font-size:16px}.controls .back-link .bl-t{display:none}}
