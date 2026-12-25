@@ -591,16 +591,6 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
 <link rel="stylesheet" href="assets/lightbox.css">
-<script src="assets/ai-lev
-  /* ── швейцарский стиль: только переопределения, разметка не менялась ── */
-  :root { --azure:#2B4FD8; --azure-dark:#2B4FD8; --azure-soft:#BED0EE; --bg:#F6F4F0; --surface:#FFFFFF; --surface2:#EFECE6; --border:#E1DDD5; --ink-faint:#5A6070; --accent-l:#E4EBFB; --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif; }
-  body { font-family:var(--sans); letter-spacing:-0.005em; }
-  *, *::before, *::after { border-radius:0 !important; box-shadow:none !important; text-shadow:none !important; }
-  .btn-primary, .btn-azure, [class*="btn-primary"] { background:var(--azure) !important; color:#fff !important; }
-  h1, h2, h3 { font-weight:900 !important; letter-spacing:-0.035em !important; line-height:1.02 !important; }
-  img { border-radius:0 !important; }
-  footer { border-top:1px solid #0A0F1A; }
-els.js" defer></script>
 <script src="assets/lightbox.js" defer></script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -617,8 +607,9 @@ els.js" defer></script>
 <!-- /Yandex.Metrika counter -->
 <link rel="stylesheet" href="assets/landing-obj.css">
 <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="assets/direction.css">
 </head>
-<body>
+<body class="dir-archi">
 
 <header class="head">
   <div class="wrap head-in">
@@ -647,7 +638,7 @@ els.js" defer></script>
         <div class="lh-kicker">Программа повышения квалификации · ЮФУ · первая ступень</div>
         <h1><em>ИИ</em> в архитектуре</h1>
         <p class="lh-lead">Базовый вводный курс: строите цифровой двойник территории, анализируете её с помощью ИИ и собираете презентацию, которая убеждает заказчика и комиссию. QGIS и нейросети разбираем с нуля, специальных знаний в ИИ не нужно.</p>
-        <div class="ai-level" data-ai-course="archi" data-ai-theme="dark"></div>
+        <div class="ai-level" data-ai-course="archi" data-ai-theme="light"></div>
         <p class="enroll-status" data-group-size="12"><i class="live-dot" aria-hidden="true"></i>Группа набирается <small>· <b data-group-count>12</b> человек</small></p>
         <div class="lh-price"><b>5&nbsp;000&nbsp;₽</b><span>22 академических часа<em>3&nbsp;600&nbsp;₽ для сотрудников ЮФУ</em></span></div>
         <div class="lh-cta">
@@ -883,10 +874,15 @@ els.js" defer></script>
 <section class="sec alt" id="certificate">
   <div class="wrap">
     <div class="kicker">Документ по итогам курса</div>
-    <h2>Удостоверение о повышении квалификации ЮФУ</h2>
-    <p class="lead">Документ установленного образца. Выдаёт Южный федеральный университет. Подходит для периодического повышения квалификации архитекторов и проектировщиков.</p>
-    <div class="shots">
-      <figure class="shot wide"><img src="images/certificate-sample.jpg" loading="lazy" alt="Образец удостоверения о повышении квалификации ЮФУ"><figcaption>Образец удостоверения</figcaption></figure>
+    <h2>Удостоверение о повышении <span class="g">квалификации ЮФУ</span></h2>
+    <div class="cert-row">
+      <div>
+        <p class="lead">Документ установленного образца. Выдаёт Южный федеральный университет. Подходит для периодического повышения квалификации архитекторов и проектировщиков.</p>
+        <p class="note">Удостоверение установленного образца на 22 академических часа выдаётся после итоговой аттестации: нужно сдать проект, то есть ссылку на итоговую презентацию и форму с описанием кейса.</p>
+        <p class="note">Удостоверение выдаётся слушателям с высшим образованием. Если его пока нет, участвовать и сдавать проект можно сразу: после итоговой аттестации выдаём справку, а удостоверение — после того, как вы его получите.</p>
+        <p class="note">Официальное название программы: «Современные инструменты проектного анализа: ИИ и мобильные сервисы в работе с архитектурной средой»</p>
+      </div>
+      <figure class="shot"><img src="images/certificate-sample.jpg" loading="lazy" alt="Образец удостоверения о повышении квалификации ЮФУ"><figcaption>Образец удостоверения</figcaption></figure>
     </div>
   </div>
 </section>
@@ -895,7 +891,7 @@ els.js" defer></script>
 <section class="sec alt" id="features">
   <div class="wrap">
     <div class="kicker">Особенности программы</div>
-    <h2>Короткий курс с готовыми материалами и своим участком</h2>
+    <h2>Короткий курс с <span class="g">готовыми материалами и своим участком</span></h2>
     <div class="grid3">
       <div class="card"><div class="ico">01</div><h3>Один участок на весь курс</h3><p>Берёте свой: парк, жилой квартал, территорию университета. Если выбрать трудно, можно взять Ботанический сад.</p></div>
       <div class="card"><div class="ico">02</div><h3>Видеоуроки и пособие</h3><p>Видеоуроки и учебное пособие с конспектами, чек-листами и шаблонами. Материалы открываются слушателям.</p></div>
@@ -912,7 +908,7 @@ els.js" defer></script>
 <section class="sec" id="format">
   <div class="wrap">
     <div class="kicker">Как проходит обучение</div>
-    <h2>Видеоуроки в своём темпе и три онлайн-эфира по ходу курса</h2>
+    <h2>Видеоуроки в своём темпе <span class="g">и три онлайн-эфира по ходу курса</span></h2>
     <p class="lead">Основную работу вы делаете самостоятельно в течение 2,5 недель, а эфиры в группе нужны, чтобы задать направление и разобрать ваши материалы.</p>
     <div class="grid4 fmt-grid">
       <div class="grid-cell"><div class="step-n">01 · В ЛЮБОЕ ВРЕМЯ</div><h3>Видеоуроки</h3><p>Видеоуроки и конспекты в учебном пособии. Смотрите и повторяйте в своём темпе.</p></div>
@@ -1032,7 +1028,7 @@ els.js" defer></script>
 <section class="sec" id="price">
   <div class="wrap">
     <div class="kicker">Стоимость</div>
-    <h2>Стоимость курса</h2>
+    <h2>Стоимость <span class="g">курса</span></h2>
     <div class="price-grid">
       <div class="price main">
         <div class="price-val">5 000 <small>₽</small></div>
@@ -1049,7 +1045,7 @@ els.js" defer></script>
       </div>
       <div class="price-side">
         <div class="deduct">
-          <b aria-hidden="true">💳</b>
+          <b aria-hidden="true">2×</b>
           <p><strong>Рассрочка в 2 этапа.</strong> Первые 50% оплачиваются при зачислении: 2 500 ₽ при цене 5 000 ₽ и 1 800 ₽ при 3 600 ₽. Остаток вносится вторым траншем в середине обучения. Условия закрепляем при заключении договора с ЮФУ.</p>
         </div>
         <div class="deduct">
@@ -1059,17 +1055,6 @@ els.js" defer></script>
         <p class="note">Договор с ЮФУ заключается с физическим или юридическим лицом.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ═══ ДОКУМЕНТЫ ═══ -->
-<section class="sec alt" id="docs">
-  <div class="wrap">
-    <div class="kicker">Документы при успешном освоении</div>
-    <h2>Удостоверение о повышении квалификации ЮФУ</h2>
-    <p class="lead">Удостоверение установленного образца на 22 академических часа выдаётся после итоговой аттестации: нужно сдать проект, то есть ссылку на итоговую презентацию и форму с описанием кейса.</p>
-    <p class="note" style="margin-top:0">Удостоверение выдаётся слушателям с высшим образованием. Если его пока нет, участвовать и сдавать проект можно сразу: после итоговой аттестации выдаём справку, а удостоверение — после того, как вы его получите.</p>
-    <p class="note">Официальное название программы: «Современные инструменты проектного анализа: ИИ и мобильные сервисы в работе с архитектурной средой»</p>
   </div>
 </section>
 
@@ -1087,7 +1072,7 @@ els.js" defer></script>
 <section class="sec alt" id="apply">
   <div class="wrap">
     <div class="kicker">Как записаться</div>
-    <h2>Четыре шага до старта</h2>
+    <h2>Четыре шага <span class="g">до старта</span></h2>
     <div class="grid4 apply-grid">
       <div class="grid-cell"><div class="cell-n">1</div><h3>Заявка</h3><p>Оставляете контакты и сведения об образовании. Это займёт две минуты.</p></div>
       <div class="grid-cell"><div class="cell-n">2</div><h3>Короткий разговор</h3><p>Отвечаем на вопросы и подтверждаем участие.</p></div>
@@ -1102,7 +1087,7 @@ els.js" defer></script>
 <section class="sec" id="faq">
   <div class="wrap">
     <div class="kicker">Вопросы и ответы</div>
-    <h2>Что обычно спрашивают до записи</h2>
+    <h2>Что обычно спрашивают <span class="g">до записи</span></h2>
 
     <details class="q"><summary>Нужно ли уметь работать в QGIS или с нейросетями?<span class="mod-plus">+</span></summary>
       <div class="ans"><p>Нет. QGIS и работа с языковыми моделями разбираются с нуля: интерфейс, проект, данные, схема запроса. Достаточно уверенно пользоваться компьютером.</p></div></details>
