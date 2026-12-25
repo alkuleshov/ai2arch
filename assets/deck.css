@@ -13,3 +13,7 @@ h3,h4{letter-spacing:-.02em}
 .pn,.fl,.md{background:#FBFAF7}
 .pn.hi{background:var(--azure2)}
 .fl.ai{background:var(--azure)}
+/* Строка терминов: четыре термина помещаются в одну строку, не наезжая на футер */
+.terms span{flex:1 1 200px;min-width:0}
+/* Карточки плана: чуть меньше внутренний отступ, чтобы сетка из трёх рядов не касалась заголовка */
+.plan .pl{padding:14px 20px}
