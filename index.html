@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script src="/assets/reload-top.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -463,14 +464,17 @@ footer.band{ padding-block:22px 30px; }
 
 /* ── первый экран: четыре услуги одними и теми же словами ── */
 .proof-w{ padding-top:14px; border-top:1.5px solid var(--ink); } .proof-k{ margin:0 0 12px; font-size:13px; font-weight:700; color:var(--muted); }
-.proof{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; margin:0; }
+.proof{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; margin:0; } .nw{ white-space:nowrap; } @media (min-width:900px){ .nw-d{ white-space:nowrap; } } .proof dt a{ color:inherit; text-decoration:none; } .proof dt a:hover{ text-decoration:underline; text-underline-offset:4px; }
 .proof dt{ font-size:clamp(26px,2.7vw,36px); font-weight:800; line-height:1; letter-spacing:-.025em; white-space:nowrap; }
 .proof dd{ margin:5px 0 0; font-size:14px; line-height:1.3; color:var(--muted); max-width:24ch; }
 .tile--powder .tile-courses a{ border-top-color:rgba(10,15,26,.28); }
 .tile-courses b{ opacity:1; }
 @media (min-width:900px) and (max-width:1023px){ .panel .tile h3{ font-size:19px; } }
 @media (min-width:900px) and (max-width:1339px){ .panel .tile-courses{ margin-inline:0; } .panel .tile-courses a{ gap:6px; } .panel .tile-courses span{ font-size:14px; letter-spacing:-.03em; } .panel .tile-courses b{ font-size:13px; } }
-@media (min-width:900px){ .hero-l{ display:grid; gap:22px; align-content:center; } }
+@media (min-width:900px){ .hero-l{ display:grid; gap:20px; align-content:space-between; } .hero-g{ align-items:stretch; } .hero{ padding-block:28px 60px; }
+  .panel{ display:flex; } .panel-in{ flex:1; grid-template-rows:auto 1fr auto; }
+  .proof{ grid-template-columns:repeat(3,auto); justify-content:space-between; gap:14px 16px; } .proof dt{ font-size:clamp(20px,2.2vw,30px); } .proof dd{ font-size:13px; max-width:21ch; } }
+@media (min-width:1100px){ .panel .tile h3{ font-size:clamp(25px,2.35vw,32px); } .panel .tile-d{ font-size:clamp(16px,1.45vw,19px); line-height:1.25; margin-top:10px; } .nw-w{ white-space:nowrap; letter-spacing:-.03em; } .panel .tile .live{ font-size:13px; margin-top:12px; padding:4px 10px; } .panel .tile-courses a{ padding-block:13px; } }
 @media (max-width:899px){ .hero-l{ display:contents; } .hero-l h1{ order:1; } .hero-l .hero-lead{ order:2; } .panel{ order:3; } .proof-w{ order:4; } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
@@ -533,13 +537,15 @@ footer.band{ padding-block:22px 30px; }
   <div class="wrap hero-g">
     <div class="hero-l">
       <h1 id="h1" class="display brand">AI2ARCH <span class="g">ИИ для архитектуры и&nbsp;недвижимости</span></h1>
-      <p class="hero-lead"><b>Исследовательская лаборатория.</b> Проверяем ИИ на&nbsp;реальных проектах и&nbsp;делаем из&nbsp;этого услуги: анализ объектов, обучение и&nbsp;внедрение для бюро, курсы в&nbsp;Южном федеральном университете.</p>
-      <div class="proof-w"><p class="proof-k">Опыт руководителя и&nbsp;лаборатории</p>
+      <p class="hero-lead"><b>Исследовательская лаборатория.</b> Проверяем ИИ на&nbsp;реальных проектах и&nbsp;делаем из&nbsp;этого услуги: анализ объектов, обучение и&nbsp;внедрение для бюро, <span class="nw-d">курсы в&nbsp;<span class="nw">Южном федеральном университете.</span></span></p>
+      <div class="proof-w"><p class="proof-k">Практический опыт лаборатории</p>
       <dl class="proof">
-        <div><dt>7</dt><dd>паспортов объектов, вместе со&nbsp;слушателями</dd></div>
-        <div><dt>80+</dt><dd>проектов городской среды</dd></div>
+        <div><dt>100+</dt><dd>проектов городской среды</dd></div>
         <div><dt>17&nbsp;000+&nbsp;м²</dt><dd>концепций редевелопмента</dd></div>
-        <div><dt>5&nbsp;000+&nbsp;м²</dt><dd>запущенных пространств кластеров</dd></div>
+        <div><dt>5&nbsp;000+&nbsp;м²</dt><dd>запущенных кластеров</dd></div>
+        <div><dt>7</dt><dd>паспортов реальных объектов вместе со&nbsp;слушателями</dd></div>
+        <div><dt>22</dt><dd>выпускника курсов</dd></div>
+        <div><dt><a href="https://docsreda.ru" target="_blank" rel="noopener">ДокСреда</a></dt><dd>наш сервис для&nbsp;благоустройства</dd></div>
       </dl></div>
     </div>
     <div class="panel">
@@ -553,7 +559,7 @@ footer.band{ padding-block:22px 30px; }
           </div>
         </div>
         <div class="tile tile--cobalt">
-          <div class="tile-top"><span class="k">Дополнительное образование</span><h3>Курсы повышения квалификации</h3><p class="tile-d">Официальное удостоверение Южного федерального университета</p><span class="live"><i></i>набор открыт</span></div>
+          <div class="tile-top"><span class="k">Дополнительное образование</span><h3>Курсы повышения квалификации</h3><p class="tile-d">Официальное удостоверение <span class="nw-w">Южного федерального университета</span></p><span class="live"><i></i>набор открыт</span></div>
           <div class="tile-courses">
             <a href="#course-1"><span>ИИ в&nbsp;архитектуре</span><b>5&nbsp;000&nbsp;₽</b></a>
             <a href="#course-2"><span>ИИ в&nbsp;редевелопменте</span><b>18&nbsp;900&nbsp;₽</b></a>
