@@ -378,7 +378,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 .cpn{background:#0A0F1A;border-radius:22px;padding:6px;width:100%}
 .cpn-in{background:#E8E3DA;border-radius:17px;padding:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .ct{display:flex;flex-direction:column;justify-content:space-between;gap:16px;border-radius:12px;padding:16px;color:#0A0F1A;min-width:0}
-.ct--p{background:#BED0EE}.ct--r{background:#EDC3D2}
+.ct--p{background:#BED0EE}.ct--r{background:#2B4FD8;color:#F6F4F0}.ct.ct--r h3{color:#F6F4F0}.ct--r .ct-l a{border-top-color:rgba(246,244,240,.35)}
 .ct small{display:block;font-size:12px;font-weight:700;opacity:.8;margin-bottom:4px}
 .ct h3{font-size:21px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#0A0F1A}
 .ct-l a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;padding:7px 0;border-top:1px solid rgba(10,15,26,.28);color:#0A0F1A;text-decoration:none}
@@ -387,9 +387,9 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 .cx{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:10px;padding:10px 14px;text-decoration:none;color:#0A0F1A}
 .cx b{display:block;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.02em}.cx small{display:block;margin-top:3px;font-size:12px;font-weight:600;opacity:.88}
 .cx svg{flex:none;width:26px;height:26px;transition:transform .15s}.cx:hover svg{transform:translate(2px,-2px)}
-.cx--c{background:#2B4FD8;color:#F6F4F0}.cx--s{background:#E6D9BE}
+.cx--c{background:#13234B;color:#F6F4F0}.cx--s{background:#E6D9BE}
 html body.dir-corp .hero .cpn a{color:#0A0F1A!important;text-decoration:none!important;border-bottom:0!important}
-html body.dir-corp .hero .cpn a.cx--c{color:#F6F4F0!important}
+html body.dir-corp .hero .cpn :is(a.cx--c,.ct--r .ct-l a){color:#F6F4F0!important}
 html body.dir-corp .hero .cpn .ct-l a:hover span{text-decoration:underline!important}
 html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
 @media (min-width:1000px){html body.dir-corp .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px}}
