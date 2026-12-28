@@ -466,16 +466,12 @@ footer.band{ padding-block:22px 30px; }
 .proof{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; margin:0; }
 .proof dt{ font-size:clamp(26px,2.7vw,36px); font-weight:800; line-height:1; letter-spacing:-.025em; white-space:nowrap; }
 .proof dd{ margin:5px 0 0; font-size:14px; line-height:1.3; color:var(--muted); max-width:24ch; }
-.tile--midnight{ background:var(--midnight); color:var(--on-dark); } .tile--blush{ background:var(--blush); }
-.tile--midnight::after{ border:2px solid var(--on-dark); background:radial-gradient(circle,var(--on-dark) 0 1.8px,transparent 2.2px) center/9px 9px; }
-.tile--blush::after{ border:2px solid var(--ink); background:linear-gradient(var(--ink),var(--ink)) center/42% 42% no-repeat; }
-.tile--powder .tile-courses a,.tile--blush .tile-courses a{ border-top-color:rgba(10,15,26,.28); }
+.tile--powder .tile-courses a{ border-top-color:rgba(10,15,26,.28); }
 .tile-courses b{ opacity:1; }
 @media (min-width:900px) and (max-width:1339px){ .panel .tile-courses{ margin-inline:0; } .panel .tile-courses a{ gap:6px; } .panel .tile-courses span{ font-size:14px; letter-spacing:-.03em; } .panel .tile-courses b{ font-size:13px; } }
-.ix-n{ min-width:20px; width:auto; padding:0 5px; border-radius:99px; }
 .imp a{ min-height:210px; } .res .r4{ background:var(--blush); }
-@media (min-width:900px){ .imp{ grid-template-columns:repeat(2,minmax(0,1fr)); } .hero-l{ display:grid; gap:22px; align-content:center; } .panel .tile{ min-height:190px; } }
-@media (max-width:899px){ .hero-l{ display:contents; } .hero-l h1{ order:1; } .hero-l .hero-lead{ order:2; } .panel{ order:3; } .proof-w{ order:4; } .tile{ min-height:150px; } }
+@media (min-width:900px){ .imp{ grid-template-columns:repeat(2,minmax(0,1fr)); } .hero-l{ display:grid; gap:22px; align-content:center; } }
+@media (max-width:899px){ .hero-l{ display:contents; } .hero-l h1{ order:1; } .hero-l .hero-lead{ order:2; } .panel{ order:3; } .proof-w{ order:4; } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -546,12 +542,24 @@ footer.band{ padding-block:22px 30px; }
     <div class="panel">
       <div class="panel-in">
         <div class="panel-bar"><a href="#students">Уже учитесь? Пособия&nbsp;→</a><span>СНГ и&nbsp;онлайн</span></div>
-        <div class="tile tile--powder"><div class="tile-top"><span class="k">Инвесторам и&nbsp;собственникам</span><h3>Проверить объект</h3></div><div class="tile-courses"><a href="#screening"><span>Скрининг</span><b>15&nbsp;000&nbsp;₽</b></a><a href="object-calc.html"><span>Паспорт</span><b>от&nbsp;150&nbsp;000&nbsp;₽</b></a></div></div>
-        <div class="tile tile--midnight"><div class="tile-top"><span class="k">Командам</span><h3>Обучить бюро</h3></div><div class="tile-courses"><a href="#bureau"><span>Программы</span><b>от&nbsp;87&nbsp;000&nbsp;₽</b></a><a href="corp.html#builder"><span>Собрать свою</span><b>от&nbsp;9&nbsp;000&nbsp;₽</b></a></div></div>
-        <div class="tile tile--blush"><div class="tile-top"><span class="k">Бюро и&nbsp;студиям</span><h3>Внедрить ИИ</h3></div><div class="tile-courses"><a href="corp/sreda"><span>Рабочая среда</span><b>90&nbsp;000&nbsp;₽</b></a><a href="corp/agent"><span>ИИ-агент</span><b>от&nbsp;150&nbsp;000&nbsp;₽</b></a></div></div>
-        <div class="tile tile--cobalt"><div class="tile-top"><span class="k">С&nbsp;удостоверением</span><h3>Курсы ЮФУ</h3><span class="live"><i></i>набор открыт</span></div><div class="tile-courses"><a href="#course-1"><span>ИИ в&nbsp;архитектуре</span><b>5&nbsp;000&nbsp;₽</b></a><a href="#course-2"><span>ИИ в&nbsp;редевелопменте</span><b>18&nbsp;900&nbsp;₽</b></a></div></div>
-        <nav class="index" aria-label="Открытые материалы">
-          <a class="ix ix--sand" href="#research"><span class="ix-n">53</span><span class="ix-t">Гайд «53&nbsp;способа ИИ в&nbsp;архитектуре»<span class="ix-s">Исследования · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <div class="tile tile--powder">
+          <div class="tile-top"><span class="k">Участок или здание</span><h3>Проверить объект</h3><p class="tile-d"><span class="d-only">До&nbsp;задатка узнаете, что там можно строить и&nbsp;не&nbsp;переплачиваете&nbsp;ли вы</span><span class="m-only">До&nbsp;задатка: что можно строить и&nbsp;сколько платить</span></p></div>
+          <div class="tile-courses">
+            <a href="#screening"><span>Скрининг</span><b>15&nbsp;000&nbsp;₽</b></a>
+            <a href="object-calc.html"><span>Паспорт</span><b>от&nbsp;150&nbsp;000&nbsp;₽</b></a>
+          </div>
+        </div>
+        <div class="tile tile--cobalt">
+          <div class="tile-top"><span class="k">Повышение квалификации</span><h3>Курсы ЮФУ</h3><span class="live"><i></i>набор открыт</span></div>
+          <div class="tile-courses">
+            <a href="#course-1"><span>ИИ в&nbsp;архитектуре</span><b>5&nbsp;000&nbsp;₽</b></a>
+            <a href="#course-2"><span>ИИ в&nbsp;редевелопменте</span><b>18&nbsp;900&nbsp;₽</b></a>
+          </div>
+        </div>
+        <nav class="index" aria-label="Другие услуги лаборатории">
+          <a class="ix ix--midnight" href="#bureau"><span class="ix-n">1</span><span class="ix-t">Обучение ИИ для бюро<span class="ix-s">Практикум на&nbsp;проектах вашей команды<span class="d-only"> · </span><span class="m-only"> </span>от&nbsp;87&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--blush" href="#implement"><span class="ix-n">2</span><span class="ix-t">Внедрение ИИ в&nbsp;бюро<span class="ix-s">Рабочая среда и&nbsp;агенты под ваш процесс<span class="d-only"> · </span><span class="m-only"> </span>от&nbsp;90&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--sand" href="#research"><span class="ix-n">3</span><span class="ix-t">Гайд «53&nbsp;способа ИИ в&nbsp;архитектуре»<span class="ix-s">Исследования · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         </nav>
       </div>
     </div>
