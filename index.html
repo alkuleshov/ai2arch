@@ -471,13 +471,40 @@ footer.band{ padding-block:22px 30px; }
 .tile-courses b{ opacity:1; }
 @media (min-width:900px) and (max-width:1023px){ .panel .tile h3{ font-size:19px; } }
 @media (min-width:900px) and (max-width:1339px){ .panel .tile-courses{ margin-inline:0; } .panel .tile-courses a{ gap:6px; } .panel .tile-courses span{ font-size:14px; letter-spacing:-.03em; } .panel .tile-courses b{ font-size:13px; } }
-@media (min-width:900px){ .hero-l{ display:grid; gap:20px; align-content:space-between; } .hero-g{ align-items:center; } .hero{ padding-block:28px 60px; }
-  /* панель — квадрат: ширина не больше свободной высоты экрана */
-  .panel{ display:flex; box-sizing:border-box; } .panel-in{ flex:1; grid-template-rows:auto 1fr auto; }
-  .proof{ grid-template-columns:repeat(3,auto); justify-content:space-between; gap:14px 16px; } .proof dt{ font-size:clamp(20px,2.2vw,30px); } .proof dd{ font-size:13px; max-width:21ch; } }
-/* текст панели растёт вместе с квадратом (cqw — доля его ширины) */
-@media (min-width:1100px){ .panel{ container-type:inline-size; width:min(100%, max(480px, calc(100svh - var(--topx) - 88px))); aspect-ratio:1/1; margin-inline:auto 0; } .panel .tile h3{ font-size:4.7cqw; } .panel .tile-d{ font-size:2.8cqw; line-height:1.25; margin-top:1.5cqw; } .panel .tile .live{ font-size:2.3cqw; margin-top:1.8cqw; padding:.6cqw 1.7cqw; } .panel .tile-courses a{ padding-block:1.7cqw 0; margin-top:1.7cqw; } .panel .tile-courses a :is(span,b){ font-size:2.6cqw; } .panel .ix-t{ font-size:3.7cqw; } .panel .ix-s{ font-size:2.2cqw; } .panel .ix{ padding-block:1.4cqw; } }
 @media (max-width:899px){ .hero-l{ display:contents; } .hero-l h1{ order:1; } .hero-l .hero-lead{ order:2; } .panel{ order:3; } .proof-w{ order:4; } }
+
+/* ---------- ПЕРВЫЙ ЭКРАН, ДЕСКТОП: первый швейцарский макет (22.11) ----------
+   мелкий текст в колонках, условные знаки, низкая широкая панель, слово-марка снизу */
+.marks, .word-wrap{ display:none; } .tile-courses i{ font-style:normal; }
+@media (min-width:900px){
+  .hero{ display:block; padding-block:30px 0; overflow:hidden; min-height:0; }
+  .hero .hero-g{ display:block; }
+  .hero .hero-l{ display:grid; grid-template-columns:auto minmax(0,1fr) max-content; gap:0 clamp(24px,4.5vw,80px); align-items:start; }
+  .hero .brand{ font-size:clamp(29px,3.5vw,46px); line-height:.95; width:10.9em; text-wrap:wrap; }
+  .hero .hero-lead{ font-size:13.5px; line-height:1.3; font-weight:500; letter-spacing:-.005em; color:var(--muted); max-width:34ch; margin:3px 0 0; }
+  .hero .hero-lead b{ font-weight:700; } .hero .hero-lead .nw-d, .hero .hero-lead .nw{ white-space:normal; }
+  .hero .proof-w{ border:0; padding:3px 0 0; } .hero .proof-k{ display:none; }
+  .hero .proof{ display:flex; flex-direction:column; gap:8px; }
+  .hero .proof > div{ display:flex; gap:6px; align-items:baseline; font-size:13.5px; line-height:1.15; }
+  .hero .proof > div::before{ content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--ink); transform:translateY(-1px); margin-right:2px; }
+  .hero .proof dt{ font-size:inherit; letter-spacing:-.01em; line-height:inherit; font-weight:800; } .hero .proof dd{ margin:0; font-size:inherit; max-width:none; }
+  .hero .marks{ display:flex; align-items:center; justify-content:space-between; padding-block:20px 24px; }
+  .signs{ display:flex; align-items:center; gap:8px; } .signs svg{ display:block; height:60px; width:auto; }
+  .goto{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); } .goto svg{ width:60px; height:60px; }
+  .goto-cap{ font-size:12.5px; font-weight:600; color:var(--muted); }
+  .num-badge{ display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:800; font-size:28px; letter-spacing:-.04em; }
+  .hero .panel{ position:relative; z-index:1; width:min(100%,820px); max-width:none; margin-inline:auto; border-radius:26px; padding:8px; }
+  .hero .panel-in{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:8px; border-radius:19px; }
+  .hero .tile{ min-height:244px; padding:14px; }
+  .hero .tile::after{ width:46px; height:46px; top:auto; bottom:86px; right:14px; }
+  .hero .tile .k{ font-size:10.5px; padding-right:0; } .hero .tile h3{ font-size:21px; padding-right:0; }
+  .hero .tile-d{ display:none; } .hero .tile .live{ display:none; }
+  .hero .tile-courses{ margin:0; } .hero .tile-courses a{ flex-wrap:nowrap; padding:7px 0 0; margin-top:7px; gap:4px; } .hero .tile-courses a :is(span,b){ font-size:12.5px; letter-spacing:-.02em; white-space:nowrap; }
+  .hero .index{ grid-column:3 / span 2; display:grid; grid-auto-rows:1fr; gap:4px; margin:0; }
+  .hero .ix{ padding:9px 12px; } .hero .ix-t{ font-size:19px; } .hero .ix-s{ font-size:11px; }
+  .word-wrap{ display:block; overflow:hidden; padding-bottom:1.2vw; }
+  .word{ position:relative; z-index:0; margin:-.1em 0 0; font-weight:800; letter-spacing:-.075em; line-height:.76; font-size:21.4vw; white-space:nowrap; color:var(--ink); width:max-content; }
+}
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -546,9 +573,20 @@ footer.band{ padding-block:22px 30px; }
         <div><dt>17&nbsp;000+&nbsp;м²</dt><dd>концепций редевелопмента</dd></div>
         <div><dt>5&nbsp;000+&nbsp;м²</dt><dd>запущенных кластеров</dd></div>
         <div><dt>7</dt><dd>паспортов реальных объектов</dd></div>
-        <div><dt>22</dt><dd>выпускника курсов</dd></div>
-        <div><dt><a href="https://docsreda.ru" target="_blank" rel="noopener">ДокСреда</a></dt><dd>наш сервис для&nbsp;благоустройства</dd></div>
       </dl></div>
+    </div>
+    <div class="marks">
+      <div class="signs" aria-hidden="true">
+      <!-- стрелка севера -->
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0A0F1A"/><path d="M32 9 L45 45 L32 37 L19 45 Z" fill="#F6F4F0"/><path d="M32 9 L32 37 L19 45 Z" fill="#0A0F1A" stroke="#F6F4F0" stroke-width="2.5" stroke-linejoin="round"/><text x="32" y="58" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="10" fill="#F6F4F0">С</text></svg>
+      <!-- выноска разреза -->
+      <svg viewBox="0 0 92 64"><path d="M60 14 L90 32 L60 50 Z" fill="#0A0F1A"/><circle cx="32" cy="32" r="28.5" fill="#F6F4F0" stroke="#0A0F1A" stroke-width="5"/><path d="M4 32 H60" stroke="#0A0F1A" stroke-width="4"/><text x="32" y="26" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="17" fill="#0A0F1A">1</text><text x="32" y="50" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="12" fill="#0A0F1A">А-01</text></svg>
+    </div>
+      <a class="goto" href="#courses" aria-label="Перейти к курсам: открыт набор на 2 курса">
+      <span class="goto-cap">Набор открыт</span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 L46 18 M22 16 H48 V42" fill="none" stroke="#0A0F1A" stroke-width="9" stroke-linecap="square"/></svg>
+      <span class="num-badge" aria-hidden="true">2</span>
+    </a>
     </div>
     <div class="panel">
       <div class="panel-in">
@@ -561,21 +599,21 @@ footer.band{ padding-block:22px 30px; }
           </div>
         </div>
         <div class="tile tile--cobalt">
-          <div class="tile-top"><span class="k">Дополнительное образование</span><h3>Курсы повышения квалификации</h3><p class="tile-d">Официальное удостоверение Южного федерального университета</p><span class="live"><i></i>набор открыт</span></div>
+          <div class="tile-top"><span class="k"><span class="m-only">Дополнительное образование</span><span class="d-only">Удостоверение ЮФУ</span></span><h3>Курсы повышения квалификации</h3><p class="tile-d">Официальное удостоверение Южного федерального университета</p><span class="live"><i></i>набор открыт</span></div>
           <div class="tile-courses">
-            <a href="#course-1"><span>ИИ в&nbsp;архитектуре</span><b>5&nbsp;000&nbsp;₽</b></a>
-            <a href="#course-2"><span>ИИ в&nbsp;редевелопменте</span><b>18&nbsp;900&nbsp;₽</b></a>
+            <a href="#course-1"><span><i class="m-only">ИИ в&nbsp;архитектуре</i><i class="d-only">Архитектура</i></span><b>5&nbsp;000&nbsp;₽</b></a>
+            <a href="#course-2"><span><i class="m-only">ИИ в&nbsp;редевелопменте</i><i class="d-only">Редевелопмент</i></span><b>18&nbsp;900&nbsp;₽</b></a>
           </div>
         </div>
         <nav class="index" aria-label="Другие услуги лаборатории">
           <a class="ix ix--midnight" href="corp.html"><span class="ix-n">1</span><span class="ix-t">ИИ для проектного бюро<span class="ix-s">Обучение и&nbsp;внедрение в&nbsp;одной программе<span class="d-only"> · </span><span class="m-only"> </span>от&nbsp;87&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--blush" href="#research"><span class="ix-n">2</span><span class="ix-t">53&nbsp;способа использовать ИИ в&nbsp;архитектуре<span class="ix-s">Гайд-исследование · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--blush" href="#research"><span class="ix-n">2</span><span class="ix-t">53&nbsp;способа <span class="m-only">использовать </span>ИИ в&nbsp;архитектуре<span class="ix-s">Гайд-исследование · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
           <a class="ix ix--sand" href="https://t.me/alkuleshov" target="_blank" rel="noopener"><span class="ix-n">3</span><span class="ix-t">Не&nbsp;уверены, что выбрать?<span class="ix-s">Запишитесь на&nbsp;диагностический созвон</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         </nav>
       </div>
     </div>
   </div>
-  <a class="scroll-cue" href="#screening">Дальше <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+  <div class="word-wrap" aria-hidden="true"><p class="word">AI2ARCH</p></div>
 </section>
 
 <!-- СКРИНИНГ -->
