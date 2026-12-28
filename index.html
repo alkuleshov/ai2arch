@@ -477,6 +477,7 @@ footer.band{ padding-block:22px 30px; }
 <noscript><div><img src="https://mc.yandex.ru/watch/113526373" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="/assets/polish.css">
 </head>
 <body>
 <script>
@@ -598,8 +599,8 @@ footer.band{ padding-block:22px 30px; }
     <div class="scr-r">
       <div class="asks"><small>С&nbsp;чем приходят</small><span>«Можно&nbsp;ли поставить здесь гостевой дом?»</span><span>«Продавец просит 12&nbsp;млн&nbsp;— это нормально?»</span><span>«Что делать со&nbsp;зданием, которое досталось по&nbsp;наследству?»</span></div>
   <a class="verdict" href="object-sample.html" aria-label="Пример вердикта: открыть образец паспорта">
-        <div class="vd-h"><span>Пример вердикта</span><span>объект Б3 · 2&nbsp;394,8&nbsp;м²</span></div>
-        <div class="vd-v"><small>Вердикт</small><b>Торговаться</b><p>Продавец просит около 60&nbsp;млн&nbsp;₽. Цель окупаемости достижима при&nbsp;входе до&nbsp;56,5–&#8288;62,3&nbsp;млн&nbsp;₽ без ремонта.</p></div>
+        <div class="vd-h"><span>Пример готового отчёта</span><span>объект Б3 · 2&nbsp;394,8&nbsp;м²</span></div>
+        <div class="vd-v"><small>Наш вердикт по&nbsp;этой сделке</small><div class="vd-s" role="img" aria-label="Из трёх решений выбрано второе: сбить цену"><span class="y">Покупать</span><span class="m on">Сбить цену</span><span class="n">Отказаться</span></div><b class="vd-t">Покупать, если продавец уступит</b><p>Продавец просит около 60&nbsp;млн&nbsp;₽. Цель окупаемости достижима при&nbsp;входе до&nbsp;56,5–&#8288;62,3&nbsp;млн&nbsp;₽ без ремонта.</p></div>
         <ul class="vd-l">
           <li class="ok"><i aria-hidden="true">✓</i><span><b>Разрешено:</b> офисы, торговля, общепит, гостиница&nbsp;— до&nbsp;5&nbsp;этажей</span></li>
           <li class="no"><i aria-hidden="true">✕</i><span><b>Стоп-фактор:</b> жилья в&nbsp;ПЗЗ нет, снос&nbsp;— только с&nbsp;согласием на&nbsp;66&nbsp;м² чужих помещений</span></li>
@@ -622,7 +623,7 @@ footer.band{ padding-block:22px 30px; }
         <span class="badge"><i aria-hidden="true"></i>Набор открыт · старт после набора группы</span>
         <h2 id="courses-h" class="display">Курсы <span class="g">по&nbsp;ИИ</span></h2>
       </div>
-      <p class="small">Повышение квалификации онлайн, на&nbsp;реальных объектах. Удостоверение выдаёт Южный федеральный университет (Академия архитектуры и&nbsp;искусств). Записаться можно прямо здесь.</p>
+      <p class="small">Повышение квалификации онлайн, на&nbsp;реальных объектах. Удостоверение выдаёт Южный федеральный университет (Академия архитектуры и&nbsp;искусств).</p>
     </div>
     <div class="courses">
       <article class="course c1" id="course-1">
@@ -660,7 +661,7 @@ footer.band{ padding-block:22px 30px; }
 
     <div class="enroll" id="enroll">
       <div class="enroll-l">
-        <h3>Запись на&nbsp;курс <span class="g">прямо здесь</span></h3>
+        <h3>Запись на&nbsp;курс</h3>
         <p>Оставьте заявку&nbsp;— свяжемся, согласуем дату старта и&nbsp;пришлём ссылку на&nbsp;оплату.</p>
         <ul><li>Удостоверение ЮФУ</li><li>Рассрочка в&nbsp;2&nbsp;этапа</li><li>Работаете на&nbsp;своём объекте</li></ul>
       </div>
@@ -782,7 +783,7 @@ footer.band{ padding-block:22px 30px; }
     st.innerHTML = '<option value="">Выберите</option>' + STATUS[c].map(function (s) { return '<option>' + s + '</option>'; }).join('');
     if (STATUS[c].indexOf(v) > -1) st.value = v;
     trackL.hidden = c !== '2'; track.required = c === '2';
-    var nm = c === '1' ? 'ИИ в архитектуре · 5 000 ₽' : 'ИИ в редевелопменте · 18 900 ₽';
+    var nm = c === '1' ? 'ИИ в архитектуре · 5 000 ₽' : 'ИИ в редевелопменте · 18 900 ₽';
     document.getElementById('pick-now').innerHTML = 'Вы записываетесь на курс: <b>' + nm + '</b>';
     document.getElementById('e-submit').textContent = 'Записаться на курс «' + (c === '1' ? 'ИИ в архитектуре' : 'ИИ в редевелопменте') + '»';
   }
@@ -830,5 +831,6 @@ footer.band{ padding-block:22px 30px; }
 <script>
 (function(){var b=document.getElementById("toTop");if(!b)return;function f(){b.classList.toggle("on",scrollY>innerHeight*1.2)}addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});})();
 </script>
+<script src="/assets/dialogs.js" defer></script>
 </body>
 </html>

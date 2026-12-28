@@ -1,7 +1,7 @@
 /* Верхняя полоса учебной части портала — как в рабочей среде бюро: пособия, расписание, словарь, гайд, выход на сайт.
    Подключается сразу после <body>. */
 (function () {
-  var items = [['/portal', 'Все материалы'], ['/archi-guide', 'ИИ в архитектуре'], ['/redev-guide', 'ИИ в редевелопменте'],
+  var items = [['/lab', 'Лаборатория'], ['/archi-guide', 'ИИ в архитектуре'], ['/redev-guide', 'ИИ в редевелопменте'],
                ['/redev-schedule', 'Расписание'], ['/redev-glossary', 'Словарь'], ['/53', 'Гайд «53 способа»']];
   var path = location.pathname.replace(/\.html$/, '');
   var st = document.createElement('style');

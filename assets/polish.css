@@ -1,0 +1,55 @@
+/* Читаемость на всех страницах: фон без линий под текстом, буквы не слипаются, вердикт — шкала, образец можно раскрыть.
+   Подключается последним: и на главной, и на внутренних страницах. */
+
+/* 1. линии сетки под текстом убраны */
+html body{background-image:none !important}
+html body :is(section,.band,.sec,.hero,.lhero,.scr,.bureau){background-image:none !important}
+
+/* 2. плотность букв */
+html body :is(h1,.display,.brand,.i-display,.i-h1){letter-spacing:-.028em !important}
+html body h2{letter-spacing:-.026em !important}
+html body :is(h3,h4,.price b,.vd-v b,.c-top h3,.enroll h3,.price-val,.pr,.hp-row strong,.tile .price,.ix-t,.triad b,.res h3,.who h3){letter-spacing:-.016em !important}
+html body :is(.c-hrs b,.lh-price b,.hero-price b,.price-line b){letter-spacing:-.03em !important}
+html body :is(p,li,dd,label,.steps b,.stud b,.pick b,.bureau li b,.hero-lead,.lead,.deep b,.triad span,.tile-courses span,.triad-m b){letter-spacing:-.003em !important}
+html body .display .g,html body h1 .g{letter-spacing:inherit !important}
+html body .display{line-height:.98}
+
+/* 3. вердикт: шкала из трёх решений, а не слово, похожее на кнопку */
+.vd-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.vd-s span{display:flex;align-items:center;justify-content:center;min-height:36px;padding:4px 6px;border-radius:8px;font-size:13.5px;font-weight:700;line-height:1.1;text-align:center;letter-spacing:0}
+.vd-s .y{background:#E3F1E8;color:#1F7A4D}.vd-s .m{background:#F8EBCB;color:#7A5200}.vd-s .n{background:#F6E1DF;color:#A8322A}
+.vd-s .on.m{background:#E9A820;color:#0A0F1A;box-shadow:0 0 0 2px #0A0F1A}
+html body .vd-v .vd-t{display:block;font-size:clamp(20px,2.1vw,26px) !important;line-height:1.12;font-weight:800;margin:0 0 6px;color:#0A0F1A}
+
+/* 4. образец удостоверения: крупнее и раскрывается */
+.cert-row{grid-template-columns:minmax(0,1fr) minmax(0,460px) !important}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font:inherit;color:inherit;text-align:left}
+.zoom img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(10,15,26,.2)}
+.zoom span{display:inline-flex;margin-top:12px;padding:10px 16px;border:1.5px solid #0A0F1A;border-radius:999px;font-size:14px;font-weight:700}
+.zoom:hover span{background:#0A0F1A;color:#F6F4F0}
+dialog.zoom-d{width:min(1500px,96vw);max-width:none;max-height:94vh;margin:auto;padding:0;border:0;border-radius:14px;background:#0A0F1A;overflow:auto}
+dialog.zoom-d::backdrop,dialog.enroll-d::backdrop{background:rgba(10,15,26,.72)}
+dialog.zoom-d img{display:block;width:100%;min-width:900px;height:auto}
+.dlg-x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:#F6F4F0;color:#0A0F1A;font:700 22px/1 Arial,sans-serif;cursor:pointer}
+@media (max-width:860px){.cert-row{grid-template-columns:minmax(0,1fr) !important}.cert-row .shot{max-width:460px !important}}
+
+/* 5. запись на курс — всплывающее окно */
+dialog.enroll-d{width:min(1080px,96vw);max-width:none;max-height:94vh;margin:auto;padding:0;border:0;border-radius:18px;background:#0A0F1A;overflow:auto}
+dialog.enroll-d .enroll{margin:0}
+@media (max-width:899px){dialog.enroll-d .enroll-l ul{display:none}dialog.enroll-d .enroll-l{padding-right:52px}}
+@media (min-width:900px){dialog.enroll-d .enroll{padding-top:44px}}
+
+/* 6. карточки курсов: без чёрной линии поверх скруглённых углов, разделы без скруглений */
+html body:is(.dir-archi,.dir-redev) .grid2{gap:16px !important;border-top:0 !important}
+html body:is(.dir-archi,.dir-redev) .sec.alt,html body[class*="dir-"] section.alt{border-radius:0 !important}
+html body:is(.dir-archi,.dir-redev) .note + .grid2{margin-top:16px}
+html body:is(.dir-archi,.dir-redev) .grid2 > .card{display:flex;flex-direction:column;align-items:stretch}
+html body:is(.dir-archi,.dir-redev) .grid2 > .card.person{display:grid}
+html body:is(.dir-archi,.dir-redev) .grid2 > .card.track > .btn{margin-top:auto;align-self:flex-start}
+html body:is(.dir-archi,.dir-redev) .grid2 > .card.track > p:last-of-type{margin-bottom:20px}
+
+/* заголовок главной: чуть меньше, чтобы не доставал до карточки */
+@media (min-width:900px){html body .brand{font-size:clamp(44px,calc((100vw - 112px)/16.5),72px)}}
+@media (max-width:380px){html body .c-top h3{font-size:clamp(18px,7cqw,40px)}}
+
+html body .fgrid [hidden]{display:none !important}
