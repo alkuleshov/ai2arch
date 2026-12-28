@@ -436,6 +436,30 @@ footer.band{ padding-block:22px 30px; }
   .scr .steps{ order:5; margin-top:22px; }
   .scr .price span em{ display:none; }
 }
+
+/* ── вёрстка: цены и подписи не разъезжаются ── */
+@media (max-width:420px){ .pick label{ padding:10px; } .pick b{ font-size:clamp(11.5px,3.4vw,14px); } }
+.steps li{ align-content:start; }
+.tile-d, .triad span, .who p, .hero-lead{ text-wrap:pretty; }
+@media (min-width:900px){ .tile-courses span{ white-space:nowrap; } }
+@media (min-width:1100px){ .tile-courses a{ flex-wrap:nowrap; } .triad em{ white-space:nowrap; } }
+@media (min-width:900px) and (max-width:1023px){ .triad b{ font-size:19px; } .tile-d{ font-size:13px; } }
+@media (min-width:900px){
+  .tile-foot{ flex-direction:column; align-items:flex-start; justify-content:flex-end; gap:8px; }
+  .tile .unit{ text-align:left; }
+  .tile .price{ margin:0; }
+  .tile-d{ max-width:none; text-wrap:balance; }
+  .triad em{ letter-spacing:-.01em; }
+}
+@media (min-width:900px) and (max-width:1279px){
+  .tile .k{ font-size:11px; padding-right:46px; letter-spacing:-.01em; }
+  .tile h3{ padding-right:46px; font-size:22px; }
+  .tile::after{ width:38px; height:38px; }
+  .tile-courses span{ font-size:clamp(13px,1.32vw,16px); }
+  .tile-courses b{ font-size:clamp(12px,1.15vw,14px); }
+  .tile .price{ font-size:clamp(34px,3.7vw,44px); }
+  .triad em{ font-size:clamp(11px,1.08vw,13px); }
+}
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -475,11 +499,11 @@ footer.band{ padding-block:22px 30px; }
     <div class="dd">
       <a href="#courses" aria-haspopup="true">Курсы <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       <div class="dd-m">
-        <a href="#course-1"><b>ИИ в&nbsp;архитектуре</b><span>Ступень 1 · 5&nbsp;000&nbsp;₽</span></a>
-        <a href="#course-2"><b>ИИ в&nbsp;редевелопменте</b><span>Ступень 2 · 18&nbsp;900&nbsp;₽</span></a>
+        <a href="#course-1"><b>ИИ в&nbsp;архитектуре</b><span>Ступень&nbsp;1 · 5&nbsp;000&nbsp;₽</span></a>
+        <a href="#course-2"><b>ИИ в&nbsp;редевелопменте</b><span>Ступень&nbsp;2 · 18&nbsp;900&nbsp;₽</span></a>
         <small>Уже учитесь</small>
-        <a href="archi-guide.html?from=index"><b>Пособие ступени 1</b><span>Занятия, промпты, задания</span></a>
-        <a href="redev-guide.html?from=index"><b>Пособие ступени 2</b><span>Лекции, лонгриды, шаблоны</span></a>
+        <a href="archi-guide.html?from=index"><b>Пособие ступени&nbsp;1</b><span>Занятия, промпты, задания</span></a>
+        <a href="redev-guide.html?from=index"><b>Пособие ступени&nbsp;2</b><span>Лекции, лонгриды, шаблоны</span></a>
       </div>
     </div>
   </nav>
@@ -495,9 +519,9 @@ footer.band{ padding-block:22px 30px; }
       <h1 id="h1" class="display brand">AI2ARCH <span class="g">ИИ для архитектуры и&nbsp;недвижимости</span></h1>
       <p class="hero-lead"><b>Исследуем, обучаем и&nbsp;внедряем</b> ИИ в&nbsp;архитектуре и&nbsp;девелопменте<span class="d-only">: от&nbsp;данных участка до&nbsp;решения, которое выдерживает разговор с&nbsp;инвестором</span>.</p>
       <div class="triad">
-        <a href="#research"><b>Исследуем</b><span>Методики анализа объектов и&nbsp;территорий, открытые гайды</span><em>Гайд «53 способа» →</em></a>
-        <a href="#courses"><b>Обучаем</b><span>Курсы повышения квалификации ЮФУ и&nbsp;практикумы для бюро</span><em>Набор открыт →</em></a>
-        <a href="#screening"><b>Внедряем</b><span>Проверяем участки и&nbsp;здания перед покупкой: для тех, кто вкладывается впервые</span><em>Скрининг за&nbsp;15&nbsp;000&nbsp;₽ →</em></a>
+        <a href="#research"><b>Исследуем</b><span>Методики анализа объектов и&nbsp;территорий, открытые гайды</span><em>Гайд «53&nbsp;способа»&nbsp;→</em></a>
+        <a href="#courses"><b>Обучаем</b><span>Курсы повышения квалификации ЮФУ и&nbsp;практикумы для бюро</span><em>Набор открыт&nbsp;→</em></a>
+        <a href="#screening"><b>Внедряем</b><span>Проверяем участки и&nbsp;здания перед покупкой: для тех, кто вкладывается впервые</span><em>Скрининг за&nbsp;15&nbsp;000&nbsp;₽&nbsp;→</em></a>
       </div>
     </div>
     <div class="panel">
@@ -505,7 +529,7 @@ footer.band{ padding-block:22px 30px; }
         <div class="panel-bar"><a href="#students">Уже учитесь? Пособия&nbsp;→</a><span>Ростов-на-Дону · онлайн</span></div>
         <a class="tile tile--powder" href="#screening">
           <div class="tile-top"><span class="k"><span class="d-only">Внедряем · первая покупка</span><span class="m-only">Первая покупка</span></span><h3>Скрининг участка или здания</h3><p class="tile-d"><span class="d-only">До&nbsp;задатка узнаете, что там можно строить и&nbsp;не&nbsp;переплачиваете&nbsp;ли вы</span><span class="m-only">До&nbsp;задатка: что можно строить и&nbsp;сколько платить</span></p></div>
-          <div class="tile-foot"><span class="price">15&nbsp;000&nbsp;₽</span><span class="unit">за&nbsp;объект<br class="d-only"><span class="m-only"> · </span>срок — неделя</span></div>
+          <div class="tile-foot"><span class="price">15&nbsp;000&nbsp;₽</span><span class="unit">за&nbsp;объект<br class="d-only"><span class="m-only"> · </span>срок&nbsp;— неделя</span></div>
         </a>
         <div class="tile tile--cobalt">
           <div class="tile-top"><span class="k"><span class="d-only">Обучаем · удостоверение ЮФУ</span><span class="m-only">Удостоверение ЮФУ</span></span><h3>Курсы по&nbsp;ИИ</h3><span class="live"><i></i>набор открыт</span></div>
@@ -517,7 +541,7 @@ footer.band{ padding-block:22px 30px; }
         <nav class="index" aria-label="Другие услуги лаборатории">
           <a class="ix ix--blush" href="object-calc.html"><span class="ix-n">1</span><span class="ix-t">Паспорт объекта<span class="ix-s"><span class="d-only">Девелоперам: сценарии, финмодель, цена входа · </span><span class="m-only">Девелоперам · </span>от&nbsp;150&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
           <a class="ix ix--midnight" href="#bureau"><span class="ix-n">2</span><span class="ix-t">Обучение ИИ для бюро<span class="ix-s">Практикум на&nbsp;проектах вашей команды</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--sand" href="#research"><span class="ix-n">3</span><span class="ix-t">Гайд «53 способа ИИ в&nbsp;архитектуре»<span class="ix-s">Исследования · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--sand" href="#research"><span class="ix-n">3</span><span class="ix-t">Гайд «53&nbsp;способа ИИ в&nbsp;архитектуре»<span class="ix-s">Исследования · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         </nav>
       </div>
     </div>
@@ -540,15 +564,15 @@ footer.band{ padding-block:22px 30px; }
   <div class="wrap">
     <div class="sec-h">
       <h2 id="who-h" class="display">Кто вы? <span class="g">Покажем, с&nbsp;чего начать</span></h2>
-      <p class="small">Одна лаборатория — разные задачи. Выберите свою роль: ведём сразу к&nbsp;нужной услуге на&nbsp;этой странице.</p>
+      <p class="small">Одна лаборатория&nbsp;— разные задачи. Выберите свою роль: ведём сразу к&nbsp;нужной услуге на&nbsp;этой странице.</p>
     </div>
     <div class="who">
-      <a class="hot" href="#screening"><div class="r">Покупаете впервые <span class="t-pw">главное</span></div><h3>Присмотрели участок или здание?</h3><p>Разбираться в&nbsp;градостроительстве не&nbsp;нужно. Пришлите адрес — через неделю скажем простыми словами: покупать, торговаться или искать другой.</p><div class="go">Скрининг · 15&nbsp;000&nbsp;₽ →</div></a>
-      <a href="#screening"><div class="r">Собственник <span class="t-pw">скрининг</span></div><h3>Есть объект, но&nbsp;непонятно, что с&nbsp;ним делать?</h3><p>Участок пустует, здание простаивает или сдаётся дёшево. Покажем, что на&nbsp;нём разрешено и&nbsp;что выгоднее: сдать, продать или перестроить.</p><div class="go">2–3 сценария за&nbsp;неделю →</div></a>
-      <a href="#screening"><div class="r">Риэлтор и&nbsp;брокер <span class="t-pw">для клиента</span></div><h3>Клиент сомневается в&nbsp;объекте?</h3><p>Закажите скрининг для покупателя или продавца. Независимая проверка с&nbsp;источниками снимает вопросы о&nbsp;том, что можно построить и&nbsp;сколько это стоит.</p><div class="go">Скрининг для клиента →</div></a>
-      <a href="object-calc.html"><div class="r">Девелопер и&nbsp;опытный инвестор <span class="t-co">паспорт</span></div><h3>Нужна полная оценка объекта?</h3><p>Паспорт объекта: рынок, 3–4 сценария, финмодель и&nbsp;предельная цена входа за&nbsp;2–3 недели. Или научим собирать такой паспорт самим.</p><div class="go">Паспорт · от&nbsp;150&nbsp;000&nbsp;₽ →</div></a>
-      <a href="#bureau"><div class="r">Архитектурное бюро <span class="t-mn">для команды</span></div><h3>Хотите внедрить ИИ в&nbsp;работу команды?</h3><p>Практикум на&nbsp;ваших живых проектах: анализ участка, концепции, визуализации, Revit, тексты.</p><div class="go">Собрать программу →</div></a>
-      <a href="#course-1"><div class="r">Архитектор и&nbsp;студент <span class="t-bl">старт</span></div><h3>Не&nbsp;знаете, с&nbsp;чего начать с&nbsp;ИИ?</h3><p>Курс ЮФУ за&nbsp;2,5&nbsp;недели: цифровая модель территории, ИИ-анализ и&nbsp;презентация. Опыт не&nbsp;нужен.</p><div class="go">«ИИ в&nbsp;архитектуре» · 5&nbsp;000&nbsp;₽ →</div></a>
+      <a class="hot" href="#screening"><div class="r">Покупаете впервые <span class="t-pw">главное</span></div><h3>Присмотрели участок или здание?</h3><p>Разбираться в&nbsp;градостроительстве не&nbsp;нужно. Пришлите адрес&nbsp;— через неделю скажем простыми словами: покупать, торговаться или искать другой.</p><div class="go">Скрининг · 15&nbsp;000&nbsp;₽&nbsp;→</div></a>
+      <a href="#screening"><div class="r">Собственник <span class="t-pw">скрининг</span></div><h3>Есть объект, но&nbsp;непонятно, что с&nbsp;ним делать?</h3><p>Участок пустует, здание простаивает или сдаётся дёшево. Покажем, что на&nbsp;нём разрешено и&nbsp;что выгоднее: сдать, продать или перестроить.</p><div class="go">2–&#8288;3&nbsp;сценария за&nbsp;неделю&nbsp;→</div></a>
+      <a href="#screening"><div class="r">Риэлтор и&nbsp;брокер <span class="t-pw">для клиента</span></div><h3>Клиент сомневается в&nbsp;объекте?</h3><p>Закажите скрининг для покупателя или продавца. Независимая проверка с&nbsp;источниками снимает вопросы о&nbsp;том, что можно построить и&nbsp;сколько это стоит.</p><div class="go">Скрининг для клиента&nbsp;→</div></a>
+      <a href="object-calc.html"><div class="r">Девелопер и&nbsp;опытный инвестор <span class="t-co">паспорт</span></div><h3>Нужна полная оценка объекта?</h3><p>Паспорт объекта: рынок, 3–&#8288;4&nbsp;сценария, финмодель и&nbsp;предельная цена входа за&nbsp;2–&#8288;3&nbsp;недели. Или научим собирать такой паспорт самим.</p><div class="go">Паспорт · от&nbsp;150&nbsp;000&nbsp;₽&nbsp;→</div></a>
+      <a href="#bureau"><div class="r">Архитектурное бюро <span class="t-mn">для команды</span></div><h3>Хотите внедрить ИИ в&nbsp;работу команды?</h3><p>Практикум на&nbsp;ваших живых проектах: анализ участка, концепции, визуализации, Revit, тексты.</p><div class="go">Собрать программу&nbsp;→</div></a>
+      <a href="#course-1"><div class="r">Архитектор и&nbsp;студент <span class="t-bl">старт</span></div><h3>Не&nbsp;знаете, с&nbsp;чего начать с&nbsp;ИИ?</h3><p>Курс ЮФУ за&nbsp;2,5&nbsp;недели: цифровая модель территории, ИИ-анализ и&nbsp;презентация. Опыт не&nbsp;нужен.</p><div class="go">«ИИ в&nbsp;архитектуре» · 5&nbsp;000&nbsp;₽&nbsp;→</div></a>
     </div>
   </div>
 </section>
@@ -559,34 +583,34 @@ footer.band{ padding-block:22px 30px; }
     <div>
       <div class="kick"><span class="d-only">Внедряем · скрининг для тех, кто покупает впервые</span><span class="m-only">Внедряем · скрининг</span></div>
       <h2 id="scr-h" class="display">Присмотрели участок или здание? <span class="g">Проверим до&nbsp;задатка</span></h2>
-      <p class="scr-lead"><span class="d-only">Для тех, кто вкладывается в&nbsp;недвижимость впервые, и&nbsp;для собственников, которые не&nbsp;знают, что делать с&nbsp;объектом. Разбираться в&nbsp;правилах застройки не&nbsp;нужно: <b>скажем простыми словами</b>, что там можно строить, что помешает и&nbsp;сколько разумно платить. У&nbsp;каждой цифры — источник.</span><span class="m-only">Для тех, кто покупает впервые, и&nbsp;для собственников. <b>Скажем простыми словами</b>, что там можно строить и&nbsp;сколько платить. У&nbsp;каждой цифры — источник.</span></p>
+      <p class="scr-lead"><span class="d-only">Для тех, кто вкладывается в&nbsp;недвижимость впервые, и&nbsp;для собственников, которые не&nbsp;знают, что делать с&nbsp;объектом. Разбираться в&nbsp;правилах застройки не&nbsp;нужно: <b>скажем простыми словами</b>, что там можно строить, что помешает и&nbsp;сколько разумно платить. У&nbsp;каждой цифры&nbsp;— источник.</span><span class="m-only">Для тех, кто покупает впервые, и&nbsp;для собственников. <b>Скажем простыми словами</b>, что там можно строить и&nbsp;сколько платить. У&nbsp;каждой цифры&nbsp;— источник.</span></p>
       <ol class="steps">
         <li><div><b>Адрес или кадастровый номер</b><span>Документы не&nbsp;обязательны</span></div></li>
         <li><div><b>Неделя работы</b><span>Реестры, правила застройки, цены рядом</span></div></li>
         <li><div><b>Созвон и&nbsp;памятка</b><span>Покупать, торговаться или искать другой; что запросить у&nbsp;продавца</span></div></li>
       </ol>
-      <div class="price"><b>15&nbsp;000&nbsp;₽</b><span>за&nbsp;объект, срок — неделя<em>у&nbsp;консультантов — от&nbsp;500&nbsp;000&nbsp;₽ и&nbsp;месяц</em></span></div>
+      <div class="price"><b>15&nbsp;000&nbsp;₽</b><span>за&nbsp;объект, срок&nbsp;— неделя<em>у&nbsp;консультантов&nbsp;— от&nbsp;500&nbsp;000&nbsp;₽ и&nbsp;месяц</em></span></div>
       <div class="btns">
         <a class="btn btn--solid" href="object.html#pay">Заказать скрининг <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 L13 3 M5 3 H13 V11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <a class="btn btn--line" href="object-sample.html">Смотреть образец</a>
       </div>
     </div>
     <div class="scr-r">
-      <div class="asks"><small>С&nbsp;чем приходят</small><span>«Можно&nbsp;ли поставить здесь гостевой дом?»</span><span>«Продавец просит 12&nbsp;млн — это нормально?»</span><span>«Что делать со&nbsp;зданием, которое досталось по&nbsp;наследству?»</span></div>
+      <div class="asks"><small>С&nbsp;чем приходят</small><span>«Можно&nbsp;ли поставить здесь гостевой дом?»</span><span>«Продавец просит 12&nbsp;млн&nbsp;— это нормально?»</span><span>«Что делать со&nbsp;зданием, которое досталось по&nbsp;наследству?»</span></div>
   <a class="verdict" href="object-sample.html" aria-label="Пример вердикта: открыть образец паспорта">
         <div class="vd-h"><span>Пример вердикта</span><span>объект Б3 · 2&nbsp;394,8&nbsp;м²</span></div>
-        <div class="vd-v"><small>Вердикт</small><b>Торговаться</b><p>Продавец просит около 60&nbsp;млн&nbsp;₽. Цель окупаемости достижима при&nbsp;входе до&nbsp;56,5–62,3&nbsp;млн&nbsp;₽ без ремонта.</p></div>
+        <div class="vd-v"><small>Вердикт</small><b>Торговаться</b><p>Продавец просит около 60&nbsp;млн&nbsp;₽. Цель окупаемости достижима при&nbsp;входе до&nbsp;56,5–&#8288;62,3&nbsp;млн&nbsp;₽ без ремонта.</p></div>
         <ul class="vd-l">
-          <li class="ok"><i aria-hidden="true">✓</i><span><b>Разрешено:</b> офисы, торговля, общепит, гостиница — до&nbsp;5&nbsp;этажей</span></li>
-          <li class="no"><i aria-hidden="true">✕</i><span><b>Стоп-фактор:</b> жилья в&nbsp;ПЗЗ нет, снос — только с&nbsp;согласием на&nbsp;66&nbsp;м² чужих помещений</span></li>
-          <li class="ok"><i aria-hidden="true">✓</i><span><b>Лучший сценарий:</b> сохранить и&nbsp;сдавать — 71&nbsp;% соответствия запросу</span></li>
+          <li class="ok"><i aria-hidden="true">✓</i><span><b>Разрешено:</b> офисы, торговля, общепит, гостиница&nbsp;— до&nbsp;5&nbsp;этажей</span></li>
+          <li class="no"><i aria-hidden="true">✕</i><span><b>Стоп-фактор:</b> жилья в&nbsp;ПЗЗ нет, снос&nbsp;— только с&nbsp;согласием на&nbsp;66&nbsp;м² чужих помещений</span></li>
+          <li class="ok"><i aria-hidden="true">✓</i><span><b>Лучший сценарий:</b> сохранить и&nbsp;сдавать&nbsp;— 71&nbsp;% соответствия запросу</span></li>
         </ul>
-        <div class="vd-f">Открыть образец паспорта →</div>
+        <div class="vd-f">Открыть образец паспорта&nbsp;→</div>
       </a>
     </div>
   </div>
   <div class="wrap">
-    <a class="deep" href="object-calc.html"><div><b>Девелоперам и&nbsp;опытным инвесторам — паспорт объекта</b><br><span>Рынок, 3–4 сценария, финмодель и&nbsp;предельная цена входа · 2–3 недели</span></div><em>от&nbsp;150&nbsp;000&nbsp;₽ · рассчитать →</em></a>
+    <a class="deep" href="object-calc.html"><div><b>Девелоперам и&nbsp;опытным инвесторам&nbsp;— паспорт объекта</b><br><span>Рынок, 3–&#8288;4&nbsp;сценария, финмодель и&nbsp;предельная цена входа · 2–&#8288;3&nbsp;недели</span></div><em>от&nbsp;150&nbsp;000&nbsp;₽ · рассчитать&nbsp;→</em></a>
   </div>
 </section>
 
@@ -602,25 +626,25 @@ footer.band{ padding-block:22px 30px; }
     </div>
     <div class="courses">
       <article class="course c1" id="course-1">
-        <div class="c-top"><div><small>Ступень 1 · ЮФУ</small><h3>ИИ в&nbsp;архитектуре</h3></div><div class="c-hrs"><b>22</b><span>ак. часа</span></div></div>
-        <div class="c-live"><i aria-hidden="true"></i>Группа набирается · 12 человек</div>
+        <div class="c-top"><div><small>Ступень&nbsp;1 · ЮФУ</small><h3>ИИ в&nbsp;архитектуре</h3></div><div class="c-hrs"><b>22</b><span>ак.&nbsp;часа</span></div></div>
+        <div class="c-live"><i aria-hidden="true"></i>Группа набирается · 12&nbsp;человек</div>
         <div class="ai-level" data-ai-course="archi" data-ai-theme="light"></div>
         <dl class="c-facts">
           <div class="w"><dt>Для кого</dt><dd>Студентам, архитекторам, урбанистам, дизайнерам среды, преподавателям. Опыт в&nbsp;нейросетях не&nbsp;нужен.</dd></div>
-          <div><dt>Формат</dt><dd>Онлайн · 2,5 недели</dd></div>
+          <div><dt>Формат</dt><dd>Онлайн · 2,5&nbsp;недели</dd></div>
           <div><dt>Стоимость</dt><dd>5&nbsp;000&nbsp;₽, рассрочка в&nbsp;2&nbsp;этапа</dd></div>
         </dl>
         <ol class="c-res"><li>Цифровая модель территории в&nbsp;QGIS</li><li>ИИ-анализ с&nbsp;прогнозом сценариев</li><li>Интерактивная презентация в&nbsp;Gamma</li></ol>
         <div class="btns"><a class="btn btn--solid" href="#enroll" data-pick="1">Записаться</a><a class="btn btn--line" href="archi.html">Программа</a></div>
       </article>
       <article class="course c2" id="course-2">
-        <div class="c-top"><div><small>Ступень 2 · ЮФУ</small><h3>ИИ в&nbsp;редевелопменте</h3></div><div class="c-hrs"><b>72</b><span>ак. часа</span></div></div>
-        <div class="c-live"><i aria-hidden="true"></i>Группа набирается · 10 человек</div>
+        <div class="c-top"><div><small>Ступень&nbsp;2 · ЮФУ</small><h3>ИИ в&nbsp;редевелопменте</h3></div><div class="c-hrs"><b>72</b><span>ак.&nbsp;часа</span></div></div>
+        <div class="c-live"><i aria-hidden="true"></i>Группа набирается · 10&nbsp;человек</div>
         <div class="ai-level" data-ai-course="redev" data-ai-theme="dark"></div>
         <dl class="c-facts">
-          <div class="w"><dt>Для кого</dt><dd>Архитекторам, аналитикам, девелоперам, инвесторам, собственникам — всем, кто считает деньги проекта.</dd></div>
-          <div><dt>Формат</dt><dd>Онлайн · 4,5 недели</dd></div>
-          <div><dt>Стоимость</dt><dd>18&nbsp;900&nbsp;₽, рассрочка; выпускникам ступени 1 — 14&nbsp;900&nbsp;₽</dd></div>
+          <div class="w"><dt>Для кого</dt><dd>Архитекторам, аналитикам, девелоперам, инвесторам, собственникам&nbsp;— всем, кто считает деньги проекта.</dd></div>
+          <div><dt>Формат</dt><dd>Онлайн · 4,5&nbsp;недели</dd></div>
+          <div><dt>Стоимость</dt><dd>18&nbsp;900&nbsp;₽, рассрочка; выпускникам ступени&nbsp;1&nbsp;— 14&nbsp;900&nbsp;₽</dd></div>
         </dl>
         <ol class="c-res"><li>Проект по&nbsp;реальному объекту с&nbsp;расчётами</li><li>Инвестиционный концепт-паспорт или визуальное исследование</li><li>Библиотека промптов и&nbsp;шаблонов</li></ol>
         <div class="btns"><a class="btn btn--solid" href="#enroll" data-pick="2">Записаться</a><a class="btn btn--line" href="redev.html">Программа</a></div>
@@ -628,24 +652,24 @@ footer.band{ padding-block:22px 30px; }
     </div>
 
     <div class="stud" id="students" aria-label="Слушателям">
-      <a href="archi-guide.html?from=index"><small>Слушателям · ступень 1</small><b>Пособие «ИИ в&nbsp;архитектуре»</b><span>Занятия, промпты и&nbsp;задания</span></a>
-      <a href="redev-guide.html?from=index"><small>Слушателям · ступень 2</small><b>Пособие «ИИ в&nbsp;редевелопменте»</b><span>Лекции, лонгриды и&nbsp;шаблоны</span></a>
+      <a href="archi-guide.html?from=index"><small>Слушателям · ступень&nbsp;1</small><b>Пособие «ИИ в&nbsp;архитектуре»</b><span>Занятия, промпты и&nbsp;задания</span></a>
+      <a href="redev-guide.html?from=index"><small>Слушателям · ступень&nbsp;2</small><b>Пособие «ИИ в&nbsp;редевелопменте»</b><span>Лекции, лонгриды и&nbsp;шаблоны</span></a>
       <a href="archi.html#reviews"><small>Результаты</small><b>Отзывы и&nbsp;проекты слушателей</b><span>Работы прошлых потоков</span></a>
-      <div><small>Документ</small><b>Удостоверение ЮФУ</b><span>С&nbsp;высшим образованием — удостоверение, без него — справка</span></div>
+      <div><small>Документ</small><b>Удостоверение ЮФУ</b><span>С&nbsp;высшим образованием&nbsp;— удостоверение, без него&nbsp;— справка</span></div>
     </div>
 
     <div class="enroll" id="enroll">
       <div class="enroll-l">
         <h3>Запись на&nbsp;курс <span class="g">прямо здесь</span></h3>
-        <p>Оставьте заявку — свяжемся, согласуем дату старта и&nbsp;пришлём ссылку на&nbsp;оплату.</p>
+        <p>Оставьте заявку&nbsp;— свяжемся, согласуем дату старта и&nbsp;пришлём ссылку на&nbsp;оплату.</p>
         <ul><li>Удостоверение ЮФУ</li><li>Рассрочка в&nbsp;2&nbsp;этапа</li><li>Работаете на&nbsp;своём объекте</li></ul>
       </div>
       <div>
         <form id="enrollForm" novalidate>
           <p class="pick-h" id="pick-h">Выберите курс *</p>
           <div class="pick" role="radiogroup" aria-labelledby="pick-h">
-            <label class="p1"><input type="radio" name="course" value="1" checked><small>Ступень 1 · 22 ак. часа</small><b>ИИ в&nbsp;архитектуре</b><span>5&nbsp;000&nbsp;₽</span></label>
-            <label class="p2"><input type="radio" name="course" value="2"><small>Ступень 2 · 72 ак. часа</small><b>ИИ в&nbsp;редевелопменте</b><span>18&nbsp;900&nbsp;₽</span></label>
+            <label class="p1"><input type="radio" name="course" value="1" checked><small>Ступень&nbsp;1 · 22&nbsp;ак.&nbsp;часа</small><b>ИИ в&nbsp;архитектуре</b><span>5&nbsp;000&nbsp;₽</span></label>
+            <label class="p2"><input type="radio" name="course" value="2"><small>Ступень&nbsp;2 · 72&nbsp;ак.&nbsp;часа</small><b>ИИ в&nbsp;редевелопменте</b><span>18&nbsp;900&nbsp;₽</span></label>
           </div>
           <p class="pick-now" id="pick-now" aria-live="polite"></p>
           <div class="fgrid">
@@ -661,7 +685,7 @@ footer.band{ padding-block:22px 30px; }
             <button class="btn btn--solid w" type="submit" id="e-submit">Отправить заявку</button>
           </div>
         </form>
-        <div class="msg" id="e-done" role="status"><h4>Заявка отправлена</h4><p>Свяжемся в&nbsp;ближайшее время и&nbsp;согласуем дату старта. Вопросы — в&nbsp;<a href="https://t.me/alkuleshov" target="_blank" rel="noopener">Telegram</a>.</p></div>
+        <div class="msg" id="e-done" role="status"><h4>Заявка отправлена</h4><p>Свяжемся в&nbsp;ближайшее время и&nbsp;согласуем дату старта. Вопросы&nbsp;— в&nbsp;<a href="https://t.me/alkuleshov" target="_blank" rel="noopener">Telegram</a>.</p></div>
         <div class="msg" id="e-fail" role="alert"><h4>Не&nbsp;получилось отправить</h4><p>Напишите в&nbsp;<a href="https://t.me/alkuleshov" target="_blank" rel="noopener">Telegram</a> — запишем вручную.</p></div>
       </div>
     </div>
@@ -674,15 +698,15 @@ footer.band{ padding-block:22px 30px; }
     <div>
       <div class="kick">Обучаем · корпоративный практикум</div>
       <h2 id="bureau-h" class="display">Обучение ИИ <span class="g">для проектного бюро</span></h2>
-      <p class="t">Практикум на&nbsp;живых проектах вашей команды. Онлайн — из любого города; очно — в&nbsp;Ростове-на-Дону, в&nbsp;другие города — с&nbsp;оплатой дороги и&nbsp;проживания. Соберите программу в&nbsp;конструкторе — стоимость видна сразу.</p>
+      <p class="t">Практикум на&nbsp;живых проектах вашей команды. Онлайн&nbsp;— из&nbsp;любого города; очно&nbsp;— в&nbsp;Ростове-на-Дону, в&nbsp;другие города&nbsp;— с&nbsp;оплатой дороги и&nbsp;проживания. Соберите программу в&nbsp;конструкторе&nbsp;— стоимость видна сразу.</p>
       <a class="btn" href="corp.html">Собрать программу для команды <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 L13 3 M5 3 H13 V11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     </div>
     <ul>
       <li><b>Анализ участка и&nbsp;концепции</b><span>ГИС, данные, ИИ-сценарии</span></li>
       <li><b>Визуализации и&nbsp;Revit</b><span>Нейросети в&nbsp;подаче и&nbsp;проектировании</span></li>
       <li><b>Нормы и&nbsp;тексты</b><span>Пояснительные записки, ответы заказчику</span></li>
-      <li><a href="corp/sreda"><b>Рабочая среда бюро</b><span>Пособие и&nbsp;инструменты на&nbsp;сервере бюро: ТЭП, экономика, сверка, записка →</span></a></li>
-      <li><a href="corp/agent"><b>Агент под процесс бюро</b><span>Приём ТЗ, нормоконтроль, записки — под ваш регламент →</span></a></li>
+      <li><a href="corp/sreda"><b>Рабочая среда бюро</b><span>Пособие и&nbsp;инструменты на&nbsp;сервере бюро: ТЭП, экономика, сверка, записка&nbsp;→</span></a></li>
+      <li><a href="corp/agent"><b>Агент под процесс бюро</b><span>Приём ТЗ, нормоконтроль, записки&nbsp;— под ваш регламент&nbsp;→</span></a></li>
     </ul>
   </div>
 </section>
@@ -695,9 +719,9 @@ footer.band{ padding-block:22px 30px; }
       <p class="small">Проверяем, как ИИ работает в&nbsp;архитектуре, градостроительстве и&nbsp;девелопменте, и&nbsp;публикуем то, что подтвердилось на&nbsp;практике.</p>
     </div>
     <div class="res">
-      <a class="r1" href="53.html"><small>Гайд · бесплатно</small><h3>53 способа ИИ в&nbsp;архитектуре</h3><p>Где нейросети уже экономят время архитектору: от&nbsp;анализа участка до&nbsp;подачи.</p><em>Читать гайд →</em></a>
-      <a class="r2" href="object-sample.html"><small>Методика</small><h3>Паспорт объекта: образец</h3><p>Как устроен анализ объекта: данные реестров, рынок, сценарии и&nbsp;цена входа.</p><em>Открыть образец →</em></a>
-      <a class="r3" href="https://t.me/ai2arch" target="_blank" rel="noopener"><small>Telegram-канал</small><h3>«Темно-синий»</h3><p>Открытый рабочий журнал лаборатории: проекты, методы и&nbsp;результаты слушателей.</p><em>Подписаться →</em></a>
+      <a class="r1" href="53.html"><small>Гайд · бесплатно</small><h3>53&nbsp;способа ИИ в&nbsp;архитектуре</h3><p>Где нейросети уже экономят время архитектору: от&nbsp;анализа участка до&nbsp;подачи.</p><em>Читать гайд&nbsp;→</em></a>
+      <a class="r2" href="object-sample.html"><small>Методика</small><h3>Паспорт объекта: образец</h3><p>Как устроен анализ объекта: данные реестров, рынок, сценарии и&nbsp;цена входа.</p><em>Открыть образец&nbsp;→</em></a>
+      <a class="r3" href="https://t.me/ai2arch" target="_blank" rel="noopener"><small>Telegram-канал</small><h3>«Темно-синий»</h3><p>Открытый рабочий журнал лаборатории: проекты, методы и&nbsp;результаты слушателей.</p><em>Подписаться&nbsp;→</em></a>
     </div>
     <div class="tools"><b>Работаем в:</b><span>QGIS</span><span>OpenStreetMap</span><span>НСПД</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Алиса AI</span><span>Stable Diffusion</span><span>ComfyUI</span><span>Flux</span><span>Midjourney</span><span>Gamma</span><span>Notion</span></div>
   </div>
@@ -716,7 +740,7 @@ footer.band{ padding-block:22px 30px; }
 <!-- ФИНАЛ -->
 <section class="band final" aria-labelledby="fin-h">
   <div class="wrap final-g">
-    <h2 id="fin-h" class="display">Не&nbsp;знаете, с&nbsp;чего начать? <span class="g">Напишите — подскажем</span></h2>
+    <h2 id="fin-h" class="display">Не&nbsp;знаете, с&nbsp;чего начать? <span class="g">Напишите&nbsp;— подскажем</span></h2>
     <div class="btns"><a class="btn btn--solid" href="https://t.me/alkuleshov" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a class="btn" href="#enroll">Записаться на&nbsp;курс</a></div>
   </div>
 </section>

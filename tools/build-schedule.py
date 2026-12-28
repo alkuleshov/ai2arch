@@ -130,14 +130,14 @@ CSS = """
 .rs-two>div>.rs-mod:first-child{margin-top:0}
 .rs-mod span{font-weight:600;opacity:.75;white-space:nowrap}
 .rs-list{list-style:none}
-.rs-r{display:grid;grid-template-columns:60px 34px minmax(0,1fr) 30px;gap:5px;padding:0 0 0 6px;border-bottom:1px solid #E1DDD5;font-size:11.5px;line-height:1.2;border-left:3px solid #BFD3FF;align-items:baseline}
+.rs-r{display:grid;grid-template-columns:72px 34px minmax(0,1fr) 30px;gap:5px;padding:0 0 0 6px;border-bottom:1px solid #E1DDD5;font-size:11.5px;line-height:1.2;border-left:3px solid #BFD3FF;align-items:baseline}
 .rs-r.m{border-left-color:#E8A0B4}.rs-r.s{border-left-color:#E2CFA4}
 .rs-d{font-weight:800;white-space:nowrap}.rs-t{color:#5A6070;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rs-n a{color:#0A0F1A;text-decoration:none}.rs-n a:hover{color:#1A82FF;text-decoration:underline}
 .rs-w{color:#848A9A;font-weight:700;text-align:right}
 .rs-note{color:#848A9A;font-weight:600;font-size:11px}
 .rs-pause{font-size:11px;color:#848A9A;font-weight:600;padding:1px 0 1px 9px;border-bottom:1px dashed #E1DDD5}
-.rs-end{font-size:11.5px;line-height:1.3;color:#848A9A;padding-block:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-end{font-size:11.5px;line-height:1.3;color:#848A9A;padding-block:2px 6px}
 @media (max-width:760px){.rs-two{grid-template-columns:1fr}.rs-r{grid-template-columns:70px 40px 1fr 30px}.rs-leg{margin-left:0}}
 """
 leg = ('<span class="rs-leg"><span><i style="background:#E8A0B4"></i>Встреча</span><span><i style="background:#BFD3FF"></i>Лекция</span>'
