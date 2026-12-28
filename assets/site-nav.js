@@ -56,7 +56,8 @@
       ['/corp', 'Обучение команды', 'Программы и конструктор'],
       ['/corp/sreda', 'Рабочая среда бюро', 'Пособие и инструменты · демо'],
       ['/corp/agent', 'Агент под процесс', 'Внедрение под ключ']]],
-    ['Курсы', '/#courses', [
+    ['Обучение', '/edu', [
+      ['/edu', 'Образовательный портал', 'С какого уровня начать'],
       ['/archi', 'ИИ в архитектуре', 'Ступень 1 · 5 000 ₽'],
       ['/redev', 'ИИ в редевелопменте', 'Ступень 2 · 18 900 ₽'],
       ['/archi-guide', 'Пособие ступени 1', 'Слушателям · по паролю'],
@@ -131,6 +132,46 @@
   hd.appendChild(burger);
   hd.appendChild(panel);
   if (getComputedStyle(hd).position === 'static') hd.style.position = 'relative';
+
+  /* «Вы здесь»: в каком помещении лаборатории страница и куда логично пройти дальше */
+  var ROOM = { arch: ['Архив', 'исследования и открытые материалы'], aud: ['Аудитория', 'образовательный портал лаборатории'],
+               pol: ['Полигон', 'анализ участков и зданий'], work: ['Мастерская', 'внедрение ИИ в бюро'] };
+  var NEXT = {
+    '/53': ['arch', 'Хотите отработать это на своём участке?', 'Курс «ИИ в архитектуре» ведёт от данных до презентации за 2,5 недели.', '/archi', 'Открыть курс'],
+    '/archi': ['aud', 'Хотите считать экономику проекта?', 'На второй ступени доводите реальный объект до концепции с расчётами.', '/redev', 'Вторая ступень'],
+    '/redev': ['aud', 'Объект есть, а разбирать самому некогда?', 'Сделаем анализ за вас и покажем, до какой цены он окупается.', '/object', 'Скрининг объекта'],
+    '/object': ['pol', 'Хотите научиться считать объекты сами?', 'Тот же метод разбираем на курсе «ИИ в редевелопменте».', '/redev', 'Открыть курс'],
+    '/object-sample': ['pol', 'Нужен такой же разбор вашего объекта?', 'Начните со скрининга: неделя и 15 000 ₽.', '/object', 'Заказать скрининг'],
+    '/object-calc': ['pol', 'Рано для паспорта?', 'Скрининг за 15 000 ₽ покажет, стоит ли идти дальше.', '/object', 'Скрининг объекта'],
+    '/calc': ['pol', 'Нужны цифры по реальному рынку?', 'Проверим документы, ограничения и цену входа за неделю.', '/object', 'Скрининг объекта'],
+    '/corp': ['work', 'Команда обучена. Что останется в бюро?', 'Рабочая среда: пособие с правилами и пять инструментов на вашем сервере.', '/corp/sreda', 'Рабочая среда'],
+    '/corp/sreda': ['work', 'Есть процесс, который повторяется каждый проект?', 'Его может взять на себя агент, с замером часов до и после.', '/corp/agent', 'Агент под процесс'],
+    '/corp/agent': ['work', 'Команда ещё не работает с ИИ?', 'Начните с обучения на своих проектах.', '/corp', 'Обучение команды']
+  };
+  var nx = NEXT[path.replace(/\/$/, '')], foot = document.querySelector('body > footer') || document.querySelector('footer');
+  if (nx) {
+    var st2 = document.createElement('style');
+    st2.textContent = '.sn-room{background:#F6F4F0;border-top:1.5px solid #0A0F1A;color:#0A0F1A;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif}' +
+      '.sn-room>div{max-width:1200px;margin:0 auto;padding:40px 24px;box-sizing:border-box;display:grid;gap:24px 48px}' +
+      '.sn-room .rp{display:flex;align-items:center;gap:18px;text-decoration:none!important;color:#0A0F1A!important}' +
+      '.sn-room .rp svg{flex:none;width:112px;height:76px}.sn-room .rp b{display:block;font-size:18px;font-weight:800;line-height:1.2}' +
+      '.sn-room .rp span span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:#5A6070}.sn-room .rp u{display:block;margin-top:6px;font-size:14px;font-weight:700;text-underline-offset:4px}' +
+      '.sn-room h2{margin:0!important;font-size:clamp(24px,3vw,36px)!important;font-weight:800!important;line-height:1.08!important;color:#0A0F1A!important;text-wrap:balance}' +
+      '.sn-room p{margin:8px 0 16px!important;font-size:16px!important;line-height:1.4!important;color:#5A6070!important;max-width:56ch}' +
+      '.sn-room .rb{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px!important;background:#0A0F1A!important;color:#F6F4F0!important;font-size:15px;font-weight:700;text-decoration:none!important}.sn-room .rb:hover{background:#2B4FD8!important}' +
+      '@media (min-width:900px){.sn-room>div{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}}@media print{.sn-room{display:none}}';
+    document.head.appendChild(st2);
+    var C = { arch: '#E6D9BE', aud: '#EDC3D2', pol: '#BED0EE', work: '#13234B' }, r = nx[0];
+    var fill = function (k) { return k === r ? C[k] : '#FBFAF7'; };
+    var bx = el('section', 'sn-room', '<div><div><h2></h2><p></p><a class="rb"></a></div><a class="rp" href="/lab"><svg viewBox="0 0 112 76" aria-hidden="true"><path fill="#0A0F1A" d="M0 0h112v76H0z"/>' +
+      '<path fill="' + fill('arch') + '" d="M4 4h42v24H4z"/><path fill="' + fill('aud') + '" d="M50 4h58v24H50z"/><path fill="#F6F4F0" d="M0 32h108v12H0z"/><path fill="' + fill('pol') + '" d="M4 48h58v24H4z"/><path fill="' + fill('work') + '" d="M66 48h42v24H66z"/></svg><span><b></b><span></span><u>План лаборатории</u></span></a></div>');
+    var nbs = function (t) { return t.replace(/(\d) (?=\d{3})/g, '$1\u00a0').replace(/ ₽/g, '\u00a0₽').replace(/(^| )(и|в|с|на|до|за|не|от) /g, '$1$2\u00a0'); };
+    bx.setAttribute('aria-label', 'Куда дальше');
+    bx.querySelector('h2').textContent = nbs(nx[1]); bx.querySelector('p').textContent = nbs(nx[2]);
+    var go = bx.querySelector('.rb'); go.href = nx[3]; go.textContent = nx[4];
+    bx.querySelector('.rp b').textContent = 'Вы здесь: ' + ROOM[r][0]; bx.querySelector('.rp span span').textContent = nbs(ROOM[r][1]);
+    if (foot) foot.parentNode.insertBefore(bx, foot); else document.body.appendChild(bx);
+  }
 
   /* «Наверх» — если на странице нет своей кнопки */
   if (!document.getElementById('toTop')) {
