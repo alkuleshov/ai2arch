@@ -475,12 +475,30 @@ footer.band{ padding-block:22px 30px; }
 
 /* ---------- ПЕРВЫЙ ЭКРАН, ДЕСКТОП: первый швейцарский макет (22.11) ----------
    мелкий текст в колонках, условные знаки, низкая широкая панель, слово-марка снизу */
-.marks, .word-wrap{ display:none; } .tile-courses i{ font-style:normal; }
+.marks, .word-wrap, .hero-logo, .hero-menu{ display:none; } .brand .g2{ color:var(--gray); display:block; }
+.hstud{ position:relative; }
+.hstud summary{ list-style:none; cursor:pointer; display:flex; gap:7px; align-items:baseline; font-size:13.5px; line-height:1.15; font-weight:800; letter-spacing:-0.01em; color:#2B4FD8; }
+.hstud summary::-webkit-details-marker{ display:none; }
+.hstud summary::before{ content:''; flex:none; width:8px; height:8px; border-radius:50%; background:#2B4FD8; transform:translateY(-1px); }
+.hstud summary::after{ content:'+'; margin-left:2px; font-weight:800; }
+.hstud[open] summary::after{ content:'–'; }
+.hstud-list{ position:absolute; top:calc(100% + 10px); left:0; z-index:30; width:max-content; min-width:250px; display:flex; flex-direction:column; background:#FBFAF7; border:1px solid #0A0F1A; box-shadow:0 14px 30px rgba(10,15,26,.12); }
+.hstud-list a{ display:flex; flex-direction:column; gap:2px; padding:11px 14px; font-size:14px; font-weight:800; letter-spacing:-0.01em; color:#0A0F1A; text-decoration:none; border-bottom:1px solid #E1DDD5; }
+.hstud-list a:last-child{ border-bottom:0; }
+.hstud-list a small{ font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#5A6070; }
+.hstud-list a:hover{ background:#BED0EE; text-decoration:none; }
+ .tile-courses i{ font-style:normal; }
 @media (min-width:900px){
   .hero{ display:block; padding-block:30px 0; overflow:hidden; min-height:0; }
   .hero .hero-g{ display:block; }
-  .hero .hero-l{ display:grid; grid-template-columns:auto minmax(0,1fr) max-content; gap:0 clamp(24px,4.5vw,80px); align-items:start; }
-  .hero .brand{ font-size:clamp(29px,3.5vw,46px); line-height:.95; width:10.9em; text-wrap:wrap; }
+  .hero .hero-l{ display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1.1fr) minmax(0,.62fr) minmax(0,1.16fr); grid-template-rows:auto 1fr; gap:16px 20px; align-items:start; }
+  .hero .hero-logo{ display:flex; grid-area:1/1; } .hero .hero-logo img{ width:36px; height:36px; background:#000; } .hero .hero-logo .bt{ display:block; line-height:1.05; } .hero .hero-logo b{ display:block; font-size:17px; } .hero .hero-logo small{ display:block; margin-top:3px; font-size:11px; font-weight:500; letter-spacing:-.005em; white-space:nowrap; } .hero .brand{ grid-area:2/1; } .hero .hero-lead{ grid-area:1/2/3; } .hero .hero-menu{ display:flex; grid-area:1/3/3; } .hero .proof-w{ grid-area:1/4/3; }
+  .hero-menu{ flex-direction:column; align-items:flex-start; gap:9px; padding-top:3px; padding-left:8px; }
+  .hero-menu > a{ display:flex; gap:7px; align-items:baseline; font-size:13.5px; line-height:1.15; font-weight:700; letter-spacing:-.01em; text-decoration:none; }
+  .hero-menu > a::before{ content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--ink); transform:translateY(-1px); }
+  .hero-menu > a:hover{ text-decoration:underline; text-underline-offset:3px; }
+  body.lite{ padding-top:0; } body.lite .top{ transform:translateY(-100%); visibility:hidden; transition:transform .2s, visibility .2s; } body.lite.past .top{ transform:none; visibility:visible; }
+  .hero .brand{ font-size:clamp(27px,2.95vw,42px); line-height:.95; margin-left:-1px; }
   .hero .hero-lead{ font-size:13.5px; line-height:1.3; font-weight:500; letter-spacing:-.005em; color:var(--muted); max-width:34ch; margin:3px 0 0; }
   .hero .hero-lead b{ font-weight:700; } .hero .hero-lead .nw-d, .hero .hero-lead .nw{ white-space:normal; }
   .hero .proof-w{ border:0; padding:3px 0 0; } .hero .proof-k{ display:none; }
@@ -505,6 +523,7 @@ footer.band{ padding-block:22px 30px; }
   .word-wrap{ display:block; overflow:hidden; padding-bottom:1.2vw; }
   .word{ position:relative; z-index:0; margin:-.1em 0 0; font-weight:800; letter-spacing:-.075em; line-height:.76; font-size:21.4vw; white-space:nowrap; color:var(--ink); width:max-content; }
 }
+@media (min-width:900px) and (max-width:999px){ .hero .hero-logo small{ display:none; } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -558,6 +577,13 @@ footer.band{ padding-block:22px 30px; }
   </nav>
   <a class="btn btn--solid top-cta" href="#enroll" title="Набор открыт: запись на курсы повышения квалификации ЮФУ"><i aria-hidden="true"></i><span class="d-only">Записаться на&nbsp;курс</span><span class="m-only"><span class="xs-hide">Запись на&nbsp;курс</span><span class="xs-only">Запись</span></span></a>
 </header>
+<script>
+/* На большом экране верхняя панель появляется только при прокрутке: наверху меню уже есть в первом экране */
+(function(){var b=document.body;b.classList.add('lite');function f(){b.classList.toggle('past',scrollY>220)}addEventListener('scroll',f,{passive:true});f();
+/* список «Слушателям» закрывается по клику мимо и по Esc */
+function c(){var d=document.querySelector('.hstud[open]');if(d)d.open=false}
+addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEventListener('keydown',function(e){if(e.key==='Escape')c()});})();
+</script>
 
 <main id="top">
 
@@ -565,8 +591,16 @@ footer.band{ padding-block:22px 30px; }
 <section class="band hero" aria-labelledby="h1">
   <div class="wrap hero-g">
     <div class="hero-l">
-      <h1 id="h1" class="display brand">AI2ARCH <span class="g">ИИ для архитектуры и&nbsp;недвижимости</span></h1>
+      <a class="logo hero-logo" href="#top"><img src="images/ai2arch-sign.png" alt="" width="36" height="36"><span class="bt"><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
+      <h1 id="h1" class="display brand">ИИ для архитектуры <span class="g2">и&nbsp;недвижимости</span></h1>
       <p class="hero-lead"><b>Исследовательская лаборатория.</b> Проверяем ИИ на&nbsp;реальных проектах и&nbsp;делаем из&nbsp;этого услуги: анализ объектов, обучение и&nbsp;внедрение для бюро, <span class="nw-d">курсы в&nbsp;<span class="nw">Южном федеральном университете.</span></span></p>
+      <nav class="hero-menu" aria-label="Разделы">
+        <details class="hstud"><summary>Слушателям</summary>
+          <div class="hstud-list"><a href="archi-guide.html"><small>Ступень 1</small>ИИ в&nbsp;архитектуре</a><a href="redev-guide.html"><small>Ступень 2</small>ИИ в&nbsp;редевелопменте</a></div>
+        </details>
+        <a href="#research">Исследования</a>
+        <a href="#lead-h">Руководитель</a>
+      </nav>
       <div class="proof-w"><p class="proof-k">Практический опыт лаборатории</p>
       <dl class="proof">
         <div><dt>100+</dt><dd>проектов городской среды</dd></div>
@@ -582,15 +616,15 @@ footer.band{ padding-block:22px 30px; }
       <!-- выноска разреза -->
       <svg viewBox="0 0 92 64"><path d="M60 14 L90 32 L60 50 Z" fill="#0A0F1A"/><circle cx="32" cy="32" r="28.5" fill="#F6F4F0" stroke="#0A0F1A" stroke-width="5"/><path d="M4 32 H60" stroke="#0A0F1A" stroke-width="4"/><text x="32" y="26" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="17" fill="#0A0F1A">1</text><text x="32" y="50" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="12" fill="#0A0F1A">А-01</text></svg>
     </div>
-      <a class="goto" href="#courses" aria-label="Перейти к курсам: открыт набор на 2 курса">
-      <span class="goto-cap">Набор открыт</span>
+      <a class="goto" href="#enroll" aria-label="Записаться на курс: открыт набор на 2 курса">
+      <span class="goto-cap">Записаться на&nbsp;курс</span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 L46 18 M22 16 H48 V42" fill="none" stroke="#0A0F1A" stroke-width="9" stroke-linecap="square"/></svg>
       <span class="num-badge" aria-hidden="true">2</span>
     </a>
     </div>
     <div class="panel">
       <div class="panel-in">
-        <div class="panel-bar"><a href="#students">Слушателям&nbsp;→</a><span>СНГ и&nbsp;онлайн</span></div>
+        <div class="panel-bar"><a class="m-only" href="#students">Слушателям&nbsp;→</a><span class="d-only">Услуги и&nbsp;курсы</span><span>СНГ и&nbsp;онлайн</span></div>
         <div class="tile tile--powder">
           <div class="tile-top"><span class="k">Участок или здание</span><h3>Проверить объект</h3><p class="tile-d">Узнайте до&nbsp;выхода на&nbsp;сделку возможности участка, реальную стоимость объекта, его коммерческий и&nbsp;инвестиционный потенциал</p></div>
           <div class="tile-courses">
