@@ -187,7 +187,7 @@ if (!S || !totals(S).mods){
   const pre = Math.round(T.t * D.prepay), date = new Date().toLocaleDateString('ru-RU');
   $('#back').href = Corp.builderUrl(code);
   document.title = `Программа № ${id} · AI2ARCH`;
-  const body = R.map((r, i) => `<tr><td class="n">${i+1}</td><td><b>${esc(r.name)}</b><small>${r.depth} · ${r.fmt.toLowerCase()}${r.n ? ' · ' + r.n + ' чел.' : ''}</small></td><td class="r hide">${r.hours == null ? '—' : num(r.hours) + ' ч'}</td><td class="r">${r.price == null ? 'по запросу' : rub(r.price)}</td></tr>`).join('');
+  const body = R.map((r, i) => `<tr><td class="n">${i+1}</td><td><b>${esc(r.name)}</b><small>${r.depth} · ${r.fmt.toLowerCase()}${r.n ? ' · ' + r.n + ' чел.' : ''}</small></td><td class="r hide">${r.hours == null ? '—' : num(r.hours) + ' ч'}</td><td class="r">${r.price == null ? (r.priceText || 'по запросу') : rub(r.price)}</td></tr>`).join('');
   const invoice = REQ ? `
     <div class="card dark" id="inv"><h3><span class="num">2</span>Счёт-договор и QR-код</h3>
       <p>Заполните после встречи: дни и время занятий войдут в счёт-договор. Оплата счёта — согласие с условиями, отдельный договор не нужен.</p>

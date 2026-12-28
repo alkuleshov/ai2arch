@@ -405,6 +405,8 @@ html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
 .lv h3{font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:inherit}.lv>b{font-size:16px;line-height:1.25}
 .lv p{font-size:14px;line-height:1.4;opacity:.86}.lv div{margin-top:auto;padding-top:12px;border-top:1px solid currentColor}
 .lv strong{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em}.lv span{font-size:13px;opacity:.86}
+/* обучение в городе бюро */
+.trip-r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.trip-r .seg{flex:0 1 320px}.trip-r .btn{flex:none}@media (max-width:599px){.trip-r .seg,.trip-r .btn{flex:1 1 100%}}
 /* среда и агент */
 .stay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .st{display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:22px;color:#0A0F1A}.st--b{background:#BED0EE}.st--r{background:#2B4FD8;color:#F6F4F0;scroll-margin-top:calc(var(--head) + 16px)}
@@ -482,9 +484,10 @@ html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
   <div class="bgrid">
     <div>
       <div class="params">
-        <div class="param"><label>Формат занятий</label><div class="seg" id="gFmt"></div><small id="gFmtNote">Очно&nbsp;— в&nbsp;офисе бюро, Ростов-на-Дону. В&nbsp;другие города СНГ&nbsp;— командировка за&nbsp;доплату: дорога и&nbsp;проживание</small></div>
+        <div class="param"><label>Формат занятий</label><div class="seg" id="gFmt"></div><small id="gFmtNote">Очно&nbsp;— в&nbsp;офисе бюро, Ростов-на-Дону. Возможно и&nbsp;в&nbsp;вашем городе</small></div>
         <div class="param"><label>Участников</label><div class="step" id="gN"><button type="button" data-d="-1" aria-label="Меньше">−</button><output></output><button type="button" data-d="1" aria-label="Больше">+</button></div><small id="gNNote"></small></div>
         <div class="param"><label>Сопровождение после</label><div class="step" id="gSup"><button type="button" data-d="-1" aria-label="Меньше">−</button><output></output><button type="button" data-d="1" aria-label="Больше">+</button></div><small>Чат и&nbsp;онлайн-сессия раз в&nbsp;месяц</small></div>
+        <div class="param trip" style="grid-column:1 / -1"><label>Обучение в&nbsp;вашем городе</label><div class="trip-r"><div class="seg" id="gTrip"></div><a class="btn ghost" id="askTrip" href="https://t.me/alkuleshov" target="_blank" rel="noopener">Уточнить возможность</a></div><small>Организуем обучение и&nbsp;внедрение в&nbsp;офисе бюро. Дорога и&nbsp;проживание оплачиваются дополнительно: это отдельный пункт в&nbsp;программе и&nbsp;в&nbsp;счёте-договоре</small></div>
         <div class="param" style="grid-column:1 / -1"><label>Аналитика перед обучением</label><div class="seg" id="gAudit" style="max-width:320px"></div><small id="gAuditNote"></small></div>
         <div class="param" style="grid-column:1 / -1"><label>Рабочая среда бюро</label><div class="seg" id="gEnv" style="max-width:320px"></div><small id="gEnvNote"></small></div>
       </div>
@@ -519,7 +522,7 @@ html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
     <details class="fl"><summary><i>1</i><b>Заявка</b><span>Программа из&nbsp;конструктора, сообщение или оплата</span></summary>
       <div class="fx"><p>Соберите программу и&nbsp;нажмите <strong>«Оплатить»</strong>: откроется страница с&nbsp;номером программы, составом и&nbsp;суммой. Оттуда можно скачать PDF, написать менеджеру в&nbsp;Telegram или оплатить.</p><p>Можно и&nbsp;просто прислать ссылку на&nbsp;программу или вопрос в&nbsp;Telegram.</p></div></details>
     <details class="fl"><summary><i>2</i><b>Встреча</b><span>40–&#8288;60&nbsp;минут онлайн</span></summary>
-      <div class="fx"><p>Созваниваемся онлайн&nbsp;— удобно бюро из&nbsp;любой страны СНГ. Обсуждаем бюро, софт и&nbsp;задачи, уточняем <strong>программу, смету и&nbsp;документы</strong>.</p><p class="hl"><strong>Сразу фиксируем дни и&nbsp;время занятий и&nbsp;состав команды.</strong> Всё это войдёт в&nbsp;счёт-договор, чтобы потом не&nbsp;подбирать время заново.</p></div></details>
+      <div class="fx"><p>Созваниваемся онлайн&nbsp;— удобно из&nbsp;любого города. Обсуждаем бюро, софт и&nbsp;задачи, уточняем <strong>программу, смету и&nbsp;документы</strong>.</p><p class="hl"><strong>Сразу фиксируем дни и&nbsp;время занятий и&nbsp;состав команды.</strong> Всё это войдёт в&nbsp;счёт-договор, чтобы потом не&nbsp;подбирать время заново.</p></div></details>
     <details class="fl"><summary><i>3</i><b>Оплата</b><span>Счёт-договор или QR-код</span></summary>
       <div class="fx"><p>Оплатить можно любым удобным способом: <strong>по&nbsp;счёту-договору</strong> или <strong>по&nbsp;QR-коду</strong> в&nbsp;банковском приложении&nbsp;— реквизиты и&nbsp;сумма заполнятся сами.</p><p>Оплата 100%&nbsp;— до&nbsp;первого занятия. Акт оказанных услуг вы получите после последнего занятия.</p></div></details>
     <details class="fl"><summary><i>4</i><b>Обучение</b><span>Строго по&nbsp;согласованному графику</span></summary>
@@ -537,7 +540,7 @@ html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
     <details><summary>Нужен ли опыт работы с&nbsp;нейросетями?</summary><p>Нет. Достаточно уверенно работать в&nbsp;своих программах. Модуль «Старт» готовит рабочие места: пошаговые инструкции по&nbsp;установке и&nbsp;проверка готовности до&nbsp;первого занятия.</p></details>
     <details><summary>Что нужно от&nbsp;бюро?</summary><p>Рабочие места с&nbsp;правами на&nbsp;установку программ, аккаунты в&nbsp;ИИ-сервисах (ChatGPT, Qwen или аналоги), текущий проект для практики. Для очных занятий&nbsp;— переговорная с&nbsp;экраном, для модуля визуализаций&nbsp;— компьютер с&nbsp;видеокартой NVIDIA RTX.</p></details>
     <details><summary>Чем «Обзор» отличается от&nbsp;«Практики» и&nbsp;«Внедрения»?</summary><p>«Обзор» показывает, что умеют инструменты, без практики. На&nbsp;«Практике» каждый выполняет задание на&nbsp;проекте бюро. «Внедрение» добавляет настройку под стандарты бюро: шаблоны, скрипты, чек-листы и&nbsp;разбор результатов через неделю.</p></details>
-    <details><summary>Можно&nbsp;ли учиться из&nbsp;другого города или другой страны?</summary><p>Да, обучаем и&nbsp;внедряем по&nbsp;всем странам СНГ. Онлайн-занятия идут в&nbsp;Телемосте. Очно занимаемся в&nbsp;Ростове-на-Дону, в&nbsp;другие города и&nbsp;страны СНГ приезжаем в&nbsp;командировку, и&nbsp;на&nbsp;обучение, и&nbsp;на&nbsp;внедрение. Дорога и&nbsp;проживание оплачиваются дополнительно к&nbsp;цене программы.</p></details>
+    <details><summary>Можно&nbsp;ли учиться из&nbsp;другого города или другой страны?</summary><p>Да. Онлайн-занятия идут в&nbsp;Телемосте. Очно занимаемся в&nbsp;Ростове-на-Дону, но&nbsp;можем организовать обучение и&nbsp;внедрение в&nbsp;вашем городе. Дорога и&nbsp;проживание оплачиваются дополнительно к&nbsp;цене программы.</p></details>
     <details><summary>Мы студия интерьера, а&nbsp;не&nbsp;проектное бюро. Подойдёт?</summary><p>Да. Есть готовая программа «Студия интерьера» и&nbsp;отдельные модули: бриф и&nbsp;концепция, визуализации, подача клиенту, комплектация, объект и&nbsp;подрядчики. Работаем на&nbsp;ваших объектах и&nbsp;в&nbsp;ваших шаблонах.</p></details>
     <details><summary>У&nbsp;нас свой ИИ на&nbsp;внутреннем сервере. Можно учиться на&nbsp;нём?</summary><p>Да. Модуль «ИИ в&nbsp;закрытом контуре»&nbsp;— про работу с&nbsp;локальной моделью (Qwen и&nbsp;аналоги): какие задачи ей поручать и&nbsp;как проверять ответы. Нужен ваш администратор. Подключение базы знаний, сканов и&nbsp;записей встреч оцениваем отдельно: это зависит от&nbsp;сервера.</p></details>
     <details><summary>Сколько длится обучение?</summary><p>Час занятия&nbsp;— астрономический, 60&nbsp;минут: модуль на&nbsp;3&nbsp;часа&nbsp;— это 180&nbsp;минут занятий. Обычно одно-два занятия в&nbsp;неделю. Программа из&nbsp;шести модулей занимает три-четыре недели, интенсив можно уложить в&nbsp;две. Онлайн модуль практики можно разделить на&nbsp;две встречи по&nbsp;1,5&nbsp;часа с&nbsp;заданием на&nbsp;вашем проекте между ними, цена не&nbsp;меняется.</p></details>
@@ -596,7 +599,7 @@ function renderHero(){
   $('#agentPrice0').textContent = 'от ' + rub(D.agent.price) + ' за процесс';
 }
 function renderFacts(){
-  $('#facts').innerHTML = [`${CAT.length} ${plural(CAT.length, "модуль", "модуля", "модулей")}`, '3 уровня глубины', 'СНГ: онлайн или очно', 'Выезд в ваш город — командировка за доплату', 'счёт-договор'].map(t => `<span>${t}</span>`).join('');
+  $('#facts').innerHTML = [`${CAT.length} ${plural(CAT.length, "модуль", "модуля", "модулей")}`, '3 уровня глубины', 'СНГ: онлайн или очно', 'Возможна организация обучения в вашем городе', 'счёт-договор'].map(t => `<span>${t}</span>`).join('');
 }
 const modsN = st => { const n = st.order.filter(id => st.m[id].lvl >= 0).length; return `${n} ${plural(n, 'модуль', 'модуля', 'модулей')}`; };
 function renderPrograms(){
@@ -619,12 +622,13 @@ function renderConn(){
 function renderParams(){
   const mixed = S.order.some(id => S.m[id].lvl >= 0 && S.m[id].own);
   $('#gFmt').innerHTML = FMT.map((f,i) => `<button type="button" data-gfmt="${i}" aria-pressed="${i===S.fmt}">${f}</button>`).join('');
-  $('#gFmtNote').textContent = mixed ? 'У части модулей свои настройки' : (S.fmt === 1 ? 'В офисе бюро, Ростов-на-Дону. В другие города СНГ — командировка за доплату: дорога и проживание' : 'Телемост, из любой страны СНГ');
+  $('#gFmtNote').textContent = mixed ? 'У части модулей свои настройки' : (S.fmt === 1 ? 'В офисе бюро, Ростов-на-Дону. Возможно и в вашем городе' : 'Телемост, из любого города');
   $('#gN output').textContent = `${S.n} чел.`;
   const t = tierOf(S.n); $('#gNNote').textContent = t.k === 1 ? 'Группа до 6 человек — базовая цена' : `Группа ${S.n} чел.: ×${num(t.k)} к цене (каждый человек сверх 6 — ${S.n <= 10 ? '+5%' : '+4%'} к базе)`;
   $('#gSup output').textContent = S.sup ? `${S.sup} мес.` : 'нет';
   if (D.agent && document.getElementById('agentPrice')) document.getElementById('agentPrice').textContent = 'От ' + rub(D.agent.price) + ' за процесс';
-  $('#exts').innerHTML = (D.extras || []).map(x => `<label class="ext"><input type="checkbox" data-ext="${x.id}" ${S.ext.includes(x.id) ? 'checked' : ''}><span><b>${x.name}</b><small>${x.note}</small></span><em>${x.from}</em></label>`).join('');
+  $('#exts').innerHTML = (D.extras || []).filter(x => !x.own).map(x => `<label class="ext"><input type="checkbox" data-ext="${x.id}" ${S.ext.includes(x.id) ? 'checked' : ''}><span><b>${x.name}</b><small>${x.note}</small></span><em>${x.from}</em></label>`).join('');
+  $('#gTrip').innerHTML = ['Нет', 'Да'].map((l,i) => `<button type="button" data-trip="${i}" aria-pressed="${i===(Corp.trip(S)?1:0)}">${l}</button>`).join('');
   if (D.audit){
     $('#gAudit').innerHTML = ['Нет', 'Да'].map((l,i) => `<button type="button" data-audit="${i}" aria-pressed="${i===(S.audit?1:0)}">${l}</button>`).join('');
     $('#gAuditNote').textContent = `Созвоны с руководителями и администратором, разбор процессов и программ, уточнённая программа обучения · ${rub(D.audit.price)} · засчитывается в стоимость агента`;
@@ -678,7 +682,8 @@ function renderCanvas(){
     rows.push(`<li class="cv" data-id="${id}"><button class="h" type="button" aria-label="Перетащить">⋮⋮</button><div>${k++}. ${x.name}<small>${LV[c.lvl]} · ${FMT[r.fmt].toLowerCase()} · ${r.n} чел.${r.req?'':' · '+num(r.hours)+' ч'}</small></div><span style="display:flex;align-items:center;gap:4px"><em>${r.req?'по запросу':rub(r.price)}</em><span class="ar"><button type="button" data-mv="-1" aria-label="Выше">▲</button><button type="button" data-mv="1" aria-label="Ниже">▼</button></span></span></li>`); });
   if (S.env && D.env) rows.push(`<li class="cv"><button class="h fix" type="button" tabindex="-1">+</button><div>${D.env.name}<small>под ключ, после обучения</small></div><em>${rub(D.env.price)}</em></li>`);
   if (S.sup) rows.push(`<li class="cv"><button class="h fix" type="button" tabindex="-1">+</button><div>Сопровождение<small>${S.sup} мес.</small></div><em>${rub(S.sup*D.support)}</em></li>`);
-  if (S.ext.length) rows.push(`<li class="cv"><button class="h fix" type="button" tabindex="-1">+</button><div>Отдельным предложением<small>${Corp.extras(S).map(x => x.name).join(', ')}</small></div><em>вне итога</em></li>`);
+  if (Corp.trip(S)) rows.push(`<li class="cv"><button class="h fix" type="button" tabindex="-1">+</button><div>Обучение в вашем городе<small>дорога и проживание дополнительно</small></div><em>отдельно</em></li>`);
+  if (Corp.extras(S).length) rows.push(`<li class="cv"><button class="h fix" type="button" tabindex="-1">+</button><div>Отдельным предложением<small>${Corp.extras(S).map(x => x.name).join(', ')}</small></div><em>вне итога</em></li>`);
   if (!T.mods) rows.push(`<li class="empty">Выберите программу выше или включите модули в конструкторе.</li>`);
   $('#canvas').innerHTML = rows.join('');
   $('#warn').textContent = T.req ? `Модулей с ценой по запросу: ${T.req}. В итог они не входят, цену назовём на встрече.` : '';
@@ -706,14 +711,16 @@ const sheet = open => { $('#summary').classList.toggle('open', open); $('#shade'
 document.addEventListener('click', async e => {
   const b = e.target.closest('button,a,input'); if (!b) return;
   const mod = b.closest('.mod'), id = mod && mod.dataset.id, c = id && S.m[id];
-  if (b.dataset.preset){ const env = S.env, audit = S.audit, ext = S.ext; S = b.dataset.preset === 'own' ? blank() : presetState(b.dataset.preset); S.env = env; S.audit = audit; S.ext = ext; render(); goal('corp_preset');
+  if (b.dataset.preset){ const env = S.env, audit = S.audit, ext = S.ext; S = b.dataset.preset === 'own' ? blank() : presetState(b.dataset.preset); S.env = env; S.audit = audit; S.ext = S.fmt ? ext : ext.filter(i => i !== 'trip'); render(); goal('corp_preset');
     document.getElementById('builder').scrollIntoView({behavior:'smooth'}); toast(b.dataset.preset === 'own' ? 'Включайте модули в конструкторе' : `Программа «${D.presets[b.dataset.preset].name}» загружена`); return; }
   if (b.hasAttribute('data-more') && mod){ const o = mod.classList.toggle('open'); b.textContent = o ? 'Свернуть ▴' : 'Подробнее ▾'; b.setAttribute('aria-expanded', o); return; }
   if (b.dataset.lvl !== undefined && c){ c.lvl = +b.dataset.lvl - 1; S.preset = 'own'; render(); return; }
   if (b.hasAttribute('data-own') && c){ c.own = b.checked; if (c.own){ c.fmt = S.fmt; c.n = S.n; } S.preset = 'own'; render(); return; }
   if (b.dataset.fmt !== undefined && c){ c.fmt = +b.dataset.fmt; S.preset = 'own'; render(); return; }
   if (b.dataset.n !== undefined && c){ c.n = clampN(c.n + +b.dataset.n); S.preset = 'own'; render(); return; }
-  if (b.dataset.gfmt !== undefined){ S.fmt = +b.dataset.gfmt; render(); return; }
+  if (b.dataset.gfmt !== undefined){ S.fmt = +b.dataset.gfmt; if (!S.fmt) S.ext = S.ext.filter(i => i !== 'trip'); render(); return; }
+  if (b.dataset.trip !== undefined){ const on = b.dataset.trip === '1', was = S.fmt; S.ext = S.ext.filter(i => i !== 'trip'); if (on){ S.ext = [...S.ext, 'trip']; S.fmt = 1; goal('corp_trip'); if (!was) toast('Формат занятий изменён на очный'); } render(); return; }
+  if (b.id === 'askTrip'){ goal('corp_trip_ask'); copy(`Здравствуйте! Хочу уточнить возможность обучения в нашем городе. Город: ` + (totals(S).mods ? `\nПрограмма № ${Corp.programId(Corp.encode(S))}: ${Corp.builderUrl(Corp.encode(S))}` : ''), 'Вопрос скопирован — вставьте его в сообщение'); return; }
   if (b.closest('#gN')){ S.n = clampN(S.n + +b.dataset.d); render(); return; }
   if (b.dataset.ext){ S.ext = b.checked ? [...S.ext, b.dataset.ext] : S.ext.filter(i => i !== b.dataset.ext); render(); if (b.checked) goal('corp_extra'); return; }
   if (b.dataset.audit !== undefined){ S.audit = b.dataset.audit === '1'; render(); if (S.audit) goal('corp_audit'); return; }

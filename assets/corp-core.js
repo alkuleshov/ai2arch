@@ -63,11 +63,13 @@
     });
     if (st.env && D.env) R.push({ name: D.env.name, depth: 'Под ключ', fmt: '—', n: '', hours: null, price: D.env.price, result: D.env.result });
     if (st.sup) R.push({ name: 'Сопровождение после обучения', depth: `${st.sup} мес.`, fmt: 'Онлайн', n: '', hours: null, price: st.sup * D.support, result: 'Чат и онлайн-сессия раз в месяц' });
+    if (trip(st)) R.push({ name: TRIP.name, depth: 'Доп. пункт', fmt: 'Очно', n: '', hours: null, price: null, priceText: 'отдельно', result: TRIP.result });
     return R;
   }
 
   /* отмеченные задачи вне прайса обучения: в сумму и счёт не входят */
-  const extras = st => XT.filter(x => st.ext.includes(x.id));
+  const extras = st => XT.filter(x => !x.own && st.ext.includes(x.id));
+  const TRIP = XT.find(x => x.id === 'trip'), trip = st => !!TRIP && st.ext.includes('trip');
 
   /* ---------- короткий код программы (для ссылки, PDF и Telegram) ----------
      Только символы A–Z a–z 0–9 - _, не длиннее 30 знаков. */
@@ -170,7 +172,7 @@
   function serviceTable(st) {
     const R = rows(st), T = totals(st);
     const head = ['№', 'Услуга', 'Глубина', 'Формат', 'Чел.', 'Часы', 'Сумма'].map(t => ({ text: t, bold: true, color: MUTED, fontSize: 8 }));
-    const body = [head, ...R.map((r, i) => [String(i + 1), { text: r.name, bold: true }, r.depth, r.fmt, r.n ? String(r.n) : '—', r.hours == null ? '—' : num(r.hours), { text: r.price == null ? 'по запросу' : rub(r.price), alignment: 'right', noWrap: true }])];
+    const body = [head, ...R.map((r, i) => [String(i + 1), { text: r.name, bold: true }, r.depth, r.fmt, r.n ? String(r.n) : '—', r.hours == null ? '—' : num(r.hours), { text: r.price == null ? (r.priceText || 'по запросу') : rub(r.price), alignment: 'right', noWrap: true }])];
     body.push([{ text: 'Итого', bold: true, colSpan: 5 }, {}, {}, {}, {}, { text: num(T.off + T.on), bold: true }, { text: rub(T.t), bold: true, alignment: 'right', noWrap: true }]);
     return {
       table: { headerRows: 1, widths: [14, '*', 64, 42, 26, 30, 62], body },
@@ -221,6 +223,7 @@
       ...(st.env && D.env ? [`Исполнитель настраивает рабочую среду бюро (пособие и веб-инструменты по таблице), передаёт её Заказчику не позднее 10 рабочих дней после последнего занятия и размещает на сервере или хостинге Заказчика. Сервер или хостинг и домен Заказчик заказывает и оплачивает самостоятельно, в стоимость рабочей среды они не входят. Заказчик получает бессрочную неисключительную лицензию на использование среды внутри компании, права на программный код инструментов остаются у Исполнителя. Акт по рабочей среде направляется после её передачи.`] : []),
       ...(st.audit && D.audit ? [`До начала занятий Исполнитель проводит аналитику: онлайн-созвоны с сотрудниками Заказчика и разбор предоставленных им шаблонов и стандартов. Результат — письменные рекомендации по применению ИИ и уточнённая программа занятий. Стоимость аналитики засчитывается в стоимость услуги «${D.agent.name}», если Заказчик её закажет.`] : []),
       `Занятия проводятся в дни и время: ${f.dates}. Час занятия — астрономический (60 минут). Формат и состав участников — по таблице. Изменение дат возможно по согласованию сторон.`,
+      ...(trip(st) ? [`Очные занятия проводятся в городе Заказчика. Проезд и проживание Исполнителя Заказчик оплачивает дополнительно к сумме настоящего счёта, их стоимость стороны согласуют письменно до поездки.`] : []),
       `Настоящий счёт является офертой. Оплата Заказчиком счёта означает акцепт оферты и заключение договора на изложенных условиях (п. 3 ст. 434, п. 3 ст. 438 ГК РФ).`,
       `Порядок оплаты: 100% (${rub(pre)}) — в течение 5 рабочих дней с даты счёта и до первого занятия. НДС не облагается.`,
       `Занятие переносится без доплаты, если Заказчик предупредил Исполнителя не позднее чем за 2 рабочих дня. Оплаченные и не проведённые по вине Исполнителя занятия проводятся в другие согласованные даты или их стоимость возвращается. Если Заказчик отказывается от занятий до их начала, Исполнитель возвращает стоимость непроведённых занятий за вычетом фактически понесённых расходов (ст. 782 ГК РФ).`,
@@ -257,6 +260,6 @@
     await doc.download(name);
   }
 
-  W.Corp = { D, REQ, LV, FMT, byId, CAT, isNum, rub, num, clampN, tierOf, blank, presetState, eff, cost, totals, rows, extras,
+  W.Corp = { D, REQ, LV, FMT, byId, CAT, isNum, rub, num, clampN, tierOf, blank, presetState, eff, cost, totals, rows, extras, trip,
     encode, decode, decodeLegacy, fromHash, programId, builderUrl, orderUrl, payString, qrSvg, downloadPdf, pdfLib };
 })(window);
