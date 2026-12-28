@@ -471,10 +471,12 @@ footer.band{ padding-block:22px 30px; }
 .tile-courses b{ opacity:1; }
 @media (min-width:900px) and (max-width:1023px){ .panel .tile h3{ font-size:19px; } }
 @media (min-width:900px) and (max-width:1339px){ .panel .tile-courses{ margin-inline:0; } .panel .tile-courses a{ gap:6px; } .panel .tile-courses span{ font-size:14px; letter-spacing:-.03em; } .panel .tile-courses b{ font-size:13px; } }
-@media (min-width:900px){ .hero-l{ display:grid; gap:20px; align-content:space-between; } .hero-g{ align-items:stretch; } .hero{ padding-block:28px 60px; }
-  .panel{ display:flex; } .panel-in{ flex:1; grid-template-rows:auto 1fr auto; }
+@media (min-width:900px){ .hero-l{ display:grid; gap:20px; align-content:space-between; } .hero-g{ align-items:center; } .hero{ padding-block:28px 60px; }
+  /* панель — квадрат: ширина не больше свободной высоты экрана */
+  .panel{ display:flex; box-sizing:border-box; } .panel-in{ flex:1; grid-template-rows:auto 1fr auto; }
   .proof{ grid-template-columns:repeat(3,auto); justify-content:space-between; gap:14px 16px; } .proof dt{ font-size:clamp(20px,2.2vw,30px); } .proof dd{ font-size:13px; max-width:21ch; } }
-@media (min-width:1100px){ .panel .tile h3{ font-size:clamp(25px,2.35vw,32px); } .panel .tile-d{ font-size:clamp(16px,1.45vw,19px); line-height:1.25; margin-top:10px; }  .panel .tile .live{ font-size:13px; margin-top:12px; padding:4px 10px; } .panel .tile-courses a{ padding-block:13px; } }
+/* текст панели растёт вместе с квадратом (cqw — доля его ширины) */
+@media (min-width:1100px){ .panel{ container-type:inline-size; width:min(100%, max(480px, calc(100svh - var(--topx) - 88px))); aspect-ratio:1/1; margin-inline:auto 0; } .panel .tile h3{ font-size:5cqw; } .panel .tile-d{ font-size:2.8cqw; line-height:1.25; margin-top:1.5cqw; } .panel .tile .live{ font-size:2.3cqw; margin-top:1.8cqw; padding:.6cqw 1.7cqw; } .panel .tile-courses a{ padding-block:1.9cqw 0; margin-top:1.9cqw; } .panel .tile-courses a :is(span,b){ font-size:2.6cqw; } .panel .ix-t{ font-size:3.7cqw; } .panel .ix-s{ font-size:2.2cqw; } .panel .ix{ padding-block:1.8cqw; } }
 @media (max-width:899px){ .hero-l{ display:contents; } .hero-l h1{ order:1; } .hero-l .hero-lead{ order:2; } .panel{ order:3; } .proof-w{ order:4; } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
