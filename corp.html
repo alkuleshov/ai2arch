@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Обучение ИИ для проектного бюро · AI2ARCH</title>
+<title>ИИ для проектного бюро: обучение и внедрение · AI2ARCH</title>
 <link rel="canonical" href="https://ai2arch.ru/corp">
-<meta name="description" content="Корпоративное обучение ИИ для проектных бюро: готовые программы и конструктор модулей, очно или онлайн, работа по договору.">
+<meta name="description" content="Обучение и внедрение ИИ в проектном бюро в одной программе: обзор, практика, внедрение, рабочая среда и ИИ-агент. Конструктор с ценами, СНГ и онлайн, счёт-договор.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -373,6 +373,41 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 .ext small{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:#5A6070}
 .ext em{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
 @media (max-width:560px){.ext{grid-template-columns:20px minmax(0,1fr)}.ext em{grid-column:2}}
+
+/* первый экран: панель всех возможностей, как на главной */
+.cpn{background:#0A0F1A;border-radius:22px;padding:6px;width:100%}
+.cpn-in{background:#E8E3DA;border-radius:17px;padding:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.ct{display:flex;flex-direction:column;justify-content:space-between;gap:16px;border-radius:12px;padding:16px;color:#0A0F1A;min-width:0}
+.ct--p{background:#BED0EE}.ct--r{background:#EDC3D2}
+.ct small{display:block;font-size:12px;font-weight:700;opacity:.8;margin-bottom:4px}
+.ct h3{font-size:21px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#0A0F1A}
+.ct-l a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;padding:7px 0;border-top:1px solid rgba(10,15,26,.28);color:#0A0F1A;text-decoration:none}
+.ct-l a:last-child{padding-bottom:0}.ct-l span{font-size:14px;font-weight:800}.ct-l b{font-size:13px;font-weight:700;white-space:nowrap}
+.ct-l a:hover span{text-decoration:underline;text-underline-offset:3px}
+.cx{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:10px;padding:10px 14px;text-decoration:none;color:#0A0F1A}
+.cx b{display:block;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.02em}.cx small{display:block;margin-top:3px;font-size:12px;font-weight:600;opacity:.88}
+.cx svg{flex:none;width:26px;height:26px;transition:transform .15s}.cx:hover svg{transform:translate(2px,-2px)}
+.cx--c{background:#2B4FD8;color:#F6F4F0}.cx--s{background:#E6D9BE}
+html body.dir-corp .hero .cpn a{color:#0A0F1A!important;text-decoration:none!important;border-bottom:0!important}
+html body.dir-corp .hero .cpn a.cx--c{color:#F6F4F0!important}
+html body.dir-corp .hero .cpn .ct-l a:hover span{text-decoration:underline!important}
+html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
+@media (min-width:1000px){html body.dir-corp .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px}}
+.cx .dt{font-style:normal}@media (max-width:599px){.cx .dt{display:none}}
+/* три глубины */
+.lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lv{display:flex;flex-direction:column;gap:8px;border-radius:16px;padding:20px;color:#0A0F1A}
+.lv--0{background:#FBFAF7;border:1px solid #0A0F1A}.lv--1{background:#BED0EE}.lv--2{background:#13234B;color:#F6F4F0}
+.lv i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0A0F1A;color:#F6F4F0;font:800 13px/1 "Inter Tight",Arial,sans-serif}.lv--2 i{background:#EDC3D2;color:#13234B}
+.lv h3{font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:inherit}.lv>b{font-size:16px;line-height:1.25}
+.lv p{font-size:14px;line-height:1.4;opacity:.86}.lv div{margin-top:auto;padding-top:12px;border-top:1px solid currentColor}
+.lv strong{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em}.lv span{font-size:13px;opacity:.86}
+/* среда и агент */
+.stay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st{display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:22px;color:#0A0F1A}.st--b{background:#BED0EE}.st--r{background:#EDC3D2;scroll-margin-top:calc(var(--head) + 16px)}
+.st h3{font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.st>strong{font-size:22px;letter-spacing:-.02em}.st p{font-size:15px;line-height:1.4}
+.st .cn-go{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}.st .btn.ghost{background:transparent!important}
+@media (max-width:899px){.lvs,.stay{grid-template-columns:minmax(0,1fr)}.ct{padding:11px;gap:12px}.ct h3{font-size:17px}.ct-l span{font-size:13px}.ct-l b{font-size:12px}.ct-l a{padding:6px 0}.cx{padding:8px 11px}.cx b{font-size:16px}.lv,.st{padding:16px}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -394,35 +429,35 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 <body class="dir-corp">
 <header class="hd"><div class="wrap">
   <a class="hd-back" href="./" aria-label="AI2ARCH — на главную"><img src="images/ai2arch-sign.png" width="40" height="40" alt=""><span><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
-  <nav><a href="#programs">Программы</a><a href="#connectors">Коннекторы</a><a href="#sreda">Среда</a><a href="#agent">Агенты</a><a href="#builder">Конструктор</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
+  <nav><a href="#levels">Глубина</a><a href="#programs">Программы</a><a href="#connectors">Коннекторы</a><a href="#sreda">Среда и&nbsp;агент</a><a href="#builder">Конструктор</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
   <button class="hd-btn" id="shareTop" type="button">Скопировать ссылку</button>
 </div></header>
 
 <section class="hero"><div class="wrap">
   <div>
-    <div class="kicker">Корпоративное обучение · Лаборатория проектного интеллекта</div>
-    <h1>Обучение ИИ для <em>проектного бюро</em></h1>
-    <p class="lead">Практикум на&nbsp;проектах вашей команды: анализ участка, концепции, визуализации, Revit, нормы, тексты и&nbsp;коннекторы ИИ. Для студий интерьера&nbsp;— бриф, комплектация и&nbsp;подрядчики. Выберите готовую программу или соберите свою, стоимость видна сразу.</p>
-    <p class="lead lead-s">Практикум на&nbsp;проектах вашей команды. Выберите готовую программу или соберите свою, стоимость видна сразу.</p>
-    <div class="cta"><a class="btn pri" href="#programs">Выбрать программу</a><a class="btn ghost" href="#builder">Собрать свою</a></div>
+    <div class="kicker">Услуги для бюро и&nbsp;студий · Лаборатория проектного интеллекта</div>
+    <h1>ИИ для <em>проектного бюро</em></h1>
+    <p class="lead">Обучение и&nbsp;внедрение в&nbsp;одной программе. Вы&nbsp;сами набираете, что нужно команде: где хватит обзора, где нужна практика на&nbsp;своём проекте, а&nbsp;что пора внедрить в&nbsp;ежедневную работу. Стоимость видна сразу.</p>
+    <p class="lead lead-s">Обучение и&nbsp;внедрение в&nbsp;одной программе. Набираете сами, стоимость видна сразу.</p>
+    <div class="cta"><a class="btn pri" href="#builder">Собрать программу</a><a class="btn ghost" href="#programs">Готовые программы</a></div>
     <div class="facts" id="facts"></div>
   </div>
-  <div class="hp">
-    <h3>Программы</h3>
-    <div id="heroProgs"></div>
-    <a class="hp-all" href="#programs">Состав и&nbsp;цены ↓</a>
-    <a class="hp-ask" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener">Не&nbsp;уверены, что выбрать? Разъясним лично и&nbsp;доступно&nbsp;→</a>
-  </div>
+  <div class="cpn"><div class="cpn-in" id="heroProgs"></div></div>
+</div></section>
+
+<section class="blk" id="levels"><div class="wrap">
+  <div class="sh"><div><div class="num">Как это устроено</div><h2>Вы решаете, насколько глубоко</h2></div><p>У&nbsp;каждой темы в&nbsp;конструкторе есть переключатель: обзор, практика или внедрение. Глубина для каждой темы своя. Пример&nbsp;— «<span id="lvName"></span>».</p></div>
+  <div class="lvs" id="lvs"></div>
 </div></section>
 
 <section class="blk" id="programs"><div class="wrap">
-  <div class="sh"><div><div class="num">Шаг 1</div><h2>Программы обучения</h2></div><p>Каждую программу можно взять как есть или изменить в&nbsp;конструкторе ниже.</p></div>
+  <div class="sh"><div><div class="num">Вариант 1 · взять готовую</div><h2>Готовые программы</h2></div><p>Каждую программу можно взять как есть или изменить в&nbsp;конструкторе ниже.</p></div>
   <div class="progs" id="progs"></div>
   <div class="talk"><p><strong>Не&nbsp;поняли, чем отличаются программы? Разъясним лично и&nbsp;доступно. Запишитесь на&nbsp;консультацию и&nbsp;расскажите о&nbsp;бюро.</strong></p><a class="talk-btn" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener">Записаться на&nbsp;консультацию</a></div>
 </div></section>
 
 <section class="blk" id="connectors"><div class="wrap">
-  <div class="sh"><div><div class="num">Отдельное направление</div><h2>ИИ-агент в&nbsp;ваших программах</h2></div><p>Подключаем ИИ напрямую к&nbsp;Revit, SketchUp и&nbsp;Blender: он читает модель, правит параметры и&nbsp;строит массинг по&nbsp;описанию. Можно взять отдельно от&nbsp;остальных модулей.</p></div>
+  <div class="sh"><div><div class="num">Можно добавить к&nbsp;программе или взять отдельно</div><h2>ИИ внутри Revit, SketchUp и&nbsp;Blender</h2></div><p>Подключаем ИИ напрямую к&nbsp;Revit, SketchUp и&nbsp;Blender: он читает модель, правит параметры и&nbsp;строит массинг по&nbsp;описанию. Можно взять отдельно от&nbsp;остальных модулей.</p></div>
   <div class="cns" id="cns"></div>
   <p class="cn-also"><b>Обзором</b> — AutoCAD, Archicad, Rhino и&nbsp;Grasshopper, QGIS, Twinmotion: что уже подключается и&nbsp;где ограничения. Доступ к&nbsp;Claude и&nbsp;VPN поможем настроить после оплаты.</p>
   <div class="cn-go"><button type="button" class="btn pri" id="pickConn">Собрать программу из&nbsp;коннекторов</button></div>
@@ -430,17 +465,17 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 </div></section>
 
 <section class="blk" id="sreda"><div class="wrap">
-  <div class="sh"><div><div class="num">После обучения</div><h2>Рабочая среда бюро</h2></div><p>Пособие с&nbsp;правилами и&nbsp;промптами бюро и&nbsp;пять веб-инструментов на&nbsp;сервере бюро: калькулятор ТЭП, сверка ТЗ и&nbsp;ТЭП, экономика, записка, мини-инструменты, плюс главная страница с&nbsp;информацией о&nbsp;бюро. Сервер и&nbsp;домен в&nbsp;цену не&nbsp;входят. Данные проектов остаются на&nbsp;компьютерах бюро.</p></div>
-  <div class="cn-go"><a class="btn pri" href="corp/sreda">Демо и&nbsp;цены</a><button type="button" class="btn ghost" id="addEnv">Добавить в&nbsp;программу</button></div>
-</div></section>
-
-<section class="blk" id="agent"><div class="wrap">
-  <div class="sh"><div><div class="num">Следующий шаг</div><h2>Агент под процесс бюро</h2></div><p>ИИ-агент берёт на&nbsp;себя один повторяющийся процесс: приём ТЗ, нормоконтроль, записки, ответы экспертизе. Работает по&nbsp;правилам и&nbsp;базе знаний бюро на&nbsp;подписках, которые у&nbsp;вас уже есть. <span id="agentPrice">От&nbsp;150&nbsp;000&nbsp;₽ за&nbsp;процесс</span>, срок 3–&#8288;4&nbsp;недели, замер часов до&nbsp;и&nbsp;после.</p></div>
-  <div class="cn-go"><a class="btn pri" href="corp/agent">Как это работает и&nbsp;цены</a><a class="btn ghost" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener">Записаться на&nbsp;диагностику</a></div>
+  <div class="sh"><div><div class="num">Что остаётся работать после занятий</div><h2>Рабочая среда и&nbsp;ИИ-агент</h2></div><p>Обучение даёт навык, а&nbsp;эти две услуги ставят ИИ в&nbsp;ежедневную работу бюро.</p></div>
+  <div class="stay">
+    <div class="st st--b"><h3>Рабочая среда бюро</h3><strong id="envPrice"></strong><p>Пособие с&nbsp;правилами и&nbsp;промптами бюро и&nbsp;пять веб-инструментов на&nbsp;сервере бюро: калькулятор ТЭП, сверка ТЗ и&nbsp;ТЭП, экономика, записка, мини-инструменты, плюс главная страница с&nbsp;информацией о&nbsp;бюро. Сервер и&nbsp;домен в&nbsp;цену не&nbsp;входят. Данные проектов остаются на&nbsp;компьютерах бюро.</p>
+      <div class="cn-go"><button type="button" class="btn pri" id="addEnv">Добавить в&nbsp;программу</button><a class="btn ghost" href="corp/sreda">Посмотреть демо</a></div></div>
+    <div class="st st--r" id="agent"><h3>Агент под процесс бюро</h3><strong id="agentPrice0"></strong><p>ИИ-агент берёт на&nbsp;себя один повторяющийся процесс: приём ТЗ, нормоконтроль, записки, ответы экспертизе. Работает по&nbsp;правилам и&nbsp;базе знаний бюро на&nbsp;подписках, которые у&nbsp;вас уже есть. Срок 3–&#8288;4&nbsp;недели, замер часов до&nbsp;и&nbsp;после.</p>
+      <div class="cn-go"><a class="btn pri" href="corp/agent">Как это работает</a><a class="btn ghost" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener">Записаться на&nbsp;диагностику</a></div></div>
+  </div>
 </div></section>
 
 <section class="blk" id="builder" style="padding-top:10px"><div class="wrap">
-  <div class="sh"><div><div class="num">Шаг 2</div><h2>Настройте под бюро</h2></div><p>Глубина&nbsp;— главное: «Нет» выключает модуль. Остальное можно не&nbsp;трогать.</p></div>
+  <div class="sh"><div><div class="num">Вариант 2 · собрать свою</div><h2>Конструктор программы</h2></div><p>Глубина&nbsp;— главное: «Нет» выключает модуль. Остальное можно не&nbsp;трогать.</p></div>
   <div class="bgrid">
     <div>
       <div class="params">
@@ -476,7 +511,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 </div></section>
 
 <section class="blk" id="terms"><div class="wrap">
-  <div class="sh"><div><div class="num">Шаг 3</div><h2>Как мы работаем</h2></div><p>Четыре шага от&nbsp;заявки до&nbsp;обучения. Нажмите на&nbsp;шаг, чтобы раскрыть подробности.</p></div>
+  <div class="sh"><div><div class="num">Что дальше</div><h2>Как мы работаем</h2></div><p>Четыре шага от&nbsp;заявки до&nbsp;обучения. Нажмите на&nbsp;шаг, чтобы раскрыть подробности.</p></div>
   <div class="flow">
     <details class="fl"><summary><i>1</i><b>Заявка</b><span>Программа из&nbsp;конструктора, сообщение или оплата</span></summary>
       <div class="fx"><p>Соберите программу и&nbsp;нажмите <strong>«Оплатить»</strong>: откроется страница с&nbsp;номером программы, составом и&nbsp;суммой. Оттуда можно скачать PDF, написать менеджеру в&nbsp;Telegram или оплатить.</p><p>Можно и&nbsp;просто прислать ссылку на&nbsp;программу или вопрос в&nbsp;Telegram.</p></div></details>
@@ -507,7 +542,7 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
     <h3 class="fq-h">Документы и&nbsp;оплата</h3>
     <details><summary>Можно работать по&nbsp;счёту-договору, без отдельного договора?</summary><p>Да. Мы выставляем счёт-договор (счёт-оферту): в&nbsp;нём программа, дни и&nbsp;время занятий, стоимость и&nbsp;условия. Оплата счёта означает согласие с&nbsp;условиями, и&nbsp;договор считается заключённым в&nbsp;письменной форме (п. 3&nbsp;ст. 434&nbsp;и&nbsp;п. 3&nbsp;ст. 438 ГК РФ). Если бухгалтерии бюро нужен отдельный двусторонний договор, подпишем его по&nbsp;форме бюро.</p></details>
     <details><summary>Сколько стоит добавить ещё человека?</summary><p>Базовая цена модуля рассчитана на&nbsp;группу до&nbsp;6&nbsp;человек. Каждый следующий человек с&nbsp;7-го по&nbsp;10-го&nbsp;— плюс 5% к&nbsp;цене модуля, с&nbsp;11-го по&nbsp;20-го&nbsp;— плюс 4%. Число участников можно задать отдельно для каждого модуля: например, ГИПов и&nbsp;инженеров&nbsp;— только на&nbsp;тех модулях, которые им нужны. Точная сумма считается в&nbsp;конструкторе и&nbsp;фиксируется в&nbsp;счёте-договоре.</p></details>
-    <details><summary>Можно ли взять только коннекторы ИИ к&nbsp;Revit, SketchUp и&nbsp;Blender?</summary><p>Да. Нажмите «Собрать программу из&nbsp;коннекторов» в&nbsp;разделе «ИИ-агент в&nbsp;ваших программах»: в&nbsp;конструктор добавятся основа и&nbsp;три трека&nbsp;— SketchUp, Revit, Blender. Лишнее можно выключить. Для Revit заранее проверим, подходит ли коннектор к&nbsp;вашей версии программы.</p></details>
+    <details><summary>Можно ли взять только коннекторы ИИ к&nbsp;Revit, SketchUp и&nbsp;Blender?</summary><p>Да. Нажмите «Собрать программу из&nbsp;коннекторов» в&nbsp;разделе «ИИ внутри Revit, SketchUp и&nbsp;Blender»: в&nbsp;конструктор добавятся основа и&nbsp;три трека&nbsp;— SketchUp, Revit, Blender. Лишнее можно выключить. Для Revit заранее проверим, подходит ли коннектор к&nbsp;вашей версии программы.</p></details>
     <details><summary>Как оплатить?</summary><p>Безналичным переводом с&nbsp;расчётного счёта организации или ИП: по&nbsp;реквизитам из&nbsp;счёта-договора или по&nbsp;QR-коду в&nbsp;банковском приложении. 100%&nbsp;— до&nbsp;первого занятия. Если занятия не&nbsp;состоятся по&nbsp;нашей вине или вы откажетесь до&nbsp;их начала&nbsp;— вернём стоимость непроведённых занятий. Цены НДС не&nbsp;облагается (УСН).</p></details>
     <details><summary>Какие документы получим?</summary><p>Счёт-договор&nbsp;— до&nbsp;начала обучения, акт оказанных услуг&nbsp;— после последнего занятия. Документ об&nbsp;обучении не&nbsp;выдаётся: это практикум для команды, а&nbsp;не&nbsp;программа повышения квалификации.</p></details>
     <details><summary>Получим ли мы удостоверение после курса?</summary><p>Нет, это практикум для команды, документ об&nbsp;обучении не&nbsp;выдаётся. Если нужно официальное удостоверение о&nbsp;повышении квалификации, есть два курса ЮФУ: <a href="archi.html">«ИИ в&nbsp;архитектуре»</a> и <a href="redev.html">«ИИ в&nbsp;редевелопменте»</a>. Просто оставьте заявку на&nbsp;странице курса.</p></details>
@@ -544,11 +579,18 @@ function seg(labels, cur, attr, dis, req){
   return '<div class="seg" role="group">' + labels.map((l,i) => `<button type="button" ${attr}="${i}" aria-pressed="${i===cur}" ${dis&&dis(i)?'disabled':''} class="${req&&req(i)?'req':''}">${l}</button>`).join('') + '</div>';
 }
 function renderHero(){
-  const rows = Object.keys(D.presets).map(k => {
-    const p = D.presets[k], T = totals(presetState(k));
-    return `<a class="hp-row" href="#programs"><div><b>${p.name}</b><span>${hours(T.off + T.on)} · ${T.minN === T.maxN ? 'группа ' + people(T.maxN) : `группы от ${T.minN} до ${T.maxN} человек`}</span></div><strong>${rub(T.t)}</strong></a>`;
-  }).join('');
-  $('#heroProgs').innerHTML = rows + `<a class="hp-row" href="#connectors"><div><b>Коннекторы ИИ</b><span>Revit, SketchUp, Blender</span></div><strong>от ${rub(byId.M12.price[0])}</strong></a><a class="hp-row" href="#builder"><div><b>Собрать с нуля</b><span>только нужные модули</span></div><strong>от ${rub(D.start.price)}</strong></a>`;
+  const go = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const li = (h, t, p) => `<a href="${h}"><span>${t}</span><b>${p}</b></a>`;
+  const ready = Object.keys(D.presets).map(k => li('#programs', D.presets[k].name, rub(totals(presetState(k)).t))).join('');
+  $('#heroProgs').innerHTML =
+    `<div class="ct ct--p"><div><small>Обучение</small><h3>Готовые программы</h3></div><div class="ct-l">${ready}</div></div>` +
+    `<div class="ct ct--r"><div><small>Внедрение</small><h3>ИИ в&nbsp;работе бюро</h3></div><div class="ct-l">${li('#connectors', 'Коннекторы', 'от&nbsp;' + rub(byId.M12.price[0]))}${li('#sreda', 'Рабочая среда', rub(D.env.price))}${li('#agent', 'ИИ-агент', 'от&nbsp;' + rub(D.agent.price))}</div></div>` +
+    `<a class="cx cx--c" href="#builder"><span><b>Собрать свою программу</b><small>Обучение и&nbsp;внедрение в&nbsp;одном конструкторе<i class="dt"> ·</i> от&nbsp;${rub(D.start.price)}</small></span>${go}</a>` +
+    `<a class="cx cx--s" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener"><span><b>Не&nbsp;уверены, что выбрать?</b><small>Разъясним лично и&nbsp;доступно</small></span>${go}</a>`;
+  const m = byId.M1, lv = ['Обзор', 'Практика', 'Внедрение'], sub = ['Команда видит, что умеют инструменты', 'Каждый выполняет задание на&nbsp;проекте бюро', 'Настраиваем под стандарты бюро'];
+  $('#lvName').textContent = m.name;
+  $('#lvs').innerHTML = lv.map((l, i) => `<div class="lv lv--${i}"><i>${i + 1}</i><h3>${l}</h3><b>${sub[i]}</b><p>${m.text[i]}</p><div><strong>${rub(m.price[i])}</strong><span>${String(m.hours[i]).replace('.', ',')}&nbsp;ч · группа до&nbsp;6&nbsp;человек</span></div></div>`).join('');
+  $('#agentPrice0').textContent = 'от ' + rub(D.agent.price) + ' за процесс';
 }
 function renderFacts(){
   $('#facts').innerHTML = [`${CAT.length} ${plural(CAT.length, "модуль", "модуля", "модулей")}`, '3 уровня глубины', 'СНГ: очно или онлайн', 'счёт-договор'].map(t => `<span>${t}</span>`).join('');
@@ -586,7 +628,7 @@ function renderParams(){
   }
   if (D.env){
     $('#gEnv').innerHTML = ['Нет', 'Да'].map((l,i) => `<button type="button" data-env="${i}" aria-pressed="${i===(S.env?1:0)}">${l}</button>`).join('');
-    $('#addEnv').textContent = `Добавить в программу · ${rub(D.env.price)}`;
+    $('#envPrice').textContent = rub(D.env.price);
     $('#gEnvNote').innerHTML = `Пособие и пять инструментов на сервере бюро · ${rub(D.env.price)} · сервер и домен не входят · <a href="corp/sreda">что входит</a>`;
   }
 }
