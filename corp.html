@@ -384,18 +384,19 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 .ct-l a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;padding:7px 0;border-top:1px solid rgba(10,15,26,.28);color:#0A0F1A;text-decoration:none}
 .ct-l a:last-child{padding-bottom:0}.ct-l span{font-size:14px;font-weight:800}.ct-l b{font-size:13px;font-weight:700;white-space:nowrap}
 .ct-l a:hover span{text-decoration:underline;text-underline-offset:3px}
-.cx{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:10px;padding:10px 14px;text-decoration:none;color:#0A0F1A}
+.cx{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:10px;padding:10px 14px;text-decoration:none;color:#0A0F1A}
 .cx b{display:block;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.02em}.cx small{display:block;margin-top:3px;font-size:12px;font-weight:600;opacity:.88}
 .cx svg{flex:none;width:26px;height:26px;transition:transform .15s}.cx:hover svg{transform:translate(2px,-2px)}
-.cx--c{background:#13234B;color:#F6F4F0}.cx--s{background:#E6D9BE}
+.cx--c{background:#13234B;color:#F6F4F0}.cx--s{background:#EDC3D2}
+.cx>span{flex:1;min-width:0}.cx>u{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0A0F1A;color:#F6F4F0;font-size:11px;font-weight:800;text-decoration:none}.cx--c>u{background:#EDC3D2;color:#13234B}
 html body.dir-corp .hero .cpn a{color:#0A0F1A!important;text-decoration:none!important;border-bottom:0!important}
 html body.dir-corp section.hero h1 em{color:#F6F4F0!important}
-html body.dir-corp .hero .cpn a.cx--c,html body.dir-corp .hero .cpn a.cx--c :is(b,small,i,svg){color:#EDC3D2!important}html body.dir-corp .hero .cpn a.cx--c small{opacity:1}
+html body.dir-corp .hero .cpn a.cx--c{color:#F6F4F0!important}
 html body.dir-corp .hero .cpn .ct--r .ct-l a{color:#F6F4F0!important}
 html body.dir-corp .hero .cpn .ct-l a:hover span{text-decoration:underline!important}
 html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
 @media (min-width:1000px){html body.dir-corp .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px}}
-.cx .dt{font-style:normal}@media (max-width:599px){.cx .dt{display:none}}
+.cx .dt{font-style:normal}
 /* три глубины */
 .lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .lv{display:flex;flex-direction:column;gap:8px;border-radius:16px;padding:20px;color:#0A0F1A}
@@ -406,9 +407,9 @@ html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
 .lv strong{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em}.lv span{font-size:13px;opacity:.86}
 /* среда и агент */
 .stay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.st{display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:22px;color:#0A0F1A}.st--b{background:#BED0EE}.st--r{background:#EDC3D2;scroll-margin-top:calc(var(--head) + 16px)}
+.st{display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:22px;color:#0A0F1A}.st--b{background:#BED0EE}.st--r{background:#2B4FD8;color:#F6F4F0;scroll-margin-top:calc(var(--head) + 16px)}
 .st h3{font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.st>strong{font-size:22px;letter-spacing:-.02em}.st p{font-size:15px;line-height:1.4}
-.st .cn-go{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}.st .btn.ghost{background:transparent!important}
+.st .cn-go{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}.st .btn.ghost{background:transparent!important}html body.dir-corp .st--r h3{color:#F6F4F0!important}html body.dir-corp .st--r .btn.pri{background:#F6F4F0!important;color:#0A0F1A!important;border-color:#F6F4F0!important}html body.dir-corp .st--r .btn.ghost{color:#F6F4F0!important;border-color:#F6F4F0!important}
 @media (max-width:899px){.lvs,.stay{grid-template-columns:minmax(0,1fr)}.ct{padding:11px;gap:12px}.ct h3{font-size:17px}.ct-l span{font-size:13px}.ct-l b{font-size:12px}.ct-l a{padding:6px 0}.cx{padding:8px 11px}.cx b{font-size:16px}.lv,.st{padding:16px}}
 </style>
 <!-- Yandex.Metrika counter -->
@@ -587,8 +588,8 @@ function renderHero(){
   $('#heroProgs').innerHTML =
     `<div class="ct ct--p"><div><small>Обучение</small><h3>Готовые программы</h3></div><div class="ct-l">${ready}</div></div>` +
     `<div class="ct ct--r"><div><small>Внедрение</small><h3>ИИ в&nbsp;работе бюро</h3></div><div class="ct-l">${li('#connectors', 'Коннекторы', 'от&nbsp;' + rub(byId.M12.price[0]))}${li('#sreda', 'Рабочая среда', rub(D.env.price))}${li('#agent', 'ИИ-агент', 'от&nbsp;' + rub(D.agent.price))}</div></div>` +
-    `<a class="cx cx--c" href="#builder"><span><b>Собрать свою программу</b><small>Обучение и&nbsp;внедрение в&nbsp;одном конструкторе<i class="dt"> ·</i> от&nbsp;${rub(D.start.price)}</small></span>${go}</a>` +
-    `<a class="cx cx--s" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener"><span><b>Не&nbsp;уверены, что выбрать?</b><small>Запишитесь на&nbsp;диагностический созвон</small></span>${go}</a>`;
+    `<a class="cx cx--c" href="#builder"><u>1</u><span><b>Собрать свою программу</b><small>Обучение и&nbsp;внедрение в&nbsp;одном конструкторе<i class="dt"> ·</i> от&nbsp;${rub(D.start.price)}</small></span>${go}</a>` +
+    `<a class="cx cx--s" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener"><u>2</u><span><b>Не&nbsp;уверены, что выбрать?</b><small>Запишитесь на&nbsp;диагностический созвон</small></span>${go}</a>`;
   const m = byId.M1, lv = ['Обзор', 'Практика', 'Внедрение'], sub = ['Команда видит, что умеют инструменты', 'Каждый выполняет задание на&nbsp;проекте бюро', 'Настраиваем под стандарты бюро'];
   $('#lvName').textContent = m.name;
   $('#lvs').innerHTML = lv.map((l, i) => `<div class="lv lv--${i}"><i>${i + 1}</i><h3>${l}</h3><b>${sub[i]}</b><p>${m.text[i]}</p><div><strong>${rub(m.price[i])}</strong><span>${String(m.hours[i]).replace('.', ',')}&nbsp;ч · группа до&nbsp;6&nbsp;человек</span></div></div>`).join('');
