@@ -116,4 +116,4 @@ html body.dir-passport .seg{overflow:hidden}
 html body.dir-passport .seg label{border-radius:0 !important}
 @media (min-width:900px) and (max-width:1279px){html body.dir-corp .pc .tagline{min-height:2.6em;line-height:1.3}}
 /* описание в карточке программы: общее скругление срезало первые буквы */
-html body.dir-corp .pc .who,html body.dir-corp .sum,html body:is(.dir-archi,.dir-redev) p.who,html body:is(.dir-archi,.dir-redev) .track .who{border-radius:0 !important;overflow:visible !important}
+html body.dir-corp .pc .who,html body.dir-corp .sum,html body:is(.dir-archi,.dir-redev) p.who,html body:is(.dir-archi,.dir-redev) div.who:not(.card):not(:has(img)){border-radius:0 !important;overflow:visible !important}
