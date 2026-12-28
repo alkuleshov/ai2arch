@@ -5,7 +5,7 @@
 зашифрованным (AES-GCM) и расшифровывается в браузере после ввода пароля.
 Пароль слушателя — общий пароль потока (регистр и пробелы не важны); можно задать несколько. Один ключ контента, «обёртка» ключа на каждый пароль.
 
-  GUIDE_PASS="ctx1"  python3 tools/gate/guide_gate.py lock redev-guide.html
+  GUIDE_PASS=...  python3 tools/gate/guide_gate.py lock redev-guide.html
   GUIDE_PASS=...                            python3 tools/gate/guide_gate.py open redev-guide.html > plain.html
 Добавить слушателя: open → lock с расширенным списком паролей (или GUIDE_PASS_FILE=файл, по строке).
 """

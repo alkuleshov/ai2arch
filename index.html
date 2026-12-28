@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://ai2arch.ru/">
 <meta property="og:title" content="AI2ARCH — лаборатория проектного интеллекта">
-<meta property="og:description" content="Присмотрели участок или здание? Проверим до задатка за 15 000 ₽: что там можно строить и не переплачиваете ли вы. Курсы ЮФУ по ИИ от 5 000 ₽, обучение проектных бюро.">
+<meta property="og:description" content="Присмотрели участок или здание? Узнайте до сделки возможности участка и реальную стоимость объекта, 15 000 ₽. Курсы ЮФУ по ИИ от 5 000 ₽, обучение проектных бюро.">
 <meta property="og:image" content="https://ai2arch.ru/images/og-ai2arch.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -498,7 +498,7 @@ footer.band{ padding-block:22px 30px; }
 </script>
 <script>
 // Старые ссылки вида ai2arch.ru/#qgis вели на пособие: переносим на его новый адрес
-(function(){var m={sprint:1,qgis:1,ai:1,gen:1,pres:1,neural:1,genviz:1,synth:1};var h=location.hash.slice(1);if(m[h]){location.replace('archi-guide.html?from=index#'+h);}})();
+(function(){var m={sprint:1,qgis:1,ai:1,gen:1,pres:1,neural:1,genviz:1,synth:1};var h=location.hash.slice(1);if(m[h]){location.replace('archi-guide.html#'+h);}})();
 </script>
 
 
@@ -508,15 +508,18 @@ footer.band{ padding-block:22px 30px; }
   <nav aria-label="Разделы">
     <a href="#screening">Проверить объект</a>
     <a href="#bureau">ИИ для бюро</a>
-    <a href="#research">Исследования</a>
     <div class="dd">
       <a href="#courses" aria-haspopup="true">Курсы ЮФУ <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       <div class="dd-m">
         <a href="#course-1"><b>ИИ в&nbsp;архитектуре</b><span>Ступень&nbsp;1 · 5&nbsp;000&nbsp;₽</span></a>
         <a href="#course-2"><b>ИИ в&nbsp;редевелопменте</b><span>Ступень&nbsp;2 · 18&nbsp;900&nbsp;₽</span></a>
-        <small>Уже учитесь</small>
-        <a href="archi-guide.html?from=index"><b>Пособие ступени&nbsp;1</b><span>Занятия, промпты, задания</span></a>
-        <a href="redev-guide.html?from=index"><b>Пособие ступени&nbsp;2</b><span>Лекции, лонгриды, шаблоны</span></a>
+      </div>
+    </div>
+    <div class="dd">
+      <a href="#students" aria-haspopup="true">Слушателям <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <div class="dd-m">
+        <a href="archi-guide.html"><b>ИИ в&nbsp;архитектуре</b><span>Методическое пособие</span></a>
+        <a href="redev-guide.html"><b>ИИ в&nbsp;редевелопменте</b><span>Пособие, план занятий, словарь</span></a>
       </div>
     </div>
   </nav>
@@ -541,9 +544,9 @@ footer.band{ padding-block:22px 30px; }
     </div>
     <div class="panel">
       <div class="panel-in">
-        <div class="panel-bar"><a href="#students">Уже учитесь? Пособия&nbsp;→</a><span>СНГ и&nbsp;онлайн</span></div>
+        <div class="panel-bar"><a href="#students">Слушателям&nbsp;→</a><span>СНГ и&nbsp;онлайн</span></div>
         <div class="tile tile--powder">
-          <div class="tile-top"><span class="k">Участок или здание</span><h3>Проверить объект</h3><p class="tile-d">До&nbsp;задатка узнаете, что там можно строить и&nbsp;не&nbsp;переплачиваете ли&nbsp;вы</p></div>
+          <div class="tile-top"><span class="k">Участок или здание</span><h3>Проверить объект</h3><p class="tile-d">Узнайте до&nbsp;выхода на&nbsp;сделку возможности участка, реальную стоимость объекта, его коммерческий и&nbsp;инвестиционный потенциал</p></div>
           <div class="tile-courses">
             <a href="#screening"><span>Скрининг</span><b>15&nbsp;000&nbsp;₽</b></a>
             <a href="object-calc.html"><span>Паспорт</span><b>от&nbsp;150&nbsp;000&nbsp;₽</b></a>
@@ -558,7 +561,7 @@ footer.band{ padding-block:22px 30px; }
         </div>
         <nav class="index" aria-label="Другие услуги лаборатории">
           <a class="ix ix--midnight" href="corp.html"><span class="ix-n">1</span><span class="ix-t">ИИ для проектного бюро<span class="ix-s">Обучение и&nbsp;внедрение в&nbsp;одной программе<span class="d-only"> · </span><span class="m-only"> </span>от&nbsp;87&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--sand" href="#research"><span class="ix-n">2</span><span class="ix-t">53&nbsp;способа использовать ИИ в&nbsp;архитектуре<span class="ix-s">Гайд · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--sand" href="#research"><span class="ix-n">2</span><span class="ix-t">53&nbsp;способа использовать ИИ в&nbsp;архитектуре<span class="ix-s">Гайд-исследование · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         </nav>
       </div>
     </div>
@@ -571,7 +574,7 @@ footer.band{ padding-block:22px 30px; }
   <div class="wrap scr-g">
     <div>
       <div class="kick">Проверить объект</div>
-      <h2 id="scr-h" class="display">Присмотрели участок или здание? <span class="g">Проверим до&nbsp;задатка</span></h2>
+      <h2 id="scr-h" class="display">Присмотрели участок или здание? <span class="g">Проверим до&nbsp;сделки</span></h2>
       <p class="scr-lead"><span class="d-only">Для тех, кто вкладывается в&nbsp;недвижимость впервые, и&nbsp;для собственников, которые не&nbsp;знают, что делать с&nbsp;объектом. Разбираться в&nbsp;правилах застройки не&nbsp;нужно: <b>скажем простыми словами</b>, что там можно строить, что помешает и&nbsp;сколько разумно платить. У&nbsp;каждой цифры&nbsp;— источник.</span><span class="m-only">Для тех, кто покупает впервые, и&nbsp;для собственников. <b>Скажем простыми словами</b>, что там можно строить и&nbsp;сколько платить. У&nbsp;каждой цифры&nbsp;— источник.</span></p>
       <ol class="steps">
         <li><div><b>Адрес или кадастровый номер</b><span>Документы не&nbsp;обязательны</span></div></li>
@@ -660,8 +663,8 @@ footer.band{ padding-block:22px 30px; }
     </div>
 
     <div class="stud" id="students" aria-label="Слушателям">
-      <a href="archi-guide.html?from=index"><small>Слушателям · ступень&nbsp;1</small><b>Пособие «ИИ в&nbsp;архитектуре»</b><span>Занятия, промпты и&nbsp;задания</span></a>
-      <a href="redev-guide.html?from=index"><small>Слушателям · ступень&nbsp;2</small><b>Пособие «ИИ в&nbsp;редевелопменте»</b><span>Лекции, лонгриды и&nbsp;шаблоны</span></a>
+      <a href="archi-guide.html"><small>Слушателям · ступень&nbsp;1</small><b>Пособие «ИИ в&nbsp;архитектуре»</b><span>Занятия, промпты и&nbsp;задания</span></a>
+      <a href="redev-guide.html"><small>Слушателям · ступень&nbsp;2</small><b>Пособие «ИИ в&nbsp;редевелопменте»</b><span>Лекции, лонгриды и&nbsp;шаблоны</span></a>
       <a href="archi.html#reviews"><small>Результаты</small><b>Отзывы и&nbsp;проекты слушателей</b><span>Работы прошлых потоков</span></a>
       <div><small>Документ</small><b>Удостоверение ЮФУ</b><span>С&nbsp;высшим образованием&nbsp;— удостоверение, без него&nbsp;— справка</span></div>
     </div>
@@ -708,7 +711,7 @@ footer.band{ padding-block:22px 30px; }
       <p class="small">Проверяем, как ИИ работает в&nbsp;архитектуре, градостроительстве и&nbsp;девелопменте, и&nbsp;публикуем то, что подтвердилось на&nbsp;практике.</p>
     </div>
     <div class="res">
-      <a class="r1" href="53.html"><small>Гайд · бесплатно</small><h3>53&nbsp;способа использовать ИИ в&nbsp;архитектуре</h3><p>Где нейросети уже экономят время архитектору: от&nbsp;анализа участка до&nbsp;подачи.</p><em>Читать гайд&nbsp;→</em></a>
+      <a class="r1" href="53.html"><small>Гайд-исследование · бесплатно</small><h3>53&nbsp;способа использовать ИИ в&nbsp;архитектуре</h3><p>Где нейросети уже экономят время архитектору: от&nbsp;анализа участка до&nbsp;подачи.</p><em>Читать гайд&nbsp;→</em></a>
       <a class="r2" href="object-sample.html"><small>Методика</small><h3>Паспорт объекта: образец</h3><p>Как устроен анализ объекта: данные реестров, рынок, сценарии и&nbsp;цена входа.</p><em>Открыть образец&nbsp;→</em></a>
       <a class="r3" href="https://t.me/ai2arch" target="_blank" rel="noopener"><small>Telegram-канал</small><h3>«Темно-синий»</h3><p>Открытый рабочий журнал лаборатории: проекты, методы и&nbsp;результаты слушателей.</p><em>Подписаться&nbsp;→</em></a>
     </div>

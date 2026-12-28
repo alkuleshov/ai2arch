@@ -31,7 +31,6 @@ shell = '''<body class="fs-2">
 <div class="i-app lr-app" id="iApp">
 <aside class="i-side" id="iSide">
   <div class="sd-top"><a class="sd-brand" href="index.html"><span class="sd-logo"><img src="images/ai2arch-sign.png" alt="" width="26" height="26"></span><span class="sd-bt"><b>AI2ARCH</b><small>{{COURSE_SUB}}</small></span></a></div>
-  <div class="sd-course">{{COURSE_SWITCH}}</div>
   <header class="lr-head" id="lrHead">
     <a class="lr-back" href="{{BACK_HREF}}">{{BACK_LABEL}}</a>
     <button id="termsBtn" type="button">Термины</button>
@@ -46,7 +45,7 @@ shell = '''<body class="fs-2">
   <nav class="sd-nav lr-toc" id="lrToc" aria-label="Содержание урока">
     <div class="toc-top"><b>Содержание</b><button id="tocClose" type="button" aria-label="Закрыть">×</button></div>
     <a class="toc-home" href="{{BACK_HREF}}"><span>←</span><b>{{BACK_LABEL_PLAIN}}</b></a>
-    <a href="redev-schedule.html"><span>·</span><b>Расписание</b></a>
+    <a href="redev-schedule.html"><span>·</span><b>План занятий</b></a>
     <a href="redev-glossary.html"><span>·</span><b>Словарь терминов</b></a>
     <div class="sd-gap"></div>
     {{TOC}}
@@ -59,7 +58,7 @@ shell = '''<body class="fs-2">
 </aside>
 <div class="i-main" id="iMain">
   <div class="i-cover"><header class="i-band i-head"><div class="i-grid"><div class="i-display i-brand">AI2<span class="g">ARCH</span></div>
-  <div class="i-head-text"><p class="i-small"><b>{{KICKER}}</b><br>ААИ ЮФУ · Ростов-на-Дону</p><div class="i-course">{{COURSE_SWITCH}}</div></div></div></header>
+  <div class="i-head-text"><p class="i-small"><b>{{KICKER}}</b><br>ААИ ЮФУ · Ростов-на-Дону</p></div></div></header>
   <section class="i-band i-title-band" id="top"><h1 class="i-display i-h1">{{HERO_H1}}</h1>
     <p class="i-lead">{{INTRO}}</p>
     <div class="lr-meta"><span>{{TOTAL}} слайдов</span><span>{{READ_TIME}} мин чтения</span><span>{{WORDS}} слов</span></div>

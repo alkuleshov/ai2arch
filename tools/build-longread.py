@@ -627,7 +627,6 @@ def build(key='2.2'):
     ht=CFG['hero_title'].split(' ',1)
     h1=esc(ht[0])+(f'<span class="g">{esc(ht[1])}</span>' if len(ht)>1 else '')
     out=(out.replace('{{HERO_H1}}',h1).replace('{{COURSE_SUB}}','Редевелопмент · методическое пособие')
-         .replace('{{COURSE_SWITCH}}','<a class="on" href="redev-guide.html">Редевелопмент</a><a href="archi-guide.html">Архитектура</a>')
          .replace('{{BACK_LABEL_PLAIN}}',CFG['back_label'].lstrip('← ').strip()+' в пособии'))
     OUT.write_text(out,encoding='utf-8')
     print(f'{OUT.name}: {words} слов, {minutes} мин, {len(body_html)} байт')

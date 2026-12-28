@@ -4,7 +4,7 @@ import html
 
 esc = html.escape
 NOTION = 'https://fortune-swing-02e.notion.site/41112bb3b5cd81839661da69963a035b?source=copy_link'
-PAGES = [('guide', 'redev-guide.html', 'Пособие'), ('schedule', 'redev-schedule.html', 'Расписание'),
+PAGES = [('guide', 'redev-guide.html', 'Пособие'), ('schedule', 'redev-schedule.html', 'План занятий'),
          ('glossary', 'redev-glossary.html', 'Словарь')]
 
 JS = r'''<script>
@@ -33,7 +33,7 @@ JS = r'''<script>
 
 def page(key, title, desc, sub, sections, main_html, head_extra='', script=''):
     """key — guide|schedule|glossary; sections — [(id, номер, название, справа)] для меню этой страницы."""
-    nav = []
+    nav = ['<a href="index.html"><span>←</span><b>На&nbsp;главную</b></a><a href="redev.html"><span>←</span><b>Страница курса</b></a><div class="sd-gap"></div>']
     for k, href, name in PAGES:
         cls = ' class="is-cur"' if k == key else ''
         nav.append(f'<a{cls} href="{href}"><span>·</span><b>{esc(name)}</b></a>')
@@ -61,6 +61,7 @@ def page(key, title, desc, sub, sections, main_html, head_extra='', script=''):
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="isp-shell.css">
+<link rel="stylesheet" href="/assets/polish.css">
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html{{background:#F6F4F0}}body{{background:#F6F4F0;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;color:#0A0F1A}}a{{color:inherit}}{head_extra}</style>
 </head>
 <body>
@@ -68,11 +69,10 @@ def page(key, title, desc, sub, sections, main_html, head_extra='', script=''):
 <div class="i-app" id="iApp">
 <div class="i-topbar"><a class="i-home" href="index.html" aria-label="На главную" title="На главную"><img src="images/ai2arch-sign.png" alt="" width="26" height="26"></a><select class="i-sel" id="iSelM" aria-label="Страница">{opts_p}</select><select class="i-sel" id="iSelL" aria-label="Раздел">{opts_s}</select></div>
 <aside class="i-side" id="iSide"><div class="sd-top"><a class="sd-brand" href="index.html"><span class="sd-logo"><img src="images/ai2arch-sign.png" alt="" width="26" height="26"></span><span class="sd-bt"><b>AI2ARCH</b><small>{esc(sub)}</small></span></a></div>
-<div class="sd-course"><a class="on" href="redev-guide.html">Редевелопмент</a><a href="archi-guide.html">Архитектура</a></div>
 <nav class="sd-nav" id="sdNav">{''.join(nav)}</nav><a class="sd-tg" href="https://t.me/alkuleshov" target="_blank" rel="noopener">Вопросы: @alkuleshov</a></aside>
 <div class="i-main" id="iMain">
 <div class="i-cover"><header class="i-band i-head"><div class="i-grid"><div class="i-display i-brand">AI2<span class="g">ARCH</span></div>
-<div class="i-head-text"><p class="i-small"><b>Курс дополнительного образования</b><br>ААИ ЮФУ · Ростов-на-Дону</p><div class="i-course"><a class="on" href="redev-guide.html">Редевелопмент</a><a href="archi-guide.html">Архитектура</a></div></div></div></header>
+<div class="i-head-text"><p class="i-small"><b>Курс дополнительного образования</b><br>ААИ ЮФУ · Ростов-на-Дону</p></div></div></header>
 {cover}</div>
 {rest}
 <footer class="i-band i-foot i-grid"><div class="i-foot-a"><p>AI2ARCH · 2026</p><p class="i-small" style="margin-top:4px">Лаборатория проектного интеллекта</p></div>

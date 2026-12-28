@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Расписание потока в стиле ISP: tools/schedule-rows.json → redev-schedule.html.
+"""План занятий в стиле ISP: tools/schedule-rows.json → redev-schedule.html.
+Пока поток не идёт, DATES = False: без дат, времени и календаря. Для нового потока: новые даты в JSON и DATES = True.
 Строки расписания правятся в JSON (поле cells: дата, время, тема, лектор), затем: python3 tools/build-schedule.py"""
 import json, re, sys, pathlib
 from bs4 import BeautifulSoup
@@ -7,6 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from isp_shell import page, esc
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATES = False
 D = json.load(open(ROOT / 'tools' / 'schedule-rows.json', encoding='utf-8'))
 
 def text(h):
@@ -63,7 +65,16 @@ for n, g in enumerate(groups):
             body.append(row(v))
     if body: bands.append('<div class="i-band i-wrap"><ul class="i-sch">' + ''.join(body) + '</ul></div>')
 
-cal = D['cal'].replace('section-end-btn primary', 'i-btn')
+cal = D['cal'].replace('section-end-btn primary', 'i-btn') if DATES else ''
+
+if not DATES:
+    HOURS = {'Вводный модуль': '6 ч', 'Модуль 1': '16 ч', 'Модуль 2': '20 ч', 'Модуль 3': '12 ч', 'Модуль 4': '14 ч'}
+    merged = []
+    for g in groups:
+        g['items'] = [x for x in g['items'] if x[0] != 'pause']
+        if merged and merged[-1]['name'] == g['name']: merged[-1]['items'] += g['items']; continue
+        g['note'] = ''; g['dates'] = HOURS[g['name'].split(' · ')[0]]; merged.append(g)
+    groups = merged
 
 # ---------- расписание: целиком на одном экране, две колонки ----------
 WHO = {'Кулешов': 'К', 'Петренко': 'П'}
@@ -93,6 +104,12 @@ def srow(r):
             note = tm.replace('сделать до ', 'до ').replace('Лекции', 'Л.')
             tm = ''
             if note.startswith('до '): tt = tt.replace('</a>', f' <small class="rs-note">({esc(note)})</small></a>') if href else tt.replace('</span>', f' <small class="rs-note">({esc(note)})</small></span>')
+    if not DATES:
+        if not d.startswith('до '):
+            m = re.search(r' <small class="rs-note">\((до .*?)\)</small>', tt)
+            d = m.group(1) if m else {'m': 'Встреча', 'l': 'Лекция', 's': 'Самост.'}[k]
+            if m: tt = tt.replace(m.group(0), '')
+        return f'<li class="rs-r {k}"><span class="rs-d">{esc(d)}</span><span class="rs-n">{tt}</span><span class="rs-w">{esc(short_who(who))}</span></li>'
     return f'<li class="rs-r {k}"><span class="rs-d">{esc(d)}</span><span class="rs-t">{esc(tm)}</span><span class="rs-n">{tt}</span><span class="rs-w">{esc(short_who(who))}</span></li>'
 
 def block(g, n):
@@ -142,14 +159,16 @@ CSS = """
 """
 leg = ('<span class="rs-leg"><span><i style="background:#E8A0B4"></i>Встреча</span><span><i style="background:#BFD3FF"></i>Лекция</span>'
        '<span><i style="background:#E2CFA4"></i>Самостоятельно</span><span>К — Кулешов, П — Петренко</span></span>')
-sections = [('s-cal', '—', 'Календарь потока', '')]
+sections = [('s-cal', '—', 'Календарь потока', '')] if DATES else []
 for n, g in enumerate(groups):
     kick, _, rest = g['name'].partition(' · ')
     num = 'М0' if kick.startswith('Вводный') else ('М' + kick.split()[-1] if kick.startswith('Модуль') else '·')
     sections.append((f's-m{n}', num, (rest or g['name']) + (f' ({g["note"]})' if g['note'] else ''), g['dates']))
-main = f"""<section class="i-band i-title-band"><div class="rs-head"><h1 class="i-display i-h1">Расписание<span class="g"> потока</span></h1><div class="rs-bar" id="s-cal">{cal}{leg}</div></div><p class="i-lead">{D["lead"]}</p></section>
+END = 'Все встречи — созвоны в чате потока в Яндекс Телемост. Время московское. Нашли неточность в датах — напишите в чат потока.' if DATES else 'Встречи и лекции проходят онлайн, созвоном в чате потока в Яндекс Телемосте. Дни и время назначаются с набором группы.'
+if not DATES: CSS += '.rs-r{grid-template-columns:66px minmax(0,1fr) 30px!important;padding-block:3px!important;font-size:13px!important}.rs-mod{padding:4px 8px!important;margin-top:10px!important;font-size:13px!important}.rs-end{font-size:12.5px!important;padding-block:10px!important}'
+main = f"""<section class="i-band i-title-band"><div class="rs-head"><h1 class="i-display i-h1">{"Расписание" if DATES else "План"}<span class="g">{" потока" if DATES else " занятий"}</span></h1><div class="rs-bar" id="s-cal">{cal}{leg}</div></div><p class="i-lead">{D["lead"] if DATES else ""}</p></section>
 <div class="i-band i-wrap rs-two"><div>{colA}</div><div>{colB}</div></div>
-<div class="i-band i-wrap rs-end">Все встречи — созвоны в чате потока в Яндекс Телемост. Время московское. Нашли неточность в датах — напишите в чат потока.</div>"""
+<div class="i-band i-wrap rs-end">{END}</div>"""
 script = """<script>
 (function () {
   var copy = document.getElementById('calCopy');
@@ -160,8 +179,8 @@ script = """<script>
   });
 })();
 </script>"""
-html_out = page('schedule', 'Расписание потока · ИИ в редевелопменте · AI2ARCH',
-                'Расписание встреч, лекций и самостоятельной работы потока курса «ИИ в редевелопменте».',
+html_out = page('schedule', ('Расписание потока' if DATES else 'План занятий') + ' · ИИ в редевелопменте · AI2ARCH',
+                'Порядок встреч, лекций и самостоятельной работы курса «ИИ в редевелопменте».',
                 'ИИ в редевелопменте', sections, main, head_extra=CSS, script=script)
 (ROOT / 'redev-schedule.html').write_text(html_out, encoding='utf-8')
 print('ok', len(groups), 'групп, колонки:', cut, len(groups) - cut)
