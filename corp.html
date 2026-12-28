@@ -390,8 +390,8 @@ a[class*="btn"]:focus-visible,button[class*="btn"]:focus-visible{outline-offset:
 .cx--c{background:#13234B;color:#F6F4F0}.cx--s{background:#E6D9BE}
 html body.dir-corp .hero .cpn a{color:#0A0F1A!important;text-decoration:none!important;border-bottom:0!important}
 html body.dir-corp section.hero h1 em{color:#F6F4F0!important}
-html body.dir-corp .hero .cpn a.cx--c b{color:#EDC3D2!important}
-html body.dir-corp .hero .cpn :is(a.cx--c,.ct--r .ct-l a){color:#F6F4F0!important}
+html body.dir-corp .hero .cpn a.cx--c,html body.dir-corp .hero .cpn a.cx--c :is(b,small,i,svg){color:#EDC3D2!important}html body.dir-corp .hero .cpn a.cx--c small{opacity:1}
+html body.dir-corp .hero .cpn .ct--r .ct-l a{color:#F6F4F0!important}
 html body.dir-corp .hero .cpn .ct-l a:hover span{text-decoration:underline!important}
 html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
 @media (min-width:1000px){html body.dir-corp .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px}}
@@ -481,7 +481,7 @@ html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
   <div class="bgrid">
     <div>
       <div class="params">
-        <div class="param"><label>Формат занятий</label><div class="seg" id="gFmt"></div><small id="gFmtNote">Очно&nbsp;— в&nbsp;офисе бюро, Ростов-на-Дону. В&nbsp;другие города СНГ&nbsp;— с&nbsp;оплатой дороги</small></div>
+        <div class="param"><label>Формат занятий</label><div class="seg" id="gFmt"></div><small id="gFmtNote">Очно&nbsp;— в&nbsp;офисе бюро, Ростов-на-Дону. В&nbsp;другие города СНГ&nbsp;— командировка за&nbsp;доплату: дорога и&nbsp;проживание</small></div>
         <div class="param"><label>Участников</label><div class="step" id="gN"><button type="button" data-d="-1" aria-label="Меньше">−</button><output></output><button type="button" data-d="1" aria-label="Больше">+</button></div><small id="gNNote"></small></div>
         <div class="param"><label>Сопровождение после</label><div class="step" id="gSup"><button type="button" data-d="-1" aria-label="Меньше">−</button><output></output><button type="button" data-d="1" aria-label="Больше">+</button></div><small>Чат и&nbsp;онлайн-сессия раз в&nbsp;месяц</small></div>
         <div class="param" style="grid-column:1 / -1"><label>Аналитика перед обучением</label><div class="seg" id="gAudit" style="max-width:320px"></div><small id="gAuditNote"></small></div>
@@ -536,7 +536,7 @@ html body.dir-corp .cpn .cx:hover{filter:brightness(.95)}
     <details><summary>Нужен ли опыт работы с&nbsp;нейросетями?</summary><p>Нет. Достаточно уверенно работать в&nbsp;своих программах. Модуль «Старт» готовит рабочие места: пошаговые инструкции по&nbsp;установке и&nbsp;проверка готовности до&nbsp;первого занятия.</p></details>
     <details><summary>Что нужно от&nbsp;бюро?</summary><p>Рабочие места с&nbsp;правами на&nbsp;установку программ, аккаунты в&nbsp;ИИ-сервисах (ChatGPT, Qwen или аналоги), текущий проект для практики. Для очных занятий&nbsp;— переговорная с&nbsp;экраном, для модуля визуализаций&nbsp;— компьютер с&nbsp;видеокартой NVIDIA RTX.</p></details>
     <details><summary>Чем «Обзор» отличается от&nbsp;«Практики» и&nbsp;«Внедрения»?</summary><p>«Обзор» показывает, что умеют инструменты, без практики. На&nbsp;«Практике» каждый выполняет задание на&nbsp;проекте бюро. «Внедрение» добавляет настройку под стандарты бюро: шаблоны, скрипты, чек-листы и&nbsp;разбор результатов через неделю.</p></details>
-    <details><summary>Можно&nbsp;ли учиться из&nbsp;другого города или другой страны?</summary><p>Да, обучаем и&nbsp;внедряем по&nbsp;всем странам СНГ. Онлайн-занятия идут в&nbsp;Телемосте. Очно занимаемся в&nbsp;Ростове-на-Дону, в&nbsp;другие города и&nbsp;страны СНГ приезжаем с&nbsp;оплатой дороги и&nbsp;проживания.</p></details>
+    <details><summary>Можно&nbsp;ли учиться из&nbsp;другого города или другой страны?</summary><p>Да, обучаем и&nbsp;внедряем по&nbsp;всем странам СНГ. Онлайн-занятия идут в&nbsp;Телемосте. Очно занимаемся в&nbsp;Ростове-на-Дону, в&nbsp;другие города и&nbsp;страны СНГ приезжаем в&nbsp;командировку, и&nbsp;на&nbsp;обучение, и&nbsp;на&nbsp;внедрение. Дорога и&nbsp;проживание оплачиваются дополнительно к&nbsp;цене программы.</p></details>
     <details><summary>Мы студия интерьера, а&nbsp;не&nbsp;проектное бюро. Подойдёт?</summary><p>Да. Есть готовая программа «Студия интерьера» и&nbsp;отдельные модули: бриф и&nbsp;концепция, визуализации, подача клиенту, комплектация, объект и&nbsp;подрядчики. Работаем на&nbsp;ваших объектах и&nbsp;в&nbsp;ваших шаблонах.</p></details>
     <details><summary>У&nbsp;нас свой ИИ на&nbsp;внутреннем сервере. Можно учиться на&nbsp;нём?</summary><p>Да. Модуль «ИИ в&nbsp;закрытом контуре»&nbsp;— про работу с&nbsp;локальной моделью (Qwen и&nbsp;аналоги): какие задачи ей поручать и&nbsp;как проверять ответы. Нужен ваш администратор. Подключение базы знаний, сканов и&nbsp;записей встреч оцениваем отдельно: это зависит от&nbsp;сервера.</p></details>
     <details><summary>Сколько длится обучение?</summary><p>Час занятия&nbsp;— астрономический, 60&nbsp;минут: модуль на&nbsp;3&nbsp;часа&nbsp;— это 180&nbsp;минут занятий. Обычно одно-два занятия в&nbsp;неделю. Программа из&nbsp;шести модулей занимает три-четыре недели, интенсив можно уложить в&nbsp;две. Онлайн модуль практики можно разделить на&nbsp;две встречи по&nbsp;1,5&nbsp;часа с&nbsp;заданием на&nbsp;вашем проекте между ними, цена не&nbsp;меняется.</p></details>
@@ -595,7 +595,7 @@ function renderHero(){
   $('#agentPrice0').textContent = 'от ' + rub(D.agent.price) + ' за процесс';
 }
 function renderFacts(){
-  $('#facts').innerHTML = [`${CAT.length} ${plural(CAT.length, "модуль", "модуля", "модулей")}`, '3 уровня глубины', 'СНГ: очно или онлайн', 'счёт-договор'].map(t => `<span>${t}</span>`).join('');
+  $('#facts').innerHTML = [`${CAT.length} ${plural(CAT.length, "модуль", "модуля", "модулей")}`, '3 уровня глубины', 'СНГ: онлайн или очно', 'Выезд в ваш город — командировка за доплату', 'счёт-договор'].map(t => `<span>${t}</span>`).join('');
 }
 const modsN = st => { const n = st.order.filter(id => st.m[id].lvl >= 0).length; return `${n} ${plural(n, 'модуль', 'модуля', 'модулей')}`; };
 function renderPrograms(){
@@ -618,7 +618,7 @@ function renderConn(){
 function renderParams(){
   const mixed = S.order.some(id => S.m[id].lvl >= 0 && S.m[id].own);
   $('#gFmt').innerHTML = FMT.map((f,i) => `<button type="button" data-gfmt="${i}" aria-pressed="${i===S.fmt}">${f}</button>`).join('');
-  $('#gFmtNote').textContent = mixed ? 'У части модулей свои настройки' : (S.fmt === 1 ? 'В офисе бюро, Ростов-на-Дону. В другие города СНГ — с оплатой дороги' : 'Телемост, из любой страны СНГ');
+  $('#gFmtNote').textContent = mixed ? 'У части модулей свои настройки' : (S.fmt === 1 ? 'В офисе бюро, Ростов-на-Дону. В другие города СНГ — командировка за доплату: дорога и проживание' : 'Телемост, из любой страны СНГ');
   $('#gN output').textContent = `${S.n} чел.`;
   const t = tierOf(S.n); $('#gNNote').textContent = t.k === 1 ? 'Группа до 6 человек — базовая цена' : `Группа ${S.n} чел.: ×${num(t.k)} к цене (каждый человек сверх 6 — ${S.n <= 10 ? '+5%' : '+4%'} к базе)`;
   $('#gSup output').textContent = S.sup ? `${S.sup} мес.` : 'нет';
