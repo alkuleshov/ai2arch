@@ -534,6 +534,8 @@ footer.band{ padding-block:22px 30px; }
 }
 /* заголовки разделов на десктопе: в масштабе первого экрана */
 @media (min-width:900px){ .sec-h h2, .scr h2, .bureau h2, .final h2{ font-size:clamp(36px,3.6vw,46px); line-height:.96; } .lead-g h2{ font-size:clamp(30px,2.9vw,38px); } }
+.hstud-list p{ margin:0; padding:12px 14px 10px; font-size:14px; font-weight:800; letter-spacing:-.01em; border-bottom:1px solid #0A0F1A; } .hstud-list p span{ display:block; margin-top:2px; font-size:12px; font-weight:500; color:var(--muted); letter-spacing:0; }
+.dd-t{ margin:0; padding:12px 16px 2px; font-size:12px; font-weight:600; color:var(--muted); }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -580,8 +582,9 @@ footer.band{ padding-block:22px 30px; }
     <div class="dd">
       <a href="#students" aria-haspopup="true">Слушателям <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       <div class="dd-m">
-        <a href="archi-guide.html"><b>ИИ в&nbsp;архитектуре</b><span>Методическое пособие</span></a>
-        <a href="redev-guide.html"><b>ИИ в&nbsp;редевелопменте</b><span>Пособие, план занятий, словарь</span></a>
+        <p class="dd-t">Методические пособия</p>
+        <a href="archi-guide.html"><b>ИИ в&nbsp;архитектуре</b><span>Занятия, промпты и&nbsp;задания</span></a>
+        <a href="redev-guide.html"><b>ИИ в&nbsp;редевелопменте</b><span>Лекции, лонгриды и&nbsp;шаблоны</span></a>
       </div>
     </div>
   </nav>
@@ -604,11 +607,11 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
       <h1 id="h1" class="display brand"><span class="w">AI2ARCH </span>ИИ для архитектуры <span class="g2">и&nbsp;недвижимости</span></h1>
       <p class="hero-lead"><b>Исследовательская лаборатория.</b> Проверяем ИИ на&nbsp;реальных проектах, делаем из&nbsp;этого продукты и&nbsp;оказываем услуги по&nbsp;обучению и&nbsp;внедрению.</p>
       <nav class="hero-menu" aria-label="Разделы">
-        <details class="hstud"><summary>Слушателям курсов</summary>
-          <div class="hstud-list"><a href="archi-guide.html"><small>Ступень 1</small>ИИ в&nbsp;архитектуре</a><a href="redev-guide.html"><small>Ступень 2</small>ИИ в&nbsp;редевелопменте</a></div>
+        <details class="hstud"><summary>Слушателям</summary>
+          <div class="hstud-list"><p>Методические пособия<span>Выберите свой курс</span></p><a href="archi-guide.html"><small>Ступень 1</small>ИИ в&nbsp;архитектуре</a><a href="redev-guide.html"><small>Ступень 2</small>ИИ в&nbsp;редевелопменте</a></div>
         </details>
         <a href="#research">Исследования</a>
-        <a href="#lead-h">Руководитель</a>
+        <a href="#about">О&nbsp;нас</a>
       </nav>
       <div class="proof-w"><p class="hero-note">За&nbsp;плечами <b>100+</b> проектов благоустройства городской среды, <b>17&nbsp;000+&nbsp;м²</b> концепций редевелопмента недвижимости и&nbsp;<b>5&nbsp;000+&nbsp;м²</b> запущенных кластеров.</p><p class="proof-k">Практический опыт лаборатории</p>
       <dl class="proof">
@@ -809,10 +812,10 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
 </section>
 
 <!-- РУКОВОДИТЕЛЬ -->
-<section class="band sec" aria-labelledby="lead-h">
+<section id="about" class="band sec" aria-labelledby="lead-h">
   <div class="wrap lead-g">
     <img src="images/kuleshov.jpg" width="160" height="160" alt="Кулешов Александр Алексеевич">
-    <div><div class="kick">Руководитель лаборатории</div><h2 id="lead-h" class="display" style="margin-top:8px">Кулешов Александр <span class="g">Алексеевич</span></h2></div>
+    <div><div class="kick">О&nbsp;нас · руководитель лаборатории</div><h2 id="lead-h" class="display" style="margin-top:8px">Кулешов Александр <span class="g">Алексеевич</span></h2></div>
     <p>Стратег AI-продуктов и&nbsp;пространственного интеллекта. 15+ лет в&nbsp;архитектуре, КРТ и&nbsp;редевелопменте. Основатель AI2ARCH, автор курсов ЮФУ.</p>
     <div class="btns"><a class="btn btn--line" href="https://ku1eshov.ru" target="_blank" rel="noopener">ku1eshov.ru</a><a class="btn btn--line" href="https://t.me/alkuleshov" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a></div>
   </div>
