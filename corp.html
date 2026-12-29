@@ -601,7 +601,7 @@ function renderHero(){
   $('#agentPrice0').textContent = 'от ' + rub(D.agent.price) + ' за процесс';
 }
 function renderFacts(){
-  $('#facts').innerHTML = [`${CAT.length} ${plural(CAT.length, "модуль", "модуля", "модулей")}`, '3 уровня глубины', 'СНГ: онлайн или очно', 'Возможна организация обучения в вашем городе', 'счёт-договор'].map(t => `<span>${t}</span>`).join('');
+  $('#facts').innerHTML = [`${CAT.length} ${plural(CAT.length, "модуль", "модуля", "модулей")}`, '3 уровня глубины', 'онлайн и очно по СНГ', 'обучение в вашем городе', 'счёт-договор'].map(t => `<span>${t}</span>`).join('');
 }
 const modsN = st => { const n = st.order.filter(id => st.m[id].lvl >= 0).length; return `${n} ${plural(n, 'модуль', 'модуля', 'модулей')}`; };
 function renderPrograms(){
