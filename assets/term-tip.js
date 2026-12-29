@@ -2,7 +2,7 @@
    Меню, кнопки, формы и подвал пропускаются. Текст объяснения меняется здесь, в TEXT. */
 (function () {
   var RE = /редевелопмент(?:ами|ах|ам|ом|ов|а|у|е|ы)?/i;
-  var SKIP = 'script,style,noscript,textarea,select,button,label,form,dialog,footer,.btn,.hero-menu,.top,header nav,nav:not(.index),.tt';
+  var SKIP = 'script,style,noscript,textarea,select,button,label,form,dialog,footer,.btn,.hero-menu,.top,.lead-g,header nav,nav:not(.index),.tt';
   var TITLE = 'Редевелопмент';
   var TEXT = 'Обновление уже застроенной территории или здания с\u00a0новым назначением. Например, заброшенная фабрика становится креативным кластером.';
   var NOTE = 'От\u00a0англ. redevelopment, «повторное развитие»';
