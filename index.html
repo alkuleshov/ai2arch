@@ -482,11 +482,6 @@ footer.band{ padding-block:22px 30px; }
 .hstud summary::before{ content:''; flex:none; width:8px; height:8px; border-radius:50%; background:#2B4FD8; transform:translateY(-1px); }
 .hstud summary::after{ content:'+'; margin-left:2px; font-weight:800; }
 .hstud[open] summary::after{ content:'–'; }
-.hstud-list{ position:absolute; top:calc(100% + 10px); left:0; z-index:30; width:max-content; min-width:250px; display:flex; flex-direction:column; background:#FBFAF7; border:1px solid #0A0F1A; box-shadow:0 14px 30px rgba(10,15,26,.12); }
-.hstud-list a{ display:flex; flex-direction:column; gap:2px; padding:11px 14px; font-size:14px; font-weight:800; letter-spacing:-0.01em; color:#0A0F1A; text-decoration:none; border-bottom:1px solid #E1DDD5; }
-.hstud-list a:last-child{ border-bottom:0; }
-.hstud-list a small{ font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#5A6070; }
-.hstud-list a:hover{ background:#BED0EE; text-decoration:none; }
  .tile-courses i{ font-style:normal; }
 @media (min-width:900px){
   .hero{ display:block; padding-block:20px 0; overflow:hidden; min-height:0; }
@@ -534,8 +529,13 @@ footer.band{ padding-block:22px 30px; }
 }
 /* заголовки разделов на десктопе: в масштабе первого экрана */
 @media (min-width:900px){ .sec-h h2, .scr h2, .bureau h2, .final h2{ font-size:clamp(36px,3.6vw,46px); line-height:.96; } .lead-g h2{ font-size:clamp(30px,2.9vw,38px); } }
-.hstud-list p{ margin:0; padding:12px 14px 10px; font-size:14px; font-weight:800; letter-spacing:-.01em; border-bottom:1px solid #0A0F1A; } .hstud-list p span{ display:block; margin-top:2px; font-size:12px; font-weight:500; color:var(--muted); letter-spacing:0; }
 .dd-t{ margin:0; padding:12px 16px 2px; font-size:12px; font-weight:600; color:var(--muted); }
+/* список пособий разворачивается строками прямо в меню */
+.hstud-list{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:7px 0 2px 15px; }
+.hstud-list p{ margin:0; font-size:12.5px; line-height:1.2; font-weight:500; color:var(--muted); }
+.hstud-list a{ font-size:13px; line-height:1.2; font-weight:600; letter-spacing:-.005em; color:var(--ink); text-decoration:none; } .hstud-list a:hover{ text-decoration:underline; text-underline-offset:3px; }
+/* панель при прокрутке на десктопе: лёгкая, как на лендингах */
+@media (min-width:900px){ .top .logo img, .top .logo .bt small{ display:none !important; } .top nav{ gap:28px; } .top nav > a, .top nav .dd > a{ font-size:13.5px; font-weight:600; letter-spacing:-.005em; } .top-cta{ background:transparent; color:var(--ink); font-weight:600; min-height:36px; } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -608,7 +608,7 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
       <p class="hero-lead"><b>Исследовательская лаборатория.</b> Проверяем ИИ на&nbsp;реальных проектах, делаем из&nbsp;этого продукты и&nbsp;оказываем услуги по&nbsp;обучению и&nbsp;внедрению.</p>
       <nav class="hero-menu" aria-label="Разделы">
         <details class="hstud"><summary>Слушателям</summary>
-          <div class="hstud-list"><p>Методические пособия<span>Выберите свой курс</span></p><a href="archi-guide.html"><small>Ступень 1</small>ИИ в&nbsp;архитектуре</a><a href="redev-guide.html"><small>Ступень 2</small>ИИ в&nbsp;редевелопменте</a></div>
+          <div class="hstud-list"><p>Методические пособия:</p><a href="archi-guide.html">ИИ в&nbsp;архитектуре</a><a href="redev-guide.html">ИИ в&nbsp;редевелопменте</a></div>
         </details>
         <a href="#research">Исследования</a>
         <a href="#about">О&nbsp;нас</a>

@@ -36,7 +36,22 @@
   @media (max-width:359px){header.sn .logo .bt{display:none}}\
   @media (min-width:1100px){header.sn .logo .bt small{display:block}header.sn .sn-nav{display:flex}header.sn .sn-cta{margin-left:8px!important}header.sn .sn-burger,header.sn .sn-p{display:none!important}}\
   @media (min-width:1100px) and (max-width:1339px){header.sn .logo .bt small{display:none}header.sn .sn-nav{gap:15px}header.sn .sn-nav a{font-size:13px}}\
-  @media print{html body > header.sn{display:none!important}}';
+  @media print{html body > header.sn{display:none!important}}\
+  /* лёгкая шапка: цвет обложки страницы, при прокрутке — бумага */\
+  html body > header.sn{background:var(--sn-bg,#F6F4F0)!important;border-bottom:1px solid transparent!important;transition:background-color .2s}\
+  html body > header.sn.solid{background:#F6F4F0!important;border-bottom-color:#E1DDD5!important}\
+  header.sn.dark:not(.solid) .sn-i,header.sn.dark:not(.solid) .logo,header.sn.dark:not(.solid) .logo .bt b,header.sn.dark:not(.solid) .sn-nav a{color:#F6F4F0!important}\
+  header.sn .sn-nav a{font-weight:600;font-size:13.5px;letter-spacing:-.005em}\
+  header.sn .sn-nav a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}\
+  header.sn .sn-cta{background:transparent!important;color:#0A0F1A!important;border-color:#0A0F1A!important;font-weight:600!important;height:36px;min-height:36px!important}\
+  header.sn.dark:not(.solid) .sn-cta{color:#F6F4F0!important;border-color:#F6F4F0!important}\
+  header.sn .sn-cta:hover{background:#0A0F1A!important;color:#F6F4F0!important;border-color:#0A0F1A!important}\
+  header.sn.dark:not(.solid) .sn-cta:hover{background:#F6F4F0!important;color:#0A0F1A!important}\
+  header.sn.dark:not(.solid) .sn-burger{border-color:#F6F4F0}header.sn.dark:not(.solid) .sn-burger i{background:#F6F4F0}\
+  header.sn .sn-p a{font-weight:600}\
+  @media (min-width:900px){header.sn .logo img{display:none}header.sn .logo .bt b{font-size:20px!important;font-weight:800;letter-spacing:-.04em}}\
+  @media (min-width:1100px){header.sn .logo .bt small{display:none}header.sn .sn-nav{gap:28px!important}html body > header.sn .sn-nav a{font-size:13.5px!important}html body > header.sn .sn-nav{margin:0 0 0 auto!important}html body > header.sn .sn-cta.sn-i{margin:0 0 0 14px!important}}\
+  html body > header.sn .sn-nav a{font-weight:600!important;letter-spacing:-.005em!important}html body > header.sn .sn-nav a::before{border-radius:50%!important}html body > header.sn .sn-burger{border-radius:10px!important}';
 
   var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
   function same(h) { return h.replace(/\/$/, '') === path.replace(/\/$/, ''); }
@@ -64,7 +79,10 @@
 
   if (!own.length && /^\/(object-|calc)/.test(path)) own = [['/object', 'Скрининг объекта'], ['/object-sample', 'Образец паспорта'], ['/object-calc', 'Стоимость паспорта']];
   var nav = el('nav', 'sn-nav sn-i'); nav.setAttribute('aria-label', 'Разделы страницы');
-  own.forEach(function (x) { nav.appendChild(link(x[0], x[1])); });
+  /* в строке — только главное, остальное есть в меню телефона и ниже на странице */
+  var rare = /^(Для кого|О программе|Вопросы|Формат|Отличия|Диагностика|Глубина|Условия|Среда и агент)$/;
+  var row = own.length > 4 ? own.filter(function (x) { return !rare.test(x[1].replace(/\u00a0/g, ' ')); }) : own;
+  row.forEach(function (x) { nav.appendChild(link(x[0], x[1])); });
   var panel = el('nav', 'sn-p sn-i'); panel.id = 'snPanel'; panel.setAttribute('aria-label', 'Меню');
   [['/', 'Главная']].concat(own).forEach(function (x) { panel.appendChild(link(x[0], x[1])); });
 
@@ -84,6 +102,23 @@
   hd.appendChild(burger);
   hd.appendChild(panel);
   if (getComputedStyle(hd).position === 'static') hd.style.position = 'relative';
+
+  /* цвет шапки = цвет обложки под ней */
+  var hero = document.querySelector('.lhero, .hero'), m = hero && getComputedStyle(hero).backgroundColor.match(/[\d.]+/g);
+  if (m && (m.length < 4 || +m[3] > .9)) {
+    hd.style.setProperty('--sn-bg', 'rgb(' + m.slice(0, 3).join(',') + ')');
+    if (m[0] * .3 + m[1] * .59 + m[2] * .11 < 130) hd.classList.add('dark');
+  }
+  /* левый и правый край шапки — по тексту обложки */
+  var wrap = document.querySelector('.lhero .wrap, .hero .wrap, .hero > div');
+  var align = function () {
+    var w = window.innerWidth, l = 24;
+    if (wrap && w >= 900) l = Math.max(24, Math.min(w * .2, wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft)));
+    if (w >= 900) hd.style.setProperty('padding', '0 ' + Math.round(l) + 'px', 'important'); else hd.style.removeProperty('padding');
+  };
+  window.addEventListener('resize', align); align();
+  var paint = function () { hd.classList.toggle('solid', window.pageYOffset > 24 || panel.classList.contains('open')); };
+  window.addEventListener('scroll', paint, { passive: true }); burger.addEventListener('click', paint); panel.addEventListener('click', paint); paint();
 
   /* «Наверх» — если на странице нет своей кнопки */
   if (!document.getElementById('toTop')) {

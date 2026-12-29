@@ -1,0 +1,11 @@
+/* Лендинги в масштабе главной: заголовки спокойнее, кнопки и карточки со скруглением.
+   Подключается последним на внутренних страницах (не на пособиях). */
+@media (min-width:900px){
+  html body h1{font-size:clamp(38px,4.2vw,56px) !important;line-height:.98 !important}
+  html body h2,html body[class*="dir-"] section h2,html body[class*="dir-"] section:not(#x) h2{font-size:clamp(32px,3.6vw,46px) !important;line-height:1 !important}
+  html body.pg-offer h1{font-size:clamp(34px,3.4vw,44px) !important}
+  html body.pg-offer h2{font-size:20px !important}html body.pg-order :is(.paper,.res) h2{font-size:12px !important}
+}
+html body [class~="btn"]{border-radius:999px !important}
+html body:is(.pg-calc,.pg-sample,.pg-order,.pg-offer) :is(.step,.note,.card,.paper,.req,.sum){border-radius:14px !important;overflow:hidden}
+html body:is(.dir-archi,.dir-redev) section .card{border-radius:14px !important}
