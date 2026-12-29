@@ -493,17 +493,16 @@ footer.band{ padding-block:22px 30px; }
   .hero .hero-g{ display:block; }
   .hero .hero-l{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; align-items:start; min-height:156px; }
   .hero .brand .w{ display:block; color:var(--ink); } .hero .brand, .hero .brand .g2{ color:var(--gray); }
-  /* клетка на фоне: 8 колонок, строка 120 px; под текстом линии прерываются */
-  html body .band.hero{ background-image:linear-gradient(to right,var(--grid) 0 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 0 1px,transparent 1px) !important; background-size:calc((100% - var(--pad) - var(--pad-r)) / 8) 100%,100% 120px; background-position:var(--pad) 0,0 0; }
-  .hero .brand, .hero .hero-lead, .hero .hero-menu, .hero .proof-w, .hero .goto-cap{ background:var(--paper); justify-self:start; }
-  .hero .hero-lead, .hero .hero-menu, .hero .proof-w{ margin:3px 0 0 1px; padding:0 14px 6px 11px; } .hero .hero-menu{ display:flex; } .hero .goto-cap{ padding:4px 6px; }
+  /* клетка на фоне: 4 колонки, строка 176 px; тексты стоят внутри клеток, линии их не пересекают */
+  html body .band.hero{ background-image:linear-gradient(var(--paper),var(--paper)),linear-gradient(var(--paper),var(--paper)),linear-gradient(to right,var(--grid) 0 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 0 1px,transparent 1px) !important; background-size:calc(var(--pad) + 2px) 100%,calc(var(--pad-r) + 1px) 100%,calc((100% - var(--pad) - var(--pad-r)) / 4) 100%,100% 176px; background-position:0 0,100% 0,var(--pad) 0,0 0; background-repeat:no-repeat,no-repeat,repeat,repeat; }
+  .hero .hero-lead, .hero .hero-menu, .hero .proof-w{ margin:3px 0 0 1px; padding:0 14px 6px 11px; } .hero .hero-menu{ display:flex; }
   .hero .proof{ display:none; } .hero .hero-note{ display:block; font-size:13px; line-height:1.28; font-weight:500; letter-spacing:-.005em; color:var(--muted); } .hero-note b{ color:var(--ink); font-weight:700; }
   .hero-menu{ flex-direction:column; align-items:flex-start; gap:9px; }
   .hero-menu > a{ display:flex; gap:7px; align-items:baseline; font-size:13.5px; line-height:1.15; font-weight:700; letter-spacing:-.01em; text-decoration:none; }
   .hero-menu > a::before{ content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--ink); transform:translateY(-1px); }
   .hero-menu > a:hover{ text-decoration:underline; text-underline-offset:3px; }
   body.lite{ padding-top:0; } body.lite .top{ transform:translateY(-100%); visibility:hidden; transition:transform .2s, visibility .2s; } body.lite.past .top{ transform:none; visibility:visible; }
-  .hero .brand{ font-size:clamp(27px,2.95vw,42px); line-height:.95; margin-left:-1px; }
+  .hero .brand{ font-size:clamp(25px,2.9vw,40px); line-height:.95; margin-left:-1px; }
   .hero .hero-lead{ font-size:13px; line-height:1.28; font-weight:500; letter-spacing:-.005em; color:var(--muted); max-width:34ch; margin:3px 0 0; }
   .hero .hero-lead b{ font-weight:700; } .hero .hero-lead .nw-d, .hero .hero-lead .nw{ white-space:normal; }
   .hero .proof-w{ border:0; } .hero .proof-k{ display:none; }
@@ -512,11 +511,13 @@ footer.band{ padding-block:22px 30px; }
   .hero .proof dt{ font-size:inherit; letter-spacing:-.01em; line-height:inherit; font-weight:800; } .hero .proof dd{ margin:0; font-size:inherit; max-width:none; }
   .hero .marks{ display:flex; align-items:center; justify-content:space-between; padding-block:24px 34px; }
   .signs{ display:flex; align-items:center; gap:8px; } .signs svg{ display:block; height:72px; width:auto; }
-  .goto{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); } .goto svg{ width:76px; height:76px; }
-  .goto-cap{ display:flex; align-items:center; gap:10px; font-size:17px; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
-  .goto-cap i{ width:11px; height:11px; border-radius:50%; background:#3BD07A; animation:nabor 1.8s ease-out infinite; }
+  .goto{ display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); } .goto svg{ width:62px; height:62px; }
+  .goto-cap{ display:flex; align-items:center; gap:10px; font-size:13px; line-height:1.15; font-weight:600; letter-spacing:-.005em; color:var(--ink); white-space:nowrap; }
+  .goto-cap i{ flex:none; width:10px; height:10px; border-radius:50%; background:#3BD07A; animation:nabor 1.8s ease-out infinite; }
   @keyframes nabor{ 0%{ box-shadow:0 0 0 0 rgba(59,208,122,.65); } 70%,100%{ box-shadow:0 0 0 12px rgba(59,208,122,0); } }
   @media (prefers-reduced-motion:reduce){ .goto-cap i{ animation:none; } }
+  @media (max-width:1099px){ .goto svg{ width:46px; height:46px; } .num-badge{ width:56px; height:56px; font-size:27px; } .signs svg{ height:56px; } }
+  @media (max-width:999px){ .goto svg{ display:none; } }
   .goto:hover .goto-cap{ text-decoration:underline; text-underline-offset:4px; }
   .num-badge{ display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:800; font-size:34px; letter-spacing:-.04em; }
   .hero .panel{ position:relative; z-index:1; width:min(100%,780px); max-width:none; margin-inline:auto; border-radius:26px; padding:8px; }
@@ -601,7 +602,7 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
       <h1 id="h1" class="display brand"><span class="w">AI2ARCH </span>ИИ для архитектуры <span class="g2">и&nbsp;недвижимости</span></h1>
       <p class="hero-lead"><b>Исследовательская лаборатория.</b> Проверяем ИИ на&nbsp;реальных проектах, делаем из&nbsp;этого продукты и&nbsp;оказываем услуги по&nbsp;обучению и&nbsp;внедрению.</p>
       <nav class="hero-menu" aria-label="Разделы">
-        <details class="hstud"><summary>Слушателям</summary>
+        <details class="hstud"><summary>Слушателям курсов</summary>
           <div class="hstud-list"><a href="archi-guide.html"><small>Ступень 1</small>ИИ в&nbsp;архитектуре</a><a href="redev-guide.html"><small>Ступень 2</small>ИИ в&nbsp;редевелопменте</a></div>
         </details>
         <a href="#research">Исследования</a>
@@ -622,7 +623,7 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
       <svg viewBox="0 0 92 64"><path d="M60 14 L90 32 L60 50 Z" fill="#0A0F1A"/><circle cx="32" cy="32" r="28.5" fill="#F6F4F0" stroke="#0A0F1A" stroke-width="5"/><path d="M4 32 H60" stroke="#0A0F1A" stroke-width="4"/><text x="32" y="26" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="17" fill="#0A0F1A">1</text><text x="32" y="50" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="12" fill="#0A0F1A">А-01</text></svg>
     </div>
       <a class="goto" href="#enroll" aria-label="Ведётся набор на 2 курса: записаться">
-      <span class="goto-cap"><i></i>Ведётся набор</span>
+      <span class="goto-cap"><i></i><span>Ведётся набор<br>на&nbsp;курсы</span></span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 L46 18 M22 16 H48 V42" fill="none" stroke="#0A0F1A" stroke-width="9" stroke-linecap="square"/></svg>
       <span class="num-badge" aria-hidden="true">2</span>
     </a>
