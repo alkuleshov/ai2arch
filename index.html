@@ -537,7 +537,7 @@ footer.band{ padding-block:22px 30px; }
 /* панель при прокрутке на десктопе: лёгкая, как на лендингах */
 @media (min-width:900px){ .top .logo img, .top .logo .bt small{ display:none !important; } .top nav{ gap:28px; } .top nav > a, .top nav .dd > a{ font-size:13.5px; font-weight:600; letter-spacing:-.005em; } .top-cta{ background:transparent; color:var(--ink); font-weight:600; min-height:36px; } }
 /* «О нас»: текст не выше фотографии */
-@media (min-width:900px){ .lead-g{ align-items:start; grid-template-rows:auto 1fr; row-gap:10px; } .lead-g p{ max-width:none; font-size:14px; line-height:1.38; } .lead-g .btns{ align-self:center; } }
+@media (min-width:900px){ .lead-g{ align-items:start; grid-template-columns:188px minmax(0,1fr) auto; grid-template-rows:auto 1fr; row-gap:10px; } .lead-g p{ max-width:none; font-size:14px; line-height:1.38; } .lead-g img{ width:188px; height:188px; } .lead-g .btns{ align-self:center; } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -818,7 +818,7 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
   <div class="wrap lead-g">
     <img src="images/kuleshov.jpg" width="160" height="160" alt="Кулешов Александр Алексеевич">
     <div><div class="kick">О&nbsp;нас · руководитель лаборатории</div><h2 id="lead-h" class="display" style="margin-top:8px">Кулешов Александр <span class="g">Алексеевич</span></h2></div>
-    <p><span><b>Стратег AI-продуктов и&nbsp;пространственного интеллекта</b>, архитектор-урбанист.</span><span><b>15+&nbsp;лет</b> в&nbsp;архитектуре, комплексном развитии территорий и&nbsp;девелопменте.</span><span><b>Практик редевелопмента:</b> создал <a class="c52" href="https://c52.space" target="_blank" rel="noopener">C52</a>, первый кластер юга России, сооснователь «Колоса» и&nbsp;P5.</span><span><b>Основатель AI2ARCH</b>, преподаватель высшей школы, автор курсов и&nbsp;образовательных дисциплин.</span></p>
+    <p><span><b>Стратег AI-продуктов и&nbsp;пространственного интеллекта</b>, основатель AI2ARCH.</span><span><b>Архитектор-практик:</b> был главным архитектором проектов и&nbsp;руководил проектной студией.</span><span><b>15+&nbsp;лет</b> в&nbsp;архитектуре, комплексном развитии территорий и&nbsp;девелопменте.</span><span><b>Практик редевелопмента:</b> создал <a class="c52" href="https://c52.space" target="_blank" rel="noopener">C52</a>, первый кластер юга России, сооснователь «Колоса» и&nbsp;P5.</span><span><b>Преподаватель высшей школы</b>, автор курсов и&nbsp;образовательных дисциплин.</span></p>
     <div class="btns"><a class="btn btn--line" href="https://ku1eshov.ru" target="_blank" rel="noopener">ku1eshov.ru</a><a class="btn btn--line" href="https://t.me/alkuleshov" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a></div>
   </div>
 </section>
