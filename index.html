@@ -475,7 +475,7 @@ footer.band{ padding-block:22px 30px; }
 
 /* ---------- ПЕРВЫЙ ЭКРАН, ДЕСКТОП: первый швейцарский макет (22.11) ----------
    мелкий текст в колонках, условные знаки, низкая широкая панель, слово-марка снизу */
-.marks, .word-wrap, .hero-logo, .hero-menu{ display:none; } .brand .g2{ color:var(--gray); display:block; }
+.marks, .word-wrap, .hero-menu, .hero-note, .brand .w{ display:none; } .brand .g2{ color:var(--gray); display:block; }
 .hstud{ position:relative; }
 .hstud summary{ list-style:none; cursor:pointer; display:flex; gap:7px; align-items:baseline; font-size:13.5px; line-height:1.15; font-weight:800; letter-spacing:-0.01em; color:#2B4FD8; }
 .hstud summary::-webkit-details-marker{ display:none; }
@@ -489,29 +489,33 @@ footer.band{ padding-block:22px 30px; }
 .hstud-list a:hover{ background:#BED0EE; text-decoration:none; }
  .tile-courses i{ font-style:normal; }
 @media (min-width:900px){
-  .hero{ display:block; padding-block:30px 0; overflow:hidden; min-height:0; }
+  .hero{ display:block; padding-block:20px 0; overflow:hidden; min-height:0; }
   .hero .hero-g{ display:block; }
-  .hero .hero-l{ display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1.1fr) minmax(0,.62fr) minmax(0,1.16fr); grid-template-rows:auto 1fr; gap:16px 20px; align-items:start; }
-  .hero .hero-logo{ display:flex; grid-area:1/1; } .hero .hero-logo img{ width:36px; height:36px; background:#000; } .hero .hero-logo .bt{ display:block; line-height:1.05; } .hero .hero-logo b{ display:block; font-size:17px; } .hero .hero-logo small{ display:block; margin-top:3px; font-size:11px; font-weight:500; letter-spacing:-.005em; white-space:nowrap; } .hero .brand{ grid-area:2/1; } .hero .hero-lead{ grid-area:1/2/3; } .hero .hero-menu{ display:flex; grid-area:1/3/3; } .hero .proof-w{ grid-area:1/4/3; }
-  .hero-menu{ flex-direction:column; align-items:flex-start; gap:9px; padding-top:3px; padding-left:8px; }
+  .hero .hero-l{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; align-items:start; min-height:156px; }
+  .hero .brand .w{ display:block; color:var(--ink); } .hero .brand, .hero .brand .g2{ color:var(--gray); }
+  /* клетка на фоне: 8 колонок, строка 120 px; под текстом линии прерываются */
+  html body .band.hero{ background-image:linear-gradient(to right,var(--grid) 0 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 0 1px,transparent 1px) !important; background-size:calc((100% - var(--pad) - var(--pad-r)) / 8) 100%,100% 120px; background-position:var(--pad) 0,0 0; }
+  .hero .brand, .hero .hero-lead, .hero .hero-menu, .hero .proof-w, .hero .goto-cap{ background:var(--paper); justify-self:start; }
+  .hero .hero-lead, .hero .hero-menu, .hero .proof-w{ margin:3px 0 0 1px; padding:0 14px 6px 11px; } .hero .hero-menu{ display:flex; } .hero .goto-cap{ padding:4px 6px; }
+  .hero .proof{ display:none; } .hero .hero-note{ display:block; font-size:13px; line-height:1.28; font-weight:500; letter-spacing:-.005em; color:var(--muted); } .hero-note b{ color:var(--ink); font-weight:700; }
+  .hero-menu{ flex-direction:column; align-items:flex-start; gap:9px; }
   .hero-menu > a{ display:flex; gap:7px; align-items:baseline; font-size:13.5px; line-height:1.15; font-weight:700; letter-spacing:-.01em; text-decoration:none; }
   .hero-menu > a::before{ content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--ink); transform:translateY(-1px); }
   .hero-menu > a:hover{ text-decoration:underline; text-underline-offset:3px; }
   body.lite{ padding-top:0; } body.lite .top{ transform:translateY(-100%); visibility:hidden; transition:transform .2s, visibility .2s; } body.lite.past .top{ transform:none; visibility:visible; }
   .hero .brand{ font-size:clamp(27px,2.95vw,42px); line-height:.95; margin-left:-1px; }
-  .hero .hero-lead{ font-size:13.5px; line-height:1.3; font-weight:500; letter-spacing:-.005em; color:var(--muted); max-width:34ch; margin:3px 0 0; }
+  .hero .hero-lead{ font-size:13px; line-height:1.28; font-weight:500; letter-spacing:-.005em; color:var(--muted); max-width:34ch; margin:3px 0 0; }
   .hero .hero-lead b{ font-weight:700; } .hero .hero-lead .nw-d, .hero .hero-lead .nw{ white-space:normal; }
-  .hero .proof-w{ border:0; padding:3px 0 0; } .hero .proof-k{ display:none; }
-  .hero .proof{ display:flex; flex-direction:column; gap:8px; }
+  .hero .proof-w{ border:0; } .hero .proof-k{ display:none; }
   .hero .proof > div{ display:flex; gap:6px; align-items:baseline; font-size:13.5px; line-height:1.15; }
   .hero .proof > div::before{ content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--ink); transform:translateY(-1px); margin-right:2px; }
   .hero .proof dt{ font-size:inherit; letter-spacing:-.01em; line-height:inherit; font-weight:800; } .hero .proof dd{ margin:0; font-size:inherit; max-width:none; }
-  .hero .marks{ display:flex; align-items:center; justify-content:space-between; padding-block:20px 24px; }
-  .signs{ display:flex; align-items:center; gap:8px; } .signs svg{ display:block; height:60px; width:auto; }
-  .goto{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); } .goto svg{ width:60px; height:60px; }
+  .hero .marks{ display:flex; align-items:center; justify-content:space-between; padding-block:24px 34px; }
+  .signs{ display:flex; align-items:center; gap:8px; } .signs svg{ display:block; height:72px; width:auto; }
+  .goto{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); } .goto svg{ width:76px; height:76px; }
   .goto-cap{ font-size:12.5px; font-weight:600; color:var(--muted); }
-  .num-badge{ display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:800; font-size:28px; letter-spacing:-.04em; }
-  .hero .panel{ position:relative; z-index:1; width:min(100%,820px); max-width:none; margin-inline:auto; border-radius:26px; padding:8px; }
+  .num-badge{ display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:800; font-size:34px; letter-spacing:-.04em; }
+  .hero .panel{ position:relative; z-index:1; width:min(100%,780px); max-width:none; margin-inline:auto; border-radius:26px; padding:8px; }
   .hero .panel-in{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:8px; border-radius:19px; }
   .hero .tile{ min-height:244px; padding:14px; }
   .hero .tile::after{ width:46px; height:46px; top:auto; bottom:86px; right:14px; }
@@ -521,9 +525,8 @@ footer.band{ padding-block:22px 30px; }
   .hero .index{ grid-column:3 / span 2; display:grid; grid-auto-rows:1fr; gap:4px; margin:0; }
   .hero .ix{ padding:9px 12px; } .hero .ix-t{ font-size:19px; } .hero .ix-s{ font-size:11px; }
   .word-wrap{ display:block; overflow:hidden; padding-bottom:1.2vw; }
-  .word{ position:relative; z-index:0; margin:-.1em 0 0; font-weight:800; letter-spacing:-.075em; line-height:.76; font-size:21.4vw; white-space:nowrap; color:var(--ink); width:max-content; }
+  .word{ position:relative; z-index:0; margin:-.2em 0 0; font-weight:800; letter-spacing:-.075em; line-height:.76; font-size:21.4vw; white-space:nowrap; color:var(--ink); width:max-content; }
 }
-@media (min-width:900px) and (max-width:999px){ .hero .hero-logo small{ display:none; } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -591,9 +594,8 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
 <section class="band hero" aria-labelledby="h1">
   <div class="wrap hero-g">
     <div class="hero-l">
-      <a class="logo hero-logo" href="#top"><img src="images/ai2arch-sign.png" alt="" width="36" height="36"><span class="bt"><b>AI2ARCH</b><small>Лаборатория проектного интеллекта</small></span></a>
-      <h1 id="h1" class="display brand">ИИ для архитектуры <span class="g2">и&nbsp;недвижимости</span></h1>
-      <p class="hero-lead"><b>Исследовательская лаборатория.</b> Проверяем ИИ на&nbsp;реальных проектах и&nbsp;делаем из&nbsp;этого услуги: анализ объектов, обучение и&nbsp;внедрение для бюро, <span class="nw-d">курсы в&nbsp;<span class="nw">Южном федеральном университете.</span></span></p>
+      <h1 id="h1" class="display brand"><span class="w">AI2ARCH </span>ИИ для архитектуры <span class="g2">и&nbsp;недвижимости</span></h1>
+      <p class="hero-lead"><b>Исследовательская лаборатория.</b> Проверяем ИИ на&nbsp;реальных проектах и&nbsp;делаем из&nbsp;этого услуги<span class="d-only">.</span><span class="m-only">: анализ объектов, обучение и&nbsp;внедрение для бюро, <span class="nw-d">курсы в&nbsp;<span class="nw">Южном федеральном университете.</span></span></span></p>
       <nav class="hero-menu" aria-label="Разделы">
         <details class="hstud"><summary>Слушателям</summary>
           <div class="hstud-list"><a href="archi-guide.html"><small>Ступень 1</small>ИИ в&nbsp;архитектуре</a><a href="redev-guide.html"><small>Ступень 2</small>ИИ в&nbsp;редевелопменте</a></div>
@@ -601,7 +603,7 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
         <a href="#research">Исследования</a>
         <a href="#lead-h">Руководитель</a>
       </nav>
-      <div class="proof-w"><p class="proof-k">Практический опыт лаборатории</p>
+      <div class="proof-w"><p class="hero-note">За&nbsp;плечами <b>100+</b> проектов городской среды, <b>17&nbsp;000+&nbsp;м²</b> концепций редевелопмента, <b>5&nbsp;000+&nbsp;м²</b> запущенных кластеров и&nbsp;<b>7</b> паспортов реальных объектов.</p><p class="proof-k">Практический опыт лаборатории</p>
       <dl class="proof">
         <div><dt>100+</dt><dd>проектов городской среды</dd></div>
         <div><dt>17&nbsp;000+&nbsp;м²</dt><dd>концепций редевелопмента</dd></div>
@@ -640,7 +642,7 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
           </div>
         </div>
         <nav class="index" aria-label="Другие услуги лаборатории">
-          <a class="ix ix--midnight" href="corp.html"><span class="ix-n">1</span><span class="ix-t">ИИ для проектного бюро<span class="ix-s">Обучение и&nbsp;внедрение в&nbsp;одной программе<span class="d-only"> · </span><span class="m-only"> </span>от&nbsp;87&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--midnight" href="corp.html"><span class="ix-n">1</span><span class="ix-t">ИИ для проектного бюро<span class="ix-s">Обучение и&nbsp;внедрение <span class="m-only">в&nbsp;одной программе</span><span class="d-only"> · </span><span class="m-only"> </span>от&nbsp;87&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
           <a class="ix ix--blush" href="#research"><span class="ix-n">2</span><span class="ix-t">53&nbsp;способа <span class="m-only">использовать </span>ИИ в&nbsp;архитектуре<span class="ix-s">Гайд-исследование · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
           <a class="ix ix--sand" href="https://t.me/alkuleshov" target="_blank" rel="noopener"><span class="ix-n">3</span><span class="ix-t">Не&nbsp;уверены, что выбрать?<span class="ix-s">Запишитесь на&nbsp;диагностический созвон</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         </nav>
