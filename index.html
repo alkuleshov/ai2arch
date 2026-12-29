@@ -262,9 +262,9 @@ a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
 .course.c1{ background:var(--blush); } .course.c2{ background:var(--cobalt); color:var(--on-dark); }
 .c-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
 .c-top > div:first-child{ min-width:0; }
-@media (max-width:380px){ .c-hrs b{ font-size:48px; } }
+@media (max-width:380px){ .c-hrs b{ font-size:48px; }  .c-top{ gap:4px; } .c-top h3 .tt-i{ margin-left:.1em; } }
 .c-top small{ font-size:12px; font-weight:700; opacity:.8; }
-.c-top h3{ font-size:clamp(20px,7.6cqw,44px); white-space:nowrap; font-weight:800; letter-spacing:-0.045em; line-height:.95; margin-top:4px; }
+.c-top h3{ font-size:clamp(18px,6.9cqw,44px); white-space:nowrap; font-weight:800; letter-spacing:-0.045em; line-height:.95; margin-top:4px; }
 .c-hrs{ text-align:right; flex:none; }
 .c-hrs b{ display:block; font-size:clamp(56px,7vw,92px); font-weight:800; letter-spacing:-0.07em; line-height:.8; }
 .c-hrs span{ font-size:12px; font-weight:700; }
@@ -374,7 +374,7 @@ a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
 .lead-g img{ width:96px; height:96px; object-fit:cover; display:block; }
 .lead-g h2{ font-size:clamp(26px,5vw,44px); }
 .lead-g p{ grid-column:1/-1; font-size:14.5px; color:var(--muted); line-height:1.4; max-width:62ch; }
-.lead-g .btns{ grid-column:1/-1; } .lead-g p span{ display:block; } .lead-g p span + span{ margin-top:5px; } .lead-g p b{ color:var(--ink); font-weight:700; } .lead-g p a{ color:var(--cobalt); font-weight:700; text-underline-offset:3px; }
+.lead-g .btns{ grid-column:1/-1; } .lead-g p > span{ display:block; } .lead-g p > span + span{ margin-top:5px; } .lead-g p b{ color:var(--ink); font-weight:700; } .lead-g p a{ color:var(--cobalt); font-weight:700; text-underline-offset:3px; }
 @media (min-width:900px){ .lead-g{ grid-template-columns:160px minmax(0,1fr) auto; column-gap:32px; } .lead-g img{ width:160px; height:160px; grid-row:span 2; } .lead-g p{ grid-column:2; } .lead-g .btns{ grid-column:3; grid-row:1 / span 2; flex-direction:column; } }
 
 /* ---------- ФИНАЛ ---------- */
@@ -917,5 +917,6 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
 (function(){var b=document.getElementById("toTop");if(!b)return;function f(){b.classList.toggle("on",scrollY>innerHeight*1.2)}addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});})();
 </script>
 <script src="/assets/dialogs.js" defer></script>
+<script src="/assets/term-tip.js" defer></script>
 </body>
 </html>
