@@ -374,7 +374,7 @@ a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
 .lead-g img{ width:96px; height:96px; object-fit:cover; display:block; }
 .lead-g h2{ font-size:clamp(26px,5vw,44px); }
 .lead-g p{ grid-column:1/-1; font-size:14.5px; color:var(--muted); line-height:1.4; max-width:62ch; }
-.lead-g .btns{ grid-column:1/-1; } .lead-g p span{ display:block; } .lead-g p i{ font-style:normal; } .lead-g p span + span{ margin-top:8px; } .lead-g p a{ color:var(--cobalt); font-weight:700; text-underline-offset:3px; }
+.lead-g .btns{ grid-column:1/-1; } .lead-g p i{ font-style:normal; } .lead-g p a{ color:var(--cobalt); font-weight:700; text-underline-offset:3px; }
 @media (min-width:900px){ .lead-g{ grid-template-columns:160px minmax(0,1fr) auto; column-gap:32px; } .lead-g img{ width:160px; height:160px; grid-row:span 2; } .lead-g p{ grid-column:2; } .lead-g .btns{ grid-column:3; grid-row:1 / span 2; flex-direction:column; } }
 
 /* ---------- ФИНАЛ ---------- */
@@ -536,6 +536,8 @@ footer.band{ padding-block:22px 30px; }
 .hstud-list a{ font-size:13px; line-height:1.2; font-weight:600; letter-spacing:-.005em; color:var(--ink); text-decoration:none; } .hstud-list a:hover{ text-decoration:underline; text-underline-offset:3px; }
 /* панель при прокрутке на десктопе: лёгкая, как на лендингах */
 @media (min-width:900px){ .top .logo img, .top .logo .bt small{ display:none !important; } .top nav{ gap:28px; } .top nav > a, .top nav .dd > a{ font-size:13.5px; font-weight:600; letter-spacing:-.005em; } .top-cta{ background:transparent; color:var(--ink); font-weight:600; min-height:36px; } }
+/* «О нас»: текст не выше фотографии */
+@media (min-width:900px){ .lead-g{ align-items:start; grid-template-rows:auto 1fr; row-gap:10px; } .lead-g p{ max-width:none; font-size:14px; line-height:1.38; } .lead-g .btns{ align-self:center; } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -816,7 +818,7 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
   <div class="wrap lead-g">
     <img src="images/kuleshov.jpg" width="160" height="160" alt="Кулешов Александр Алексеевич">
     <div><div class="kick">О&nbsp;нас · руководитель лаборатории</div><h2 id="lead-h" class="display" style="margin-top:8px">Кулешов Александр <span class="g">Алексеевич</span></h2></div>
-    <p><span>Архитектор-урбанист, стратег AI-продуктов и&nbsp;пространственного интеллекта. 15+&nbsp;лет в&nbsp;архитектуре, комплексном развитии территорий и&nbsp;редевелопменте.</span><span>Основатель AI2ARCH и&nbsp;создатель креативного кластера <a class="c52" href="https://c52.space" target="_blank" rel="noopener">C52</a> в&nbsp;<i class="nw">Ростове-на-Дону</i>. Сооснователь креативного кластера «Колос» в&nbsp;Краснодаре, пространства P5 в&nbsp;<i class="nw">Ростове-на-Дону</i> и&nbsp;сети коворкингов DobroCowork.</span><span>Дипломированный преподаватель, автор курсов Южного федерального университета и&nbsp;образовательных программ для высшей школы.</span></p>
+    <p>Архитектор-урбанист, стратег AI-продуктов и&nbsp;пространственного интеллекта. 15+&nbsp;лет в&nbsp;архитектуре, комплексном развитии территорий и&nbsp;девелопменте. Основатель AI2ARCH, создатель кластера <a class="c52" href="https://c52.space" target="_blank" rel="noopener">C52</a> в&nbsp;<i class="nw">Ростове-на-Дону</i>, сооснователь «Колоса» в&nbsp;Краснодаре, пространства P5 и&nbsp;сети коворкингов DobroCowork. Дипломированный преподаватель, автор курсов Южного федерального университета.</p>
     <div class="btns"><a class="btn btn--line" href="https://ku1eshov.ru" target="_blank" rel="noopener">ku1eshov.ru</a><a class="btn btn--line" href="https://t.me/alkuleshov" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a></div>
   </div>
 </section>
