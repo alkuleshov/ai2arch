@@ -532,6 +532,8 @@ footer.band{ padding-block:22px 30px; }
   .word-wrap{ display:block; overflow:hidden; padding-bottom:1.2vw; }
   .word{ position:relative; z-index:0; margin:-.2em 0 0; font-weight:800; letter-spacing:-.075em; line-height:.76; font-size:21.4vw; white-space:nowrap; color:var(--ink); width:max-content; }
 }
+/* заголовки разделов на десктопе: в масштабе первого экрана */
+@media (min-width:900px){ .sec-h h2, .scr h2, .bureau h2, .final h2{ font-size:clamp(36px,3.6vw,46px); line-height:.96; } .lead-g h2{ font-size:clamp(30px,2.9vw,38px); } }
 </style>
 <link rel="stylesheet" href="assets/ai-levels.css">
 <script src="assets/ai-levels.js" defer></script>
@@ -718,10 +720,9 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
   <div class="wrap">
     <div class="sec-h">
       <div style="display:flex;flex-direction:column;gap:14px">
-        <span class="badge"><i aria-hidden="true"></i>Набор открыт · старт после набора группы</span>
         <h2 id="courses-h" class="display">Курсы</h2>
       </div>
-      <p class="small">Повышение квалификации онлайн, на&nbsp;реальных объектах. Удостоверение выдаёт Южный федеральный университет (Академия архитектуры и&nbsp;искусств).</p>
+      <p class="small">Повышение квалификации онлайн, на&nbsp;реальных объектах. Удостоверение выдаёт Южный федеральный университет (Академия архитектуры и&nbsp;искусств). Старт&nbsp;— после набора группы.</p>
     </div>
     <div class="courses">
       <article class="course c1" id="course-1">
