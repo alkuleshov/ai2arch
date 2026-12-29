@@ -594,7 +594,7 @@ function renderHero(){
     `<div class="ct ct--p"><div><small>Обучение</small><h3>Готовые программы</h3></div><div class="ct-l">${ready}</div></div>` +
     `<div class="ct ct--r"><div><small>Внедрение</small><h3>ИИ в&nbsp;работе бюро</h3></div><div class="ct-l">${li('#connectors', 'Коннекторы', 'от&nbsp;' + rub(byId.M12.price[0]))}${li('#sreda', 'Рабочая среда', rub(D.env.price))}${li('#agent', 'ИИ-агент', 'от&nbsp;' + rub(D.agent.price))}</div></div>` +
     `<a class="cx cx--c" href="#builder"><u>1</u><span><b>Собрать свою программу</b><small>Обучение и&nbsp;внедрение в&nbsp;одном конструкторе<i class="dt"> ·</i> от&nbsp;${rub(D.start.price)}</small></span>${go}</a>` +
-    `<a class="cx cx--s" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener"><u>2</u><span><b>Не&nbsp;уверены, что выбрать?</b><small>Запишитесь на&nbsp;диагностический созвон</small></span>${go}</a>`;
+    `<a class="cx cx--s" data-tg href="https://t.me/alkuleshov" target="_blank" rel="noopener"><u>2</u><span><b>Диагностическая встреча</b><small>Запишитесь на&nbsp;созвон: уточним задачи и&nbsp;подберём программу</small></span>${go}</a>`;
   const m = byId.M1, lv = ['Обзор', 'Практика', 'Внедрение'], sub = ['Команда видит, что умеют инструменты', 'Каждый выполняет задание на&nbsp;проекте бюро', 'Настраиваем под стандарты бюро'];
   $('#lvName').textContent = m.name;
   $('#lvs').innerHTML = lv.map((l, i) => `<div class="lv lv--${i}"><i>${i + 1}</i><h3>${l}</h3><b>${sub[i]}</b><p>${m.text[i]}</p><div><strong>${rub(m.price[i])}</strong><span>${String(m.hours[i]).replace('.', ',')}&nbsp;ч · группа до&nbsp;6&nbsp;человек</span></div></div>`).join('');
