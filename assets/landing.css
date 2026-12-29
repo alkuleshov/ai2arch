@@ -9,3 +9,4 @@
 html body [class~="btn"]{border-radius:999px !important}
 html body:is(.pg-calc,.pg-sample,.pg-order,.pg-offer) :is(.step,.note,.card,.paper,.req,.sum){border-radius:14px !important;overflow:hidden}
 html body:is(.dir-archi,.dir-redev) section .card{border-radius:14px !important}
+html body.pg-calc .psum{border-radius:14px !important}

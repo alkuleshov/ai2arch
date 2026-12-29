@@ -97,7 +97,8 @@
   hd.classList.add('sn');
   hd.appendChild(logo);
   hd.appendChild(nav);
-  if (cta) { cta.classList.add('sn-cta', 'sn-i'); hd.appendChild(cta); }
+  nav.style.cssText = 'margin:0 0 0 auto!important;flex:0 1 auto!important';
+  if (cta) { cta.classList.add('sn-cta', 'sn-i'); if (own.length) cta.style.setProperty('margin-left', window.innerWidth >= 1100 ? '14px' : 'auto', 'important'); hd.appendChild(cta); }
   else { burger.style.marginLeft = 'auto'; }
   hd.appendChild(burger);
   hd.appendChild(panel);
@@ -116,7 +117,7 @@
     if (wrap && w >= 900) l = Math.max(24, Math.min(w * .2, wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft)));
     if (w >= 900) hd.style.setProperty('padding', '0 ' + Math.round(l) + 'px', 'important'); else hd.style.removeProperty('padding');
   };
-  window.addEventListener('resize', align); align();
+  window.addEventListener('resize', function () { align(); if (cta && own.length) cta.style.setProperty('margin-left', window.innerWidth >= 1100 ? '14px' : 'auto', 'important'); }); align();
   var paint = function () { hd.classList.toggle('solid', window.pageYOffset > 24 || panel.classList.contains('open')); };
   window.addEventListener('scroll', paint, { passive: true }); burger.addEventListener('click', paint); panel.addEventListener('click', paint); paint();
 
