@@ -137,10 +137,10 @@ a.tile{ transition:filter .15s; } a.tile:hover{ filter:brightness(.96); }
 .tile .price{ font-size:24px; line-height:.9; font-weight:800; letter-spacing:-0.045em; white-space:nowrap; }
 .tile .unit{ font-size:10.5px; font-weight:700; line-height:1.15; opacity:.8; }
 .tile--powder{ background:var(--powder); }
-.tile--cobalt{ background:var(--cobalt); color:var(--on-dark); }
+.tile--cobalt{ background:var(--cobalt); color:var(--on-dark); } .tile--midnight{ background:var(--midnight); color:var(--on-dark); }
 .tile::after{ content:''; position:absolute; top:10px; right:10px; width:24px; height:24px; pointer-events:none; }
 .tile--powder::after{ border:2px dashed var(--ink); background:linear-gradient(var(--ink),var(--ink)) left 18% top 18%/56% 30% no-repeat, linear-gradient(var(--ink),var(--ink)) left 18% bottom 18%/26% 44% no-repeat; }
-.tile--cobalt::after{ border:2px solid var(--on-dark); background:repeating-linear-gradient(45deg, var(--on-dark) 0 1.5px, transparent 1.5px 6px); }
+.tile--cobalt::after, .tile--midnight::after{ border:2px solid var(--on-dark); background:repeating-linear-gradient(45deg, var(--on-dark) 0 1.5px, transparent 1.5px 6px); }
 .tile .live{ display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; background:var(--on-dark); color:var(--cobalt); border-radius:99px; padding:2px 7px; margin-top:6px; width:max-content; }
 .tile .live i{ width:6px; height:6px; border-radius:50%; background:#3BD07A; }
 .tile-courses{ display:grid; }
@@ -528,7 +528,7 @@ footer.band{ padding-block:22px 30px; }
   .hero .tile-d{ display:none; } .hero .tile .live{ display:none; }
   .hero .tile-courses{ margin:0; } .hero .tile-courses a{ flex-wrap:nowrap; padding:7px 0 0; margin-top:7px; gap:4px; } .hero .tile-courses a :is(span,b){ font-size:12.5px; letter-spacing:-.02em; white-space:nowrap; }
   .hero .index{ grid-column:3 / span 2; display:grid; grid-auto-rows:1fr; gap:4px; margin:0; }
-  .hero .ix{ padding:9px 12px; } .hero .ix-t{ font-size:19px; } .hero .ix-s{ font-size:11px; }
+  .hero .ix{ padding:7px 12px; } .hero .ix-t{ font-size:19px; } .hero .ix-s{ font-size:11px; }
   .word-wrap{ display:block; overflow:hidden; padding-bottom:1.2vw; }
   .word{ position:relative; z-index:0; margin:-.2em 0 0; font-weight:800; letter-spacing:-.075em; line-height:.76; font-size:21.4vw; white-space:nowrap; color:var(--ink); width:max-content; }
 }
@@ -638,17 +638,18 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
             <a href="object-calc.html"><span>Паспорт</span><b>от&nbsp;150&nbsp;000&nbsp;₽</b></a>
           </div>
         </div>
-        <div class="tile tile--cobalt">
-          <div class="tile-top"><span class="k"><span class="m-only">Дополнительное образование</span><span class="d-only">Удостоверение ЮФУ</span></span><h3>Курсы повышения квалификации</h3><p class="tile-d">Официальное удостоверение Южного федерального университета</p><span class="live"><i></i>набор открыт</span></div>
+        <div class="tile tile--midnight">
+          <div class="tile-top"><span class="k">Обучение и&nbsp;внедрение</span><h3>Внедрить ИИ в&nbsp;проектное бюро</h3><p class="tile-d">Обучаем команду на&nbsp;ваших проектах и&nbsp;настраиваем рабочую среду под&nbsp;стандарты бюро</p></div>
           <div class="tile-courses">
-            <a href="#course-1"><span><i class="m-only">ИИ в&nbsp;архитектуре</i><i class="d-only">Архитектура</i></span><b>5&nbsp;000&nbsp;₽</b></a>
-            <a href="#course-2"><span><i class="m-only">ИИ в&nbsp;редевелопменте</i><i class="d-only">Редевелопмент</i></span><b>18&nbsp;900&nbsp;₽</b></a>
+            <a href="corp.html"><span>Обучение</span><b>от&nbsp;87&nbsp;000&nbsp;₽</b></a>
+            <a href="corp.html#agent"><span>ИИ-агент</span><b>от&nbsp;150&nbsp;000&nbsp;₽</b></a>
           </div>
         </div>
-        <nav class="index" aria-label="Другие услуги лаборатории">
-          <a class="ix ix--midnight" href="corp.html"><span class="ix-n">1</span><span class="ix-t">ИИ для проектного бюро<span class="ix-s">Обучение и&nbsp;внедрение <span class="m-only">в&nbsp;одной программе</span><span class="d-only"> · </span><span class="m-only"> </span>от&nbsp;87&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--blush" href="#research"><span class="ix-n">2</span><span class="ix-t">53&nbsp;способа <span class="m-only">использовать </span>ИИ в&nbsp;архитектуре<span class="ix-s">Гайд-исследование · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="ix ix--sand" href="https://t.me/alkuleshov" target="_blank" rel="noopener"><span class="ix-n">3</span><span class="ix-t">Не&nbsp;уверены, что выбрать?<span class="ix-s">Запишитесь на&nbsp;диагностический созвон</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <nav class="index" aria-label="Курсы, гайд и созвон">
+          <a class="ix ix--blush" href="archi.html"><span class="ix-n">1</span><span class="ix-t">ИИ в&nbsp;архитектуре<span class="ix-s">Повышение квалификации ЮФУ · 5&nbsp;000&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--cobalt" href="redev.html"><span class="ix-n">2</span><span class="ix-t">ИИ в&nbsp;редевелопменте<span class="ix-s">Повышение квалификации ЮФУ · 18&nbsp;900&nbsp;₽</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--powder" href="#research"><span class="ix-n">3</span><span class="ix-t">53&nbsp;способа <span class="m-only">использовать </span>ИИ в&nbsp;архитектуре<span class="ix-s">Гайд-исследование · бесплатно</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="ix ix--sand" href="https://t.me/alkuleshov" target="_blank" rel="noopener"><span class="ix-n">4</span><span class="ix-t">Не&nbsp;уверены, что выбрать?<span class="ix-s">Запишитесь на&nbsp;диагностический созвон</span></span><svg class="ix-go" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17 L17 9 M11 9 H17 V15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
         </nav>
       </div>
     </div>
