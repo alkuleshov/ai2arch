@@ -513,7 +513,11 @@ footer.band{ padding-block:22px 30px; }
   .hero .marks{ display:flex; align-items:center; justify-content:space-between; padding-block:24px 34px; }
   .signs{ display:flex; align-items:center; gap:8px; } .signs svg{ display:block; height:72px; width:auto; }
   .goto{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); } .goto svg{ width:76px; height:76px; }
-  .goto-cap{ font-size:12.5px; font-weight:600; color:var(--muted); }
+  .goto-cap{ display:flex; align-items:center; gap:10px; font-size:17px; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
+  .goto-cap i{ width:11px; height:11px; border-radius:50%; background:#3BD07A; animation:nabor 1.8s ease-out infinite; }
+  @keyframes nabor{ 0%{ box-shadow:0 0 0 0 rgba(59,208,122,.65); } 70%,100%{ box-shadow:0 0 0 12px rgba(59,208,122,0); } }
+  @media (prefers-reduced-motion:reduce){ .goto-cap i{ animation:none; } }
+  .goto:hover .goto-cap{ text-decoration:underline; text-underline-offset:4px; }
   .num-badge{ display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:800; font-size:34px; letter-spacing:-.04em; }
   .hero .panel{ position:relative; z-index:1; width:min(100%,780px); max-width:none; margin-inline:auto; border-radius:26px; padding:8px; }
   .hero .panel-in{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:8px; border-radius:19px; }
@@ -603,12 +607,11 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
         <a href="#research">Исследования</a>
         <a href="#lead-h">Руководитель</a>
       </nav>
-      <div class="proof-w"><p class="hero-note">За&nbsp;плечами <b>100+</b> проектов городской среды, <b>17&nbsp;000+&nbsp;м²</b> концепций редевелопмента, <b>5&nbsp;000+&nbsp;м²</b> запущенных кластеров и&nbsp;<b>7</b> паспортов реальных объектов.</p><p class="proof-k">Практический опыт лаборатории</p>
+      <div class="proof-w"><p class="hero-note">За&nbsp;плечами <b>100+</b> проектов благоустройства городской среды, <b>17&nbsp;000+&nbsp;м²</b> концепций редевелопмента недвижимости и&nbsp;<b>5&nbsp;000+&nbsp;м²</b> запущенных кластеров.</p><p class="proof-k">Практический опыт лаборатории</p>
       <dl class="proof">
-        <div><dt>100+</dt><dd>проектов городской среды</dd></div>
-        <div><dt>17&nbsp;000+&nbsp;м²</dt><dd>концепций редевелопмента</dd></div>
+        <div><dt>100+</dt><dd>проектов благоустройства городской среды</dd></div>
+        <div><dt>17&nbsp;000+&nbsp;м²</dt><dd>концепций редевелопмента недвижимости</dd></div>
         <div><dt>5&nbsp;000+&nbsp;м²</dt><dd>запущенных кластеров</dd></div>
-        <div><dt>7</dt><dd>паспортов реальных объектов</dd></div>
       </dl></div>
     </div>
     <div class="marks">
@@ -618,8 +621,8 @@ addEventListener('click',function(e){if(!e.target.closest('.hstud'))c()});addEve
       <!-- выноска разреза -->
       <svg viewBox="0 0 92 64"><path d="M60 14 L90 32 L60 50 Z" fill="#0A0F1A"/><circle cx="32" cy="32" r="28.5" fill="#F6F4F0" stroke="#0A0F1A" stroke-width="5"/><path d="M4 32 H60" stroke="#0A0F1A" stroke-width="4"/><text x="32" y="26" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="17" fill="#0A0F1A">1</text><text x="32" y="50" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="12" fill="#0A0F1A">А-01</text></svg>
     </div>
-      <a class="goto" href="#enroll" aria-label="Записаться на курс: открыт набор на 2 курса">
-      <span class="goto-cap">Записаться на&nbsp;курс</span>
+      <a class="goto" href="#enroll" aria-label="Ведётся набор на 2 курса: записаться">
+      <span class="goto-cap"><i></i>Ведётся набор</span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 L46 18 M22 16 H48 V42" fill="none" stroke="#0A0F1A" stroke-width="9" stroke-linecap="square"/></svg>
       <span class="num-badge" aria-hidden="true">2</span>
     </a>
